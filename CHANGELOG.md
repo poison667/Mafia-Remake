@@ -63,3 +63,12 @@
 - Added three shopkeeper characters with contextual dialogue.
 - Added a neighborhood parcel errand with a $12 reward and saved progress.
 - Extended save data for errand progress while retaining compatibility with older saves.
+
+
+## 011 — Residential district
+
+- Expanded the walkable district northward with a dedicated residential lane.
+- Added Miller House, Parker Apartments, and Holloway Flats with distinct exterior signage and details.
+- Added three enterable, furnished home interiors with E-key return portals.
+- Added mailbox and interior inspection interactions.
+- Expanded the ground collision footprint to cover the new streets.
