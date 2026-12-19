@@ -281,3 +281,11 @@
 - Added a marked farm-road level crossing with warning posts and striped visual barrier arms.
 - Kept railway props lightweight and visual-only; no new physics, animation timers, or dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 036 — Northline freight operations
+
+- Added covered loading dock, marked produce pallet bays, handling trolley, and freight manifest interaction.
+- Added a four-step freight dispatch inspection with Owen Price and a one-time $20 reward.
+- Persisted freight job progress in F5/F9 saves with backward-compatible defaults.
+- Godot parser/runtime validation remains pending.
