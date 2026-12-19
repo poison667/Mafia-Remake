@@ -313,3 +313,14 @@
 - Added Eleanor Finch and Daniel Cross with individual dialogue and lightweight lodge/overlook routines.
 - Reused existing procedural geometry, NPC, world-interactable, and resident-schedule systems; no new dependencies or physics-heavy systems.
 - GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
+
+
+## Milestone 033 — Bell Street East railway
+
+- Added a northern railway corridor with low-poly rails, sleepers, and a compact loop route.
+- Built Bell Street East station with a platform, canopy, waiting benches, station building, and pedestrian access path.
+- Added passenger timetable, station, and railway access interactions.
+- Added a lightweight visual-only passenger train with waypoint movement, a station dwell, and HUD arrival/departure announcements.
+- Added Harold Bennett and Lily Morgan with dialogue and lightweight station-area routines.
+- Added `scripts/passenger_train.gd`; no physics-heavy train simulation or external dependencies.
+- GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
