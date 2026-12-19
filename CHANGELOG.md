@@ -185,3 +185,12 @@
 - Added an enterable service office with a counter, maintenance records, and mechanic Leon Mercer.
 - Reused existing procedural geometry, NPC dialogue, and interior portal systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 026 — Northline countryside settlement
+
+- Added a rural road branching from the west approach of Main Avenue and connecting to a compact hamlet.
+- Added a farmhouse, general store, barn, old stone well, cultivated plot, roadside trees, and timber fencing.
+- Added local residents Mabel Carter and Elias Ford with contextual dialogue.
+- Added an enterable furnished farmhouse interior, kitchen-note interaction, and return portal.
+- Reused existing procedural geometry and interaction systems; Godot parser/runtime validation remains pending.
