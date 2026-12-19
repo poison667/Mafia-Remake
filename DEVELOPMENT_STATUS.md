@@ -165,3 +165,14 @@
 - Added three civilian characters: Clara Bennett, Samuel Price, and café proprietor Miriam Cole, each with individual dialogue.
 - Reused existing NPC, world-interactable, and interior-portal systems; no new dependencies or heavyweight assets.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 019 — Civic office and town routines
+
+- Added the Bell Street Post & Civic Office on the north-east side of the public district, with a paved pedestrian connection and storefront signage.
+- Added an E-key entrance/exit and a walkable civic interior with service counter, sorting shelves, waiting area, and public information board.
+- Added an exterior post box and interactions for civic service information and mail sorting.
+- Added Evelyn Ward as the civic clerk, Thomas Gray as a neighborhood courier, and Ada Finch as a local news vendor.
+- Added lightweight three-phase movement routines for the courier and news vendor using the existing resident schedule manager.
+- Reused existing procedural geometry, NPC, and portal systems; no new dependencies.
+- Godot parser/runtime validation remains pending.
