@@ -236,6 +236,7 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	sign.font_size = 28
 	sign.modulate = Color(0.95, 0.84, 0.64)
 	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	sign.rotation.y = PI
 	add_child(sign)
 	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(at.x, 0, at.z - 4.7), "E  BROWSE")
 
@@ -265,7 +266,7 @@ func _build_clock_landmark() -> void:
 	face_mesh.height = 0.12
 	clock_face.mesh = face_mesh
 	clock_face.position = Vector3(34, 5.2, 45.82)
-	clock_face.rotation_degrees.x = 90
+	clock_face.rotation_degrees.x = -90
 	var face_material := StandardMaterial3D.new()
 	face_material.albedo_color = Color(0.83, 0.77, 0.63)
 	clock_face.material_override = face_material
@@ -275,6 +276,7 @@ func _build_clock_landmark() -> void:
 	title.position = Vector3(34, 6.5, 45.8)
 	title.font_size = 26
 	title.modulate = Color(0.95, 0.84, 0.64)
+	title.rotation.y = PI
 	add_child(title)
 	_add_world_interactable("landmark_clock", "Bell Street Clock", "The old neighborhood clock was donated by local shopkeepers. Its hands have been five minutes slow for as long as anyone can remember.", "The clock still keeps its familiar five-minute delay. People use it as a meeting point anyway.", Vector3(34, 0, 42.4), "E  INSPECT")
 
