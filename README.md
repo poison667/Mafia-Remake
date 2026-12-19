@@ -4,6 +4,8 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
+**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to support the new district.
+
 **Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
 
 **Milestone 009 — Shop interiors and local services.** All three storefronts now have separate enterable interiors, return portals, display counters, and one purchasable item each. Purchases deduct from the mission cash balance, add the item to inventory, and are included in F5/F9 saves.
@@ -30,6 +32,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - E — interact; enter/exit the car, diner, and shops
 - J — toggle mission journal
 - I — toggle inventory
+- E — enter/exit Miller House, Parker Apartments, and Holloway Flats
 - F5 — save game to `user://mremake_save.json`
 - F9 — load the local save
 - Escape — release mouse; click to recapture
@@ -55,6 +58,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 008 — district expansion and richer world interactions
 - [x] 009 — enterable shops, purchases, and persistent inventory
 - [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
+- [x] 011 — residential lane, three enterable homes, and furnished interiors
 
 ## Validation
 
