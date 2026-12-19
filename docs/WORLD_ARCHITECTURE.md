@@ -184,36 +184,64 @@ M045 does not change the existing **280 × 280** ground plane or its **-140 to +
 
 ## 10. Milestone 046 — Northline Rural Link transit network
 
-M046 adds a regional bus route without expanding the world boundary. The new shuttle shares the existing lightweight bus controller but has its own route points, stop dictionary, speed, dwell time, and destination sign.
+M046 adds a regional bus route using the shared visual-only town bus controller. The Rural Link connects Bell Street West, Northline Hamlet, the lower mountain junction, Westfield Lane, and—after M047—the Northline town centre.
 
-### Route geometry
+### Original route geometry
 
-All points are X/Z coordinates. The route joins the west end of Main Avenue, follows the Northline hamlet spur, uses the existing Ridgeview lower mountain-road bends, turns onto the Westfield access spur, and runs along Westfield Lane.
+All coordinates are X/Z. The original route follows Main Avenue to the hamlet, then returns through the lower mountain-road approach and Westfield Lane. M047 adds the town-centre branch described in section 11.
 
-| Route segment | Approximate centreline |
+| Segment | Approximate centreline |
 |---|---|
 | Bell Street approach | (-40, 1) to (-90, 1) |
 | Northline Hamlet spur | (-88, 20) to (-90, 43) |
+| M047 town branch | (-90, 43) → (-90, 68) → (-90, 116) → (-60, 116) → (-30, 116) |
 | Lower mountain bends | (-88, 20) → (-95, 4) → (-103, -12) |
 | Westfield access road | (-103, -12) to (-43, -12) |
 | Westfield Lane | (-43, -12) to (-43, -83) |
-| Return | Reverses Westfield Lane and the mountain/hamlet approach to Bell Street |
 
-### Stop locations
+### Stops and operating model
 
-| Stop | Centre (X, Z) | Service area |
-|---|---:|---|
-| Bell Street West | route (-70, 1); shelter (-70, -7.5) | West Main Avenue |
-| Northline Hamlet | route (-90, 43); shelter (-98, 43) | General Store and village well |
-| Lower Mountain Junction | route (-103, -12); shelter (-111, -12) | Ridgeview/Westfield road connection |
-| Westfield North | route (-43, -30); shelter (-49, -30) | Ashcroft Farm |
-| Westfield Central | route (-43, -53); shelter (-49, -53) | Meadowgate and school/hall pedestrian link |
-| Westfield South | route (-43, -76); shelter (-49, -76) | Brookside and southern cottages |
+The Rural Link serves Bell Street West, Northline Hamlet, Northline Town Square, Lower Mountain Junction, Westfield North, Westfield Central, and Westfield South. The town-square stop is added in M047. The shuttle runs at 6 units/second with a five-second dwell at scheduled stops. It is visual-only and has no collision body. The original Bell Street Loop retains its 5.2 units/second speed and 4.5-second stop dwell.
 
-The bus stops at each service point for five seconds. The rural shuttle runs at a configured 6 units/second and is visual-only; it has no collision body and does not block the player. The original Bell Street Loop retains its original 5.2 units/second speed, 4.5-second stop dwell, and default destination sign.
+The world remains a single startup-built scene with no streaming or chunk loading.
 
-### Pedestrian connection and implementation
+## 11. Milestone 047 — Northline town centre
 
-A 2.2-unit-wide marked path runs beside the Northline hamlet road from the stop area toward the settlement lane. Westfield stops connect to the existing pedestrian spine and community-service paths from M045. All six shelters are offset from their route centreline onto the roadside verge; each reuses the existing bus shelter and world-interactable helper.
+M047 develops the open land south of the original Northline Hamlet into a compact town centre. The layout uses existing ground and road conventions and remains within the current world envelope.
 
-No new manager or external dependency is added. The existing 280 × 280 ground envelope and Compatibility renderer remain unchanged. The project still builds the full world at startup; streaming is not implemented.
+### Road network and map dimensions
+
+All coordinates are X/Z centres; Y is omitted.
+
+| Segment / area | Centre | Approximate dimensions |
+|---|---:|---:|
+| Hamlet south extension | (-90, 92) | 8 × 48 |
+| Commercial street | (-54, 116) | 72 × 8 |
+| Farm-track connector | (-30, 106) | 8 × 20 |
+| Commercial street sidewalks | (-54, 109.5), (-54, 122.5) | 72 × 2.2 each |
+| Northline Town Square | (-60, 103) | 24 × 16 |
+| Square-to-street pedestrian link | (-60, 113.5) | 2.8 × 5 |
+| Shopfront pedestrian walk | (-60, 126.5) | 52 × 2.4 |
+| Northline Town Hall | (-80, 104) | 12 × 9 |
+| Public facilities block | (-40, 104) | 8 × 5.5 |
+| Northline Bakery | (-80, 134) | 12 × 8 |
+| Northline Café | (-60, 134) | 12 × 8 |
+| Northline Hardware | (-40, 134) | 12 × 8 |
+
+The new north–south road extends the existing hamlet road from the settlement lane at Z≈68 to the commercial street at Z=116. The east–west street runs from X=-90 to X=-18. A short connector at X=-30 links it to the existing farm track at Z≈96. Its eastern end meets the existing countryside visitor-centre access spur at X≈-18. This creates a connected route rather than an isolated town block.
+
+### Civic and commercial programme
+
+Northline Town Square is a 24 × 16-unit public space with benches, lighting, a notice case, and a regional transport board. The Town Hall at (-80, 104) has an enterable meeting room and public register. The public convenience block and drinking fountain sit beside the square.
+
+Three shopfronts occupy the north side of the commercial street: Northline Bakery, Northline Café, and Northline Hardware. Each has a separate interior room at Y=-18, a portal pair, a proprietor character, and a counter item registered through the existing shop manager. The interiors reuse existing room geometry and shop-counter systems.
+
+### Population and public transport
+
+Five new named civilians use the existing three-phase resident schedule controller, rotating between their home/service frontage, the square, and the commercial street. Two lightweight pedestrian loops add movement along the new street and shopfront walk.
+
+The Northline Rural Link now serves Northline Town Square at route waypoint (-60, 116). Its branch follows the extended hamlet road and commercial street, then returns to the existing route. The Bell Street Loop remains unchanged.
+
+### World envelope and runtime constraints
+
+The new district occupies approximately X=-94 to -18 and Z=68 to 138, remaining inside the existing **280 × 280** ground plane and **-140 to +140** X/Z bounds. The project still creates one startup-built scene; no streaming, navigation mesh, new manager, or external dependency is introduced. The bus remains visual-only. Godot parser/runtime validation remains pending.
