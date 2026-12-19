@@ -90,3 +90,8 @@ Expanded the commercial district with an open-air market square, three covered s
 ## Milestone 021 — Bell Street Loop transit
 
 Added four marked bus stops serving Main Avenue, Market Square, Northline Street, and the West Connector. A low-poly town bus now follows a continuous route through the existing street network, pauses at each stop, and reports its current stop/departure state in the HUD. Each stop has an E-key route-information interaction. The bus is deliberately non-colliding and uses a lightweight Node3D route controller so it cannot obstruct the player or add vehicle physics overhead.
+
+
+## Milestone 022 — Town traffic
+
+Added four low-poly civilian cars in distinct paint colors, following a continuous loop along the existing main avenue, north-south connectors, and Bell Street. Vehicles turn at route corners and circulate independently of the bus. A compact HUD line reports the ambient traffic state. Traffic cars are visual-only Node3D actors with no collision or physics simulation, keeping the system inexpensive on low-end hardware.
