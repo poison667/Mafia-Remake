@@ -21,6 +21,7 @@ const TOWN_BUS_SCRIPT := preload("res://scripts/town_bus.gd")
 const TRAFFIC_SCRIPT := preload("res://scripts/traffic_manager.gd")
 const TRAFFIC_SIGNAL_SCRIPT := preload("res://scripts/traffic_signal.gd")
 const PARKED_VEHICLE_SCRIPT := preload("res://scripts/parked_vehicle.gd")
+const PASSENGER_TRAIN_SCRIPT := preload("res://scripts/passenger_train.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -43,6 +44,7 @@ var activity_label: Label
 var transit_label: Label
 var traffic_label: Label
 var signal_label: Label
+var railway_label: Label
 var traffic_signal_controller: Node
 var storefront_status_labels: Array[Label3D] = []
 
@@ -102,6 +104,7 @@ func _ready() -> void:
 	_build_lakeside_settlement(player)
 	_build_woodland_trail(player)
 	_build_mountain_lodge(player)
+	_build_railway(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -826,6 +829,11 @@ func _build_hud() -> void:
 	signal_label.add_theme_font_size_override("font_size", 15)
 	signal_label.text = "SIGNALS  |  Traffic lights operating."
 	layer.add_child(signal_label)
+	railway_label = Label.new()
+	railway_label.position = Vector2(22, 196)
+	railway_label.add_theme_font_size_override("font_size", 15)
+	railway_label.text = "RAIL  |  Northline passenger service preparing."
+	layer.add_child(railway_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -1888,6 +1896,93 @@ func _build_mountain_lodge(player_ref: CharacterBody3D) -> void:
 		{"actor": walker, "home": Vector3(-136, 0, -74), "garden": Vector3(-128, 0, -70), "lane": Vector3(-128, 0, -86)}
 	])
 	add_child(ridge_schedule)
+
+
+func _build_railway(player_ref: CharacterBody3D) -> void:
+	# A compact rail loop occupies the unused northern edge of the eastern town district.
+	# The line is visual-only; the train controller handles its own lightweight movement.
+	_add_flat_surface(Vector3(90, 0.035, -78), Vector2(84, 3.8), Color(0.16, 0.16, 0.16))
+	_add_flat_surface(Vector3(90, 0.035, -110), Vector2(84, 3.8), Color(0.16, 0.16, 0.16))
+	_add_flat_surface(Vector3(50, 0.035, -94), Vector2(3.8, 32), Color(0.16, 0.16, 0.16))
+	_add_flat_surface(Vector3(130, 0.035, -94), Vector2(3.8, 32), Color(0.16, 0.16, 0.16))
+
+	# Rails and sleepers form a clear, inexpensive low-poly loop.
+	for x in range(49, 132, 4):
+		_add_railway_box(Vector3(float(x), 0.20, -79.2), Vector3(3.5, 0.18, 0.16), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(float(x), 0.20, -76.8), Vector3(3.5, 0.18, 0.16), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(float(x), 0.12, -78), Vector3(0.28, 0.16, 3.5), Color(0.25, 0.19, 0.13))
+		_add_railway_box(Vector3(float(x), 0.20, -111.2), Vector3(3.5, 0.18, 0.16), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(float(x), 0.20, -108.8), Vector3(3.5, 0.18, 0.16), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(float(x), 0.12, -110), Vector3(0.28, 0.16, 3.5), Color(0.25, 0.19, 0.13))
+	for z in range(-108, -78, 4):
+		_add_railway_box(Vector3(48.8, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(51.2, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(50, 0.12, float(z)), Vector3(3.5, 0.16, 0.28), Color(0.25, 0.19, 0.13))
+		_add_railway_box(Vector3(128.8, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(131.2, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
+		_add_railway_box(Vector3(130, 0.12, float(z)), Vector3(3.5, 0.16, 0.28), Color(0.25, 0.19, 0.13))
+
+	# Bell Street East station: platform, shelter, ticket office and a pedestrian link.
+	_add_flat_surface(Vector3(95, 0.48, -73.2), Vector2(30, 5.0), Color(0.48, 0.46, 0.41))
+	_add_building(Vector3(95, 0, -63.5), Vector3(11, 4.8, 7))
+	_add_flat_surface(Vector3(88, 0.06, -57), Vector2(4, 12), Color(0.42, 0.40, 0.35))
+	_add_flat_surface(Vector3(91, 0.065, -51), Vector2(10, 4), Color(0.42, 0.40, 0.35))
+	_add_flat_surface(Vector3(95, 0.07, -60), Vector2(4, 8), Color(0.42, 0.40, 0.35))
+
+	# Platform canopy and waiting furniture.
+	_add_railway_box(Vector3(95, 4.1, -73.2), Vector3(15, 0.28, 4.2), Color(0.22, 0.25, 0.27))
+	for x in [88.0, 102.0]:
+		for z in [-74.8, -71.6]:
+			_add_railway_box(Vector3(x, 2.0, z), Vector3(0.22, 4.0, 0.22), Color(0.20, 0.21, 0.22))
+	_add_bench(Vector3(88, 0.48, -72.7))
+	_add_bench(Vector3(102, 0.48, -72.7))
+	_add_streetlamp(Vector3(110, 0.48, -72.5))
+	_add_world_interactable("bell_street_east_station", "Bell Street East station", "Bell Street East connects the town with the Northline countryside. The passenger service makes regular circuits and pauses here for boarding before continuing around the line.", "The station is operating. Keep behind the platform edge while the passenger train is moving.", Vector3(95, 0.5, -70.8), "E  INSPECT")
+	_add_world_interactable("northline_rail_timetable", "Passenger timetable", "Northline Passenger Service operates a repeating daytime circuit. The platform announcement indicates when the train is boarding and when it departs.", "The timetable remains in effect. Listen for the platform announcement when the train arrives.", Vector3(108, 0.5, -69.5), "E  READ")
+	_add_world_interactable("northline_rail_crossing", "Railway crossing marker", "The marked service path leads to Bell Street East station. The railway is a passenger route through the northern edge of town.", "Follow the marked pedestrian path to reach the station entrance.", Vector3(88, 0, -55), "E  READ")
+
+	var attendant := _add_npc("Harold Bennett", "bell_street_station_harold", "I look after Bell Street East station. The passenger train follows a steady circuit and pauses at this platform for visitors.", Vector3(91, 0.5, -72.2))
+	var commuter := _add_npc("Lily Morgan", "bell_street_commuter_lily", "I take the Northline train when I need a quiet trip beyond the town. The timetable board has the service information.", Vector3(100, 0.5, -72.2))
+	var station_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	station_schedule.setup([
+		{"actor": attendant, "home": Vector3(91, 0.5, -72.2), "garden": Vector3(95, 0, -64), "lane": Vector3(108, 0.5, -69.5)},
+		{"actor": commuter, "home": Vector3(100, 0.5, -72.2), "garden": Vector3(88, 0.5, -72.7), "lane": Vector3(95, 0.5, -70.8)}
+	])
+	add_child(station_schedule)
+
+	var train := PASSENGER_TRAIN_SCRIPT.new()
+	train.set("route_points", PackedVector3Array([
+		Vector3(50, 0, -78),
+		Vector3(72, 0, -78),
+		Vector3(95, 0, -78),
+		Vector3(130, 0, -78),
+		Vector3(130, 0, -110),
+		Vector3(95, 0, -110),
+		Vector3(50, 0, -110),
+		Vector3(50, 0, -78)
+	]))
+	train.set("station_stops", {2: "Bell Street East"})
+	train.set("travel_speed", 8.5)
+	train.set("stop_duration", 9.0)
+	train.route_status_changed.connect(_on_railway_status_changed)
+	add_child(train)
+
+
+func _add_railway_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = dimensions
+	mesh_instance.mesh = box
+	mesh_instance.position = at
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	mesh_instance.material_override = material
+	add_child(mesh_instance)
+
+
+func _on_railway_status_changed(message: String) -> void:
+	if railway_label != null:
+		railway_label.text = "RAIL  |  " + message
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
