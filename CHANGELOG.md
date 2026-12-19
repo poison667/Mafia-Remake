@@ -297,3 +297,11 @@
 - Connected the depot to the farm track and Northline Fields station approach.
 - Added a persistent stock-audit activity and a one-time $15 reward.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 038 — Northline rural delivery loop
+
+- Added the signed rural delivery route, produce turnout, and Northline Hamlet delivery stop.
+- Added two rural civilians with lightweight routines.
+- Added a persistent two-stop delivery activity and one-time $18 reward.
+- Extended freight save data; Godot parser/runtime validation remains pending.
