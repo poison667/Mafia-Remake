@@ -246,3 +246,11 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added five wooden directional markers, four route-information interactions, reflective bend posts, two low-cost lamps, and roadside trees.
 - Reused existing flat-surface, prop, interaction, and rural landscaping helpers; no new dependencies or physics-heavy road simulation.
 - Godot parser/runtime validation remains pending.
+
+## Milestone 044 — Westfield countryside homesteads
+
+- Added a 4.8-unit residential lane branching from the lower mountain-road approach, with three short property driveways.
+- Added Ashcroft Farm, Meadowgate House, and Brookside Farm, each with a distinct farmhouse palette, separate barn/outbuilding, vegetable garden, mailbox, property sign, and inspection points.
+- Added Clara Ashcroft, Thomas Meadow, and Ruth Brook with lightweight home/garden/lane routines.
+- Reused the existing procedural building, surface, fence, tree, interaction, NPC, and resident-schedule systems.
+- Kept the current 280 × 280 world footprint; Godot parser/runtime validation remains pending.
