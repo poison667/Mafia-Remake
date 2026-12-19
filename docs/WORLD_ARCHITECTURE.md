@@ -203,17 +203,17 @@ All points are X/Z coordinates. The route joins the west end of Main Avenue, fol
 
 | Stop | Centre (X, Z) | Service area |
 |---|---:|---|
-| Bell Street West | (-70, 1) | West Main Avenue |
-| Northline Hamlet | (-90, 43) | General Store and village well |
-| Lower Mountain Junction | (-103, -12) | Ridgeview/Westfield road connection |
-| Westfield North | (-43, -30) | Ashcroft Farm |
-| Westfield Central | (-43, -53) | Meadowgate and school/hall pedestrian link |
-| Westfield South | (-43, -76) | Brookside and southern cottages |
+| Bell Street West | route (-70, 1); shelter (-70, -7.5) | West Main Avenue |
+| Northline Hamlet | route (-90, 43); shelter (-98, 43) | General Store and village well |
+| Lower Mountain Junction | route (-103, -12); shelter (-111, -12) | Ridgeview/Westfield road connection |
+| Westfield North | route (-43, -30); shelter (-49, -30) | Ashcroft Farm |
+| Westfield Central | route (-43, -53); shelter (-49, -53) | Meadowgate and school/hall pedestrian link |
+| Westfield South | route (-43, -76); shelter (-49, -76) | Brookside and southern cottages |
 
 The bus stops at each service point for five seconds. The rural shuttle runs at a configured 6 units/second and is visual-only; it has no collision body and does not block the player. The original Bell Street Loop retains its original 5.2 units/second speed, 4.5-second stop dwell, and default destination sign.
 
 ### Pedestrian connection and implementation
 
-A 2.2-unit-wide marked path runs beside the Northline hamlet road from the stop area toward the settlement lane. Westfield stops connect to the existing pedestrian spine and community-service paths from M045. All six stops reuse the existing bus shelter and world-interactable helper.
+A 2.2-unit-wide marked path runs beside the Northline hamlet road from the stop area toward the settlement lane. Westfield stops connect to the existing pedestrian spine and community-service paths from M045. All six shelters are offset from their route centreline onto the roadside verge; each reuses the existing bus shelter and world-interactable helper.
 
 No new manager or external dependency is added. The existing 280 × 280 ground envelope and Compatibility renderer remain unchanged. The project still builds the full world at startup; streaming is not implemented.
