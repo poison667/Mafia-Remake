@@ -256,14 +256,15 @@ All coordinates are X/Z centres; Y is omitted.
 
 | Element | Centre | Approximate dimensions |
 |---|---:|---:|
-| Residential street | (25, 72) | 70 × 7 |
-| Farm-track access spur | (40, 84) | 6 × 24 |
-| North/south street edge paths | (25, 67.8), (25, 76.2) | 70 × 2.2 |
+| Residential street | (35, 72) | 90 × 7 |
+| Farm-track access spur | (70, 84) | 6 × 24 |
+| North/south street edge paths | (35, 67.8), (35, 76.2) | 90 × 2.2 |
 | Pedestrian link from square | (-12, 103) | 96 × 2.6 |
 | East pedestrian connection | (65, 89.5) | 2.6 × 27 |
-| Shared residential green | (64, 84) | 15 × 17 |
+| Green approach path | (76.5, 84) | 23 × 2.6 |
+| Shared residential green | (88, 84) | 15 × 17 |
 
-The residential street runs east–west and joins the existing farm-track corridor through its eastern spur. A marked footpath reaches the neighbourhood from the town-square side and stays east of the house footprints.
+The residential street runs east–west and joins the existing farm-track corridor through its eastern spur at X=70. The spur is east of the four house footprints. A marked footpath reaches the neighbourhood from the town-square side, passes east of the homes, and continues to the shared green.
 
 ### Homes and public space
 
@@ -276,8 +277,8 @@ The residential street runs east–west and joins the existing farm-track corrid
 
 Each home reuses the existing residential house builder, including its entrance portal, mailbox and furnished interior builder. Each plot includes a small rear kitchen garden, simple planting rows, timber fencing, and a tree. The four residents—Daniel Oak, Clara Maple, Peter Cedar, and Martha Linden—use the existing three-phase resident schedule controller.
 
-The shared green is centred at (64, 84), with benches, trees, a neighbourhood noticeboard and a common mail kiosk. Two lightweight pedestrian loops add movement along the street and shared green.
+The shared green is centred at (88, 84), with benches, trees, a neighbourhood noticeboard and a common mail kiosk. Two lightweight pedestrian loops add movement along the street and shared green.
 
 ### Map envelope and performance
 
-The residential surface district occupies approximately X=-10 to 72 and Z=67 to 109. The existing world remains **280 × 280 units**, with X/Z bounds -140 to +140. Home interiors use Y=-72, an underground layer distinct from the existing Northline shops (Y=-18) and Town Hall (Y=-54), while keeping their X coordinates within the ground-plane bounds. The district reuses existing procedural geometry, portals, NPCs, schedules and pedestrian scripts. No new external dependency, navigation mesh, or physics-heavy system is added. Godot parser/runtime validation remains pending.
+The residential surface district occupies approximately X=-10 to 96 and Z=67 to 109. The existing world remains **280 × 280 units**, with X/Z bounds -140 to +140. Home interiors use Y=-72, an underground layer distinct from the existing Northline shops (Y=-18) and Town Hall (Y=-54), while keeping their X coordinates within the ground-plane bounds. The district reuses existing procedural geometry, portals, NPCs, schedules and pedestrian scripts. No new external dependency, navigation mesh, or physics-heavy system is added. Godot parser/runtime validation remains pending.
