@@ -421,3 +421,13 @@
 - Added dispatch and shop receiving interactions plus a retail status HUD.
 - Persisted delivery progress and store stock through F5/F9 saves.
 - Godot parser/runtime validation remains pending.
+
+
+## Visual Foundation 001 — Character silhouettes and production direction
+
+- Replaced the player capsule render with a low-poly humanoid made from lightweight procedural meshes.
+- Added a reusable character appearance component shared by the player, stationary NPCs, and pedestrians.
+- Added velocity-driven limb swing for a basic walk cycle without skeletal animation.
+- Preserved movement, collision, camera, interaction, dialogue, and save systems.
+- Added an environment asset review and art-direction document. No reviewed free assembled map directly matches the mid-century setting, so the current world geography remains canonical while the visual kit is rebuilt.
+- Godot runtime verification is still required.
