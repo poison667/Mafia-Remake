@@ -355,3 +355,13 @@
 - Added three household residents with lightweight daily routines and property inspection interactions.
 - Retained the 280 × 280 world footprint and existing procedural systems.
 - Godot parser/runtime validation remains pending.
+
+## 045 — Westfield community and rural services
+
+- Added Westfield School, an enterable classroom, school noticeboard, and school term information.
+- Added Westfield Community Hall with an enterable meeting room, register, and public gathering furniture.
+- Added a covered rural post point with household mail sorting, parcel shelf, and collection notice.
+- Added a community green, event notice case, benches, trees, and pedestrian paths linking the homesteads to public services.
+- Added Ellis Cottage and Finch Cottage with gardens, mailboxes, and two new residents.
+- Added three service staff and lightweight daily routines for all five new civilians.
+- Kept the world footprint at 280 × 280 units. Godot parser/runtime validation remains pending.
