@@ -2294,16 +2294,16 @@ func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_town_farm_road_junction", "Northline town and farm-road junction", "This junction connects the new commercial street to the existing farm track and the countryside visitor-centre access road.", "The town street remains connected to the farm track and visitor-centre spur.", Vector3(-30, 0, 106), "E  READ")
 
 	# Five additional civilians establish a regular town-square and shopfront population.
-	var town_clerk := _add_npc("Agnes Whitaker", "northline_town_clerk", "Welcome to Northline Town Hall. The public notice lists office hours and the next community meeting.", Vector3(-80, 0, 98))
+	var town_clerk := _add_npc("Agnes Whitaker", "northline_town_clerk", "Welcome to Northline Town Hall. The public notice lists office hours and the next community meeting.", Vector3(-80, 0, 94))
 	var baker := _add_npc("Miriam Bell", "northline_bakery_owner", "The bakery opens early. The country loaves are prepared here for the hamlet and nearby farms.", Vector3(-80, 0, 122))
-	var cafe_owner := _add_npc("Samuel Reed", "northline_cafe_owner", "The café is a useful place to meet after the market or the bus journey into Bell Street.", Vector3(-60, 0, 122))
+	var cafe_owner := _add_npc("Samuel Reed", "northline_cafe_owner", "The café is a useful place to meet after the market or the bus journey into Bell Street.", Vector3(-56, 0, 128))
 	var hardware_clerk := _add_npc("Jonah Price", "northline_hardware_clerk", "The hardware counter carries ordinary household supplies and small repair kits for local residents.", Vector3(-40, 0, 122))
 	var square_regular := _add_npc("Evelyn Shaw", "northline_square_resident", "The new square gives people from the hamlet and farms a place to meet without travelling all the way to Bell Street.", Vector3(-53, 0, 103))
 	var town_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
 	town_schedule.setup([
-		{"actor":town_clerk,"home":Vector3(-80,0,98),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
+		{"actor":town_clerk,"home":Vector3(-80,0,94),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
 		{"actor":baker,"home":Vector3(-80,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-80,0,127)},
-		{"actor":cafe_owner,"home":Vector3(-60,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
+		{"actor":cafe_owner,"home":Vector3(-56,0,128),"garden":Vector3(-60,0,103),"lane":Vector3(-56,0,128)},
 		{"actor":hardware_clerk,"home":Vector3(-40,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-40,0,127)},
 		{"actor":square_regular,"home":Vector3(-53,0,103),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)}
 	])
