@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 013 — Resident daily schedules.** Added a lightweight in-game neighborhood routine: the four residential characters rotate between their homes, the shared garden, and the residential lane. A small HUD status label shows the current neighborhood phase.\n\n**Milestone 012 — Residential life and neighborhood characters.** Added Arthur Miller, June Parker, Helen Brooks, and residential caretaker Walter Price, each with contextual dialogue. Added a shared community garden and seating area to make the residential lane feel lived in.\n\n**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to 200 × 200 units to support the new district.
+**Milestone 015 — Resident memories and personal favors.** Added four distinct resident favor chains, persistent shared memories, and relationship-aware dialogue. **Milestone 014 — Neighborhood relationships.** Added persistent resident trust scores and a relationship panel.\n\n**Milestone 013 — Resident daily schedules.** Added a lightweight in-game neighborhood routine: the four residential characters rotate between their homes, the shared garden, and the residential lane. A small HUD status label shows the current neighborhood phase.\n\n**Milestone 012 — Residential life and neighborhood characters.** Added Arthur Miller, June Parker, Helen Brooks, and residential caretaker Walter Price, each with contextual dialogue. Added a shared community garden and seating area to make the residential lane feel lived in.\n\n**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to 200 × 200 units to support the new district.
 
 **Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
 
@@ -60,7 +60,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 009 — enterable shops, purchases, and persistent inventory
 - [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
 - [x] 011 — residential lane, three enterable homes, and furnished interiors\n- [x] 012 — named residential characters, caretaker, and shared community garden\n- [x] 013 — lightweight resident schedules and neighborhood activity status
-- [x] 014 — resident relationships, one-time social favor, and persistent social progress
+- [x] 014 — resident relationships, one-time social favor, and persistent social progress\n- [x] 015 — personal resident favors, shared memories, and relationship-aware dialogue
 
 ## Validation
 
