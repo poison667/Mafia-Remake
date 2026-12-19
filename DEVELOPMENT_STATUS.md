@@ -434,3 +434,14 @@
 - Added Clara Ashcroft, Thomas Meadow, and Ruth Brook with the existing three-phase resident schedule controller.
 - Added property mailbox, garden, outbuilding, and route-board interactions.
 - No ground-plane expansion or new external dependencies; Godot parser/runtime validation remains pending.
+
+## Milestone 045 — Westfield community and rural services
+
+- Added an enterable schoolhouse and classroom, including a timetable, reading noticeboard, and classroom furniture.
+- Added an enterable community hall and meeting room with a public register and meeting furniture.
+- Added a covered rural post point with separate mail sorting and parcel collection interactions.
+- Added Westfield Community Green and a marked pedestrian spine connecting Westfield Lane to the school, hall, post point, and two additional cottages.
+- Added Ellis Cottage and Finch Cottage with two household residents.
+- Added schoolteacher Edith Palmer, hallkeeper Robert Hayes, and post clerk Nell Carter.
+- All five new civilians use the existing three-phase resident schedule system. No map expansion or new external dependency.
+- Godot parser/runtime validation remains pending.
