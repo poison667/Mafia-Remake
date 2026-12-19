@@ -296,3 +296,14 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added four named residents with lightweight daily routines and two pedestrian loops.
 - Connected the residential quarter to Northline Town Square by a marked pedestrian route.
 - Kept the 280 × 280 world footprint and reused the existing residential-house, portal, NPC, schedule, and pedestrian systems. Godot parser/runtime validation remains pending.
+
+
+## Milestone 049 — Northline commercial and industrial district
+
+- Expanded the shared ground plane from 280 × 280 to 360 × 360 units (X/Z bounds -180 to +180) to create a deliberate northern town extension without compressing the existing residential, farm, river, or freight districts.
+- Added a connected 140 × 8-unit commercial avenue at Z=145, a 6 × 20-unit access road from the existing Northline commercial frontage, and a dedicated 7 × 18-unit warehouse loading spur.
+- Added Northline Supermarket with a larger enterable interior, aisle shelving, a staffed counter, and a purchasable grocery basket.
+- Added enterable Northline Pharmacy and Northline Home Stores with separate stock counters.
+- Added public customer parking, a dedicated trade warehouse, marked loading apron, three stock bays, fenced service yard, and an enterable warehouse office.
+- Added five named workers and two lightweight pedestrian routes using existing NPC and resident-schedule systems.
+- Kept ambient yard equipment visual-only and reused existing procedural geometry, portal, shop-counter, and interaction systems. Godot parser/runtime validation remains pending.
