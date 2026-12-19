@@ -96,6 +96,7 @@ func _ready() -> void:
 	_build_traffic()
 	_build_parking_and_roadside_details()
 	_build_service_station(player)
+	_build_outskirts(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1493,3 +1494,148 @@ func _add_market_stall(stall_name: String, center: Vector3, canopy_color: Color,
 	sign.rotation.y = PI
 	add_child(sign)
 	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(x, 0, z - 2.8), "E  BROWSE")
+
+
+func _build_outskirts(player_ref: CharacterBody3D) -> void:
+	# A narrow rural spur leaves the west end of Main Avenue and reaches a small hamlet.
+	_add_flat_surface(Vector3(-90, 0.025, 35), Vector2(10, 70), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-97, 0.04, 35), Vector2(2.2, 70), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-83, 0.04, 35), Vector2(2.2, 70), Color(0.31, 0.30, 0.27))
+	for z in range(8, 66, 9):
+		_add_flat_surface(Vector3(-90, 0.034, float(z)), Vector2(0.16, 3.2), Color(0.68, 0.64, 0.51))
+	# The settlement lane turns east toward the farmhouse, store, and barn.
+	_add_flat_surface(Vector3(-60, 0.026, 68), Vector2(60, 8), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-60, 0.04, 62.5), Vector2(60, 2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-60, 0.04, 73.5), Vector2(60, 2), Color(0.31, 0.30, 0.27))
+	for x in [-82.0, -73.0, -64.0, -55.0, -46.0, -37.0]:
+		_add_flat_surface(Vector3(x, 0.034, 68), Vector2(3.0, 0.14), Color(0.68, 0.64, 0.51))
+	_add_streetlamp(Vector3(-96, 0, 55))
+	_add_streetlamp(Vector3(-38, 0, 62))
+
+	# Simple roadside trees and low fence runs frame the transition to open country.
+	for tree_at in [
+		Vector3(-98, 0, 20), Vector3(-98, 0, 39), Vector3(-98, 0, 58),
+		Vector3(-81, 0, 18), Vector3(-81, 0, 42), Vector3(-81, 0, 57),
+		Vector3(-78, 0, 91), Vector3(-48, 0, 94), Vector3(-29, 0, 91)
+	]:
+		_add_rural_tree(tree_at)
+	_add_rural_fence(Vector3(-79, 0, 88), 5, 3.0)
+	_add_rural_fence(Vector3(-44, 0, 88), 4, 3.0)
+
+	# Three small buildings establish a readable settlement silhouette.
+	_add_building(Vector3(-70, 0, 82), Vector3(12, 7, 10))
+	_add_building(Vector3(-52, 0, 82), Vector3(11, 6, 9))
+	_add_building(Vector3(-34, 0, 82), Vector3(14, 7, 11))
+	_add_room_box(Vector3(-70, 3.85, 76.85), Vector3(5.2, 0.55, 0.22), Color(0.34, 0.19, 0.13))
+	_add_room_box(Vector3(-52, 3.35, 77.25), Vector3(5.0, 0.45, 0.22), Color(0.23, 0.29, 0.25))
+	_add_room_box(Vector3(-34, 3.85, 76.35), Vector3(7.0, 0.55, 0.22), Color(0.30, 0.22, 0.16))
+	_add_world_interactable("northline_hamlet_store", "Northline General Store", "A small country store serving the farms and scattered homes beyond Bell Street. The hand-written board lists groceries, lamp oil, and weekly delivery days.", "The general store is quiet between deliveries. The owner keeps a chalk list of supplies by the door.", Vector3(-52, 0, 76.0), "E  INSPECT")
+	_add_world_interactable("northline_hamlet_barn", "Old Northline Barn", "The barn is used for storing tools, seed sacks, and equipment for the nearby fields. A weathered notice asks visitors to keep the lane clear.", "The barn doors are shut for the evening. The equipment is stored inside.", Vector3(-34, 0, 75.8), "E  INSPECT")
+	_add_world_interactable("northline_hamlet_sign", "Northline Hamlet sign", "The painted wooden sign marks the edge of Northline Hamlet. Beyond it, the road continues toward the farms and open countryside.", "The sign points toward the farms beyond the settlement.", Vector3(-88, 0, 64), "E  READ")
+
+	# A modest well and cultivated plot act as the settlement's central landmark.
+	_add_room_box(Vector3(-60, 0.18, 91), Vector3(2.2, 0.36, 2.2), Color(0.34, 0.33, 0.29))
+	var well_ring := MeshInstance3D.new()
+	var well_mesh := CylinderMesh.new()
+	well_mesh.top_radius = 0.95
+	well_mesh.bottom_radius = 1.05
+	well_mesh.height = 1.1
+	well_ring.mesh = well_mesh
+	well_ring.position = Vector3(-60, 0.9, 91)
+	var well_stone := StandardMaterial3D.new()
+	well_stone.albedo_color = Color(0.39, 0.38, 0.34)
+	well_ring.material_override = well_stone
+	add_child(well_ring)
+	_add_world_interactable("northline_village_well", "Old village well", "The stone well predates the newer buildings. Residents still gather here to exchange news and leave small notes for one another.", "The old well remains the hamlet's familiar meeting point.", Vector3(-60, 0, 88.8), "E  INSPECT")
+	_add_flat_surface(Vector3(-49, 0.025, 94), Vector2(18, 8), Color(0.20, 0.25, 0.16))
+	for row in range(3):
+		for column in range(5):
+			_add_room_box(Vector3(-55 + float(column) * 2.4, 0.16, 91.5 + float(row) * 1.6), Vector3(0.12, 0.18, 0.75), Color(0.30, 0.37, 0.20))
+
+	# Enterable farmhouse with a separate lightweight interior and return portal.
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "the Northline farmhouse"
+	entrance.target_id = "enter_northline_farmhouse"
+	entrance.destination_position = Vector3(-70, -16.8, 82)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(-70, 0, 76.4)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_build_northline_farmhouse_interior(player_ref)
+
+	_add_npc("Mabel Carter", "northline_resident_mabel", "Morning. The road is quiet most days, but the busier town keeps the general store supplied. Make yourself at home around the hamlet.", Vector3(-63, 0, 70))
+	_add_npc("Elias Ford", "northline_resident_elias", "I look after the barn and the small field. The old well is where everyone catches up on local news.", Vector3(-39, 0, 70))
+
+
+func _add_rural_tree(at: Vector3) -> void:
+	var trunk := MeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.22
+	trunk_mesh.bottom_radius = 0.34
+	trunk_mesh.height = 3.2
+	trunk.mesh = trunk_mesh
+	trunk.position = at + Vector3(0, 1.6, 0)
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color(0.25, 0.18, 0.12)
+	trunk.material_override = bark
+	add_child(trunk)
+	var crown := MeshInstance3D.new()
+	var crown_mesh := SphereMesh.new()
+	crown_mesh.radius = 1.65
+	crown_mesh.height = 3.0
+	crown.mesh = crown_mesh
+	crown.position = at + Vector3(0, 3.8, 0)
+	var leaves := StandardMaterial3D.new()
+	leaves.albedo_color = Color(0.19, 0.29, 0.17)
+	crown.material_override = leaves
+	add_child(crown)
+
+
+func _add_rural_fence(start: Vector3, post_count: int, spacing: float) -> void:
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.30, 0.22, 0.15)
+	for i in range(post_count):
+		var x := start.x + float(i) * spacing
+		var post := MeshInstance3D.new()
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(0.16, 1.15, 0.16)
+		post.mesh = post_mesh
+		post.position = Vector3(x, 0.58, start.z)
+		post.material_override = wood
+		add_child(post)
+	for rail_y in [0.42, 0.88]:
+		var rail := MeshInstance3D.new()
+		var rail_mesh := BoxMesh.new()
+		rail_mesh.size = Vector3(float(post_count - 1) * spacing, 0.12, 0.10)
+		rail.mesh = rail_mesh
+		rail.position = Vector3(start.x + float(post_count - 1) * spacing * 0.5, rail_y, start.z)
+		rail.material_override = wood
+		add_child(rail)
+
+
+func _build_northline_farmhouse_interior(player_ref: CharacterBody3D) -> void:
+	var center := Vector3(-70, -18, 82)
+	var wall := Color(0.34, 0.31, 0.26)
+	_add_room_box(center + Vector3(0, -0.12, 0), Vector3(10, 0.24, 12), Color(0.25, 0.22, 0.18))
+	_add_room_box(center + Vector3(0, 2.0, 6.0), Vector3(10, 4, 0.25), wall)
+	_add_room_box(center + Vector3(-5.0, 2.0, 0), Vector3(0.25, 4, 12), wall)
+	_add_room_box(center + Vector3(5.0, 2.0, 0), Vector3(0.25, 4, 12), wall)
+	_add_room_box(center + Vector3(-3.5, 2.0, -6.0), Vector3(3, 4, 0.25), wall)
+	_add_room_box(center + Vector3(3.5, 2.0, -6.0), Vector3(3, 4, 0.25), wall)
+	_add_room_box(center + Vector3(-2.6, 0.7, -1.2), Vector3(3.0, 1.4, 1.0), Color(0.29, 0.20, 0.14))
+	_add_room_box(center + Vector3(2.5, 0.55, 1.7), Vector3(2.0, 1.1, 1.0), Color(0.28, 0.22, 0.16))
+	_add_room_box(center + Vector3(2.5, 0.55, -2.4), Vector3(2.0, 1.1, 1.0), Color(0.28, 0.22, 0.16))
+	_add_room_box(center + Vector3(-2.8, 0.65, 3.0), Vector3(1.2, 1.3, 0.8), Color(0.24, 0.25, 0.22))
+	_add_world_interactable("northline_farmhouse_note", "Farmhouse kitchen note", "A note on the kitchen table lists the week's market deliveries and reminds the household to check on the garden before the next rain.", "The note still lists the weekly deliveries and garden chores.", center + Vector3(0, 0, 0.5), "E  READ")
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "Northline Hamlet lane"
+	exit_portal.target_id = "exit_northline_farmhouse"
+	exit_portal.destination_position = Vector3(-70, 1.2, 74.5)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = center + Vector3(0, 0, -5.0)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
