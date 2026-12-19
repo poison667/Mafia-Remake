@@ -114,6 +114,7 @@ func _ready() -> void:
 	_build_ridgeview_wildlife_reserve(player)
 	_build_pine_hollow_campground(player)
 	_build_countryside_road_network(player)
+	_build_westfield_homesteads(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2639,3 +2640,66 @@ func _add_rural_crate(at: Vector3, tint: Color) -> void:
 	material.albedo_color = tint
 	crate.material_override = material
 	add_child(crate)
+
+func _build_westfield_homesteads(player_ref: CharacterBody3D) -> void:
+	# Westfield branches from the lower mountain-road approach.
+	_add_flat_surface(Vector3(-72, 0.075, -12), Vector2(56, 4.8), Color(0.20, 0.19, 0.16))
+	_add_flat_surface(Vector3(-43, 0.085, -49), Vector2(4.8, 74), Color(0.20, 0.19, 0.16))
+	_add_flat_surface(Vector3(-35.5, 0.09, -49), Vector2(19.8, 4.8), Color(0.20, 0.19, 0.16))
+	for z in [-30.0, -53.0, -76.0]:
+		_add_flat_surface(Vector3(-35.5, 0.105, z), Vector2(19.8, 3.2), Color(0.25, 0.23, 0.19))
+		_add_flat_surface(Vector3(-35.5, 0.12, z - 1.55), Vector2(18.5, 0.12), Color(0.65, 0.58, 0.43))
+	_add_streetlamp(Vector3(-47, 0, -22))
+	_add_streetlamp(Vector3(-47, 0, -60))
+	_add_streetlamp(Vector3(-47, 0, -83))
+
+	var properties := [
+		{"id":"westfield_ashcroft","name":"Ashcroft Farm","family":"Clara Ashcroft","greeting":"Welcome. The Ashcroft place has been in our family for years. We keep the kitchen garden and the old red barn in good order.","z":-30.0,"trim":Color(0.43,0.22,0.15),"barn":Color(0.42,0.20,0.14),"garden":Color(0.20,0.29,0.16)},
+		{"id":"westfield_meadow","name":"Meadowgate House","family":"Thomas Meadow","greeting":"Hello there. Meadowgate is a quiet place to live. I spend most mornings tending the vegetables and checking the tool shed.","z":-53.0,"trim":Color(0.28,0.34,0.29),"barn":Color(0.34,0.31,0.23),"garden":Color(0.22,0.31,0.17)},
+		{"id":"westfield_brook","name":"Brookside Farm","family":"Ruth Brook","greeting":"Good day. Brookside has a small orchard garden and a stone-built store room. The lane makes it easy to reach the hamlet.","z":-76.0,"trim":Color(0.35,0.29,0.21),"barn":Color(0.37,0.34,0.29),"garden":Color(0.24,0.30,0.18)}
+	]
+	var schedule_entries: Array = []
+	for property in properties:
+		var z: float = property["z"]
+		var house_at := Vector3(-22, 0, z)
+		var barn_at := Vector3(-5, 0, z + 1.0)
+		var trim_color: Color = property["trim"]
+		var barn_color: Color = property["barn"]
+		var garden_color: Color = property["garden"]
+		_add_flat_surface(Vector3(-15, 0.025, z + 10.0), Vector2(30, 20), Color(0.25, 0.29, 0.19))
+		_add_building(house_at, Vector3(12, 6.8, 9.5))
+		_add_room_box(house_at + Vector3(0, 3.65, 0), Vector3(12.8, 0.34, 10.2), trim_color)
+		_add_room_box(house_at + Vector3(0, 5.1, -4.9), Vector3(12.8, 0.22, 0.28), trim_color)
+		_add_room_box(house_at + Vector3(-3.7, 1.3, -4.88), Vector3(2.2, 2.0, 0.12), Color(0.11, 0.18, 0.20))
+		_add_room_box(house_at + Vector3(3.7, 1.3, -4.88), Vector3(2.2, 2.0, 0.12), Color(0.11, 0.18, 0.20))
+		_add_room_box(barn_at + Vector3(0, 2.7, 0), Vector3(8.5, 5.4, 7.0), barn_color)
+		_add_room_box(barn_at + Vector3(0, 5.45, 0), Vector3(9.0, 0.25, 7.5), trim_color)
+		_add_room_box(barn_at + Vector3(0, 1.35, -3.58), Vector3(3.0, 2.7, 0.12), Color(0.20, 0.16, 0.12))
+		_add_flat_surface(Vector3(-12.5, 0.045, z + 8.0), Vector2(7.0, 5.0), garden_color)
+		for row in range(3):
+			_add_flat_surface(Vector3(-12.5, 0.075, z + 6.4 + float(row) * 1.5), Vector2(5.8, 0.16), Color(0.40, 0.39, 0.22))
+		_add_room_box(Vector3(-7.2, 0.65, z + 8.0), Vector3(0.9, 1.3, 0.9), Color(0.28, 0.24, 0.18))
+		_add_room_box(Vector3(-5.0, 0.65, z + 6.0), Vector3(1.8, 1.3, 0.9), Color(0.31, 0.22, 0.13))
+		_add_rural_fence(Vector3(-29, 0, z + 14), 6, 2.8)
+		_add_rural_fence(Vector3(-29, 0, z - 1), 6, 2.8)
+		_add_rural_tree(Vector3(-2.0, 0, z + 10.0))
+		_add_rural_tree(Vector3(-31.5, 0, z + 8.0))
+		var sign := Label3D.new()
+		sign.text = String(property["name"]).to_upper()
+		sign.position = house_at + Vector3(0, 4.0, -5.2)
+		sign.font_size = 22
+		sign.modulate = Color(0.95, 0.84, 0.65)
+		sign.rotation.y = PI
+		add_child(sign)
+		var property_id: String = property["id"]
+		var property_name: String = property["name"]
+		_add_world_interactable(property_id + "_mailbox", property_name + " mailbox", "The mailbox carries the household name and a small brass number. Today's post includes a market circular and a note from the local service office.", "Only a couple of letters have arrived since the last visit.", Vector3(-29, 0, z - 5.5), "E  INSPECT")
+		_add_world_interactable(property_id + "_garden", property_name + " kitchen garden", "The garden is divided into tidy vegetable beds with a small water barrel and a place to store hand tools. The household keeps the beds for everyday produce.", "The garden beds are being maintained and the next planting note is pinned near the back door.", Vector3(-12.5, 0, z + 11.0), "E  INSPECT")
+		_add_world_interactable(property_id + "_barn", property_name + " outbuilding", "The outbuilding stores ordinary farm and garden equipment, spare timber, and seasonal supplies. A clear path connects it to the farmhouse and lane.", "The outbuilding is orderly, with tools returned to their usual places.", Vector3(-5, 0, z - 3.5), "E  INSPECT")
+		var resident := _add_npc(String(property["family"]), property_id + "_resident", String(property["greeting"]), Vector3(-22, 0, z + 6.5))
+		schedule_entries.append({"actor":resident,"home":Vector3(-22,0,z+6.5),"garden":Vector3(-12.5,0,z+8.0),"lane":Vector3(-43,0,z+1.0)})
+	var homestead_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	homestead_schedule.setup(schedule_entries)
+	add_child(homestead_schedule)
+	_add_world_interactable("westfield_lane_board", "Westfield homesteads route board", "Westfield Lane serves Ashcroft Farm, Meadowgate House, and Brookside Farm. Each property has a mailbox, kitchen garden, and separate storage outbuilding. The lane reconnects to the lower Northline mountain road.", "The route board still points north to the lower mountain road and south toward the countryside walking network.", Vector3(-43, 0, -17.5), "E  READ")
+
