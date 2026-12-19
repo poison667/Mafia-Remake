@@ -61,6 +61,7 @@ func _ready() -> void:
 	_build_vehicle(player)
 	_build_interior(player)
 	_build_shop_interiors(player)
+	_build_residential_district(player)
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
 	_on_inventory_changed(shop_manager.get_inventory_summary())
@@ -79,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(100, 100)
+	plane.size = Vector2(150, 150)
 	ground.mesh = plane
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.16, 0.18, 0.19)
@@ -88,7 +89,7 @@ func _build_city() -> void:
 	floor_body.add_child(ground)
 	var floor_collision := CollisionShape3D.new()
 	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(100, 0.4, 100)
+	floor_shape.size = Vector3(150, 0.4, 150)
 	floor_collision.shape = floor_shape
 	floor_collision.position.y = -0.2
 	floor_body.add_child(floor_collision)
@@ -485,6 +486,97 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 	keeper.position = Vector3(x, y, z + 3.15)
 	add_child(keeper)
 	keeper.interacted.connect(_show_dialogue)
+
+func _build_residential_district(player_ref: CharacterBody3D) -> void:
+	# A quieter residential lane extends Bell Street beyond the storefronts.
+	_add_flat_surface(Vector3(0, 0.025, 59), Vector2(100, 10), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(0, 0.04, 52), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(0, 0.04, 66), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	for x in range(-42, 43, 12):
+		_add_flat_surface(Vector3(float(x), 0.032, 59), Vector2(4.0, 0.14), Color(0.72, 0.68, 0.52))
+	_add_streetlamp(Vector3(-34, 0, 52.0))
+	_add_streetlamp(Vector3(0, 0, 52.0))
+	_add_streetlamp(Vector3(34, 0, 52.0))
+	_build_residential_house("MILLER HOUSE", "miller", Vector3(-25, 0, 79), Vector3(88, -18, 79), player_ref, Color(0.42, 0.34, 0.27))
+	_build_residential_house("PARKER APARTMENTS", "parker", Vector3(0, 0, 79), Vector3(112, -18, 79), player_ref, Color(0.30, 0.35, 0.37))
+	_build_residential_house("HOLLOWAY FLATS", "holloway", Vector3(25, 0, 79), Vector3(136, -18, 79), player_ref, Color(0.39, 0.30, 0.29))
+	_add_world_interactable("residential_notice", "Residential lane notice", "A small notice lists the building caretakers and quiet hours. Someone has underlined the reminder to keep the front steps clear.", "The notice is still pinned neatly beside the lane.", Vector3(0, 0, 67.2), "E  READ")
+
+func _build_residential_house(building_name: String, house_id: String, exterior: Vector3, interior: Vector3, player_ref: CharacterBody3D, wall_color: Color) -> void:
+	_add_building(exterior, Vector3(14, 9, 12))
+	var trim := StandardMaterial3D.new()
+	trim.albedo_color = wall_color.darkened(0.35)
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.10, 0.17, 0.20)
+	for side in [-1.0, 1.0]:
+		var window := MeshInstance3D.new()
+		var window_mesh := BoxMesh.new()
+		window_mesh.size = Vector3(3.2, 2.0, 0.12)
+		window.mesh = window_mesh
+		window.position = exterior + Vector3(side * 3.7, 1.2, -6.08)
+		window.material_override = glass
+		add_child(window)
+		var sill := MeshInstance3D.new()
+		var sill_mesh := BoxMesh.new()
+		sill_mesh.size = Vector3(3.6, 0.16, 0.35)
+		sill.mesh = sill_mesh
+		sill.position = exterior + Vector3(side * 3.7, 0.12, -6.25)
+		sill.material_override = trim
+		add_child(sill)
+	var nameplate := Label3D.new()
+	nameplate.text = building_name
+	nameplate.position = exterior + Vector3(0, 3.65, -6.18)
+	nameplate.font_size = 25
+	nameplate.modulate = Color(0.95, 0.84, 0.65)
+	nameplate.rotation.y = PI
+	add_child(nameplate)
+	_add_world_interactable("mailbox_" + house_id, building_name + " mailbox", "A tidy mailbox with a brass nameplate. The building is quiet at this hour.", "Only a few letters have arrived today.", Vector3(exterior.x, 0, exterior.z - 7.0), "E  INSPECT")
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = building_name.to_lower()
+	entrance.target_id = "enter_home_" + house_id
+	entrance.destination_position = Vector3(interior.x, -16.8, interior.z + 2.8)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(exterior.x, 0, exterior.z - 7.0)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_build_apartment_interior(building_name, house_id, interior, exterior, player_ref, wall_color)
+
+func _build_apartment_interior(building_name: String, house_id: String, center: Vector3, exterior: Vector3, player_ref: CharacterBody3D, wall_color: Color) -> void:
+	var x := center.x
+	var y := center.y
+	var z := center.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 10), Color(0.25, 0.22, 0.19))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(12, 4, 0.25), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x - 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x + 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), wall_color.darkened(0.25))
+	# Furnished living space: sofa, low table, bed, wardrobe, and a reading lamp.
+	_add_room_box(Vector3(x - 2.7, y + 0.65, z + 1.5), Vector3(3.4, 1.3, 1.0), Color(0.28, 0.20, 0.15))
+	_add_room_box(Vector3(x - 2.4, y + 0.38, z - 0.4), Vector3(1.8, 0.76, 1.0), Color(0.34, 0.25, 0.17))
+	_add_room_box(Vector3(x + 2.6, y + 0.42, z + 1.8), Vector3(2.8, 0.84, 3.4), Color(0.31, 0.28, 0.25))
+	_add_room_box(Vector3(x + 4.6, y + 1.1, z - 2.8), Vector3(1.7, 2.2, 0.9), Color(0.25, 0.17, 0.12))
+	_add_room_box(Vector3(x - 4.6, y + 1.0, z - 2.8), Vector3(1.0, 2.0, 0.9), Color(0.30, 0.23, 0.17))
+	var room_sign := Label3D.new()
+	room_sign.text = building_name
+	room_sign.position = Vector3(x, y + 3.3, z - 4.6)
+	room_sign.font_size = 25
+	room_sign.modulate = Color(0.95, 0.84, 0.65)
+	room_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(room_sign)
+	_add_world_interactable("inspect_home_" + house_id, "Apartment interior", "A modest, lived-in home. The furniture has been arranged to make the small room feel welcoming.", "The room is quiet, with the familiar sounds of the neighborhood outside.", Vector3(x, y, z + 0.2), "E  LOOK AROUND")
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the residential lane"
+	exit_portal.target_id = "exit_home_" + house_id
+	exit_portal.destination_position = Vector3(exterior.x, 1.2, exterior.z - 9.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
 
 func _build_errand_pickup() -> void:
 	_add_world_interactable("errand_parcel", "Sealed neighborhood parcel", "A small parcel with Rosa’s delivery note attached. It is ready to be collected.", "The parcel has already been collected.", Vector3(7.5, 0, 4.0), "E  COLLECT")
