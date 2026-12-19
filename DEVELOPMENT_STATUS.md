@@ -16,3 +16,15 @@
 ## Next
 
 NPC interaction and dialogue framework, followed by mission objectives and persistence.
+
+## Milestone 002 — NPC interaction and dialogue
+
+- Added reusable NPC script with character names, individual greetings, and repeat-conversation responses.
+- Spawned Nico Bellini, Rosa Moretti, and Eddie Walsh in the street blockout.
+- Added player camera ray interaction on E and a dialogue signal.
+- Added a dialogue panel and updated control hint.
+
+## Validation
+
+- GitHub file read-back completed for all changed scripts and project docs.
+- Godot parser/runtime validation is still pending; this environment has no Godot executable.
