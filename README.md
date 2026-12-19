@@ -80,3 +80,8 @@ The Corner Cup café now connects to the east side of the public square. It has 
 ## Milestone 019 — Civic office and town routines
 
 Added the Bell Street Post & Civic Office beside the public square, with an enterable interior, public service counter, mail shelves, waiting area, service information board, and exterior post box. Evelyn Ward staffs the office, while courier Thomas Gray and news vendor Ada Finch add civilian conversations and lightweight daily movement between public locations.
+
+
+## Milestone 020 — Bell Street Market
+
+Expanded the commercial district with an open-air market square, three covered stalls (produce, flowers and garden supplies, and household goods), a public market noticeboard, and two additional pedestrian walking loops. George Bell, Lydia Hart, and Frank Doyle staff the stalls, while Nora Ellis and Peter Shaw add foot traffic around the market. The market uses lightweight procedural geometry and existing dialogue/interactable systems.
