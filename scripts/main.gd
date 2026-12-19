@@ -186,6 +186,8 @@ func _build_city() -> void:
 func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	var body := StaticBody3D.new()
 	body.position = at + Vector3(0, dimensions.y * 0.5, 0)
+	if is_equal_approx(at.z, -16.0):
+		body.rotation.y = PI
 	var variation := float(posmod(int(abs(at.x * 7.0 + at.z * 3.0)), 5)) / 4.0
 	var wall_color := Color(0.29, 0.25, 0.22).lerp(Color(0.43, 0.35, 0.28), variation)
 	var mesh := MeshInstance3D.new()
@@ -871,7 +873,7 @@ func _build_hud() -> void:
 	status_panel.add_child(status_stack)
 
 	var controls := Label.new()
-	controls.text = "MREMAKE   WASD MOVE   SHIFT RUN   E INTERACT   J JOURNAL   I BAG   R PEOPLE"
+	controls.text = "WASD MOVE   SHIFT RUN   E USE   J JOURNAL   I BAG   R PEOPLE   F5/F9 SAVE"
 	controls.add_theme_font_size_override("font_size", 11)
 	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
 	status_stack.add_child(controls)
