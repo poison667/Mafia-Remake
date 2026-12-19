@@ -1677,5 +1677,40 @@ func _build_farmland(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_crop_fields", "Northline crop fields", "Rows of seasonal crops stretch across the fields. The farmer keeps the paths clear for the harvest and checks the irrigation channels each morning.", "The crop rows are growing steadily. The next field inspection is noted on the shed board.", Vector3(28, 0, 101), "E  INSPECT")
 	_add_world_interactable("northline_orchard", "Northline orchard", "The orchard is planted in tidy rows, with small wooden markers identifying each variety. Harvest baskets are stacked beside the track.", "The orchard is quiet until the next picking day.", Vector3(91, 0, 105), "E  INSPECT")
 	_add_world_interactable("northline_track_sign", "Farm track sign", "The sign points toward the Northline crop fields, orchard, and packing shed. The track is maintained by the surrounding farms.", "The farm track continues east toward the orchard and packing shed.", Vector3(8, 0, 96), "E  READ")
-	_add_npc("Graham Pike", "northline_farmer_graham", "I help coordinate the fields and orchard. The packing shed keeps the harvest organized before the produce goes into town.", Vector3(112, 0, 96))
-	_add_npc("Iris Bell", "northline_orchard_iris", "The orchard takes patience. We keep the rows tidy and leave the best fruit for the market deliveries.", Vector3(84, 0, 96))
+
+	# A short farm-lane spur links the main track to a dedicated produce collection yard.
+	_add_flat_surface(Vector3(109, 0.028, 103), Vector2(7, 14), Color(0.12, 0.13, 0.12))
+	_add_flat_surface(Vector3(104.8, 0.04, 103), Vector2(1.1, 13), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(113.2, 0.04, 103), Vector2(1.1, 13), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(109, 0.035, 110), Vector2(13, 9), Color(0.27, 0.25, 0.20))
+	_add_flat_surface(Vector3(109, 0.052, 105.5), Vector2(10, 0.18), Color(0.76, 0.68, 0.48))
+	_add_flat_surface(Vector3(109, 0.052, 114.5), Vector2(10, 0.18), Color(0.76, 0.68, 0.48))
+
+	# Stacked produce crates and a sorting table are visual-only to keep the yard inexpensive.
+	_add_rural_crate(Vector3(105.5, 0, 109.0), Color(0.36, 0.23, 0.12))
+	_add_rural_crate(Vector3(105.5, 0, 110.5), Color(0.43, 0.29, 0.15))
+	_add_rural_crate(Vector3(107.2, 0, 109.0), Color(0.32, 0.25, 0.15))
+	_add_rural_crate(Vector3(107.2, 0, 110.5), Color(0.39, 0.27, 0.13))
+	_add_room_box(Vector3(112.2, 0.65, 110.8), Vector3(2.8, 1.3, 1.0), Color(0.31, 0.22, 0.13))
+	_add_world_interactable("northline_produce_delivery", "Northline produce collection", "The collection yard is where farm crates are weighed, sorted, and loaded for the Bell Street Market. Today's board lists apples, greens, and root vegetables for the next town delivery.", "The next produce wagon is due after the morning sorting round. Empty crates are stacked beside the weighing table.", Vector3(109, 0, 106.8), "E  READ")
+
+	var graham := _add_npc("Graham Pike", "northline_farmer_graham", "I help coordinate the fields and orchard. The packing shed keeps the harvest organized before the produce goes into town.", Vector3(112, 0, 96))
+	var iris := _add_npc("Iris Bell", "northline_orchard_iris", "The orchard takes patience. We keep the rows tidy and leave the best fruit for the market deliveries.", Vector3(84, 0, 96))
+	var rural_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	rural_schedule.setup([
+		{"actor": graham, "home": Vector3(112, 0, 96), "garden": Vector3(109, 0, 108), "lane": Vector3(96, 0, 96)},
+		{"actor": iris, "home": Vector3(84, 0, 96), "garden": Vector3(92, 0, 113), "lane": Vector3(84, 0, 103)}
+	])
+	add_child(rural_schedule)
+
+
+func _add_rural_crate(at: Vector3, tint: Color) -> void:
+	var crate := MeshInstance3D.new()
+	var crate_mesh := BoxMesh.new()
+	crate_mesh.size = Vector3(1.15, 0.85, 0.95)
+	crate.mesh = crate_mesh
+	crate.position = at + Vector3(0, 0.43, 0)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	crate.material_override = material
+	add_child(crate)
