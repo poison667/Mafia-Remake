@@ -46,5 +46,5 @@ func _emit_status() -> void:
 		objective = OBJECTIVES[objective_index]
 	elif state == MissionState.COMPLETED:
 		objective = "Completed: A Favor for the Neighborhood. Explore the district."
-	objective += "\\n\\nCash: $%d" % cash_balance
+	objective += "\n\nCash: $%d" % cash_balance
 	mission_changed.emit(MISSION_TITLE, objective)
