@@ -15,6 +15,7 @@ const SHOP_COUNTER_SCRIPT := preload("res://scripts/shop_counter.gd")
 const SHOPKEEPER_SCRIPT := preload("res://scripts/shopkeeper.gd")
 const ERRAND_MANAGER_SCRIPT := preload("res://scripts/errand_manager.gd")
 const RESIDENT_SCHEDULE_SCRIPT := preload("res://scripts/resident_schedule.gd")
+const SOCIAL_MANAGER_SCRIPT := preload("res://scripts/social_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -29,6 +30,9 @@ var wallet_label: Label
 var inventory_panel: PanelContainer
 var inventory_label: Label
 var schedule_label: Label
+var social_manager: Node
+var social_panel: PanelContainer
+var social_label: Label
 
 func _ready() -> void:
 	_build_city()
@@ -49,6 +53,10 @@ func _ready() -> void:
 	errand_manager.setup(mission_manager)
 	errand_manager.errand_message.connect(_queue_errand_message)
 	add_child(errand_manager)
+	social_manager = SOCIAL_MANAGER_SCRIPT.new()
+	social_manager.social_message.connect(_queue_errand_message)
+	social_manager.relationships_changed.connect(_on_relationships_changed)
+	add_child(social_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
@@ -68,16 +76,20 @@ func _ready() -> void:
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
 	_on_inventory_changed(shop_manager.get_inventory_summary())
+	_on_relationships_changed()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
 		_toggle_inventory()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		_toggle_social_panel()
 		get_viewport().set_input_as_handled()
 
 func _build_city() -> void:
@@ -518,6 +530,7 @@ func _build_residential_residents() -> void:
 	_add_room_box(Vector3(40, 0.28, 73), Vector3(5.5, 0.56, 2.2), Color(0.29, 0.23, 0.16))
 	_add_room_box(Vector3(40, 0.58, 73), Vector3(4.9, 0.12, 1.6), Color(0.25, 0.34, 0.22))
 	_add_world_interactable("residential_garden", "Residential community garden", "A small shared garden cared for by the people who live along the lane. A hand-painted sign asks visitors to leave the beds tidy.", "The garden is growing steadily. Someone has added a few fresh seedlings.", Vector3(40, 0, 75), "E  INSPECT")
+	_add_world_interactable("social_garden_notice", "Garden care notice", "A note from Walter asks residents to check the garden notice and make sure the shared space is ready for the weekend.", "The notice asks everyone to keep the path clear and leave the garden tidy.", Vector3(44.5, 0, 75), "E  READ NOTICE")
 	var routines := RESIDENT_SCHEDULE_SCRIPT.new()
 	routines.phase_changed.connect(_on_resident_phase_changed)
 	add_child(routines)
@@ -625,6 +638,15 @@ func _add_room_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
 	body.add_child(collision)
 	add_child(body)
 
+func _toggle_social_panel() -> void:
+	social_panel.visible = not social_panel.visible
+	if social_panel.visible:
+		_on_relationships_changed()
+
+func _on_relationships_changed() -> void:
+	if social_label != null and social_manager != null:
+		social_label.text = social_manager.get_relationship_summary() + "\n\nR  CLOSE"
+
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	var controls := Label.new()
@@ -675,6 +697,18 @@ func _build_hud() -> void:
 	inventory_label.add_theme_font_size_override("font_size", 16)
 	inventory_margin.add_child(inventory_label)
 	layer.add_child(inventory_panel)
+	social_panel = PanelContainer.new()
+	social_panel.position = Vector2(500, 145)
+	social_panel.size = Vector2(430, 390)
+	social_panel.visible = false
+	var social_margin := MarginContainer.new()
+	_set_margins(social_margin, 16)
+	social_panel.add_child(social_margin)
+	social_label = Label.new()
+	social_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	social_label.add_theme_font_size_override("font_size", 17)
+	social_margin.add_child(social_label)
+	layer.add_child(social_panel)
 	add_child(layer)
 
 func _set_margins(container: MarginContainer, amount: int) -> void:
@@ -691,6 +725,7 @@ func _queue_errand_message(message: String) -> void:
 func _on_world_interaction(target_id: String, _response: String) -> void:
 	mission_manager.register_interaction(target_id)
 	errand_manager.register_interaction(target_id)
+	social_manager.register_interaction(target_id)
 
 func _on_mission_changed(title: String, objective: String) -> void:
 	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
