@@ -104,3 +104,11 @@
 - Added saved shared memories and relationship-aware resident dialogue.
 - Updated the relationship panel to show each character's latest memory and active favor step.
 - Extended save migration to retain Walter's previous Milestone 014 favor progress.
+
+
+## 016 — Living neighborhood activity
+
+- Added a phase-aware neighborhood activity manager with ambient resident and storefront events.
+- Added timed social moments around the garden and residential lane.
+- Added storefront status signs that update with the neighborhood routine.
+- Added a dedicated HUD activity line to keep ambient updates separate from player dialogue.
