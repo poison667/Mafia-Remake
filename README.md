@@ -185,3 +185,13 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added a one-time stock-audit activity: review the manifest, inspect storage, check the dispatch bay, and report to Martha for a $15 reward.
 - Extended freight save data with backward-compatible depot-audit progress.
 - Reused existing procedural geometry, NPC, schedule, interaction, and cash systems; Godot parser/runtime validation remains pending.
+
+
+## Milestone 038 — Northline rural delivery loop
+
+- Added a signed countryside delivery route connecting the goods depot, farm produce collection yard, Northline Hamlet, and the existing farm track.
+- Added a marked produce-yard turnout and a dedicated hamlet delivery stop.
+- Added Beatrice Lane at the produce collection point and Arthur Webb at the hamlet store, with lightweight daily routines.
+- Added a persistent delivery activity: dispatch the route, confirm the produce stop, confirm the hamlet stop, and report back to Henry Vale for a one-time $18 reward.
+- Extended freight save data with backward-compatible route progress; existing saves begin with the new route available.
+- Reused existing road, sign, NPC, interaction, schedule, and wallet systems; Godot parser/runtime validation remains pending.
