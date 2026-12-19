@@ -324,3 +324,14 @@
 - Added Harold Bennett and Lily Morgan with dialogue and lightweight station-area routines.
 - Added `scripts/passenger_train.gd`; no physics-heavy train simulation or external dependencies.
 - GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
+
+
+## Milestone 034 — Northline Fields station and freight yard
+
+- Extended the eastern railway corridor south into the Northline farm district.
+- Added Northline Fields rural passenger platform, shelter, benches, station access path, and timetable interactions.
+- Added a freight yard with a loading apron, goods shed, supply stacks, and stationary visual freight wagon.
+- Added inspection interactions for the station, timetable, farm access path, freight yard, goods shed, and freight wagon.
+- Added Ruth Calder and Owen Price with dialogue and lightweight station/yard routines.
+- Reused the existing railway geometry helper, NPC, world-interactable, and resident-schedule systems.
+- GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
