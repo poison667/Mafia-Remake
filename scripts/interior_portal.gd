@@ -7,6 +7,11 @@ signal interacted(target_id: String, response: String)
 @export var destination_rotation_y := 0.0
 @export var target_id := "interior_portal"
 
+var linked_player: CharacterBody3D
+
+func setup(player: CharacterBody3D) -> void:
+	linked_player = player
+
 func _ready() -> void:
 	add_to_group("talkable")
 	var frame := MeshInstance3D.new()
@@ -18,7 +23,6 @@ func _ready() -> void:
 	frame_material.albedo_color = Color(0.24, 0.16, 0.11)
 	frame.material_override = frame_material
 	add_child(frame)
-
 	var panel := MeshInstance3D.new()
 	var panel_mesh := BoxMesh.new()
 	panel_mesh.size = Vector3(1.15, 2.2, 0.12)
@@ -28,14 +32,12 @@ func _ready() -> void:
 	panel_material.albedo_color = Color(0.34, 0.23, 0.15)
 	panel.material_override = panel_material
 	add_child(panel)
-
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(1.5, 2.5, 0.35)
 	collision.shape = shape
 	collision.position.y = 1.25
 	add_child(collision)
-
 	var sign := Label3D.new()
 	sign.text = portal_name
 	sign.position = Vector3(0, 2.8, 0)
@@ -44,8 +46,11 @@ func _ready() -> void:
 	add_child(sign)
 
 func interact() -> String:
+	if linked_player == null:
+		return "This entrance is unavailable."
+	transfer(linked_player)
 	interacted.emit(target_id, "You entered %s." % portal_name)
-	return "Press E to enter %s." % portal_name
+	return "You entered %s. Press E at the exit to return outside." % portal_name
 
 func transfer(player: CharacterBody3D) -> void:
 	player.global_position = destination_position
