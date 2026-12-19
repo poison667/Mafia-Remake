@@ -16,14 +16,19 @@
 ## Milestone 003 — Mission framework and first objective chain
 
 - Added a mission manager with explicit not-started, active, and completed states.
-- Added the first original mission: "A Favor for the Neighborhood".
-- Mission progression: speak with Nico, inspect the community noticeboard, return to Nico.
-- Added a reusable noticeboard interactable and connected it to the mission event flow.
-- Added a J-key journal panel showing the current objective.
-- Implemented the previously advertised Space jump input.
+- Added "A Favor for the Neighborhood": speak with Nico, inspect the community noticeboard, return to Nico.
+- Added a J-key journal panel and implemented the Space jump input.
+
+## Milestone 004 — Vehicle traversal prototype
+
+- Added a reusable sedan controller using CharacterBody3D for modest-hardware compatibility.
+- Added enter/exit interaction using E, with player visibility, collision, input, and camera handoff.
+- Added forward/reverse acceleration, steering, passive coasting, and Space braking.
+- Added a parked vehicle to the initial street blockout.
+- Vehicle physics are intentionally arcade-style and do not simulate real-world driving.
 
 ## Validation
 
 - GitHub source files are read back after commits.
-- Static review completed for script paths, signal wiring, and input action names.
+- Static review completed for file paths, signal wiring, and configured input actions.
 - Godot editor/parser/runtime validation remains pending because a Godot executable is not available in this environment.
