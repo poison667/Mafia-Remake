@@ -105,3 +105,12 @@
 - Added a small community garden and bench area with an inspectable interaction.
 - Kept the additions on the existing lightweight NPC, interaction, and procedural-geometry systems; no navigation meshes or new dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 013 — Resident daily schedules
+
+- Added a reusable resident schedule controller with a 240-second in-game cycle split into three 80-second phases.
+- Arthur, June, and Helen rotate between their home interiors, the shared garden, and the residential lane; caretaker Walter also moves between his post and the shared spaces.
+- Added a compact HUD status label that reports the current neighborhood phase.
+- The controller updates on a low-frequency interval and uses simple position movement; no navigation server, pathfinding, or new dependencies.
+- Godot parser/runtime validation remains pending.
