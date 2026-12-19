@@ -48,3 +48,10 @@
 - Built three named storefront exteriors with distinct awnings, display windows, and signage.
 - Added the Bell Street clock landmark.
 - Added reusable E-key inspection/browse interactions with contextual first-visit and repeat dialogue.
+
+## 009 — Shop interiors and local services
+
+- Added enterable interiors and return portals for all three Bell Street storefronts.
+- Added shop counters and purchasable bread, a district guidebook, and a wool overcoat.
+- Added cash checks, duplicate-purchase prevention, and inventory tracking.
+- Extended save/load data to preserve purchased items.
