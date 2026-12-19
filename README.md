@@ -21,7 +21,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - Mouse — look
 - Shift — sprint on foot
 - Space — jump on foot; brake while driving
-- E — interact; enter/exit the car; enter/exit the diner
+- E — interact; enter/exit the car, diner, and shops
 - J — toggle mission journal
 - F5 — save game to `user://mremake_save.json`
 - F9 — load the local save
@@ -44,7 +44,8 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 004 — basic enter/exit vehicle traversal
 - [x] 005 — enterable diner interior and local save/load
 - [x] 006 — streetscape details and visual atmosphere
-- [x] 007 — pedestrian routines and district activity\n- [ ] 008 — district expansion and richer world interactions
+- [x] 007 — pedestrian routines and district activity\n- [x] 008 — district expansion and richer world interactions
+- [x] 009 — enterable shops, purchases, and persistent inventory
 
 ## Validation
 
