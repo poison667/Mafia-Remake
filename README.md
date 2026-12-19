@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 004 — Basic vehicle traversal.** A parked sedan can be entered and exited. While driving, WASD controls acceleration, reverse, and steering; Space acts as a brake. The vehicle uses a lightweight CharacterBody3D controller and the Compatibility renderer.
+**Milestone 005 — Enterable diner interior and save/load.** The street now has an interactable diner entrance leading to a furnished interior blockout and a return portal. F5 saves the player transform, mission progress, completed count, and cash; F9 restores them from a local JSON save. The Compatibility renderer and lightweight procedural geometry remain in use.
 
 This remains an early prototype. Godot runtime validation is pending.
 
@@ -21,8 +21,10 @@ This remains an early prototype. Godot runtime validation is pending.
 - Mouse — look
 - Shift — sprint on foot
 - Space — jump on foot; brake while driving
-- E — interact; enter or exit the car
+- E — interact; enter/exit the car; enter/exit the diner
 - J — toggle mission journal
+- F5 — save game to `user://mremake_save.json`
+- F9 — load the local save
 - Escape — release mouse; click to recapture
 
 ## Design principles
@@ -39,11 +41,11 @@ This remains an early prototype. Godot runtime validation is pending.
 - [x] 002 — NPC dialogue and interaction framework
 - [x] 003 — first mission loop and objective journal
 - [x] 004 — basic enter/exit vehicle traversal
-- [ ] 005 — enterable interiors and save system
+- [x] 005 — enterable diner interior and local save/load
 - [ ] 006 — expanded district, ambience, and optimization
 
 ## Validation
 
-Source references and GitHub read-back are checked before each milestone is reported. A successful commit does not imply the project has launched in Godot; runtime status is reported separately.
+Source references and GitHub read-back are checked after milestone commits. A successful commit does not imply the project has launched in Godot; runtime status is reported separately.
 
 See [CHANGELOG.md](CHANGELOG.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
