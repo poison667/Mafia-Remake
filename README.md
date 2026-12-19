@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 028 — Northline countryside life.** The farm track now branches into a produce collection yard with a sorting table, stacked crates, delivery information, and a direct connection to the packing shed. Graham Pike and Iris Bell follow lightweight rural routines between their work areas, the collection yard, and the orchard.
+**Milestone 030 — Willow Lake lakeside settlement.** Northline now has a separate lakeside destination connected to the hamlet, with a cabin, fishing hut, timber dock, tied rowboat, overlook, route board, and two residents with lightweight daily routines. Willow Run and the farm district remain connected as before.now branches into a produce collection yard with a sorting table, stacked crates, delivery information, and a direct connection to the packing shed. Graham Pike and Iris Bell follow lightweight rural routines between their work areas, the collection yard, and the orchard.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -70,6 +70,9 @@ Godot parser/runtime validation is pending; GitHub source read-back is checked a
 - [x] 025 — Northline Service station, forecourt pumps, and enterable workshop office
 - [x] 026 — Northline rural road, countryside hamlet, local residents, and enterable farmhouse
 - [x] 027 — extended farm track, crop fields, orchard, packing shed, and rural characters
+- [x] 028 — produce collection yard and rural resident routines
+- [x] 029 — Willow Run riverside route and bridge
+- [x] 030 — Willow Lake settlement, dock, boat, and lakeside exploration
 
 ## Validation
 
