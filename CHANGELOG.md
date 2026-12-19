@@ -231,3 +231,13 @@
 - Added Caleb Turner and Nora Whitaker with lightweight lakeside daily routines.
 - Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 031 — Northline woodland trail
+
+- Added a woodland access lane from Northline Hamlet and a marked forest footpath.
+- Added a ranger cabin, forest clearing, resting bench, route markers, and additional trees.
+- Added contextual inspection points for the cabin, trail, clearing, and waymarker.
+- Added Martin Hale and Sylvia Reed with lightweight daily routines.
+- Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
+- Godot parser/runtime validation remains pending.
