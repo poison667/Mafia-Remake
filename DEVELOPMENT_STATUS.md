@@ -493,3 +493,13 @@
 - Added Helen Morris, David Mercer, Grace Nolan, Victor Hayes, and Patrick Cole with three-phase routines, plus two pedestrian loops.
 - Reused existing shop manager, counter, portal, NPC, schedule, surface, and interaction systems. No new external dependency, navigation mesh, or physics-heavy vehicle simulation.
 - GitHub source readback completed; Godot parser/runtime validation remains pending.
+
+
+## Milestone 050 — Northline commercial logistics
+
+- Added `RetailLogisticsManager` with a five-stage replenishment workflow: manifest, loading check, supermarket receiving, pharmacy/home-store receiving, and sign-off with Victor Hayes.
+- Added three stock ledgers. Purchases through the corresponding shop counters decrement the correct store stock; a completed delivery replenishes all three stores to 100%.
+- Added a low-poly visual-only delivery van on a continuous route linking the trade warehouse, commercial avenue, perimeter road, farm track, and Northline Goods Depot junction.
+- Added four dispatch/receiving interactions and a dedicated retail logistics HUD status line.
+- Extended F5/F9 save data with backward-compatible delivery progress, stock levels, and last logistics status.
+- No external dependencies, physics vehicles, or navigation meshes. Godot parser/runtime validation remains pending.
