@@ -4,7 +4,11 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 008 — District expansion and local interactions.** Added a connected secondary street and connector, three storefronts (grocery, bookshop, tailor), and the Bell Street clock landmark. Each location has a reusable E-key interaction with first-visit and repeat dialogue. The district remains procedural and lightweight.\n\n**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
+**Milestone 009 — Shop interiors and local services.** All three storefronts now have separate enterable interiors, return portals, display counters, and one purchasable item each. Purchases deduct from the mission cash balance, add the item to inventory, and are included in F5/F9 saves.
+
+**Milestone 008 — District expansion and local interactions.** Added a connected secondary street and connector, three storefronts (grocery, bookshop, tailor), and the Bell Street clock landmark. Each location has a reusable E-key interaction with first-visit and repeat dialogue. The district remains procedural and lightweight.
+
+**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
 
 The previous diner interior and F5/F9 save system remain in place. This is still an early prototype; Godot runtime validation is pending.
 
@@ -44,7 +48,8 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 004 — basic enter/exit vehicle traversal
 - [x] 005 — enterable diner interior and local save/load
 - [x] 006 — streetscape details and visual atmosphere
-- [x] 007 — pedestrian routines and district activity\n- [x] 008 — district expansion and richer world interactions
+- [x] 007 — pedestrian routines and district activity
+- [x] 008 — district expansion and richer world interactions
 - [x] 009 — enterable shops, purchases, and persistent inventory
 
 ## Validation
