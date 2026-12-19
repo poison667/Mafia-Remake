@@ -160,14 +160,14 @@ All coordinates below are X/Z centres; Y is omitted unless noted.
 | Main pedestrian link | (-16.5, -18) | 53 × 2.8 |
 | North–south footpath, upper segment | (10, -52.5) | 2.8 × 69 |
 | North–south footpath, southern extension | (10, -100) | 2.8 × 28 |
-| Post point approach | (15, -35) | 10 × 2.4 |
+| Post point approach | (15, -39) | 10 × 2.4 |
 | School and hall frontage path | (25, -68) | 30 × 2.8 |
 | Westfield School | (20, -62) | 12 × 9 |
 | Community Hall | (39, -62) | 13 × 10 |
 | Community Green | (38, -39) | 19 × 16 |
 | Rural post point | (20, -35) | 10 × 7 |
 | Southern cottage lane | (24.5, -114) | 31 × 3.2 |
-| Cottage driveways | (20, -107), (40, -107) | 3 × 7.5 each |
+| Cottage driveways | (20, -108.5), (40, -108.5) | 3 × 7.8 each |
 | Ellis Cottage | (20, -101) | 10 × 8.5 |
 | Finch Cottage | (40, -101) | 10 × 8.5 |
 
