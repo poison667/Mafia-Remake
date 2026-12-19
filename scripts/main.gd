@@ -2137,7 +2137,7 @@ func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
 		canopy.material_override = canvas
 		tent.add_child(canopy)
 		var pitch_name: String = pitch["name"]
-		_add_world_interactable("pine_hollow_pitch_" + pitch_name.get_slice(" ", pitch_name.get_slice_count() - 1).to_lower(), pitch_name, "A marked tent pitch with enough room for a small tent and visitor gear. Please use the shared facilities and keep the fire circle clear.", "This pitch remains part of the campground's marked visitor area.", pitch["at"] + Vector3(0, -0.8, 2.2), "E  INSPECT")
+		_add_world_interactable("pine_hollow_pitch_" + pitch_name.get_slice(" ", pitch_name.get_slice_count(" ") - 1).to_lower(), pitch_name, "A marked tent pitch with enough room for a small tent and visitor gear. Please use the shared facilities and keep the fire circle clear.", "This pitch remains part of the campground's marked visitor area.", pitch["at"] + Vector3(0, -0.8, 2.2), "E  INSPECT")
 
 	# Shared amenities: covered picnic shelter, wash block, tables, bins, and a decorative fire circle.
 	_add_room_box(Vector3(-58, 2.7, -111), Vector3(9, 0.22, 6), Color(0.25, 0.22, 0.17))
