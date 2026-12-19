@@ -154,3 +154,13 @@ Added a low-poly railway loop along the northern edge of the eastern town distri
 ## Milestone 034 — Northline Fields station and freight yard
 
 Extended the eastern railway corridor into the Northline farm district. Northline Fields adds a rural passenger platform, covered waiting area, station access path, and timetable interactions. A separate freight yard includes a goods shed, loading apron, stacked supplies, and a stationary freight wagon. Ruth Calder and Owen Price add station and yard dialogue with lightweight routines. The new rail-side infrastructure reuses the existing procedural railway and resident systems.
+
+
+## Milestone 035 — Northline railway operations
+
+- Extended the rural railway to the farm-track crossing and completed a passenger route that calls at both Bell Street East and Northline Fields.
+- Added a short reinforced drainage bridge beneath the countryside track.
+- Built a rural signal cabin, fixed branch signal heads, and contextual railway inspection points.
+- Added a marked farm-road level crossing with warning posts and striped visual barrier arms.
+- Kept railway props lightweight and visual-only; no new physics, animation timers, or dependencies.
+- Godot parser/runtime validation remains pending.
