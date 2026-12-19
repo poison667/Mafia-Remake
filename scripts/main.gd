@@ -995,13 +995,13 @@ func _build_town_services(player_ref: CharacterBody3D) -> void:
 	entrance.interacted.connect(_on_world_interaction)
 	_build_civic_office_interior(player_ref)
 	_add_world_interactable("civic_office_dropbox", "Public post box", "A sturdy blue post box stands outside the civic office. The collection notice lists the afternoon round.", "The collection notice is unchanged. Letters are gathered on the afternoon round.", Vector3(74, 0, -55.0), "E  INSPECT")
-	_add_npc("Thomas Gray", "civic_courier", "I carry letters and notices between the shops, the civic office, and the homes along Bell Street. You learn a lot about a town from its mail.", Vector3(69, 0, -31))
-	_add_npc("Ada Finch", "town_news_vendor", "The morning paper has the council notes, market announcements, and a short piece about the new reading room.", Vector3(62, 0, -24))
+	var thomas := _add_npc("Thomas Gray", "civic_courier", "I carry letters and notices between the shops, the civic office, and the homes along Bell Street. You learn a lot about a town from its mail.", Vector3(69, 0, -31))
+	var ada := _add_npc("Ada Finch", "town_news_vendor", "The morning paper has the council notes, market announcements, and a short piece about the new reading room.", Vector3(62, 0, -24))
 	var civic_routine := RESIDENT_SCHEDULE_SCRIPT.new()
 	add_child(civic_routine)
 	civic_routine.setup([
-		{"actor": get_node_or_null("Thomas Gray"), "home": Vector3(69, 0, -31), "garden": Vector3(72, 0, -43), "lane": Vector3(78, 0, -29)},
-		{"actor": get_node_or_null("Ada Finch"), "home": Vector3(62, 0, -24), "garden": Vector3(47, 0, -22), "lane": Vector3(65, 0, -34)}
+		{"actor": thomas, "home": Vector3(69, 0, -31), "garden": Vector3(72, 0, -43), "lane": Vector3(78, 0, -29)},
+		{"actor": ada, "home": Vector3(62, 0, -24), "garden": Vector3(47, 0, -22), "lane": Vector3(65, 0, -34)}
 	])
 
 
