@@ -80,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(150, 150)
+	plane.size = Vector2(200, 200)
 	ground.mesh = plane
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.16, 0.18, 0.19)
@@ -89,7 +89,7 @@ func _build_city() -> void:
 	floor_body.add_child(ground)
 	var floor_collision := CollisionShape3D.new()
 	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(150, 0.4, 150)
+	floor_shape.size = Vector3(200, 0.4, 200)
 	floor_collision.shape = floor_shape
 	floor_collision.position.y = -0.2
 	floor_body.add_child(floor_collision)
@@ -530,7 +530,7 @@ func _build_residential_house(building_name: String, house_id: String, exterior:
 	nameplate.modulate = Color(0.95, 0.84, 0.65)
 	nameplate.rotation.y = PI
 	add_child(nameplate)
-	_add_world_interactable("mailbox_" + house_id, building_name + " mailbox", "A tidy mailbox with a brass nameplate. The building is quiet at this hour.", "Only a few letters have arrived today.", Vector3(exterior.x, 0, exterior.z - 7.0), "E  INSPECT")
+	_add_world_interactable("mailbox_" + house_id, building_name + " mailbox", "A tidy mailbox with a brass nameplate. The building is quiet at this hour.", "Only a few letters have arrived today.", Vector3(exterior.x - 2.5, 0, exterior.z - 7.0), "E  INSPECT")
 	var entrance := StaticBody3D.new()
 	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
 	entrance.portal_name = building_name.to_lower()
