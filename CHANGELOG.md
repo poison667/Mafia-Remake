@@ -305,3 +305,12 @@
 - Added two rural civilians with lightweight routines.
 - Added a persistent two-stop delivery activity and one-time $18 reward.
 - Extended freight save data; Godot parser/runtime validation remains pending.
+
+
+## 039 — Northline countryside visitor centre
+
+- Added the countryside visitor centre with an enterable information hall, reception, seating, regional map, and destination brochures.
+- Added signed access, visitor parking, picnic shelter, public facilities, drinking fountain, and bicycle racks.
+- Added regional route information for countryside destinations and passenger rail connections.
+- Added two visitor-centre civilians with lightweight daily routines.
+- Godot parser/runtime validation remains pending.
