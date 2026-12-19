@@ -803,10 +803,69 @@ func _on_relationships_changed() -> void:
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
+	var status_panel := PanelContainer.new()
+	status_panel.position = Vector2(16, 14)
+	status_panel.custom_minimum_size = Vector2(370, 0)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.035, 0.045, 0.055, 0.82)
+	panel_style.border_color = Color(0.48, 0.38, 0.25, 0.78)
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(5)
+	panel_style.content_margin_left = 12
+	panel_style.content_margin_right = 12
+	panel_style.content_margin_top = 9
+	panel_style.content_margin_bottom = 9
+	status_panel.add_theme_stylebox_override("panel", panel_style)
+	var status_stack := VBoxContainer.new()
+	status_stack.add_theme_constant_override("separation", 3)
+	status_panel.add_child(status_stack)
+
 	var controls := Label.new()
-	controls.text = "MREMAKE  |  WASD Move   SPACE Jump/Brake   SHIFT Sprint   E Interact/Enter/Exit   J Journal   R Relationships   F5 Save   F9 Load   ESC Mouse"
-	controls.position = Vector2(22, 18)
-	layer.add_child(controls)
+	controls.text = "MREMAKE   WASD MOVE   SHIFT RUN   E INTERACT   J JOURNAL   I BAG   R PEOPLE"
+	controls.add_theme_font_size_override("font_size", 11)
+	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
+	status_stack.add_child(controls)
+
+	wallet_label = Label.new()
+	wallet_label.add_theme_font_size_override("font_size", 18)
+	wallet_label.add_theme_color_override("font_color", Color(0.96, 0.84, 0.59))
+	status_stack.add_child(wallet_label)
+
+	schedule_label = Label.new()
+	schedule_label.add_theme_font_size_override("font_size", 12)
+	status_stack.add_child(schedule_label)
+
+	activity_label = Label.new()
+	activity_label.add_theme_font_size_override("font_size", 12)
+	activity_label.text = "NEIGHBORHOOD  |  The street is settling into its routine."
+	status_stack.add_child(activity_label)
+
+	transit_label = Label.new()
+	transit_label.add_theme_font_size_override("font_size", 12)
+	transit_label.text = "TRANSIT  |  Bell Street Loop is in service."
+	status_stack.add_child(transit_label)
+
+	traffic_label = Label.new()
+	traffic_label.add_theme_font_size_override("font_size", 12)
+	traffic_label.text = "TRAFFIC  |  Local traffic is moving normally."
+	status_stack.add_child(traffic_label)
+
+	signal_label = Label.new()
+	signal_label.add_theme_font_size_override("font_size", 12)
+	signal_label.text = "SIGNALS  |  Traffic lights operating."
+	status_stack.add_child(signal_label)
+
+	railway_label = Label.new()
+	railway_label.add_theme_font_size_override("font_size", 12)
+	railway_label.text = "RAIL  |  Northline passenger service preparing."
+	status_stack.add_child(railway_label)
+
+	retail_logistics_label = Label.new()
+	retail_logistics_label.add_theme_font_size_override("font_size", 12)
+	retail_logistics_label.text = "RETAIL  |  Warehouse supply network standing by."
+	status_stack.add_child(retail_logistics_label)
+	layer.add_child(status_panel)
+
 	dialogue_panel = PanelContainer.new()
 	dialogue_panel.position = Vector2(24, 550)
 	dialogue_panel.size = Vector2(900, 130)
@@ -819,6 +878,7 @@ func _build_hud() -> void:
 	dialogue_label.add_theme_font_size_override("font_size", 19)
 	dialogue_margin.add_child(dialogue_label)
 	layer.add_child(dialogue_panel)
+
 	journal_panel = PanelContainer.new()
 	journal_panel.position = Vector2(900, 70)
 	journal_panel.size = Vector2(340, 190)
@@ -831,44 +891,7 @@ func _build_hud() -> void:
 	objective_label.add_theme_font_size_override("font_size", 17)
 	journal_margin.add_child(objective_label)
 	layer.add_child(journal_panel)
-	wallet_label = Label.new()
-	wallet_label.position = Vector2(22, 48)
-	wallet_label.add_theme_font_size_override("font_size", 22)
-	layer.add_child(wallet_label)
-	schedule_label = Label.new()
-	schedule_label.position = Vector2(22, 76)
-	schedule_label.add_theme_font_size_override("font_size", 16)
-	layer.add_child(schedule_label)
-	activity_label = Label.new()
-	activity_label.position = Vector2(22, 100)
-	activity_label.add_theme_font_size_override("font_size", 15)
-	activity_label.text = "NEIGHBORHOOD  |  The street is settling into its routine."
-	layer.add_child(activity_label)
-	transit_label = Label.new()
-	transit_label.position = Vector2(22, 124)
-	transit_label.add_theme_font_size_override("font_size", 15)
-	transit_label.text = "TRANSIT  |  Bell Street Loop is in service."
-	layer.add_child(transit_label)
-	traffic_label = Label.new()
-	traffic_label.position = Vector2(22, 148)
-	traffic_label.add_theme_font_size_override("font_size", 15)
-	traffic_label.text = "TRAFFIC  |  Local traffic is moving normally."
-	layer.add_child(traffic_label)
-	signal_label = Label.new()
-	signal_label.position = Vector2(22, 172)
-	signal_label.add_theme_font_size_override("font_size", 15)
-	signal_label.text = "SIGNALS  |  Traffic lights operating."
-	layer.add_child(signal_label)
-	railway_label = Label.new()
-	railway_label.position = Vector2(22, 196)
-	railway_label.add_theme_font_size_override("font_size", 15)
-	railway_label.text = "RAIL  |  Northline passenger service preparing."
-	layer.add_child(railway_label)
-	retail_logistics_label = Label.new()
-	retail_logistics_label.position = Vector2(22, 220)
-	retail_logistics_label.add_theme_font_size_override("font_size", 15)
-	retail_logistics_label.text = "RETAIL  |  Warehouse supply network standing by."
-	layer.add_child(retail_logistics_label)
+
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -881,6 +904,7 @@ func _build_hud() -> void:
 	inventory_label.add_theme_font_size_override("font_size", 16)
 	inventory_margin.add_child(inventory_label)
 	layer.add_child(inventory_panel)
+
 	social_panel = PanelContainer.new()
 	social_panel.position = Vector2(500, 145)
 	social_panel.size = Vector2(430, 390)
