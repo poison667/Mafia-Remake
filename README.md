@@ -61,6 +61,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
 - [x] 011 — residential lane, three enterable homes, and furnished interiors\n- [x] 012 — named residential characters, caretaker, and shared community garden\n- [x] 013 — lightweight resident schedules and neighborhood activity status
 - [x] 014 — resident relationships, one-time social favor, and persistent social progress\n- [x] 015 — personal resident favors, shared memories, and relationship-aware dialogue
+- [x] 016 — ambient neighborhood events, resident social moments, and storefront activity
 
 ## Validation
 
