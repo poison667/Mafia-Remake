@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
+**Milestone 007 — Pedestrian routines and district activity.** Four lightweight residents now walk looping routes along both sidewalks, pause at route points, turn as they move, and respond to E-key conversations. The previous streetscape, diner, and save system remain in place. The system uses simple meshes and no navigation server or animated rigs.\n\n**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
 
 The previous diner interior and F5/F9 save system remain in place. This is still an early prototype; Godot runtime validation is pending.
 
@@ -44,7 +44,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 004 — basic enter/exit vehicle traversal
 - [x] 005 — enterable diner interior and local save/load
 - [x] 006 — streetscape details and visual atmosphere
-- [ ] 007 — pedestrian routines and district activity
+- [x] 007 — pedestrian routines and district activity\n- [ ] 008 — district expansion and richer world interactions
 
 ## Validation
 
