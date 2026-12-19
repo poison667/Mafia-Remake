@@ -34,9 +34,12 @@ func _build_body() -> void:
 	visual.material_override = mat
 	add_child(visual)
 	camera_pivot = Node3D.new()
+	camera_pivot.name = "CameraPivot"
 	camera_pivot.position.y = 1.55
 	add_child(camera_pivot)
 	camera = Camera3D.new()
+	camera.name = "Camera3D"
+	camera.current = true
 	camera.position = Vector3(0, 0.2, 4.2)
 	camera_pivot.add_child(camera)
 	camera.look_at(Vector3.ZERO)
