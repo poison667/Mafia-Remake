@@ -40,6 +40,23 @@ func register_interaction(target_id: String) -> void:
 		mission_finished.emit("Neighborhood favor completed. You earned $25. Current cash: $%d." % cash_balance)
 		_emit_status()
 
+func get_save_data() -> Dictionary:
+	return {
+		"state": int(state),
+		"objective_index": objective_index,
+		"completed_count": completed_count,
+		"cash_balance": cash_balance
+	}
+
+func load_save_data(data: Dictionary) -> void:
+	state = clampi(int(data.get("state", MissionState.NOT_STARTED)), MissionState.NOT_STARTED, MissionState.COMPLETED)
+	objective_index = clampi(int(data.get("objective_index", 0)), 0, OBJECTIVES.size() - 1)
+	completed_count = maxi(0, int(data.get("completed_count", 0)))
+	cash_balance = maxi(0, int(data.get("cash_balance", 0)))
+	if state == MissionState.COMPLETED:
+		objective_index = OBJECTIVES.size() - 1
+	_emit_status()
+
 func _emit_status() -> void:
 	var objective := "Find Nico Bellini to begin your first neighborhood favor."
 	if state == MissionState.ACTIVE:
