@@ -2501,8 +2501,8 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_residential_mail_kiosk", "Northline shared mail kiosk", "A covered shared mail kiosk serves the four new homes and carries household circulars from the town hall.", "The mail kiosk is sorted and ready for the next delivery.", Vector3(76, 0, 77), "E  INSPECT")
 
 	# A marked pedestrian connection links the town square to the new homes.
-	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6)
-	_add_flat_surface(Vector3(76.5, 0.085, 84), Vector2(23, 2.6), Color(0.43, 0.41, 0.36)), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(76.5, 0.085, 84), Vector2(23, 2.6), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(65, 0.08, 89.5), Vector2(2.6, 27), Color(0.43, 0.41, 0.36))
 	_add_world_interactable("northline_residential_route_marker", "Residential quarter route marker", "The marked path leads from Northline Town Square to the residential green and the farm-track connection. The regional bus stop is a short walk west along the commercial street.", "The pedestrian route remains open between the square, homes, and farm track.", Vector3(65, 0, 103), "E  READ")
 	_add_pedestrian("Northline Neighbour", "northline_residential_pedestrian", Color(0.35, 0.39, 0.34), PackedVector3Array([
