@@ -280,3 +280,15 @@
 - Added contextual interactions for the bridge, waterway, and rest stop.
 - Reused existing procedural surface, prop, building, and interaction helpers; the waterway and footpath remain lightweight visual geometry.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 030 — Willow Lake lakeside settlement
+
+- Added Willow Lake as a distinct countryside destination west of the farm fields, within the existing world footprint.
+- Connected the lakeshore to Northline Hamlet with a compact rural access lane, path edging, fencing, and roadside trees.
+- Added a lakeside cabin and fishing hut with contextual inspection interactions.
+- Built a timber dock with support posts, plank detailing, and a tied visual-only rowboat.
+- Added a scenic overlook, bench, route information board, and shoreline landmarks.
+- Added Caleb Turner and Nora Whitaker with individual dialogue and lightweight home/shore/route routines using the existing resident schedule controller.
+- Reused existing procedural geometry, NPC, interaction, and schedule systems; no new dependencies or physics-heavy systems.
+- GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
