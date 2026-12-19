@@ -1,13 +1,17 @@
 extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
+const NPC_SCRIPT := preload("res://scripts/npc.gd")
+var dialogue_label: Label
 
 func _ready() -> void:
 	_build_city()
+	_build_dialogue_ui()
 	var player := PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
+	player.dialogue_started.connect(_show_dialogue)
 	add_child(player)
-	_build_hud()
+	_build_npcs()
 
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
@@ -26,12 +30,10 @@ func _build_city() -> void:
 	floor_collision.position.y = -0.2
 	floor_body.add_child(floor_collision)
 	add_child(floor_body)
-
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -28, 0)
 	sun.light_energy = 1.1
 	add_child(sun)
-
 	for i in range(7):
 		_add_building(Vector3(-18 + i * 6, 0, -16), Vector3(5, 9 + (i % 3) * 2, 8))
 		_add_building(Vector3(-18 + i * 6, 0, 18), Vector3(5, 8 + (i % 2) * 3, 8))
@@ -57,11 +59,45 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	body.add_child(collision)
 	add_child(body)
 
-func _build_hud() -> void:
+func _build_npcs() -> void:
+	_add_npc("Nico Bellini", "The bakery is doing well, but the whole street could use a little good news.", Vector3(-5, 0, 1))
+	_add_npc("Rosa Moretti", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, -2))
+	_add_npc("Eddie Walsh", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(11, 0, 4))
+
+func _add_npc(person_name: String, greeting: String, at: Vector3) -> void:
+	var npc := StaticBody3D.new()
+	npc.set_script(NPC_SCRIPT)
+	npc.character_name = person_name
+	npc.greeting = greeting
+	npc.position = at
+	add_child(npc)
+
+func _build_dialogue_ui() -> void:
 	var layer := CanvasLayer.new()
-	var label := Label.new()
-	label.text = "MREMAKE  |  LITTLE ITALY\nWASD Move   SHIFT Sprint   E Interact   ESC Mouse"
-	label.position = Vector2(22, 18)
-	label.add_theme_font_size_override("font_size", 16)
-	layer.add_child(label)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(24, 560)
+	panel.size = Vector2(900, 120)
+	panel.visible = false
+	panel.name = "DialoguePanel"
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 12)
+	margin.add_theme_constant_override("margin_bottom", 12)
+	panel.add_child(margin)
+	dialogue_label = Label.new()
+	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_label.add_theme_font_size_override("font_size", 20)
+	margin.add_child(dialogue_label)
+	layer.add_child(panel)
+	var controls := Label.new()
+	controls.text = "MREMAKE  |  WASD Move   SHIFT Sprint   E Talk   ESC Mouse"
+	controls.position = Vector2(22, 18)
+	layer.add_child(controls)
 	add_child(layer)
+	set_meta("dialogue_panel", panel)
+
+func _show_dialogue(text: String) -> void:
+	dialogue_label.text = text + "\n\nPress E to talk again, or look away to continue exploring."
+	var panel: PanelContainer = get_meta("dialogue_panel")
+	panel.visible = true
