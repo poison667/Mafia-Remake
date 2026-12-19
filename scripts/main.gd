@@ -114,6 +114,7 @@ func _ready() -> void:
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
 	_build_delivery_network(player)
+	_build_countryside_visitor_centre(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -2226,6 +2227,105 @@ func _build_delivery_network(player_ref: CharacterBody3D) -> void:
 	])
 	add_child(route_schedule)
 
+
+
+func _build_countryside_visitor_centre(player_ref: CharacterBody3D) -> void:
+	# A signed spur brings visitors from the farm track to a compact regional information stop.
+	_add_flat_surface(Vector3(-18, 0.035, 106.5), Vector2(7, 21), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-18, 0.05, 116.5), Vector2(13, 5), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-18, 0.06, 119.5), Vector2(20, 8), Color(0.34, 0.32, 0.28))
+	# Marked visitor parking and a short accessible path lead to the entrance.
+	for x in [-24.0, -18.0, -12.0]:
+		_add_railway_box(Vector3(x, 0.13, 116.5), Vector3(0.16, 0.08, 4.8), Color(0.82, 0.78, 0.66))
+	_add_flat_surface(Vector3(-18, 0.075, 122.0), Vector2(4.0, 3.0), Color(0.52, 0.50, 0.44))
+	_add_building(Vector3(-18, 0, 132), Vector3(16, 8, 12))
+	_add_room_box(Vector3(-18, 4.25, 125.85), Vector3(10.5, 0.38, 0.28), Color(0.25, 0.31, 0.30))
+	_add_room_box(Vector3(-18, 3.1, 125.72), Vector3(5.4, 1.2, 0.16), Color(0.18, 0.23, 0.23))
+	var centre_sign := Label3D.new()
+	centre_sign.text = "NORTHLINE  |  VISITOR CENTRE"
+	centre_sign.position = Vector3(-18, 5.2, 125.55)
+	centre_sign.font_size = 25
+	centre_sign.modulate = Color(0.96, 0.85, 0.67)
+	centre_sign.rotation.y = PI
+	add_child(centre_sign)
+	_add_streetlamp(Vector3(-29, 0, 117))
+	_add_streetlamp(Vector3(-7, 0, 117))
+
+	# Regional map, walking-route kiosk, and visitor facilities outside.
+	_add_room_box(Vector3(-29.0, 1.45, 124.0), Vector3(0.22, 2.9, 0.22), Color(0.20, 0.22, 0.21))
+	_add_room_box(Vector3(-29.0, 2.45, 124.0), Vector3(3.8, 1.6, 0.18), Color(0.29, 0.34, 0.31))
+	_add_world_interactable("northline_regional_map", "Northline regional route map", "Regional routes: Northline Hamlet and the farm track to the east; Willow Run bridge and riverside path; Willow Lake to the west; the woodland trail and ranger cabin; Ridgeview Lodge on the mountain road; and passenger rail at Bell Street East and Northline Fields. The map marks public paths and visitor facilities.", "The regional map remains posted here. The marked routes connect the hamlet, lake, woodland, lodge, farms, and railway stations.", Vector3(-29, 0, 122.7), "E  READ MAP")
+	_add_world_interactable("northline_trail_information", "Countryside walking routes", "The local walking guide recommends the Willow Bend riverside rest stop, the Willow Lake shore path, the Northline woodland loop, and the Ridgeview lookout. Stay on marked public paths and check the route board before setting out.", "The walking guide is unchanged. The route markers identify the public paths and their return connections.", Vector3(-7, 0, 122.7), "E  READ")
+	_add_world_interactable("northline_visitor_calendar", "Northline visitor calendar", "The community calendar lists the Bell Street market day, seasonal produce collections, the countryside reading room events, and the railway timetable notices.", "The calendar is updated with market days, harvest collections, and local public events.", Vector3(-18, 0, 117.5), "E  READ")
+
+	# Picnic shelter, drinking fountain, cycle stands, and a separate public facilities block.
+	_add_flat_surface(Vector3(-38, 0.045, 120), Vector2(12, 10), Color(0.27, 0.30, 0.22))
+	_add_room_box(Vector3(-38, 2.8, 120), Vector3(10, 0.22, 7), Color(0.24, 0.22, 0.18))
+	for support_x in [-42.5, -33.5]:
+		for support_z in [117.0, 123.0]:
+			_add_room_box(Vector3(support_x, 1.4, support_z), Vector3(0.16, 2.8, 0.16), Color(0.24, 0.23, 0.20))
+	_add_bench(Vector3(-40, 0, 119))
+	_add_bench(Vector3(-36, 0, 122))
+	_add_world_interactable("northline_picnic_shelter", "Northline picnic shelter", "A covered public rest area beside the visitor centre. The notice asks visitors to take their litter with them and leave the tables ready for the next group.", "The picnic shelter is open and maintained for day visitors.", Vector3(-38, 0, 125), "E  INSPECT")
+	_add_room_box(Vector3(-6, 1.5, 132), Vector3(6, 3, 5), Color(0.39, 0.38, 0.33))
+	_add_room_box(Vector3(-6, 3.08, 132), Vector3(6.4, 0.18, 5.4), Color(0.24, 0.25, 0.23))
+	_add_world_interactable("northline_public_facilities", "Public rest facilities", "The small public facilities block is maintained for visitors using the regional paths. The accessible approach is kept clear.", "The public facilities remain open during visitor-centre hours.", Vector3(-6, 0, 128.8), "E  INSPECT")
+	_add_room_box(Vector3(-28, 0.75, 115), Vector3(0.5, 1.5, 0.5), Color(0.34, 0.40, 0.42))
+	_add_room_box(Vector3(-28, 1.55, 115), Vector3(0.7, 0.16, 0.7), Color(0.52, 0.62, 0.64))
+	_add_world_interactable("northline_drinking_fountain", "Visitor drinking fountain", "A simple drinking fountain serves walkers arriving from the farm track and woodland paths.", "The drinking fountain is available beside the visitor parking area.", Vector3(-27.2, 0, 114.5), "E  INSPECT")
+	for rack_x in [-10.0, -8.8]:
+		_add_room_box(Vector3(rack_x, 0.62, 115), Vector3(0.12, 1.24, 1.8), Color(0.18, 0.20, 0.20))
+	_add_world_interactable("northline_cycle_racks", "Visitor bicycle racks", "Bicycle stands are provided beside the visitor centre entrance. The regional map shows the public road and path connections.", "The bicycle racks are available beside the entrance.", Vector3(-9, 0, 113.8), "E  INSPECT")
+
+	# A compact, enterable information hall with reception, seating, brochures, and a wall map.
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "the Northline Countryside Visitor Centre"
+	entrance.target_id = "enter_northline_visitor_centre"
+	entrance.destination_position = Vector3(-18, -16.8, 130)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(-18, 0, 125.5)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var x := -18.0
+	var y := -18.0
+	var z := 130.0
+	var wall := Color(0.34, 0.35, 0.31)
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(14, 0.24, 10), Color(0.29, 0.28, 0.23))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(14, 4, 0.25), wall)
+	_add_room_box(Vector3(x - 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	_add_room_box(Vector3(x + 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	_add_room_box(Vector3(x - 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	_add_room_box(Vector3(x + 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	_add_room_box(Vector3(x, y + 0.72, z + 2.8), Vector3(7.5, 1.35, 1.0), Color(0.27, 0.19, 0.12))
+	_add_room_box(Vector3(x, y + 1.48, z + 2.22), Vector3(3.0, 0.12, 0.42), Color(0.52, 0.43, 0.29))
+	for seat_x in [-4.3, -1.6, 1.6, 4.3]:
+		_add_bench(Vector3(x + seat_x, y, z - 1.0))
+	_add_room_box(Vector3(x - 4.8, y + 1.55, z - 4.55), Vector3(3.8, 2.1, 0.18), Color(0.23, 0.31, 0.28))
+	_add_room_box(Vector3(x + 4.8, y + 1.55, z - 4.55), Vector3(3.8, 2.1, 0.18), Color(0.28, 0.31, 0.33))
+	_add_world_interactable("northline_visitor_reception", "Visitor centre reception", "Welcome to Northline. The reception desk provides regional route information, public facility details, railway connections, and notices for local events.", "The visitor centre staff can help with the regional map, marked walking routes, and public transport information.", Vector3(x, y, z + 1.45), "E  ASK")
+	_add_world_interactable("northline_visitor_wall_map", "Regional wall map", "The wall map links Northline Hamlet, the farm and orchard, Willow Run, Willow Lake, the woodland trail, Ridgeview Lodge, and both passenger stations. Public walking routes are marked separately from roads.", "The wall map shows the same countryside connections and public walking routes.", Vector3(x - 4.8, y, z - 3.0), "E  READ")
+	_add_world_interactable("northline_visitor_brochures", "Countryside guide brochures", "The brochures describe the Willow Lake shore, Willow Bend rest stop, woodland loop, Ridgeview lookout, local market, and Northline rail services.", "The guide brochures are arranged by destination beside the reception desk.", Vector3(x + 4.8, y, z - 3.0), "E  BROWSE")
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the Northline visitor-centre forecourt"
+	exit_portal.target_id = "exit_northline_visitor_centre"
+	exit_portal.destination_position = Vector3(-18, 1.2, 121.8)
+	exit_portal.destination_rotation_y = 0.0
+	exit_portal.position = Vector3(x, y, z + 4.5)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+
+	var coordinator := _add_npc("Grace Holloway", "northline_visitor_coordinator", "Welcome to Northline. I can point out the public paths, lakeside rest stop, woodland loop, and railway connections. The regional map outside is the best place to begin.", Vector3(-21, y, z + 1.2))
+	var traveller := _add_npc("Peter Lang", "northline_visitor_traveller", "I came in on the train and picked up a countryside guide. I am planning to visit Willow Lake before walking the woodland trail.", Vector3(-14, 0, 119))
+	var visitor_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	visitor_schedule.setup([
+		{"actor": coordinator, "home": Vector3(-21, y, z + 1.2), "garden": Vector3(-18, 0, 120), "lane": Vector3(-18, 0, 114)},
+		{"actor": traveller, "home": Vector3(-14, 0, 119), "garden": Vector3(-38, 0, 120), "lane": Vector3(-18, 0, 117)}
+	])
+	add_child(visitor_schedule)
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
 	var crate := MeshInstance3D.new()
