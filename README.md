@@ -232,3 +232,8 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added a signed pedestrian link back toward Ridgeview Lodge and the wildlife reserve.
 - Added campground caretaker Mara Ellis and visitor Simon Reed with lightweight schedule-driven routines.
 - Reused existing procedural geometry, interaction, NPC, and resident-schedule systems; Godot parser/runtime validation remains pending.
+
+
+## World architecture
+
+See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map dimensions, coordinate conventions, district plan, and runtime architecture.
