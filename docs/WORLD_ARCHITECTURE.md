@@ -165,9 +165,10 @@ All coordinates below are X/Z centres; Y is omitted unless noted.
 | Westfield School | (20, -62) | 12 × 9 |
 | Community Hall | (39, -62) | 13 × 10 |
 | Community Green | (38, -39) | 19 × 16 |
+| Community green approach | (29, -47.5) | 36 × 2.4 |
 | Rural post point | (20, -35) | 10 × 7 |
 | Southern cottage lane | (24.5, -114) | 31 × 3.2 |
-| Cottage driveways | (20, -108.5), (40, -108.5) | 3 × 7.8 each |
+| Cottage driveways | (20, -108.85), (40, -108.85) | 3 × 7.1 each |
 | Ellis Cottage | (20, -101) | 10 × 8.5 |
 | Finch Cottage | (40, -101) | 10 × 8.5 |
 
