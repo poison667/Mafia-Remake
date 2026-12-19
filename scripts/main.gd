@@ -2182,7 +2182,7 @@ func _build_goods_depot(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_depot_loading_bay", "Depot receiving and dispatch bay", "The covered apron is used by local delivery vehicles to collect sorted goods and transfer them to the railway freight yard or town shops.", "The dispatch apron is clear. The delivery truck is parked beside the marked loading bays.", Vector3(94, 0, 78.5), "E  INSPECT")
 	_add_world_interactable("northline_depot_road_link", "Northline depot service road", "This service road links the farm track, goods depot, and Northline Fields station approach. It keeps local deliveries away from the busiest part of the farm lane.", "Follow the service road south to the farm track or east to the station path.", Vector3(86, 0, 94), "E  READ")
 
-	var depot_clerk := _add_npc("Martha Cole", "northline_depot_martha", "I coordinate the goods depot. Produce comes in from the farms, household supplies arrive from the town, and we sort everything before the next collection.", Vector3(80, 0, 74))
+	var depot_clerk := _add_npc("Martha Cole", "northline_depot_clerk", "I coordinate the goods depot. Produce comes in from the farms, household supplies arrive from the town, and we sort everything before the next collection.", Vector3(80, 0, 74))
 	var delivery_driver := _add_npc("Henry Vale", "northline_depot_henry", "I run the local delivery route between the depot, the farm track, and the station. The marked bays keep every consignment in the right place.", Vector3(94, 0, 87))
 	var depot_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
 	depot_schedule.setup([
