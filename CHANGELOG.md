@@ -411,3 +411,13 @@
 - Added five new civilians with schedule-driven routines and two pedestrian routes.
 - Reused existing procedural geometry, shop, portal, NPC, and schedule systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 050 — Northline commercial logistics
+
+- Added a retail replenishment manager and five-stage dispatch/receiving/sign-off workflow.
+- Connected shop purchase counters to per-store stock ledgers and replenishment.
+- Added an autonomous visual-only delivery van linking the warehouse, commercial district, farm track, and existing goods depot.
+- Added dispatch and shop receiving interactions plus a retail status HUD.
+- Persisted delivery progress and store stock through F5/F9 saves.
+- Godot parser/runtime validation remains pending.
