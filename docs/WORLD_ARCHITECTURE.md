@@ -341,3 +341,28 @@ The supermarket and two smaller shops use the existing shop manager and shop-cou
 ### Architecture and performance
 
 The district reuses procedural surfaces, static building geometry, existing interior portals, shop counters, NPCs, and the three-phase resident schedule controller. The map remains a single startup-built scene with no streaming or chunk loading. The expanded ground plane is the only world-scale change; no new external dependency, navigation mesh, or physics-heavy vehicle system is added. Godot parser/runtime validation remains pending.
+
+
+## 15. Milestone 050 — Northline commercial logistics
+
+### Supply workflow
+
+The `RetailLogisticsManager` tracks a five-stage workflow: approve the retail manifest, check the three sorted pallets, confirm the supermarket delivery, confirm the pharmacy/home-store delivery, and report to Victor Hayes at the warehouse. The final sign-off grants a one-time $22 reward and restores all three store stock ledgers to 100%.
+
+### Stock accounting
+
+| Store | Stock item | Initial stock |
+|---|---|---:|
+| Northline Supermarket | Weekly Grocery Basket | 76% |
+| Northline Pharmacy | Household First Aid Kit | 82% |
+| Northline Home Stores | Home Supplies Bundle | 68% |
+
+A purchase depletes the associated stock ledger. When a ledger reaches zero, the corresponding shop counter reports that the item is out of stock until the retail replenishment run is signed off. Existing one-per-item inventory and cash checks remain in the `ShopManager`.
+
+### Delivery route
+
+The low-poly delivery van follows these X/Z waypoints: (96,160) → (96,145) → (148,145) → (148,96) → (86,96) → (86,87) → (86,96) → (148,96) → (148,145) → (96,145) → warehouse. It pauses at the warehouse and goods-depot junction. The van is visual-only; no physical loading, unloading, collision, or vehicle physics is simulated.
+
+### Runtime and persistence
+
+The main world registers the replenishment interaction points and displays the three store stock percentages in the HUD. F5/F9 saves include delivery progress, stock levels, and the last logistics message. Older save files remain compatible because missing retail data defaults to the initial stock ledger and an unstarted workflow. The implementation reuses the shop manager, cash balance, interaction dispatcher, and save manager. Godot parser/runtime validation remains pending.
