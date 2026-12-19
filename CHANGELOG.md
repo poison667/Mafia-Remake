@@ -72,3 +72,11 @@
 - Added three enterable, furnished home interiors with E-key return portals.
 - Added mailbox and interior inspection interactions.
 - Expanded the ground collision footprint to cover the new streets.
+
+
+## 012 — Residential life
+
+- Added three named home residents with contextual dialogue.
+- Added Walter Price, the residential caretaker.
+- Added a shared community garden, seating, and an E-key inspection interaction.
+- Reused existing NPC and world-interactable systems to keep the build lightweight.
