@@ -113,6 +113,7 @@ func _ready() -> void:
 	_build_mountain_lodge(player)
 	_build_ridgeview_wildlife_reserve(player)
 	_build_pine_hollow_campground(player)
+	_build_countryside_road_network(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2142,6 +2143,72 @@ func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
 		{"actor": visitor, "home": Vector3(-51, 0, -111), "garden": Vector3(-64, 0, -124), "lane": Vector3(-58, 0, -116)}
 	])
 	add_child(camp_schedule)
+
+
+
+func _build_countryside_road_network(player_ref: CharacterBody3D) -> void:
+	# New 4.8-unit-wide rural connector links Pine Hollow to the southern reserve trail.
+	# The existing camp access road already joins the Ridgeview Lodge plateau.
+	_add_flat_surface(Vector3(-87.5, 0.145, -103), Vector2(11, 4.8), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-82, 0.15, -99.5), Vector2(4.8, 7), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-86.5, 0.155, -96), Vector2(9, 4.8), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-91, 0.16, -90), Vector2(4.8, 12), Color(0.23, 0.21, 0.18))
+
+	# Light road-edge gravel and reflective marker posts clarify the bends at low cost.
+	for marker_at in [
+		Vector3(-88, 0, -105.8), Vector3(-82, 0, -103.2),
+		Vector3(-79.2, 0, -98), Vector3(-84, 0, -93.2),
+		Vector3(-88.2, 0, -90), Vector3(-93.8, 0, -85.5)
+	]:
+		_add_room_box(marker_at + Vector3(0, 0.55, 0), Vector3(0.16, 1.1, 0.16), Color(0.75, 0.70, 0.52))
+		_add_room_box(marker_at + Vector3(0, 0.83, 0), Vector3(0.19, 0.16, 0.19), Color(0.78, 0.84, 0.72))
+
+	# Route boards identify the hamlet, mountain road, lodge, reserve, and campground.
+	_add_country_route_marker(Vector3(-90, 0, 47), "NORTHLINE HAMLET  |  RIDGEVIEW")
+	_add_country_route_marker(Vector3(-101, 0, -17), "MOUNTAIN ROAD  |  LODGE")
+	_add_country_route_marker(Vector3(-115, 0, -96), "RIDGEVIEW LODGE  |  PINE HOLLOW")
+	_add_country_route_marker(Vector3(-97, 0, -101), "PINE HOLLOW  |  WILDLIFE RESERVE")
+	_add_country_route_marker(Vector3(-96, 0, -83), "WILDLIFE RESERVE  |  HAMLET")
+
+	_add_world_interactable("northline_route_hamlet_junction", "Northline countryside route board", "This junction connects the Northline Hamlet road with the winding mountain route. Follow the signed road toward Ridgeview Lodge, Pine Hollow Campground, or the lower town connection.", "The countryside route remains connected: the hamlet road meets the mountain road, which climbs to Ridgeview Lodge and branches toward Pine Hollow and the wildlife reserve.", Vector3(-90, 0, 43.5), "E  READ")
+	_add_world_interactable("ridgeview_route_lower_junction", "Ridgeview lower road junction", "The lower mountain-road junction links the hamlet approach with the climb toward Ridgeview Lodge. The reserve and campground are reached from the upper countryside branches.", "The lower road continues toward Northline Hamlet and Bell Street. Follow the upper signs for the lodge, reserve, and campground.", Vector3(-101, 0, -20.5), "E  READ")
+	_add_world_interactable("pine_hollow_reserve_connector", "Pine Hollow reserve connector", "This narrow rural connector links Pine Hollow's access lane with the southern entrance to Ridgeview Meadow Wildlife Reserve. It is a shared low-speed countryside road with marked bends.", "The connector remains open between the campground and the reserve's southern trail entrance.", Vector3(-86.5, 0, -96), "E  READ")
+	_add_world_interactable("ridgeview_route_lodge_junction", "Ridgeview lodge road junction", "The lodge plateau meets the Pine Hollow access road here. The main mountain road descends toward Northline Hamlet and the town.", "The lodge, campground, reserve, and hamlet remain connected by the signed countryside road network.", Vector3(-111, 0, -96), "E  READ")
+
+	_add_streetlamp(Vector3(-82, 0, -99.5))
+	_add_streetlamp(Vector3(-91, 0, -88))
+	_add_rural_tree(Vector3(-76, 0, -91))
+	_add_rural_tree(Vector3(-101, 0, -96))
+
+
+func _add_country_route_marker(at: Vector3, sign_text: String) -> void:
+	var post := MeshInstance3D.new()
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.18, 2.3, 0.18)
+	post.mesh = post_mesh
+	post.position = at + Vector3(0, 1.15, 0)
+	var timber := StandardMaterial3D.new()
+	timber.albedo_color = Color(0.25, 0.19, 0.13)
+	post.material_override = timber
+	add_child(post)
+
+	var board := MeshInstance3D.new()
+	var board_mesh := BoxMesh.new()
+	board_mesh.size = Vector3(3.8, 1.15, 0.16)
+	board.mesh = board_mesh
+	board.position = at + Vector3(0, 2.05, 0)
+	var board_material := StandardMaterial3D.new()
+	board_material.albedo_color = Color(0.34, 0.27, 0.18)
+	board.material_override = board_material
+	add_child(board)
+
+	var lettering := Label3D.new()
+	lettering.text = sign_text
+	lettering.position = at + Vector3(0, 2.05, -0.095)
+	lettering.font_size = 18
+	lettering.modulate = Color(0.94, 0.87, 0.69)
+	lettering.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	add_child(lettering)
 
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
