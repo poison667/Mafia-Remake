@@ -16,6 +16,7 @@ const SHOPKEEPER_SCRIPT := preload("res://scripts/shopkeeper.gd")
 const ERRAND_MANAGER_SCRIPT := preload("res://scripts/errand_manager.gd")
 const RESIDENT_SCHEDULE_SCRIPT := preload("res://scripts/resident_schedule.gd")
 const SOCIAL_MANAGER_SCRIPT := preload("res://scripts/social_manager.gd")
+const WORLD_ACTIVITY_SCRIPT := preload("res://scripts/world_activity_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -33,6 +34,9 @@ var schedule_label: Label
 var social_manager: Node
 var social_panel: PanelContainer
 var social_label: Label
+var activity_manager: Node
+var activity_label: Label
+var storefront_status_labels: Array[Label3D] = []
 
 func _ready() -> void:
 	_build_city()
@@ -57,6 +61,9 @@ func _ready() -> void:
 	social_manager.social_message.connect(_queue_errand_message)
 	social_manager.relationships_changed.connect(_on_relationships_changed)
 	add_child(social_manager)
+	activity_manager = WORLD_ACTIVITY_SCRIPT.new()
+	activity_manager.activity_changed.connect(_on_world_activity_changed)
+	add_child(activity_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
@@ -279,6 +286,14 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	sign.rotation.y = PI
 	add_child(sign)
+	var activity_sign := Label3D.new()
+	activity_sign.text = "PREPARING FOR THE DAY"
+	activity_sign.position = at + Vector3(0, 2.25, -4.16)
+	activity_sign.font_size = 16
+	activity_sign.modulate = Color(0.76, 0.84, 0.72)
+	activity_sign.rotation.y = PI
+	add_child(activity_sign)
+	storefront_status_labels.append(activity_sign)
 	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(at.x, 0, at.z - 4.7), "E  BROWSE")
 
 func _build_clock_landmark() -> void:
@@ -688,6 +703,11 @@ func _build_hud() -> void:
 	schedule_label.position = Vector2(22, 76)
 	schedule_label.add_theme_font_size_override("font_size", 16)
 	layer.add_child(schedule_label)
+	activity_label = Label.new()
+	activity_label.position = Vector2(22, 100)
+	activity_label.add_theme_font_size_override("font_size", 15)
+	activity_label.text = "NEIGHBORHOOD  |  The street is settling into its routine."
+	layer.add_child(activity_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -746,6 +766,20 @@ func _on_cash_changed(amount: int) -> void:
 func _on_resident_phase_changed(phase_name: String) -> void:
 	if schedule_label != null:
 		schedule_label.text = "RESIDENTS  |  " + phase_name.to_upper()
+	if activity_manager != null:
+		activity_manager.set_phase(phase_name)
+	var storefront_text := "PREPARING FOR THE DAY"
+	if phase_name == "Gathering in the garden":
+		storefront_text = "NEIGHBORHOOD HOURS  |  OPEN"
+	elif phase_name == "Around the residential lane":
+		storefront_text = "LATE SHOPPING  |  OPEN"
+	for status_sign in storefront_status_labels:
+		if is_instance_valid(status_sign):
+			status_sign.text = storefront_text
+
+func _on_world_activity_changed(message: String) -> void:
+	if activity_label != null:
+		activity_label.text = "NEIGHBORHOOD  |  " + message
 
 func _on_inventory_changed(summary: String) -> void:
 	if inventory_label != null:
