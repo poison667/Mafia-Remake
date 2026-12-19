@@ -375,3 +375,14 @@
 - Added a persistent route task with two delivery checks and an $18 one-time completion reward.
 - Extended freight-manager save data with backward-compatible route progress.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 039 — Northline countryside visitor centre
+
+- Added a signed access spur from the farm track, visitor parking, and an accessible entrance approach.
+- Built an enterable regional visitor centre with reception desk, waiting benches, wall map, and countryside guide brochures.
+- Added route information for the hamlet, farms, Willow Run, Willow Lake, woodland trail, Ridgeview Lodge, and both passenger stations.
+- Added public visitor facilities, a sheltered picnic area, drinking fountain, and bicycle stands.
+- Added Grace Holloway and Peter Lang with lightweight schedule-driven routines.
+- Reused existing geometry, portal, interaction, NPC, and schedule systems; no new external dependencies.
+- Godot parser/runtime validation remains pending.
