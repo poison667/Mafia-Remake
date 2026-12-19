@@ -3,13 +3,15 @@ extends CharacterBody3D
 signal dialogue_started(text: String)
 signal journal_toggle_requested
 
+const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
+
 @export var walk_speed := 5.0
 @export var sprint_speed := 8.0
 @export var jump_velocity := 6.0
 @export var mouse_sensitivity := 0.002
 var camera_pivot: Node3D
 var camera: Camera3D
-var visual: MeshInstance3D
+var visual: Node3D
 
 func _ready() -> void:
 	_build_body()
@@ -23,15 +25,10 @@ func _build_body() -> void:
 	collision.shape = capsule
 	collision.position.y = 0.9
 	add_child(collision)
-	visual = MeshInstance3D.new()
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.38
-	mesh.height = 1.8
-	visual.mesh = mesh
-	visual.position.y = 0.9
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.19, 0.22, 0.27)
-	visual.material_override = mat
+	visual = CHARACTER_VISUAL_SCRIPT.new()
+	visual.name = "PlayerAppearance"
+	visual.set("clothing_color", Color(0.16, 0.20, 0.25))
+	visual.set("hair_color", Color(0.10, 0.085, 0.07))
 	add_child(visual)
 	camera_pivot = Node3D.new()
 	camera_pivot.name = "CameraPivot"
