@@ -12,6 +12,8 @@ const AMBIENCE_SCRIPT := preload("res://scripts/ambience_controller.gd")
 const WORLD_INTERACTABLE_SCRIPT := preload("res://scripts/world_interactable.gd")
 const SHOP_MANAGER_SCRIPT := preload("res://scripts/shop_manager.gd")
 const SHOP_COUNTER_SCRIPT := preload("res://scripts/shop_counter.gd")
+const SHOPKEEPER_SCRIPT := preload("res://scripts/shopkeeper.gd")
+const ERRAND_MANAGER_SCRIPT := preload("res://scripts/errand_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -20,7 +22,11 @@ var journal_panel: PanelContainer
 var mission_manager: Node
 var save_manager: Node
 var shop_manager: Node
+var errand_manager: Node
 var player: CharacterBody3D
+var wallet_label: Label
+var inventory_panel: PanelContainer
+var inventory_label: Label
 
 func _ready() -> void:
 	_build_city()
@@ -31,10 +37,16 @@ func _ready() -> void:
 	mission_manager = MISSION_MANAGER_SCRIPT.new()
 	mission_manager.mission_changed.connect(_on_mission_changed)
 	mission_manager.mission_finished.connect(_on_mission_finished)
+	mission_manager.cash_changed.connect(_on_cash_changed)
 	add_child(mission_manager)
 	shop_manager = SHOP_MANAGER_SCRIPT.new()
 	shop_manager.setup(mission_manager)
+	shop_manager.inventory_changed.connect(_on_inventory_changed)
 	add_child(shop_manager)
+	errand_manager = ERRAND_MANAGER_SCRIPT.new()
+	errand_manager.setup(mission_manager)
+	errand_manager.errand_message.connect(_show_dialogue)
+	add_child(errand_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
@@ -49,13 +61,19 @@ func _ready() -> void:
 	_build_vehicle(player)
 	_build_interior(player)
 	_build_shop_interiors(player)
+	_build_errand_pickup()
+	_on_cash_changed(mission_manager.cash_balance)
+	_on_inventory_changed(shop_manager.get_inventory_summary())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("inventory"):
+		_toggle_inventory()
 		get_viewport().set_input_as_handled()
 
 func _build_city() -> void:
@@ -460,6 +478,16 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 	counter.position = Vector3(x, y, z + 0.9)
 	add_child(counter)
 	counter.interacted.connect(_show_dialogue)
+	var keeper := StaticBody3D.new()
+	keeper.set_script(SHOPKEEPER_SCRIPT)
+	keeper.set("keeper_name", shop_name + " proprietor")
+	keeper.set("greeting", "Welcome in. Take your time; everything on the counter is listed clearly.")
+	keeper.position = Vector3(x, y, z + 3.15)
+	add_child(keeper)
+	keeper.interacted.connect(_show_dialogue)
+
+func _build_errand_pickup() -> void:
+	_add_world_interactable("errand_parcel", "Sealed neighborhood parcel", "A small parcel with Rosa’s delivery note attached. It is ready to be collected.", "The parcel has already been collected.", Vector3(7.5, 0, 4.0), "E  COLLECT")
 
 func _add_room_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
 	var body := StaticBody3D.new()
@@ -509,6 +537,22 @@ func _build_hud() -> void:
 	objective_label.add_theme_font_size_override("font_size", 17)
 	journal_margin.add_child(objective_label)
 	layer.add_child(journal_panel)
+	wallet_label = Label.new()
+	wallet_label.position = Vector2(22, 48)
+	wallet_label.add_theme_font_size_override("font_size", 22)
+	layer.add_child(wallet_label)
+	inventory_panel = PanelContainer.new()
+	inventory_panel.position = Vector2(900, 285)
+	inventory_panel.size = Vector2(340, 210)
+	inventory_panel.visible = false
+	var inventory_margin := MarginContainer.new()
+	_set_margins(inventory_margin, 14)
+	inventory_panel.add_child(inventory_margin)
+	inventory_label = Label.new()
+	inventory_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inventory_label.add_theme_font_size_override("font_size", 16)
+	inventory_margin.add_child(inventory_label)
+	layer.add_child(inventory_panel)
 	add_child(layer)
 
 func _set_margins(container: MarginContainer, amount: int) -> void:
@@ -530,3 +574,14 @@ func _on_mission_finished(message: String) -> void:
 
 func _toggle_journal() -> void:
 	journal_panel.visible = not journal_panel.visible
+
+func _on_cash_changed(amount: int) -> void:
+	if wallet_label != null:
+		wallet_label.text = "WALLET   $%d" % amount
+
+func _on_inventory_changed(summary: String) -> void:
+	if inventory_label != null:
+		inventory_label.text = "INVENTORY\n\n" + summary.replace(", ", "\n") + "\n\nPress I to close."
+
+func _toggle_inventory() -> void:
+	inventory_panel.visible = not inventory_panel.visible
