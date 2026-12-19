@@ -322,12 +322,15 @@ The access connector meets the east end of the existing Northline commercial fro
 | Element | Centre | Approximate dimensions |
 |---|---:|---:|
 | Warehouse loading spur | (96, 154) | 7 × 18 |
+| East perimeter service road | (148, 120) | 7 × 50 |
+| Avenue-to-perimeter tie-in | (143, 145) | 10 × 8 |
+| Farm-track tie-in | (142, 96) | 12 × 7 |
 | Loading apron | (96, 161.5) | 22 × 8 |
 | Northline Trade Warehouse | (96, 171) | 22 × 14 |
 | Service yard | (130, 170) | 22 × 20 |
 | Warehouse office interior layer | (96, -108, 171) | 10 × 8 |
 
-The warehouse has a covered loading edge, three stock bays/pallet positions, an office manifest, and a paired portal connection to its separate interior office. The fenced service yard stores static maintenance props and pallets; no active vehicle physics or industrial machinery simulation is introduced.
+The warehouse has a covered loading edge, three stock bays/pallet positions, an office manifest, and a paired portal connection to its separate interior office. The fenced service yard stores static maintenance props and pallets; no active vehicle physics or industrial machinery simulation is introduced. The 7-unit-wide perimeter road at X=148 joins the commercial avenue to the existing farm track near Z=96. From that junction, deliveries can travel west along the farm track to the existing Northline Goods Depot spur at X≈86, so the new shopping/warehouse district joins the established freight network without routing trucks through the residential quarter.
 
 ### Population and runtime integration
 
