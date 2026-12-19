@@ -6,25 +6,24 @@
 - Configured the Compatibility renderer for modest hardware.
 - Added a procedural blockout district with collision-enabled buildings.
 - Added a third-person CharacterBody3D controller with mouse-look, walking, sprinting, and gravity.
-- Added a minimal HUD and input map.
-
-## Validation
-
-- Source files and scene references reviewed for path consistency.
-- Godot editor/runtime validation has not yet been performed in this environment.
-
-## Next
-
-NPC interaction and dialogue framework, followed by mission objectives and persistence.
 
 ## Milestone 002 — NPC interaction and dialogue
 
 - Added reusable NPC script with character names, individual greetings, and repeat-conversation responses.
-- Spawned Nico Bellini, Rosa Moretti, and Eddie Walsh in the street blockout.
-- Added player camera ray interaction on E and a dialogue signal.
-- Added a dialogue panel and updated control hint.
+- Spawned Nico Bellini, Rosa Moretti, and Eddie Walsh.
+- Added player camera-ray interaction on E and an on-screen dialogue panel.
+
+## Milestone 003 — Mission framework and first objective chain
+
+- Added a mission manager with explicit not-started, active, and completed states.
+- Added the first original mission: "A Favor for the Neighborhood".
+- Mission progression: speak with Nico, inspect the community noticeboard, return to Nico.
+- Added a reusable noticeboard interactable and connected it to the mission event flow.
+- Added a J-key journal panel showing the current objective.
+- Implemented the previously advertised Space jump input.
 
 ## Validation
 
-- GitHub file read-back completed for all changed scripts and project docs.
-- Godot parser/runtime validation is still pending; this environment has no Godot executable.
+- GitHub source files are read back after commits.
+- Static review completed for script paths, signal wiring, and input action names.
+- Godot editor/parser/runtime validation remains pending because a Godot executable is not available in this environment.
