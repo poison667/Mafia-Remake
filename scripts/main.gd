@@ -20,6 +20,7 @@ const WORLD_ACTIVITY_SCRIPT := preload("res://scripts/world_activity_manager.gd"
 const TOWN_BUS_SCRIPT := preload("res://scripts/town_bus.gd")
 const TRAFFIC_SCRIPT := preload("res://scripts/traffic_manager.gd")
 const TRAFFIC_SIGNAL_SCRIPT := preload("res://scripts/traffic_signal.gd")
+const PARKED_VEHICLE_SCRIPT := preload("res://scripts/parked_vehicle.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -93,6 +94,7 @@ func _ready() -> void:
 	_build_public_transport()
 	_build_traffic_controls()
 	_build_traffic()
+	_build_parking_and_roadside_details()
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1093,6 +1095,157 @@ func _build_market_district() -> void:
 		Vector3(70, 0, 52), Vector3(66, 0, 56), Vector3(45, 0, 56), Vector3(35, 0, 50), Vector3(35, 0, 43), Vector3(49, 0, 42), Vector3(68, 0, 43)
 	]))
 
+
+
+func _build_parking_and_roadside_details() -> void:
+	# Small off-street bays sit beyond the public-district and market walkways.
+	_build_parking_bay(Vector3(94, 0, -43), 14.0, 8.0, [
+		{"offset": -4.2, "color": Color(0.34, 0.37, 0.39), "taxi": false},
+		{"offset": 4.2, "color": Color(0.72, 0.66, 0.48), "taxi": true}
+	])
+	_build_parking_bay(Vector3(77, 0, 48), 16.0, 8.0, [
+		{"offset": -4.2, "color": Color(0.37, 0.22, 0.18), "taxi": false},
+		{"offset": 4.2, "color": Color(0.20, 0.29, 0.34), "taxi": false}
+	])
+	_build_parking_bay(Vector3(72, 0, 74), 14.0, 8.0, [
+		{"offset": 0.0, "color": Color(0.28, 0.34, 0.27), "taxi": false}
+	])
+	_add_street_bin(Vector3(63, 0, -17))
+	_add_street_bin(Vector3(68, 0, 54))
+	_add_newspaper_box(Vector3(76, 0, -30))
+	_add_planter(Vector3(35, 0, -17))
+	_add_planter(Vector3(61, 0, -17))
+	_add_bollard_row(Vector3(33, 0, 42), 4)
+
+
+func _build_parking_bay(center: Vector3, width: float, depth: float, vehicles: Array) -> void:
+	_add_flat_surface(center + Vector3(0, 0.035, 0), Vector2(width, depth), Color(0.12, 0.13, 0.13))
+	# Painted perimeter and individual stall dividers.
+	for side in [-1.0, 1.0]:
+		_add_flat_surface(center + Vector3(side * (width * 0.5 - 0.08), 0.07, 0), Vector2(0.12, depth - 0.4), Color(0.78, 0.75, 0.65))
+		_add_flat_surface(center + Vector3(0, 0.07, side * (depth * 0.5 - 0.08)), Vector2(width - 0.3, 0.12), Color(0.78, 0.75, 0.65))
+	for divider in range(1, vehicles.size()):
+		var x_offset := -width * 0.5 + width * float(divider) / float(vehicles.size())
+		_add_flat_surface(center + Vector3(x_offset, 0.072, 0), Vector2(0.10, depth - 0.5), Color(0.78, 0.75, 0.65))
+	for vehicle_data in vehicles:
+		var parked := PARKED_VEHICLE_SCRIPT.new()
+		parked.set("paint_color", vehicle_data["color"])
+		parked.set("marked_taxi", vehicle_data["taxi"])
+		parked.position = center + Vector3(vehicle_data["offset"], 0.08, 0)
+		add_child(parked)
+	_add_parking_sign(center + Vector3(width * 0.5 + 0.8, 0, -depth * 0.5 + 1.0))
+
+
+func _add_parking_sign(at: Vector3) -> void:
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.045
+	pole_mesh.bottom_radius = 0.055
+	pole_mesh.height = 2.4
+	pole.mesh = pole_mesh
+	pole.position = at + Vector3(0, 1.2, 0)
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.15, 0.16, 0.16)
+	pole.material_override = metal
+	add_child(pole)
+	var sign := MeshInstance3D.new()
+	var sign_mesh := BoxMesh.new()
+	sign_mesh.size = Vector3(0.72, 0.72, 0.10)
+	sign.mesh = sign_mesh
+	sign.position = at + Vector3(0, 2.35, 0)
+	var sign_material := StandardMaterial3D.new()
+	sign_material.albedo_color = Color(0.16, 0.28, 0.37)
+	sign.material_override = sign_material
+	add_child(sign)
+	var lettering := Label3D.new()
+	lettering.text = "P"
+	lettering.position = at + Vector3(0, 2.35, -0.061)
+	lettering.font_size = 38
+	lettering.modulate = Color(0.96, 0.96, 0.88)
+	lettering.rotation.y = PI
+	add_child(lettering)
+
+
+func _add_street_bin(at: Vector3) -> void:
+	var bin := MeshInstance3D.new()
+	var bin_mesh := CylinderMesh.new()
+	bin_mesh.top_radius = 0.42
+	bin_mesh.bottom_radius = 0.36
+	bin_mesh.height = 0.95
+	bin.mesh = bin_mesh
+	bin.position = at + Vector3(0, 0.48, 0)
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.20, 0.25, 0.24)
+	bin.material_override = metal
+	add_child(bin)
+	var lid := MeshInstance3D.new()
+	var lid_mesh := CylinderMesh.new()
+	lid_mesh.top_radius = 0.43
+	lid_mesh.bottom_radius = 0.43
+	lid_mesh.height = 0.10
+	lid.mesh = lid_mesh
+	lid.position = at + Vector3(0, 0.98, 0)
+	lid.material_override = metal
+	add_child(lid)
+
+
+func _add_newspaper_box(at: Vector3) -> void:
+	_add_room_box(at + Vector3(0, 0.85, 0), Vector3(0.72, 1.7, 0.62), Color(0.30, 0.22, 0.15))
+	var header := MeshInstance3D.new()
+	var header_mesh := BoxMesh.new()
+	header_mesh.size = Vector3(0.76, 0.22, 0.66)
+	header.mesh = header_mesh
+	header.position = at + Vector3(0, 1.78, 0)
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color(0.48, 0.18, 0.13)
+	header.material_override = red
+	add_child(header)
+	var label := Label3D.new()
+	label.text = "DAILY NEWS"
+	label.position = at + Vector3(0, 1.82, -0.34)
+	label.font_size = 12
+	label.modulate = Color(0.96, 0.87, 0.68)
+	label.rotation.y = PI
+	add_child(label)
+
+
+func _add_planter(at: Vector3) -> void:
+	_add_room_box(at + Vector3(0, 0.28, 0), Vector3(2.2, 0.56, 1.1), Color(0.34, 0.23, 0.16))
+	var soil := MeshInstance3D.new()
+	var soil_mesh := BoxMesh.new()
+	soil_mesh.size = Vector3(1.95, 0.12, 0.86)
+	soil.mesh = soil_mesh
+	soil.position = at + Vector3(0, 0.62, 0)
+	var earth := StandardMaterial3D.new()
+	earth.albedo_color = Color(0.20, 0.16, 0.11)
+	soil.material_override = earth
+	add_child(soil)
+	for offset in [-0.55, 0.0, 0.55]:
+		var shrub := MeshInstance3D.new()
+		var shrub_mesh := SphereMesh.new()
+		shrub_mesh.radius = 0.36
+		shrub_mesh.height = 0.62
+		shrub.mesh = shrub_mesh
+		shrub.position = at + Vector3(offset, 0.94, 0)
+		var leaves := StandardMaterial3D.new()
+		leaves.albedo_color = Color(0.20, 0.32, 0.19)
+		shrub.material_override = leaves
+		add_child(shrub)
+
+
+func _add_bollard_row(start: Vector3, count: int) -> void:
+	for i in range(count):
+		var bollard := MeshInstance3D.new()
+		var bollard_mesh := CylinderMesh.new()
+		bollard_mesh.top_radius = 0.13
+		bollard_mesh.bottom_radius = 0.16
+		bollard_mesh.height = 0.85
+		bollard.mesh = bollard_mesh
+		bollard.position = start + Vector3(float(i) * 1.5, 0.43, 0)
+		var stone := StandardMaterial3D.new()
+		stone.albedo_color = Color(0.29, 0.30, 0.29)
+		bollard.material_override = stone
+		add_child(bollard)
 
 
 func _build_traffic_controls() -> void:
