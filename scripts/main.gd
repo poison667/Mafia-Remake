@@ -45,7 +45,7 @@ func _ready() -> void:
 	add_child(shop_manager)
 	errand_manager = ERRAND_MANAGER_SCRIPT.new()
 	errand_manager.setup(mission_manager)
-	errand_manager.errand_message.connect(_show_dialogue)
+	errand_manager.errand_message.connect(_queue_errand_message)
 	add_child(errand_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
@@ -563,8 +563,12 @@ func _show_dialogue(text: String) -> void:
 	dialogue_label.text = text
 	dialogue_panel.visible = true
 
+func _queue_errand_message(message: String) -> void:
+	call_deferred("_show_dialogue", message)
+
 func _on_world_interaction(target_id: String, _response: String) -> void:
 	mission_manager.register_interaction(target_id)
+	errand_manager.register_interaction(target_id)
 
 func _on_mission_changed(title: String, objective: String) -> void:
 	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
@@ -581,7 +585,7 @@ func _on_cash_changed(amount: int) -> void:
 
 func _on_inventory_changed(summary: String) -> void:
 	if inventory_label != null:
-		inventory_label.text = "INVENTORY\n\n" + summary.replace(", ", "\n") + "\n\nPress I to close."
+		inventory_label.text = "INVENTORY\n\n" + summary + "\n\nPress I to close."
 
 func _toggle_inventory() -> void:
 	inventory_panel.visible = not inventory_panel.visible
