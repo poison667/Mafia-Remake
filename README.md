@@ -174,3 +174,14 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Freight job progress is included in F5/F9 save data; older saves default to an available freight check.
 - Reused the existing world interaction and mission cash systems; no physics-heavy freight simulation or new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 037 — Northline goods depot and countryside logistics
+
+- Added a dedicated Northline Goods Depot, separate from the railway goods shed, with a covered receiving apron, marked storage bays, stock stacks, and depot signage.
+- Connected the depot to the farm track and Northline Fields station approach with a short service-road network.
+- Added a visual-only local delivery truck, receiving/dispatch inspection points, and a service-road route marker.
+- Added depot clerk Martha Cole and delivery driver Henry Vale with lightweight daily routines.
+- Added a one-time stock-audit activity: review the manifest, inspect storage, check the dispatch bay, and report to Martha for a $15 reward.
+- Extended freight save data with backward-compatible depot-audit progress.
+- Reused existing procedural geometry, NPC, schedule, interaction, and cash systems; Godot parser/runtime validation remains pending.
