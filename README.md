@@ -305,5 +305,6 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added Northline Supermarket with a larger enterable interior, aisle shelving, a staffed counter, and a purchasable grocery basket.
 - Added enterable Northline Pharmacy and Northline Home Stores with separate stock counters.
 - Added public customer parking, a dedicated trade warehouse, marked loading apron, three stock bays, fenced service yard, and an enterable warehouse office.
+- Added a perimeter service road from the commercial avenue to the existing farm track, creating a connected delivery route west to the original Northline Goods Depot.
 - Added five named workers and two lightweight pedestrian routes using existing NPC and resident-schedule systems.
 - Kept ambient yard equipment visual-only and reused existing procedural geometry, portal, shop-counter, and interaction systems. Godot parser/runtime validation remains pending.
