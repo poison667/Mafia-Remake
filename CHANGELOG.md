@@ -88,3 +88,11 @@
 - Connected the four residential characters to distinct schedule locations.
 - Added an on-screen neighborhood activity status label.
 - Kept schedule updates low-frequency and avoided pathfinding/navigation overhead.
+
+
+## 014 — Neighborhood social system
+
+- Added persistent relationships with the four residential characters and clear trust tiers.
+- Added an R-key relationship panel.
+- Added Walter's one-time garden-care favor with a three-step conversation/inspection loop.
+- Saved relationship and favor progress through the existing F5/F9 system.
