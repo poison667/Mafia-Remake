@@ -322,3 +322,12 @@
 - Added trail markers, benches, lighting, and public route interactions.
 - Added two lakeside civilians with lightweight daily routines.
 - Godot parser/runtime validation remains pending.
+
+
+## 041 — Ridgeview Meadow Wildlife Reserve
+
+- Added a meadow and pond wildlife reserve connected to the Northline mountain road.
+- Added a short nature trail, raised observation deck, screened hide, and habitat/survey information points.
+- Added static low-poly bird visuals and woodland-edge landscaping.
+- Added two wildlife-themed civilians with lightweight daily routines.
+- Godot parser/runtime validation remains pending.
