@@ -96,3 +96,11 @@
 - Added an R-key relationship panel.
 - Added Walter's one-time garden-care favor with a three-step conversation/inspection loop.
 - Saved relationship and favor progress through the existing F5/F9 system.
+
+
+## 015 — Resident memories and personal favors
+
+- Added a unique neighborhood favor for each of the four residential characters.
+- Added saved shared memories and relationship-aware resident dialogue.
+- Updated the relationship panel to show each character's latest memory and active favor step.
+- Extended save migration to retain Walter's previous Milestone 014 favor progress.
