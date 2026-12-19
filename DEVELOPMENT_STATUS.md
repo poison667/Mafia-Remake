@@ -365,3 +365,13 @@
 - Added a persistent four-step stock audit with a one-time $15 reward.
 - Extended freight-manager save data; existing saves default to an available depot audit.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 038 — Northline rural delivery loop
+
+- Added a signed delivery loop linking the goods depot, farm produce collection yard, Northline Hamlet, and farm track.
+- Added a marked turnout at the produce collection yard and a hamlet delivery stop.
+- Added Beatrice Lane and Arthur Webb with lightweight daily routines.
+- Added a persistent route task with two delivery checks and an $18 one-time completion reward.
+- Extended freight-manager save data with backward-compatible route progress.
+- Godot parser/runtime validation remains pending.
