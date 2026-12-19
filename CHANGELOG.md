@@ -119,3 +119,12 @@
 - Added a civic square with benches, lamps, and a public notice case.
 - Added an enterable public reading room with tables, bookcases, and return portal.
 - Added catalogue and community book exchange interactions.
+
+
+## 018 — Town café and public life
+
+- Added The Corner Cup café beside the public square, including a paved approach and storefront signage.
+- Added a furnished, enterable café interior with a counter, display, tables, and seating.
+- Added menu and town-calendar interactions.
+- Added three named civilian characters with original dialogue.
+- Reused existing procedural geometry, NPC, and portal systems.
