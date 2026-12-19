@@ -56,3 +56,12 @@
 - Used simple capsule/sphere meshes and lightweight CharacterBody3D movement; no navigation server, skeletal animation, or real-time shadows were added.
 - Pedestrian dialogue IDs are ignored by the current mission objective logic, so ambient conversations do not advance or reset the active mission.
 
+
+## Milestone 008 — District expansion and local interactions
+
+- Added a second east-west street with sidewalks and a short connector to the original avenue.
+- Added three distinct storefronts: Bell Street Grocery, Northline Books, and Ward & Sons Tailor.
+- Added the Bell Street clock landmark as a recognizable district meeting point.
+- Added a reusable world-interactable script with collision, an interaction marker, first-visit text, and repeat dialogue.
+- Connected storefront and landmark interactions to the existing dialogue HUD and mission interaction signal.
+- Kept new geometry procedural and avoided navigation meshes, skeletal animation, and additional shadow-casting lights.
