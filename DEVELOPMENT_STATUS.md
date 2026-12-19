@@ -65,3 +65,12 @@
 - Added a reusable world-interactable script with collision, an interaction marker, first-visit text, and repeat dialogue.
 - Connected storefront and landmark interactions to the existing dialogue HUD and mission interaction signal.
 - Kept new geometry procedural and avoided navigation meshes, skeletal animation, and additional shadow-casting lights.
+
+## Milestone 009 — Shop interiors and local service systems
+
+- Added separate walkable interiors for Bell Street Grocery, Northline Books, and Ward & Sons Tailor, connected through E-key portals.
+- Added simple shelves, counters, item displays, and shop signage using low-cost procedural geometry.
+- Added one distinct purchasable neighborhood item per shop: bread ($5), a district guidebook ($8), and a wool overcoat ($15).
+- Added a reusable shop manager that checks available cash, prevents duplicate purchases, deducts the price, and tracks owned items.
+- Extended F5/F9 persistence to include shop inventory while retaining compatibility with older saves that do not contain shop data.
+- Godot parser/runtime validation remains pending.
