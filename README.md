@@ -63,9 +63,15 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 014 — resident relationships, one-time social favor, and persistent social progress\n- [x] 015 — personal resident favors, shared memories, and relationship-aware dialogue
 - [x] 016 — ambient neighborhood events, resident social moments, and storefront activity
 - [x] 017 — public square, enterable reading room, and community book exchange
+- [x] 018 — Corner Cup café, furnished public interior, civilian characters, and town calendar
 
 ## Validation
 
 Source references and GitHub read-back are checked after milestone commits. A successful commit does not imply the project has launched in Godot; runtime status is reported separately.
 
 See [CHANGELOG.md](CHANGELOG.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+
+
+## Milestone 018 — Town café and public life
+
+The Corner Cup café now connects to the east side of the public square. It has an enterable, furnished interior with a counter, display, tables, seating, menu, and community calendar. Clara Bennett, Samuel Price, and café proprietor Miriam Cole add new conversations to the public district. All additions use existing interaction and portal systems with lightweight procedural geometry.
