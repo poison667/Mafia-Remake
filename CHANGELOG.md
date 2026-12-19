@@ -80,3 +80,11 @@
 - Added Walter Price, the residential caretaker.
 - Added a shared community garden, seating, and an E-key inspection interaction.
 - Reused existing NPC and world-interactable systems to keep the build lightweight.
+
+
+## 013 — Resident daily schedules
+
+- Added a lightweight repeating neighborhood schedule with home, garden, and lane phases.
+- Connected the four residential characters to distinct schedule locations.
+- Added an on-screen neighborhood activity status label.
+- Kept schedule updates low-frequency and avoided pathfinding/navigation overhead.
