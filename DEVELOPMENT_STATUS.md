@@ -425,3 +425,12 @@
 - Added directional marker boards, four route information interactions, reflective bend markers, roadside lighting, and trees.
 - Reused existing procedural surface, prop, interaction, and landscaping helpers; no new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+## Milestone 044 — Westfield countryside homesteads
+
+- Added Westfield Lane as a new residential branch from the existing lower mountain-road approach.
+- Added three separated family properties: Ashcroft Farm, Meadowgate House, and Brookside Farm.
+- Each plot contains a farmhouse, a separate barn/outbuilding, a vegetable garden, low timber boundaries, mailbox, and named property frontage.
+- Added Clara Ashcroft, Thomas Meadow, and Ruth Brook with the existing three-phase resident schedule controller.
+- Added property mailbox, garden, outbuilding, and route-board interactions.
+- No ground-plane expansion or new external dependencies; Godot parser/runtime validation remains pending.
