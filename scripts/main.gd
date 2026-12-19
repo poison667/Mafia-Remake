@@ -2,6 +2,7 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const NPC_SCRIPT := preload("res://scripts/npc.gd")
+const PEDESTRIAN_SCRIPT := preload("res://scripts/pedestrian.gd")
 const NOTICEBOARD_SCRIPT := preload("res://scripts/noticeboard.gd")
 const MISSION_MANAGER_SCRIPT := preload("res://scripts/mission_manager.gd")
 const VEHICLE_SCRIPT := preload("res://scripts/vehicle.gd")
@@ -35,6 +36,7 @@ func _ready() -> void:
 	player.journal_toggle_requested.connect(_toggle_journal)
 	add_child(player)
 	_build_npcs()
+	_build_pedestrians()
 	_build_noticeboard()
 	_build_vehicle(player)
 	_build_interior(player)
@@ -202,6 +204,30 @@ func _add_npc(person_name: String, character_id: String, greeting: String, at: V
 	npc.position = at
 	add_child(npc)
 	npc.interacted.connect(_on_world_interaction)
+
+func _build_pedestrians() -> void:
+	_add_pedestrian("Marta Klein", "pedestrian_marta", Color(0.31, 0.38, 0.43), PackedVector3Array([
+		Vector3(-36, 0, -7.5), Vector3(-18, 0, -7.5), Vector3(2, 0, -7.5), Vector3(22, 0, -7.5)
+	]))
+	_add_pedestrian("Jonas Reed", "pedestrian_jonas", Color(0.43, 0.32, 0.24), PackedVector3Array([
+		Vector3(24, 0, 9.5), Vector3(5, 0, 9.5), Vector3(-15, 0, 9.5), Vector3(-35, 0, 9.5)
+	]))
+	_add_pedestrian("Peter Novak", "pedestrian_peter", Color(0.34, 0.39, 0.31), PackedVector3Array([
+		Vector3(-33, 0, -7.5), Vector3(-12, 0, -7.5), Vector3(9, 0, -7.5), Vector3(30, 0, -7.5)
+	]))
+	_add_pedestrian("Elsie Ward", "pedestrian_elsie", Color(0.43, 0.34, 0.38), PackedVector3Array([
+		Vector3(32, 0, 9.5), Vector3(12, 0, 9.5), Vector3(-8, 0, 9.5), Vector3(-28, 0, 9.5)
+	]))
+
+func _add_pedestrian(person_name: String, person_id: String, clothing_color: Color, route: PackedVector3Array) -> void:
+	var pedestrian := CharacterBody3D.new()
+	pedestrian.set_script(PEDESTRIAN_SCRIPT)
+	pedestrian.set("character_name", person_name)
+	pedestrian.set("character_id", person_id)
+	pedestrian.set("body_color", clothing_color)
+	pedestrian.set("route", route)
+	add_child(pedestrian)
+	pedestrian.interacted.connect(_on_world_interaction)
 
 func _build_noticeboard() -> void:
 	var board := StaticBody3D.new()
