@@ -17,6 +17,7 @@ const ERRAND_MANAGER_SCRIPT := preload("res://scripts/errand_manager.gd")
 const RESIDENT_SCHEDULE_SCRIPT := preload("res://scripts/resident_schedule.gd")
 const SOCIAL_MANAGER_SCRIPT := preload("res://scripts/social_manager.gd")
 const WORLD_ACTIVITY_SCRIPT := preload("res://scripts/world_activity_manager.gd")
+const TOWN_BUS_SCRIPT := preload("res://scripts/town_bus.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -36,6 +37,7 @@ var social_panel: PanelContainer
 var social_label: Label
 var activity_manager: Node
 var activity_label: Label
+var transit_label: Label
 var storefront_status_labels: Array[Label3D] = []
 
 func _ready() -> void:
@@ -83,6 +85,7 @@ func _ready() -> void:
 	_build_town_cafe(player)
 	_build_town_services(player)
 	_build_market_district()
+	_build_public_transport()
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -792,6 +795,11 @@ func _build_hud() -> void:
 	activity_label.add_theme_font_size_override("font_size", 15)
 	activity_label.text = "NEIGHBORHOOD  |  The street is settling into its routine."
 	layer.add_child(activity_label)
+	transit_label = Label.new()
+	transit_label.position = Vector2(22, 124)
+	transit_label.add_theme_font_size_override("font_size", 15)
+	transit_label.text = "TRANSIT  |  Bell Street Loop is in service."
+	layer.add_child(transit_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -1068,6 +1076,53 @@ func _build_market_district() -> void:
 		Vector3(70, 0, 52), Vector3(66, 0, 56), Vector3(45, 0, 56), Vector3(35, 0, 50), Vector3(35, 0, 43), Vector3(49, 0, 42), Vector3(68, 0, 43)
 	]))
 
+
+
+func _build_public_transport() -> void:
+	# A compact loop follows the existing main avenue, connector, and secondary street.
+	_add_flat_surface(Vector3(0, 0.048, -7.5), Vector2(4.0, 2.2), Color(0.31, 0.30, 0.27))
+	_add_bus_stop("MAIN AVENUE", Vector3(0, 0, -7.5), "bus_stop_main", "Main Avenue stop", "The Bell Street Loop stops here beside the main avenue. Buses run continuously between the avenue, market square, and Northline Street.", "The next Bell Street Loop bus will arrive after its circuit of the district.")
+	_add_bus_stop("MARKET SQUARE", Vector3(42, 0, 38), "bus_stop_market", "Market Square stop", "This stop serves the open-air market and the east end of Bell Street. The route connects the market with the main avenue and west connector.", "The market stop remains in service. Check the route board for the loop's stops.")
+	_add_bus_stop("NORTHLINE STREET", Vector3(0, 0, 38), "bus_stop_northline", "Northline Street stop", "The Northline Street stop is a short walk from the public square, reading room, and civic buildings.", "The Northline Street stop serves the public district throughout the day.")
+	_add_bus_stop("WEST CONNECTOR", Vector3(-46, 0, 34), "bus_stop_west", "West Connector stop", "The west connector stop links the secondary street with the original avenue. The bus returns along the same neighborhood loop.", "The west connector remains part of the regular Bell Street Loop.")
+	var bus := Node3D.new()
+	bus.set_script(TOWN_BUS_SCRIPT)
+	bus.set("route_points", PackedVector3Array([
+		Vector3(-40, 0, 1), Vector3(0, 0, 1), Vector3(38, 0, 1),
+		Vector3(42, 0, 17.5), Vector3(42, 0, 34), Vector3(0, 0, 34),
+		Vector3(-40, 0, 34), Vector3(-40, 0, 17.5)
+	]))
+	bus.set("stop_names", {
+		1: "Main Avenue",
+		4: "Market Square",
+		5: "Northline Street",
+		6: "West Connector"
+	})
+	add_child(bus)
+	bus.route_status_changed.connect(_on_transit_status_changed)
+
+
+func _add_bus_stop(stop_name: String, at: Vector3, target_id: String, display_name: String, first_text: String, repeat_text: String) -> void:
+	# Open-sided shelter: posts, bench, roof, and a readable route marker.
+	var x := at.x
+	var z := at.z
+	_add_room_box(Vector3(x, 1.45, z), Vector3(0.14, 2.9, 0.14), Color(0.13, 0.15, 0.16))
+	_add_room_box(Vector3(x + 2.6, 1.45, z), Vector3(0.14, 2.9, 0.14), Color(0.13, 0.15, 0.16))
+	_add_room_box(Vector3(x + 1.3, 3.0, z), Vector3(3.0, 0.18, 2.0), Color(0.20, 0.25, 0.27))
+	_add_room_box(Vector3(x + 1.3, 0.55, z + 0.35), Vector3(2.2, 0.14, 0.55), Color(0.28, 0.19, 0.12))
+	var marker := Label3D.new()
+	marker.text = "BUS  |  " + stop_name
+	marker.position = Vector3(x + 1.3, 2.35, z - 0.9)
+	marker.font_size = 19
+	marker.modulate = Color(0.96, 0.86, 0.66)
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(marker)
+	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(x + 1.3, 0, z - 1.6), "E  READ ROUTE")
+
+
+func _on_transit_status_changed(message: String) -> void:
+	if transit_label != null:
+		transit_label.text = "TRANSIT  |  " + message
 
 func _add_market_stall(stall_name: String, center: Vector3, canopy_color: Color, target_id: String, display_name: String, first_text: String, repeat_text: String) -> void:
 	# Four simple supports and a flat canopy keep the stalls inexpensive to render.
