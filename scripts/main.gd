@@ -108,6 +108,7 @@ func _ready() -> void:
 	_build_farmland(player)
 	_build_riverside_country(player)
 	_build_lakeside_settlement(player)
+	_build_willow_lake_recreation(player)
 	_build_woodland_trail(player)
 	_build_mountain_lodge(player)
 	_build_railway(player)
@@ -1824,6 +1825,53 @@ func _build_lakeside_settlement(player_ref: CharacterBody3D) -> void:
 		{"actor": caretaker, "home": Vector3(-94, 0, 103), "garden": Vector3(-96, 0, 121), "lane": Vector3(-103, 0, 94)}
 	])
 	add_child(lakeside_schedule)
+
+
+
+func _build_willow_lake_recreation(player_ref: CharacterBody3D) -> void:
+	# A low-impact recreation loop follows the western shore and connects to the existing lake paths.
+	_add_flat_surface(Vector3(-132.5, 0.045, 113), Vector2(2.8, 30), Color(0.35, 0.33, 0.27))
+	_add_flat_surface(Vector3(-121.5, 0.05, 131.5), Vector2(22, 2.8), Color(0.35, 0.33, 0.27))
+	_add_flat_surface(Vector3(-132.5, 0.055, 98.5), Vector2(8, 3.0), Color(0.35, 0.33, 0.27))
+	_add_flat_surface(Vector3(-132.5, 0.055, 128.5), Vector2(8, 3.0), Color(0.35, 0.33, 0.27))
+
+	# Trail markers and resting points make the lakeside loop easy to follow.
+	for marker_z in [101.0, 109.0, 117.0, 125.0]:
+		_add_room_box(Vector3(-134.1, 0.72, marker_z), Vector3(0.18, 1.44, 0.18), Color(0.27, 0.22, 0.15))
+		_add_room_box(Vector3(-134.1, 1.48, marker_z), Vector3(0.62, 0.28, 0.12), Color(0.66, 0.57, 0.37))
+	_add_bench(Vector3(-130.0, 0, 108))
+	_add_bench(Vector3(-130.0, 0, 124))
+	_add_streetlamp(Vector3(-136.0, 0, 105))
+	_add_streetlamp(Vector3(-136.0, 0, 127))
+
+	# A small birdwatching shelter and interpretive board sit back from the water.
+	_add_flat_surface(Vector3(-136.0, 0.04, 117), Vector2(6, 7), Color(0.25, 0.29, 0.22))
+	_add_room_box(Vector3(-136.0, 2.55, 117), Vector3(5.5, 0.2, 6.5), Color(0.24, 0.22, 0.17))
+	for support_x in [-138.4, -133.6]:
+		for support_z in [114.2, 119.8]:
+			_add_room_box(Vector3(support_x, 1.25, support_z), Vector3(0.14, 2.5, 0.14), Color(0.25, 0.20, 0.14))
+	_add_world_interactable("willow_lake_bird_hide", "Willow Lake birdwatching shelter", "The sheltered viewing point looks across the quiet western edge of the lake. A small guide identifies common shoreline birds and asks visitors to observe from the path.", "The birdwatching shelter remains a quiet place to observe the lake without disturbing the shoreline.", Vector3(-136, 0, 121), "E  LOOK")
+	_add_world_interactable("willow_lake_nature_board", "Willow Lake nature guide", "The nature guide describes the lake's reed beds, seasonal birdlife, and the importance of keeping the shore clean. The marked loop connects the cabin path, west-bank shelter, and north-shore rest area.", "The nature guide still marks the public walking loop and the lakeside viewing points.", Vector3(-126.5, 0, 132), "E  READ")
+
+	# North-shore recreation green with a picnic table and open-air community notice point.
+	_add_flat_surface(Vector3(-111, 0.035, 134.5), Vector2(23, 7), Color(0.25, 0.31, 0.21))
+	_add_room_box(Vector3(-111, 0.62, 134.5), Vector3(2.4, 0.16, 1.2), Color(0.30, 0.22, 0.14))
+	for leg_x in [-111.8, -110.2]:
+		for leg_z in [134.1, 134.9]:
+			_add_room_box(Vector3(leg_x, 0.3, leg_z), Vector3(0.12, 0.6, 0.12), Color(0.22, 0.18, 0.13))
+	_add_bench(Vector3(-119, 0, 134))
+	_add_bench(Vector3(-103, 0, 134))
+	_add_world_interactable("willow_lake_recreation_green", "Willow Lake recreation green", "A small public green provides space for a quiet picnic and a pause along the lakeside walking loop. Please keep the path open for other visitors.", "The recreation green is maintained as a shared resting place for walkers and families.", Vector3(-111, 0, 137), "E  INSPECT")
+	_add_world_interactable("willow_lake_loop_marker", "Willow Lake walking loop", "The marked loop follows the west bank, joins the north-shore rest area, and returns along the existing cabin and dock paths. Benches and the birdwatching shelter are placed along the route.", "The loop remains open. Follow the small wooden markers back toward the cabin and hamlet access lane.", Vector3(-132.5, 0, 94.5), "E  READ")
+
+	var caretaker := _add_npc("Olivia Marsh", "willow_lake_recreation_olivia", "I help keep the lakeside paths and picnic green tidy. The west-bank loop is an easy walk, and the birdwatching shelter is a good place to pause.", Vector3(-130, 0, 113))
+	var visitor := _add_npc("George Ellis", "willow_lake_walker_george", "I come out here for the lake loop. The benches and viewing shelter make it a pleasant route, and the nature guide explains what lives along the shore.", Vector3(-111, 0, 134))
+	var recreation_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	recreation_schedule.setup([
+		{"actor": caretaker, "home": Vector3(-130, 0, 113), "garden": Vector3(-111, 0, 134), "lane": Vector3(-136, 0, 117)},
+		{"actor": visitor, "home": Vector3(-111, 0, 134), "garden": Vector3(-130, 0, 124), "lane": Vector3(-130, 0, 108)}
+	])
+	add_child(recreation_schedule)
 
 
 func _build_woodland_trail(player_ref: CharacterBody3D) -> void:
