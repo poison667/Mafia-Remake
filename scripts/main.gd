@@ -112,6 +112,7 @@ func _ready() -> void:
 	_build_mountain_lodge(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
+	_build_goods_depot(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -2120,6 +2121,75 @@ func _build_countryside_railway(player_ref: CharacterBody3D) -> void:
 		{"actor": yard_worker, "home": Vector3(119, 0, 94), "garden": Vector3(126, 0, 89), "lane": Vector3(116, 0, 85)}
 	])
 	add_child(rural_schedule)
+
+
+
+func _build_goods_depot(player_ref: CharacterBody3D) -> void:
+	# A short farm-road spur connects the collection yards to a separate distribution depot.
+	_add_flat_surface(Vector3(86, 0.035, 87), Vector2(7, 18), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(96, 0.035, 78), Vector2(22, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(106, 0.035, 71), Vector2(7, 14), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(91, 0.05, 78), Vector2(12, 1.4), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(96, 0.05, 82), Vector2(1.4, 8), Color(0.31, 0.30, 0.27))
+
+	# The depot is separate from the railway goods shed and serves road deliveries.
+	_add_flat_surface(Vector3(87, 0.06, 83), Vector2(15, 13), Color(0.34, 0.32, 0.28))
+	_add_building(Vector3(76, 0, 82), Vector3(14, 6.2, 10))
+	_add_railway_box(Vector3(76, 3.35, 76.85), Vector3(12.5, 0.3, 0.35), Color(0.20, 0.24, 0.26))
+	_add_railway_box(Vector3(76, 2.5, 76.65), Vector3(10.5, 0.18, 0.18), Color(0.27, 0.28, 0.27))
+	_add_railway_box(Vector3(76, 0.9, 76.72), Vector3(4.2, 1.8, 0.16), Color(0.18, 0.20, 0.21))
+	_add_railway_box(Vector3(76, 1.85, 76.62), Vector3(4.4, 0.12, 0.12), Color(0.32, 0.33, 0.31))
+
+	# Covered receiving apron, marked storage bays, and stacked stock.
+	_add_railway_box(Vector3(87, 3.25, 82.5), Vector3(11, 0.24, 7.5), Color(0.22, 0.25, 0.26))
+	for support_x in [82.2, 91.8]:
+		for support_z in [79.2, 85.8]:
+			_add_railway_box(Vector3(support_x, 1.6, support_z), Vector3(0.2, 3.2, 0.2), Color(0.22, 0.24, 0.24))
+	for bay in range(3):
+		var bay_x := 83.5 + float(bay) * 3.4
+		_add_railway_box(Vector3(bay_x, 0.16, 88), Vector3(2.7, 0.12, 2.6), Color(0.23, 0.22, 0.19))
+		_add_railway_box(Vector3(bay_x, 0.72, 88), Vector3(2.15, 0.95, 2.0), [Color(0.43, 0.30, 0.19), Color(0.34, 0.39, 0.25), Color(0.48, 0.38, 0.24)][bay])
+		_add_railway_box(Vector3(bay_x, 1.25, 88), Vector3(2.18, 0.08, 2.02), Color(0.27, 0.22, 0.17))
+	_add_railway_box(Vector3(93, 0.75, 85.5), Vector3(1.2, 0.16, 1.7), Color(0.15, 0.16, 0.16))
+	_add_railway_box(Vector3(93, 1.2, 85.5), Vector3(0.14, 0.85, 0.14), Color(0.18, 0.19, 0.18))
+	_add_railway_box(Vector3(87, 1.1, 77.5), Vector3(2.8, 2.2, 1.4), Color(0.40, 0.30, 0.21))
+	_add_railway_box(Vector3(87, 2.25, 77.5), Vector3(2.9, 0.14, 1.5), Color(0.20, 0.21, 0.21))
+
+	# Simple delivery truck parked at the receiving apron; visual-only by design.
+	_add_railway_box(Vector3(96, 0.95, 84), Vector3(2.5, 1.7, 4.2), Color(0.34, 0.39, 0.38))
+	_add_railway_box(Vector3(96, 1.35, 81.6), Vector3(2.35, 1.25, 1.7), Color(0.58, 0.58, 0.49))
+	for wheel_z in [82.4, 85.5]:
+		for wheel_x in [94.65, 97.35]:
+			_add_railway_box(Vector3(wheel_x, 0.42, wheel_z), Vector3(0.22, 0.68, 0.72), Color(0.07, 0.075, 0.08))
+
+	var depot_sign := Label3D.new()
+	depot_sign.text = "NORTHLINE GOODS DEPOT"
+	depot_sign.position = Vector3(76, 4.6, 76.55)
+	depot_sign.font_size = 22
+	depot_sign.modulate = Color(0.95, 0.84, 0.64)
+	depot_sign.rotation.y = PI
+	add_child(depot_sign)
+	var loading_sign := Label3D.new()
+	loading_sign.text = "RECEIVING  |  SORTING  |  DISPATCH"
+	loading_sign.position = Vector3(87, 3.9, 78.4)
+	loading_sign.font_size = 15
+	loading_sign.modulate = Color(0.9, 0.82, 0.66)
+	loading_sign.rotation.y = PI
+	add_child(loading_sign)
+
+	_add_world_interactable("northline_depot_manifest", "Goods depot manifest", "The depot manifest lists produce from the Northline farms, household supplies for the hamlet, and parcels for the Bell Street shops. The receiving clerk checks each incoming category before dispatch.", "The manifest is current. Farm produce, household goods, and town parcels are separated into their marked storage bays.", Vector3(80, 0, 76.2), "E  READ")
+	_add_world_interactable("northline_depot_inventory", "Depot storage bays", "The three storage bays are organized for farm produce, household supplies, and town parcels. The stock count matches the latest receiving sheet.", "The depot stock is sorted and ready for the next scheduled collection.", Vector3(87, 0, 89.2), "E  INSPECT")
+	_add_world_interactable("northline_depot_loading_bay", "Depot receiving and dispatch bay", "The covered apron is used by local delivery vehicles to collect sorted goods and transfer them to the railway freight yard or town shops.", "The dispatch apron is clear. The delivery truck is parked beside the marked loading bays.", Vector3(94, 0, 78.5), "E  INSPECT")
+	_add_world_interactable("northline_depot_road_link", "Northline depot service road", "This service road links the farm track, goods depot, and Northline Fields station approach. It keeps local deliveries away from the busiest part of the farm lane.", "Follow the service road south to the farm track or east to the station path.", Vector3(86, 0, 94), "E  READ")
+
+	var depot_clerk := _add_npc("Martha Cole", "northline_depot_martha", "I coordinate the goods depot. Produce comes in from the farms, household supplies arrive from the town, and we sort everything before the next collection.", Vector3(80, 0, 74))
+	var delivery_driver := _add_npc("Henry Vale", "northline_depot_henry", "I run the local delivery route between the depot, the farm track, and the station. The marked bays keep every consignment in the right place.", Vector3(94, 0, 87))
+	var depot_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	depot_schedule.setup([
+		{"actor": depot_clerk, "home": Vector3(80, 0, 74), "garden": Vector3(87, 0, 82), "lane": Vector3(80, 0, 76)},
+		{"actor": delivery_driver, "home": Vector3(94, 0, 87), "garden": Vector3(96, 0, 78), "lane": Vector3(86, 0, 94)}
+	])
+	add_child(depot_schedule)
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
