@@ -4,11 +4,11 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 034 — Northline Fields station and freight yard.** The railway now extends south into the farm district, with a rural passenger platform, goods shed, loading apron, and stationary freight wagon.
+**Visual Foundation 001 — Character presentation and environment direction.** The player, NPCs, and pedestrians now use a shared low-poly humanoid appearance; the HUD is being consolidated and the reusable building helper now adds period-style façade details. Geographic expansion is paused while Bell Street is brought up to a coherent visual baseline.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
-Godot parser/runtime validation is pending; GitHub source read-back is checked after each milestone commit.
+A Godot 4.8 headless validation workflow has been added to GitHub Actions. Its first run has not yet been observed; local editor testing remains the final check for the current visual changes.
 
 ## Open the project
 
