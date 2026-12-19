@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 030 — Willow Lake lakeside settlement.** Northline now has a separate lakeside destination connected to the hamlet, with a cabin, fishing hut, timber dock, tied rowboat, overlook, route board, and two residents with lightweight daily routines. Willow Run and the farm district remain connected as before.now branches into a produce collection yard with a sorting table, stacked crates, delivery information, and a direct connection to the packing shed. Graham Pike and Iris Bell follow lightweight rural routines between their work areas, the collection yard, and the orchard.
+**Milestone 031 — Northline woodland trail.** A new woodland route branches from Northline Hamlet and leads to a ranger cabin, forest clearing, marked footpaths, and additional exploration points. Willow Lake, Willow Run, and the farm district remain connected.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -134,3 +134,8 @@ Extended the world footprint and continued the countryside eastward with a farm 
 ## Milestone 029 — Willow Run riverside route
 
 Added Willow Run, a narrow countryside waterway running beside the eastern fields, with a raised timber-and-stone bridge carrying the existing farm track across it. A riverside footpath, Willow Bend rest stop, bridge inspection, waterway information, and route marker create a connected scenic destination without adding physics-heavy systems.
+
+
+## Milestone 031 — Northline woodland trail
+
+A woodland lane now branches west from Northline Hamlet and winds through a compact forest to a ranger cabin and a small clearing. Trail markers, benches, trees, and two residents with lightweight routines create another walkable countryside destination. The implementation reuses existing procedural geometry, interaction, NPC, and schedule systems.
