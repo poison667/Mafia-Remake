@@ -115,6 +115,7 @@ func _ready() -> void:
 	_build_pine_hollow_campground(player)
 	_build_countryside_road_network(player)
 	_build_westfield_homesteads(player)
+	_build_westfield_community(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2702,4 +2703,165 @@ func _build_westfield_homesteads(player_ref: CharacterBody3D) -> void:
 	homestead_schedule.setup(schedule_entries)
 	add_child(homestead_schedule)
 	_add_world_interactable("westfield_lane_board", "Westfield homesteads route board", "Westfield Lane serves Ashcroft Farm, Meadowgate House, and Brookside Farm. Each property has a mailbox, kitchen garden, and separate storage outbuilding. The lane reconnects to the lower Northline mountain road.", "The route board still points north to the lower mountain road and south toward the countryside walking network.", Vector3(-43, 0, -17.5), "E  READ")
+
+func _build_westfield_community(player_ref: CharacterBody3D) -> void:
+	# A pedestrian spine extends east from Westfield Lane. It stays clear of
+	# the three existing farmstead footprints and reaches the new public hub.
+	_add_flat_surface(Vector3(-16.5, 0.065, -18), Vector2(53, 2.8), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(10, 0.07, -52.5), Vector2(2.8, 69), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(15, 0.075, -58), Vector2(10, 2.8), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(10, 0.08, -85), Vector2(2.8, 15), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(24.5, 0.085, -98), Vector2(31, 3.2), Color(0.24, 0.22, 0.19))
+	_add_streetlamp(Vector3(10, 0, -28))
+	_add_streetlamp(Vector3(10, 0, -53))
+	_add_streetlamp(Vector3(10, 0, -82))
+
+	# Community green and school frontage.
+	_add_flat_surface(Vector3(38, 0.035, -39), Vector2(19, 16), Color(0.27, 0.34, 0.23))
+	_add_flat_surface(Vector3(29, 0.045, -47.5), Vector2(35, 2.4), Color(0.43, 0.41, 0.36))
+	_add_bench(Vector3(33, 0, -35))
+	_add_bench(Vector3(43, 0, -43))
+	_add_rural_tree(Vector3(30, 0, -34))
+	_add_rural_tree(Vector3(47, 0, -44))
+	_add_world_interactable("westfield_community_green", "Westfield Community Green", "A shared green sits between the schoolhouse and community hall. Residents use the benches for informal meetings, school notices, and seasonal community events.", "The green is tidy and the notice case lists the next school gathering and hall meeting.", Vector3(38, 0, -39), "E  INSPECT")
+	_add_world_interactable("westfield_community_notice", "Community events notice case", "The notice case lists the school term dates, hall opening hours, a village clean-up morning, and the next residents meeting.", "The notice case has the current Westfield community calendar.", Vector3(46, 0, -38), "E  READ")
+
+	# Westfield School: a compact one-storey schoolhouse with an enterable classroom.
+	var school_at := Vector3(20, 0, -62)
+	_add_flat_surface(Vector3(20, 0.025, -62), Vector2(17, 15), Color(0.31, 0.34, 0.29))
+	_add_building(school_at, Vector3(12, 6.5, 9))
+	_add_room_box(school_at + Vector3(0, 3.5, 0), Vector3(12.8, 0.3, 9.8), Color(0.35, 0.29, 0.22))
+	_add_room_box(school_at + Vector3(0, 0.9, -4.62), Vector3(2.5, 1.8, 0.12), Color(0.17, 0.22, 0.24))
+	_add_room_box(school_at + Vector3(-3.8, 1.6, -4.62), Vector3(2.0, 2.3, 0.12), Color(0.12, 0.19, 0.21))
+	_add_room_box(school_at + Vector3(3.8, 1.6, -4.62), Vector3(2.0, 2.3, 0.12), Color(0.12, 0.19, 0.21))
+	var school_sign := Label3D.new()
+	school_sign.text = "WESTFIELD SCHOOL"
+	school_sign.position = school_at + Vector3(0, 4.0, -4.9)
+	school_sign.font_size = 25
+	school_sign.modulate = Color(0.96, 0.86, 0.68)
+	school_sign.rotation.y = PI
+	add_child(school_sign)
+	_build_westfield_public_room("Westfield School", "westfield_school", school_at, player_ref, Color(0.34, 0.36, 0.31), true)
+	_add_world_interactable("westfield_school_notice", "School term notice", "The school notice lists ordinary classroom hours, the reading afternoon, and a parent gathering at the community hall.", "The school notice has the current term dates and community reading afternoon.", Vector3(13, 0, -54), "E  READ")
+
+	# Community hall: public meeting room, local classes, and shared activities.
+	var hall_at := Vector3(39, 0, -62)
+	_add_flat_surface(Vector3(39, 0.025, -62), Vector2(17, 15), Color(0.34, 0.32, 0.27))
+	_add_building(hall_at, Vector3(13, 7.0, 10))
+	_add_room_box(hall_at + Vector3(0, 3.75, 0), Vector3(13.8, 0.3, 10.8), Color(0.25, 0.31, 0.32))
+	_add_room_box(hall_at + Vector3(-4.2, 1.5, -5.12), Vector3(2.2, 2.2, 0.12), Color(0.12, 0.19, 0.21))
+	_add_room_box(hall_at + Vector3(4.2, 1.5, -5.12), Vector3(2.2, 2.2, 0.12), Color(0.12, 0.19, 0.21))
+	var hall_sign := Label3D.new()
+	hall_sign.text = "WESTFIELD COMMUNITY HALL"
+	hall_sign.position = hall_at + Vector3(0, 4.2, -5.35)
+	hall_sign.font_size = 22
+	hall_sign.modulate = Color(0.96, 0.86, 0.68)
+	hall_sign.rotation.y = PI
+	add_child(hall_sign)
+	_build_westfield_public_room("Westfield Community Hall", "westfield_hall", hall_at, player_ref, Color(0.31, 0.34, 0.35), false)
+
+	# A covered rural postal point complements the existing town civic office.
+	_add_flat_surface(Vector3(20, 0.045, -35), Vector2(10, 7), Color(0.35, 0.33, 0.28))
+	for x in [16.0, 24.0]:
+		for z in [-37.5, -32.5]:
+			_add_room_box(Vector3(x, 1.55, z), Vector3(0.18, 3.1, 0.18), Color(0.24, 0.19, 0.14))
+	_add_room_box(Vector3(20, 3.2, -35), Vector3(9.0, 0.3, 6.0), Color(0.28, 0.23, 0.18))
+	_add_room_box(Vector3(20, 0.85, -37.0), Vector3(5.5, 1.7, 0.9), Color(0.29, 0.23, 0.17))
+	_add_world_interactable("westfield_post_counter", "Westfield rural post point", "The rural post point handles local letters, collection slips, and small parcel notices for the homesteads. Larger services remain available at Bell Street Post & Civic Office.", "The post point's collection board lists the next village round and parcel handover hours.", Vector3(20, 0, -37.5), "E  INSPECT")
+	_add_world_interactable("westfield_post_boxes", "Westfield household post boxes", "Three labeled pigeonholes sort the mail for the Ashcroft, Meadow, and Brook households before the local delivery round.", "The household letters are sorted and ready for the next collection.", Vector3(24, 0, -35), "E  INSPECT")
+	_add_world_interactable("westfield_parcel_shelf", "Westfield parcel shelf", "A small covered shelf holds ordinary household parcels awaiting collection. Each item is logged on the paper register.", "The parcel shelf is clear apart from the collection ledger.", Vector3(16, 0, -35), "E  INSPECT")
+
+	# Two smaller cottages extend the residential lane without expanding the map.
+	var households := [
+		{"id":"westfield_cottage_ellis","name":"Ellis Cottage","resident":"Martha Ellis","z":-101.0,"color":Color(0.45,0.39,0.31),"garden":Color(0.22,0.30,0.18),"greeting":"Hello. I live at Ellis Cottage. The school and post point make this lane a very convenient place to call home."},
+		{"id":"westfield_cottage_finch","name":"Finch Cottage","resident":"Peter Finch","z":-101.0,"color":Color(0.36,0.40,0.37),"garden":Color(0.24,0.31,0.18),"greeting":"Good day. I help keep Finch Cottage and its little garden in order. The community hall is where most of us catch up."}
+	]
+	var cottage_schedule: Array = []
+	for index in range(households.size()):
+		var household: Dictionary = households[index]
+		var x: float = 20.0 if index == 0 else 40.0
+		var z: float = household["z"]
+		var house := Vector3(x, 0, z)
+		var wall_color: Color = household["color"]
+		_add_flat_surface(Vector3(x, 0.025, z + 8.0), Vector2(15, 17), Color(0.26, 0.31, 0.22))
+		_add_building(house, Vector3(10, 6.0, 8.5))
+		_add_room_box(house + Vector3(0, 3.15, 0), Vector3(10.8, 0.28, 9.2), wall_color.darkened(0.25))
+		_add_room_box(house + Vector3(-3.0, 1.35, -4.38), Vector3(2.0, 2.0, 0.12), Color(0.12, 0.19, 0.21))
+		_add_room_box(house + Vector3(3.0, 1.35, -4.38), Vector3(2.0, 2.0, 0.12), Color(0.12, 0.19, 0.21))
+		var cottage_sign := Label3D.new()
+		cottage_sign.text = String(household["name"]).to_upper()
+		cottage_sign.position = house + Vector3(0, 3.6, -4.6)
+		cottage_sign.font_size = 20
+		cottage_sign.modulate = Color(0.96, 0.86, 0.68)
+		cottage_sign.rotation.y = PI
+		add_child(cottage_sign)
+		_add_flat_surface(Vector3(x - 4.0, 0.05, z + 7.0), Vector2(4.5, 5.0), household["garden"])
+		_add_rural_fence(Vector3(x + 5.7, 0, z + 8), 4, 2.5)
+		_add_world_interactable(String(household["id"]) + "_mailbox", String(household["name"]) + " mailbox", "The cottage mailbox carries the household name and a small brass number. Today's post includes the local community calendar.", "Only a few letters have arrived since the last visit.", Vector3(x - 5.5, 0, z - 5.5), "E  INSPECT")
+		_add_world_interactable(String(household["id"]) + "_garden", String(household["name"]) + " garden", "A small, carefully maintained cottage garden with a few vegetable beds and a water barrel.", "The cottage garden is tidy and the beds are being maintained.", Vector3(x - 4.0, 0, z + 9.5), "E  INSPECT")
+		var actor := _add_npc(String(household["resident"]), String(household["id"]) + "_resident", String(household["greeting"]), Vector3(x, 0, z + 5.5))
+		cottage_schedule.append({"actor":actor,"home":Vector3(x,0,z+5.5),"garden":Vector3(x-4,0,z+7),"lane":Vector3(10,0,-86)})
+	var schoolteacher := _add_npc("Edith Palmer", "westfield_schoolteacher", "Welcome to Westfield School. The classroom is used for local lessons and a weekly reading afternoon. The community notice case has the term calendar.", Vector3(20, 0, -52))
+	var hallkeeper := _add_npc("Robert Hayes", "westfield_hallkeeper", "Good day. I look after the community hall. The room is available for residents' meetings, classes, and local gatherings.", Vector3(39, 0, -52))
+	var post_clerk := _add_npc("Nell Carter", "westfield_post_clerk", "Hello. I keep the village post point in order and sort letters for the nearby households. The collection board shows the next round.", Vector3(20, 0, -30))
+	cottage_schedule.append({"actor":schoolteacher,"home":Vector3(20,0,-52),"garden":Vector3(38,0,-39),"lane":Vector3(10,0,-53)})
+	cottage_schedule.append({"actor":hallkeeper,"home":Vector3(39,0,-52),"garden":Vector3(38,0,-39),"lane":Vector3(10,0,-53)})
+	cottage_schedule.append({"actor":post_clerk,"home":Vector3(20,0,-30),"garden":Vector3(38,0,-39),"lane":Vector3(10,0,-28)})
+	var community_routines := RESIDENT_SCHEDULE_SCRIPT.new()
+	community_routines.setup(cottage_schedule)
+	add_child(community_routines)
+	_add_country_route_marker(Vector3(10, 0, -22), "WESTFIELD LANE  |  SCHOOL  |  HALL")
+	_add_world_interactable("westfield_community_route", "Westfield community route marker", "The pedestrian route links Westfield Lane, the rural post point, the schoolhouse, community hall, green, and two additional cottages.", "The marked footpath remains the main walking connection between Westfield homes and public services.", Vector3(10, 0, -22), "E  READ")
+
+
+func _build_westfield_public_room(room_name: String, room_id: String, exterior: Vector3, player_ref: CharacterBody3D, wall_color: Color, school_room: bool) -> void:
+	var interior := Vector3(exterior.x, -36, exterior.z)
+	var x := interior.x
+	var y := interior.y
+	var z := interior.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(13, 0.24, 10), Color(0.25, 0.23, 0.20))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(13, 4, 0.25), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x - 6.5, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x + 6.5, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x - 5.0, y + 2.0, z - 5.0), Vector3(3, 4, 0.25), wall_color.darkened(0.25))
+	_add_room_box(Vector3(x + 5.0, y + 2.0, z - 5.0), Vector3(3, 4, 0.25), wall_color.darkened(0.25))
+	if school_room:
+		_add_room_box(Vector3(x - 3.5, y + 0.7, z - 1.8), Vector3(3.0, 1.4, 1.0), Color(0.34, 0.25, 0.16))
+		_add_room_box(Vector3(x + 1.0, y + 0.7, z - 1.8), Vector3(3.0, 1.4, 1.0), Color(0.34, 0.25, 0.16))
+		_add_room_box(Vector3(x, y + 1.8, z + 4.5), Vector3(5.0, 2.2, 0.18), Color(0.17, 0.24, 0.25))
+		_add_world_interactable(room_id + "_classroom_board", "Classroom noticeboard", "The board displays the week's reading topic, classroom timetable, and a reminder about the community reading afternoon.", "The classroom timetable and reading topic are still current.", Vector3(x, y, z + 3.8), "E  READ")
+		_add_world_interactable(room_id + "_classroom_desks", "Classroom desks", "A few simple desks are arranged for a small local class. Books and pencils are set out for the next lesson.", "The classroom is prepared for the next lesson.", Vector3(x - 3.5, y, z - 1.8), "E  INSPECT")
+	else:
+		_add_room_box(Vector3(x, y + 0.7, z + 1.8), Vector3(8.5, 1.4, 1.0), Color(0.28, 0.20, 0.14))
+		_add_room_box(Vector3(x - 4.2, y + 0.5, z - 1.4), Vector3(1.5, 1.0, 1.5), Color(0.35, 0.29, 0.20))
+		_add_room_box(Vector3(x + 4.2, y + 0.5, z - 1.4), Vector3(1.5, 1.0, 1.5), Color(0.35, 0.29, 0.20))
+		_add_world_interactable(room_id + "_meeting_register", "Community hall meeting register", "The register lists neighborhood meetings, craft sessions, reading afternoons, and the next public gathering.", "The hall register has the latest meeting dates and room schedule.", Vector3(x, y, z + 3.8), "E  READ")
+		_add_world_interactable(room_id + "_meeting_table", "Community hall meeting table", "The large table is arranged for a residents meeting. Chairs are stacked neatly along the side wall.", "The meeting table is ready for the next community gathering.", Vector3(x, y, z + 1.8), "E  INSPECT")
+	var room_sign := Label3D.new()
+	room_sign.text = room_name.to_upper()
+	room_sign.position = Vector3(x, y + 3.3, z - 4.6)
+	room_sign.font_size = 24
+	room_sign.modulate = Color(0.95, 0.85, 0.68)
+	room_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(room_sign)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = room_name.to_lower()
+	entrance.target_id = "enter_" + room_id
+	entrance.destination_position = Vector3(x, y + 1.2, z + 1.8)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(exterior.x, 0, exterior.z - 6.2)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the Westfield public path"
+	exit_portal.target_id = "exit_" + room_id
+	exit_portal.destination_position = Vector3(exterior.x, 1.2, exterior.z - 9.0)
+	exit_portal.destination_rotation_y = 0.0
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
 
