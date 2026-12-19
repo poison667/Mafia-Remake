@@ -292,3 +292,13 @@
 - Added Caleb Turner and Nora Whitaker with individual dialogue and lightweight home/shore/route routines using the existing resident schedule controller.
 - Reused existing procedural geometry, NPC, interaction, and schedule systems; no new dependencies or physics-heavy systems.
 - GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
+
+
+## Milestone 031 — Northline woodland trail
+
+- Added a woodland access lane branching west from Northline Hamlet and a marked footpath through a compact forest area.
+- Built a ranger cabin, forest clearing, resting bench, route markers, fencing, and low-cost tree cover.
+- Added contextual inspection interactions for the ranger cabin, woodland trail, clearing, and route marker.
+- Added Martin Hale and Sylvia Reed with individual dialogue and lightweight cabin/clearing/trail routines.
+- Reused existing procedural geometry, NPC, world-interactable, and resident-schedule systems; no new dependencies or physics-heavy systems.
+- GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
