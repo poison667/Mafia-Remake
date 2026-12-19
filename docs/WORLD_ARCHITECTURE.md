@@ -282,3 +282,59 @@ The shared green is centred at (88, 84), with benches, trees, a neighbourhood no
 ### Map envelope and performance
 
 The residential surface district occupies approximately X=-10 to 96 and Z=67 to 109. The existing world remains **280 × 280 units**, with X/Z bounds -140 to +140. Home interiors use Y=-72, an underground layer distinct from the existing Northline shops (Y=-18) and Town Hall (Y=-54), while keeping their X coordinates within the ground-plane bounds. The district reuses existing procedural geometry, portals, NPCs, schedules and pedestrian scripts. No new external dependency, navigation mesh, or physics-heavy system is added. Godot parser/runtime validation remains pending.
+
+
+## 13. Milestone 049 — Northline commercial and industrial district
+
+M049 adds a second commercial frontage north of the existing Northline Town Centre. The extension uses previously undeveloped northern ground and deliberately keeps the residential quarter, farm track, Willow Run corridor, and existing goods depot in place.
+
+### World envelope
+
+The ground plane and floor collision are now **360 × 360 world units**, centred at the origin:
+
+- X bounds: **-180 to +180**
+- Z bounds: **-180 to +180**
+- Planar area: **129,600 square world units**
+- Increase over the previous 280 × 280 envelope: **80 units per side dimension** (40 units of additional reach on each edge).
+
+The existing map remains one startup-built scene; this is a larger static ground envelope, not streamed world content.
+
+### Commercial access and frontage
+
+All coordinates are X/Z centres; Y is omitted.
+
+| Element | Centre | Approximate dimensions |
+|---|---:|---:|
+| Northline access connector | (-4, 136) | 6 × 20 |
+| Commercial avenue | (68, 145) | 140 × 8 |
+| South-side sidewalk | (68, 138.5) | 140 × 2.2 |
+| North-side sidewalk | (68, 151.5) | 140 × 2.2 |
+| Retail frontage walk | (32, 157.5) | 72 × 2.6 |
+| Northline Supermarket | (6, 166) | 20 × 12 |
+| Northline Pharmacy | (30, 166) | 12 × 8 |
+| Northline Home Stores | (54, 166) | 12 × 8 |
+| Customer parking | (76, 168) | 18 × 16 |
+
+The access connector meets the east end of the existing Northline commercial frontage walk. The new avenue then runs east to the warehouse/service plots. Retail entrances face south toward the frontage walk and avenue-side pedestrian system.
+
+### Warehouse and service yard
+
+| Element | Centre | Approximate dimensions |
+|---|---:|---:|
+| Warehouse loading spur | (96, 154) | 7 × 18 |
+| Loading apron | (96, 161.5) | 22 × 8 |
+| Northline Trade Warehouse | (96, 171) | 22 × 14 |
+| Service yard | (130, 170) | 22 × 20 |
+| Warehouse office interior layer | (96, -108, 171) | 10 × 8 |
+
+The warehouse has a covered loading edge, three stock bays/pallet positions, an office manifest, and a paired portal connection to its separate interior office. The fenced service yard stores static maintenance props and pallets; no active vehicle physics or industrial machinery simulation is introduced.
+
+### Population and runtime integration
+
+Helen Morris, David Mercer, and Grace Nolan staff the supermarket/pharmacy/home stores. Victor Hayes coordinates warehouse replenishment and Patrick Cole maintains the service yard. Their routine destinations are restricted to the commercial frontage, public parking edge, loading apron, and yard. Two lightweight pedestrian loops serve shoppers and warehouse-side foot traffic.
+
+The supermarket and two smaller shops use the existing shop manager and shop-counter purchase path. Retail interiors use Y=-90; the warehouse office uses Y=-108. The existing Northline Town Hall remains at Y=-54, and the residential interiors remain at Y=-72.
+
+### Architecture and performance
+
+The district reuses procedural surfaces, static building geometry, existing interior portals, shop counters, NPCs, and the three-phase resident schedule controller. The map remains a single startup-built scene with no streaming or chunk loading. The expanded ground plane is the only world-scale change; no new external dependency, navigation mesh, or physics-heavy vehicle system is added. Godot parser/runtime validation remains pending.
