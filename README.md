@@ -214,3 +214,12 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added a north-shore recreation green with picnic seating and a loop information point.
 - Added Olivia Marsh and George Ellis with lightweight schedule-driven routines.
 - Reused existing procedural geometry, world interactions, NPCs, and resident schedules; Godot parser/runtime validation remains pending.
+
+
+## Milestone 041 — Ridgeview Meadow Wildlife Reserve
+
+- Added a signed walking spur from the mountain road to a protected meadow and pond habitat.
+- Built a short nature loop linking a raised observation deck, screened wildlife hide, habitat guide, and community survey board.
+- Added low-cost static bird models, meadow planting, woodland-edge trees, trail markers, and resting points.
+- Added wildlife volunteer Elise Porter and naturalist Ben Carter with lightweight daily routines.
+- Wildlife activities focus on observation, nature walks, and non-intrusive community sightings; Godot parser/runtime validation remains pending.
