@@ -117,6 +117,7 @@ func _ready() -> void:
 	_build_westfield_homesteads(player)
 	_build_westfield_community(player)
 	_build_northline_rural_link()
+	_build_northline_town_expansion(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2214,6 +2215,207 @@ func _add_country_route_marker(at: Vector3, sign_text: String) -> void:
 	add_child(lettering)
 
 
+
+func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
+	# Northline's new town grid fills the open land south of the original hamlet.
+	# The 8-unit east-west street connects the hamlet spur, farm track, and visitor-centre access.
+	_add_flat_surface(Vector3(-90, 0.045, 92), Vector2(8, 48), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-54, 0.05, 116), Vector2(72, 8), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-30, 0.055, 106), Vector2(8, 20), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-54, 0.065, 109.5), Vector2(72, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-54, 0.065, 122.5), Vector2(72, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-86.5, 0.065, 92), Vector2(2.0, 48), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-93.5, 0.065, 92), Vector2(2.0, 48), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-33.5, 0.065, 106), Vector2(2.0, 20), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-26.5, 0.065, 106), Vector2(2.0, 20), Color(0.31, 0.30, 0.27))
+	for x in range(-84, -20, 8):
+		_add_flat_surface(Vector3(float(x), 0.075, 116), Vector2(3.0, 0.16), Color(0.72, 0.68, 0.52))
+	_add_streetlamp(Vector3(-88, 0, 84))
+	_add_streetlamp(Vector3(-88, 0, 108))
+	_add_streetlamp(Vector3(-35, 0, 106))
+	_add_streetlamp(Vector3(-35, 0, 116))
+
+	# The town square sits just south of the new commercial street and clear of the old well.
+	_add_flat_surface(Vector3(-60, 0.035, 103), Vector2(24, 16), Color(0.31, 0.34, 0.27))
+	_add_flat_surface(Vector3(-60, 0.045, 113.5), Vector2(2.8, 5.0), Color(0.43, 0.41, 0.36))
+	_add_bench(Vector3(-68, 0, 101))
+	_add_bench(Vector3(-52, 0, 101))
+	_add_bench(Vector3(-68, 0, 106))
+	_add_bench(Vector3(-52, 0, 106))
+	_add_streetlamp(Vector3(-70, 0, 98))
+	_add_streetlamp(Vector3(-50, 0, 98))
+	_add_room_box(Vector3(-60, 0.55, 103), Vector3(1.2, 1.1, 1.2), Color(0.38, 0.37, 0.32))
+	_add_room_box(Vector3(-60, 1.25, 103), Vector3(0.3, 0.3, 0.3), Color(0.68, 0.74, 0.72))
+	_add_world_interactable("northline_town_square", "Northline Town Square", "The paved square is the new civic centre of Northline. It links the original hamlet, the commercial street, public services, the farm road, and the regional bus stop.", "The square remains the town's main meeting point. The notice case lists market days, public services, and community events.", Vector3(-60, 0, 103), "E  INSPECT")
+	_add_world_interactable("northline_town_square_notice", "Northline town notice case", "The notice case carries the weekly market schedule, town hall opening hours, public service information, and announcements for residents.", "The latest Northline notices are posted here for the whole settlement.", Vector3(-48, 0, 103), "E  READ")
+
+	# Three street-facing businesses share the new commercial frontage; each has a walkable interior.
+	var business_specs := [
+		{"x":-80.0,"name":"Northline Bakery","sign":"NORTHLINE BAKERY","id":"northline_bakery","item_id":"northline_loaf","item_name":"Country Loaf","price":6,"color":Color(0.48,0.31,0.18),"item_color":Color(0.62,0.43,0.22),"description":"A fresh country loaf baked in Northline each morning."},
+		{"x":-60.0,"name":"Northline Café","sign":"NORTHLINE CAFE","id":"northline_cafe","item_id":"northline_coffee","item_name":"House Coffee","price":4,"color":Color(0.27,0.35,0.36),"item_color":Color(0.30,0.20,0.13),"description":"A cup of house coffee served at the town's new meeting place."},
+		{"x":-40.0,"name":"Northline Hardware","sign":"NORTHLINE HARDWARE","id":"northline_hardware","item_id":"northline_toolkit","item_name":"Household Toolkit","price":12,"color":Color(0.38,0.34,0.25),"item_color":Color(0.42,0.43,0.40),"description":"A small household toolkit sold by the local hardware counter."}
+	]
+	for spec in business_specs:
+		var exterior := Vector3(float(spec["x"]), 0, 134)
+		_add_shopfront(String(spec["sign"]), exterior, spec["color"], String(spec["id"]), String(spec["name"]), "Welcome to " + String(spec["name"]) + ". The shop serves Northline residents and the surrounding farms.", "The shop is open and the counter is ready for local customers.")
+		_build_northline_shop_room(String(spec["name"]), Vector3(float(spec["x"]), -18, 134), player_ref, String(spec["item_id"]), String(spec["item_name"]), int(spec["price"]), spec["item_color"], String(spec["description"]))
+
+	# Northline Town Hall gives the square a staffed civic service point.
+	var hall_at := Vector3(-80, 0, 104)
+	_add_flat_surface(Vector3(-80, 0.025, 104), Vector2(15, 12), Color(0.34, 0.32, 0.28))
+	_add_building(hall_at, Vector3(12, 6.5, 9))
+	_add_room_box(hall_at + Vector3(0, 3.45, 0), Vector3(12.8, 0.25, 9.8), Color(0.29, 0.32, 0.31))
+	var hall_sign := Label3D.new()
+	hall_sign.text = "NORTHLINE TOWN HALL"
+	hall_sign.position = hall_at + Vector3(0, 3.9, -4.7)
+	hall_sign.font_size = 23
+	hall_sign.modulate = Color(0.96, 0.86, 0.68)
+	hall_sign.rotation.y = PI
+	add_child(hall_sign)
+	_build_northline_public_room("Northline Town Hall", hall_at, player_ref)
+	_add_world_interactable("northline_town_hall_notice", "Town Hall public notice", "The public notice lists office hours, local meeting dates, community maintenance updates, and information about the town's shared facilities.", "The town hall notice is current and remains the main source for local civic announcements.", Vector3(-80, 0, 99.0), "E  READ")
+
+	# A compact public convenience block and drinking fountain serve the square.
+	_add_building(Vector3(-40, 0, 104), Vector3(8, 4.0, 5.5))
+	_add_room_box(Vector3(-40, 2.15, 101.1), Vector3(6.0, 0.2, 0.18), Color(0.28, 0.32, 0.30))
+	_add_world_interactable("northline_public_facilities", "Northline public facilities", "The small public block provides visitor conveniences beside the town square. The route board points to the visitor centre and the rural bus stop.", "The public facilities are maintained for residents and visitors. Please leave the entrance clear.", Vector3(-40, 0, 100.8), "E  INSPECT")
+	_add_room_box(Vector3(-48, 0.75, 108), Vector3(0.7, 1.5, 0.7), Color(0.42, 0.46, 0.43))
+	_add_room_box(Vector3(-48, 1.55, 108), Vector3(0.9, 0.15, 0.9), Color(0.58, 0.65, 0.63))
+	_add_world_interactable("northline_square_fountain", "Town square drinking fountain", "A simple public drinking fountain is installed beside the square benches for residents and countryside visitors.", "The drinking fountain is part of the town square's public amenities.", Vector3(-48, 0, 108), "E  INSPECT")
+
+	_add_bus_stop("NORTHLINE TOWN SQUARE", Vector3(-60, 0, 123.0), "rural_link_town_square_stop", "Northline Town Square bus stop", "This stop serves Northline's new commercial street, town hall, public square, and connections to the farm road and countryside visitor centre.", "The Rural Link continues between Bell Street, Northline Hamlet, Northline Town Square, and Westfield.")
+	_add_world_interactable("northline_town_transport_board", "Northline regional transport board", "The regional transport board shows the Rural Link to Bell Street, the original hamlet, Westfield, and the town-square stop. The farm road and visitor-centre access meet the new commercial street nearby.", "The Northline Rural Link remains the town's public connection to Bell Street and Westfield.", Vector3(-60, 0, 111.5), "E  READ ROUTE")
+	_add_country_route_marker(Vector3(-30, 0, 113), "FARM ROAD  |  VISITOR CENTRE")
+	_add_world_interactable("northline_town_farm_road_junction", "Northline town and farm-road junction", "This junction connects the new commercial street to the existing farm track and the countryside visitor-centre access road.", "The town street remains connected to the farm track and visitor-centre spur.", Vector3(-30, 0, 106), "E  READ")
+
+	# Five additional civilians establish a regular town-square and shopfront population.
+	var town_clerk := _add_npc("Agnes Whitaker", "northline_town_clerk", "Welcome to Northline Town Hall. The public notice lists office hours and the next community meeting.", Vector3(-80, 0, 98))
+	var baker := _add_npc("Miriam Bell", "northline_bakery_owner", "The bakery opens early. The country loaves are prepared here for the hamlet and nearby farms.", Vector3(-80, 0, 122))
+	var cafe_owner := _add_npc("Samuel Reed", "northline_cafe_owner", "The café is a useful place to meet after the market or the bus journey into Bell Street.", Vector3(-60, 0, 122))
+	var hardware_clerk := _add_npc("Jonah Price", "northline_hardware_clerk", "The hardware counter carries ordinary household supplies and small repair kits for local residents.", Vector3(-40, 0, 122))
+	var square_regular := _add_npc("Evelyn Shaw", "northline_square_resident", "The new square gives people from the hamlet and farms a place to meet without travelling all the way to Bell Street.", Vector3(-53, 0, 103))
+	var town_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	town_schedule.setup([
+		{"actor":town_clerk,"home":Vector3(-80,0,98),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
+		{"actor":baker,"home":Vector3(-80,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-80,0,127)},
+		{"actor":cafe_owner,"home":Vector3(-60,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
+		{"actor":hardware_clerk,"home":Vector3(-40,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-40,0,127)},
+		{"actor":square_regular,"home":Vector3(-53,0,103),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)}
+	])
+	add_child(town_schedule)
+	_add_pedestrian("Northline Commuter", "northline_town_commuter", Color(0.34, 0.39, 0.42), PackedVector3Array([
+		Vector3(-88, 0, 108), Vector3(-60, 0, 108), Vector3(-30, 0, 108), Vector3(-60, 0, 108)
+	]))
+	_add_pedestrian("Northline Market Visitor", "northline_town_visitor", Color(0.42, 0.34, 0.28), PackedVector3Array([
+		Vector3(-60, 0, 126), Vector3(-80, 0, 126), Vector3(-40, 0, 126), Vector3(-60, 0, 126)
+	]))
+
+
+func _build_northline_shop_room(shop_name: String, room_center: Vector3, player_ref: CharacterBody3D, item_id: String, item_name: String, price: int, item_color: Color, item_description: String) -> void:
+	var x := room_center.x
+	var y := room_center.y
+	var z := room_center.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 10), Color(0.25, 0.22, 0.19))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(12, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x - 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x, y + 1.0, z + 1.5), Vector3(7.5, 1.0, 1.2), Color(0.28, 0.19, 0.13))
+	_add_room_box(Vector3(x - 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
+	_add_room_box(Vector3(x + 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
+	var interior_sign := Label3D.new()
+	interior_sign.text = shop_name
+	interior_sign.position = Vector3(x, y + 3.35, z - 4.55)
+	interior_sign.font_size = 24
+	interior_sign.modulate = Color(0.96, 0.84, 0.65)
+	interior_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(interior_sign)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = shop_name
+	entrance.target_id = "enter_" + item_id
+	entrance.destination_position = Vector3(x, -16.8, z - 2.8)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(x, 0, z - 5.8)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the Northline commercial street"
+	exit_portal.target_id = "exit_" + item_id
+	exit_portal.destination_position = Vector3(x, 1.2, z - 7.4)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+	var item_display := MeshInstance3D.new()
+	var item_mesh := BoxMesh.new()
+	item_mesh.size = Vector3(0.8, 0.45, 0.55)
+	item_display.mesh = item_mesh
+	item_display.position = Vector3(x, y + 1.75, z + 0.9)
+	var item_material := StandardMaterial3D.new()
+	item_material.albedo_color = item_color
+	item_display.material_override = item_material
+	add_child(item_display)
+	var counter := StaticBody3D.new()
+	counter.set_script(SHOP_COUNTER_SCRIPT)
+	counter.set("item_id", item_id)
+	counter.set("item_name", item_name)
+	counter.set("item_price", price)
+	counter.set("item_description", item_description)
+	counter.set("shop_manager", shop_manager)
+	counter.position = Vector3(x, y, z + 0.9)
+	add_child(counter)
+	counter.interacted.connect(_show_dialogue)
+	var keeper := StaticBody3D.new()
+	keeper.set_script(SHOPKEEPER_SCRIPT)
+	keeper.set("keeper_name", shop_name + " proprietor")
+	keeper.set("greeting", "Welcome in. Take your time; the counter lists the available local goods.")
+	keeper.position = Vector3(x, y, z + 3.15)
+	add_child(keeper)
+	keeper.interacted.connect(_show_dialogue)
+
+
+func _build_northline_public_room(room_name: String, exterior: Vector3, player_ref: CharacterBody3D) -> void:
+	var interior := Vector3(exterior.x, -54, exterior.z)
+	var x := interior.x
+	var y := interior.y
+	var z := interior.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 9), Color(0.25, 0.23, 0.20))
+	_add_room_box(Vector3(x, y + 2.0, z + 4.5), Vector3(12, 4, 0.25), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 9), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 9), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(x - 3.5, y + 2.0, z - 4.5), Vector3(5, 4, 0.25), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(x + 3.5, y + 2.0, z - 4.5), Vector3(5, 4, 0.25), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(x, y + 0.8, z + 1.3), Vector3(6.8, 1.0, 1.0), Color(0.29, 0.21, 0.15))
+	_add_room_box(Vector3(x - 2.8, y + 0.65, z - 1.5), Vector3(1.0, 1.3, 1.4), Color(0.36, 0.31, 0.23))
+	_add_world_interactable("northline_town_hall_register", "Town Hall meeting register", "The register lists public meeting dates, community requests, and the notes from the last Northline residents' gathering.", "The town hall register is ready for the next public meeting.", Vector3(x, y, z + 2.8), "E  READ")
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = room_name
+	entrance.target_id = "enter_northline_town_hall"
+	entrance.destination_position = Vector3(x, -52.8, z - 2.8)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(exterior.x, 0, exterior.z - 5.2)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "Northline Town Square"
+	exit_portal.target_id = "exit_northline_town_hall"
+	exit_portal.destination_position = Vector3(exterior.x, 1.2, exterior.z - 7.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 3.8)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+	_add_world_interactable("northline_town_hall_council_table", "Town Hall council table", "The council table is used for ordinary residents' meetings and local service planning. The meeting register records decisions and follow-up notices.", "The council table is ready for the next residents' meeting.", Vector3(x, y, z + 0.2), "E  INSPECT")
+
+
 func _build_railway(player_ref: CharacterBody3D) -> void:
 	# A compact rail loop occupies the unused northern edge of the eastern town district.
 	# The line is visual-only; the train controller handles its own lightweight movement.
@@ -2897,6 +3099,18 @@ func _build_northline_rural_link() -> void:
 		Vector3(-88, 0, 20),
 		Vector3(-90, 0, 35),
 		Vector3(-90, 0, 43),
+		Vector3(-90, 0, 68),
+		Vector3(-90, 0, 96),
+		Vector3(-90, 0, 116),
+		Vector3(-60, 0, 116),
+		Vector3(-30, 0, 116),
+		Vector3(-30, 0, 96),
+		Vector3(-30, 0, 116),
+		Vector3(-60, 0, 116),
+		Vector3(-90, 0, 116),
+		Vector3(-90, 0, 96),
+		Vector3(-90, 0, 68),
+		Vector3(-90, 0, 43),
 		Vector3(-90, 0, 35),
 		Vector3(-88, 0, 20),
 		Vector3(-95, 0, 4),
@@ -2923,14 +3137,15 @@ func _build_northline_rural_link() -> void:
 	rural_bus.set("stop_names", {
 		1: "Bell Street West",
 		5: "Northline Hamlet",
-		9: "Lower Mountain Junction",
-		13: "Westfield North",
-		14: "Westfield Central",
-		15: "Westfield South",
-		17: "Westfield South",
-		18: "Westfield Central",
-		19: "Westfield North",
-		23: "Lower Mountain Junction"
+		9: "Northline Town Square",
+		21: "Lower Mountain Junction",
+		25: "Westfield North",
+		26: "Westfield Central",
+		27: "Westfield South",
+		29: "Westfield South",
+		30: "Westfield Central",
+		31: "Westfield North",
+		35: "Lower Mountain Junction"
 	})
 	rural_bus.route_status_changed.connect(_on_transit_status_changed)
 	add_child(rural_bus)
