@@ -47,3 +47,12 @@
 - GitHub source files are read back after commits.
 - Static review completed for file paths, signal wiring, and configured input actions.
 - Godot editor/parser/runtime validation remains pending because a Godot executable is not available in this environment.
+
+## Milestone 007 — Pedestrian routines and district activity
+
+- Added a reusable pedestrian controller with waypoint-loop movement, brief pauses, facing direction, and E-key conversations.
+- Spawned four named residents across both sidewalks with distinct clothing colors and offset walking lanes.
+- Kept pedestrians on the sidewalk strips and connected their dialogue to the existing interaction HUD.
+- Used simple capsule/sphere meshes and lightweight CharacterBody3D movement; no navigation server, skeletal animation, or real-time shadows were added.
+- Pedestrian dialogue IDs are ignored by the current mission objective logic, so ambient conversations do not advance or reset the active mission.
+
