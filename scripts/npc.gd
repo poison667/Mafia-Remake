@@ -38,9 +38,13 @@ func _ready() -> void:
 func interact() -> String:
 	conversations += 1
 	var response := ""
-	if conversations == 1:
-		response = "%s: %s" % [character_name, greeting]
-	else:
-		response = "%s: Good to see you again. Keep your eyes open around here." % character_name
+	var social_managers := get_tree().get_nodes_in_group("social_manager")
+	if not social_managers.is_empty() and social_managers[0].has_method("get_character_response"):
+		response = social_managers[0].get_character_response(character_id, greeting, conversations)
+	if response.is_empty():
+		if conversations == 1:
+			response = "%s: %s" % [character_name, greeting]
+		else:
+			response = "%s: Good to see you again. Keep your eyes open around here." % character_name
 	interacted.emit(character_id, response)
 	return response
