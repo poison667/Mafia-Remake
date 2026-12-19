@@ -213,3 +213,11 @@
 - Added independent repeating rural routines for Graham Pike and Iris Bell using the existing lightweight resident schedule controller.
 - Kept the new props visual-only where possible and reused existing procedural world systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 029 — Willow Run riverside route
+
+- Added the Willow Run waterway and a raised timber-and-stone bridge carrying the farm track across it.
+- Added a riverside walking path, Willow Bend rest stop, bench, trees, and a countryside route marker.
+- Added inspection and information interactions for the bridge, waterway, and rest stop.
+- Reused existing lightweight procedural geometry and interaction systems; Godot parser/runtime validation remains pending.
