@@ -186,12 +186,15 @@ func _build_city() -> void:
 func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	var body := StaticBody3D.new()
 	body.position = at + Vector3(0, dimensions.y * 0.5, 0)
+	var variation := float(posmod(int(abs(at.x * 7.0 + at.z * 3.0)), 5)) / 4.0
+	var wall_color := Color(0.29, 0.25, 0.22).lerp(Color(0.43, 0.35, 0.28), variation)
 	var mesh := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = dimensions
 	mesh.mesh = box
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.34, 0.29, 0.24)
+	mat.albedo_color = wall_color
+	mat.roughness = 0.94
 	mesh.material_override = mat
 	body.add_child(mesh)
 	var collision := CollisionShape3D.new()
@@ -199,7 +202,54 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	shape.size = dimensions
 	collision.shape = shape
 	body.add_child(collision)
+
+	# Reusable period-style street facade: stone base, framed windows, entry door, and cornice.
+	if dimensions.x >= 4.5 and dimensions.y >= 5.0 and dimensions.z >= 4.5:
+		var front_z := -dimensions.z * 0.5 - 0.075
+		var stone := _facade_material(Color(0.55, 0.48, 0.38))
+		var glass := _facade_material(Color(0.12, 0.19, 0.23))
+		var wood := _facade_material(Color(0.16, 0.105, 0.07))
+		_add_facade_box(body, Vector3(dimensions.x + 0.12, 0.42, 0.16), Vector3(0, -dimensions.y * 0.5 + 0.34, front_z), stone)
+		_add_facade_box(body, Vector3(dimensions.x + 0.35, 0.24, 0.30), Vector3(0, dimensions.y * 0.5 - 0.18, front_z - 0.06), stone)
+		_add_facade_box(body, Vector3(1.18, 2.12, 0.16), Vector3(0, -dimensions.y * 0.5 + 1.12, front_z - 0.10), wood)
+		var knob := MeshInstance3D.new()
+		var knob_mesh := SphereMesh.new()
+		knob_mesh.radius = 0.055
+		knob_mesh.height = 0.11
+		knob.mesh = knob_mesh
+		knob.position = Vector3(0.36, -dimensions.y * 0.5 + 1.08, front_z - 0.20)
+		knob.material_override = _facade_material(Color(0.72, 0.56, 0.29))
+		body.add_child(knob)
+		var columns := clampi(int(floor(dimensions.x / 2.0)), 2, 5)
+		var floors := clampi(int(floor((dimensions.y - 1.0) / 2.65)), 1, 4)
+		var spacing := dimensions.x / float(columns + 1)
+		for floor_index in range(floors):
+			var window_y := -dimensions.y * 0.5 + 2.55 + float(floor_index) * 2.65
+			if window_y > dimensions.y * 0.5 - 0.65:
+				continue
+			for column in range(columns):
+				var window_x := -dimensions.x * 0.5 + spacing * float(column + 1)
+				if floor_index == 0 and absf(window_x) < 0.9:
+					continue
+				_add_facade_box(body, Vector3(0.96, 1.42, 0.12), Vector3(window_x, window_y, front_z - 0.035), stone)
+				_add_facade_box(body, Vector3(0.72, 1.16, 0.055), Vector3(window_x, window_y, front_z - 0.11), glass)
+				_add_facade_box(body, Vector3(1.02, 0.10, 0.20), Vector3(window_x, window_y - 0.76, front_z - 0.08), stone)
 	add_child(body)
+
+func _facade_material(tint: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	material.roughness = 0.9
+	return material
+
+func _add_facade_box(parent: Node3D, dimensions: Vector3, at: Vector3, material: Material) -> void:
+	var detail := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = dimensions
+	detail.mesh = box
+	detail.position = at
+	detail.material_override = material
+	parent.add_child(detail)
 
 func _build_street_details() -> void:
 	_add_flat_surface(Vector3(0, 0.015, 1), Vector2(100, 12), Color(0.075, 0.082, 0.09))
