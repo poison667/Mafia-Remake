@@ -23,6 +23,8 @@ const TRAFFIC_SIGNAL_SCRIPT := preload("res://scripts/traffic_signal.gd")
 const PARKED_VEHICLE_SCRIPT := preload("res://scripts/parked_vehicle.gd")
 const PASSENGER_TRAIN_SCRIPT := preload("res://scripts/passenger_train.gd")
 const FREIGHT_MANAGER_SCRIPT := preload("res://scripts/freight_manager.gd")
+const RETAIL_LOGISTICS_SCRIPT := preload("res://scripts/retail_logistics_manager.gd")
+const RETAIL_VAN_SCRIPT := preload("res://scripts/retail_delivery_van.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -31,6 +33,8 @@ var journal_panel: PanelContainer
 var mission_manager: Node
 var save_manager: Node
 var freight_manager: Node
+var retail_logistics_manager: Node
+var retail_logistics_label: Label
 var shop_manager: Node
 var errand_manager: Node
 var player: CharacterBody3D
@@ -77,6 +81,11 @@ func _ready() -> void:
 	freight_manager.freight_message.connect(_queue_errand_message)
 	freight_manager.setup(mission_manager)
 	add_child(freight_manager)
+	retail_logistics_manager = RETAIL_LOGISTICS_SCRIPT.new()
+	retail_logistics_manager.logistics_changed.connect(_on_retail_logistics_changed)
+	retail_logistics_manager.setup(mission_manager)
+	add_child(retail_logistics_manager)
+	shop_manager.set("retail_logistics_manager", retail_logistics_manager)
 	activity_manager = WORLD_ACTIVITY_SCRIPT.new()
 	activity_manager.activity_changed.connect(_on_world_activity_changed)
 	add_child(activity_manager)
@@ -120,6 +129,7 @@ func _ready() -> void:
 	_build_northline_town_expansion(player)
 	_build_northline_residential_quarter(player)
 	_build_northline_commercial_industrial_district(player)
+	_build_northline_retail_logistics()
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -133,10 +143,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
 		_toggle_inventory()
@@ -854,6 +864,11 @@ func _build_hud() -> void:
 	railway_label.add_theme_font_size_override("font_size", 15)
 	railway_label.text = "RAIL  |  Northline passenger service preparing."
 	layer.add_child(railway_label)
+	retail_logistics_label = Label.new()
+	retail_logistics_label.position = Vector2(22, 220)
+	retail_logistics_label.add_theme_font_size_override("font_size", 15)
+	retail_logistics_label.text = "RETAIL  |  Warehouse supply network standing by."
+	layer.add_child(retail_logistics_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -896,6 +911,7 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	errand_manager.register_interaction(target_id)
 	social_manager.register_interaction(target_id)
 	freight_manager.register_interaction(target_id)
+	retail_logistics_manager.register_interaction(target_id)
 
 func _on_mission_changed(title: String, objective: String) -> void:
 	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
@@ -1424,6 +1440,11 @@ func _add_crosswalk_vertical(center_x: float, center_z: float) -> void:
 	# White transverse bars across a north-south connector.
 	for offset in range(-5, 6):
 		_add_flat_surface(Vector3(center_x, 0.065, center_z + float(offset) * 0.72), Vector2(8.0, 0.34), Color(0.78, 0.77, 0.69))
+
+
+func _on_retail_logistics_changed(message: String) -> void:
+	if retail_logistics_label != null:
+		retail_logistics_label.text = "RETAIL  |  " + message
 
 
 func _on_signal_state_changed(message: String) -> void:
@@ -2703,6 +2724,24 @@ func _build_northline_warehouse_office(exterior: Vector3, player_ref: CharacterB
 	exit_portal.setup(player_ref)
 	exit_portal.interacted.connect(_on_world_interaction)
 
+
+func _build_northline_retail_logistics() -> void:
+	_add_world_interactable("northline_retail_dispatch_manifest", "Retail replenishment manifest", "The warehouse manifest lists three outgoing consignments: supermarket groceries, pharmacy household supplies, and home-store stock. Review it to begin the scheduled retail replenishment run.", "The replenishment manifest tracks the three Northline retail consignments and their delivery sequence.", Vector3(90, 0, 155), "E  READ MANIFEST")
+	_add_world_interactable("northline_retail_loading_check", "Retail loading bay check", "The loading apron has three sorted pallets. Confirm the supermarket, pharmacy, and home-store consignments before the van leaves the warehouse.", "The three retail pallets are separated by destination and ready for dispatch.", Vector3(107, 0, 160), "E  CHECK LOAD")
+	_add_world_interactable("northline_retail_supermarket_drop", "Supermarket delivery point", "The supermarket receiving point is clear. The grocery consignment can be checked in here before the route continues to the smaller shops.", "The supermarket receiving point is ready for its next grocery delivery.", Vector3(6, 0, 158), "E  CONFIRM DELIVERY")
+	_add_world_interactable("northline_retail_shop_drop", "Pharmacy and home-store delivery point", "The shared receiving point serves the pharmacy and home store. Their cartons are checked separately against the retail manifest.", "The pharmacy and home-store consignments are ready for receiving.", Vector3(42, 0, 158), "E  CONFIRM DELIVERY")
+	var van := RETAIL_VAN_SCRIPT.new()
+	van.set("route_points", PackedVector3Array([Vector3(96,0,160),Vector3(96,0,145),Vector3(148,0,145),Vector3(148,0,96),Vector3(86,0,96),Vector3(86,0,87),Vector3(86,0,96),Vector3(148,0,96),Vector3(148,0,145),Vector3(96,0,145)]))
+	van.set("stop_names", {0:"Northline Trade Warehouse",4:"Goods Depot Junction"})
+	van.set("travel_speed", 5.0)
+	van.set("stop_duration", 4.0)
+	van.route_status_changed.connect(_on_retail_van_status_changed)
+	add_child(van)
+
+
+func _on_retail_van_status_changed(message: String) -> void:
+	if retail_logistics_label != null:
+		retail_logistics_label.text = "RETAIL  |  " + message
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
 	# A compact rail loop occupies the unused northern edge of the eastern town district.
