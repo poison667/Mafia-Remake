@@ -1957,12 +1957,18 @@ func _build_railway(player_ref: CharacterBody3D) -> void:
 		Vector3(72, 0, -78),
 		Vector3(95, 0, -78),
 		Vector3(130, 0, -78),
+		Vector3(130, 0, 54),
+		Vector3(119, 0, 54),
+		Vector3(119, 0, 78),
+		Vector3(130, 0, 78),
+		Vector3(130, 0, 54),
+		Vector3(130, 0, -78),
 		Vector3(130, 0, -110),
 		Vector3(95, 0, -110),
 		Vector3(50, 0, -110),
 		Vector3(50, 0, -78)
 	]))
-	train.set("station_stops", {2: "Bell Street East"})
+	train.set("station_stops", {2: "Bell Street East", 5: "Northline Fields"})
 	train.set("travel_speed", 8.5)
 	train.set("stop_duration", 9.0)
 	train.route_status_changed.connect(_on_railway_status_changed)
@@ -1988,8 +1994,8 @@ func _on_railway_status_changed(message: String) -> void:
 
 func _build_countryside_railway(player_ref: CharacterBody3D) -> void:
 	# Extend the eastern railway corridor south toward Northline's farms and produce yard.
-	_add_flat_surface(Vector3(130, 0.04, -1), Vector2(3.8, 158), Color(0.16, 0.16, 0.16))
-	for z in range(-74, 84, 4):
+	_add_flat_surface(Vector3(130, 0.04, 15), Vector2(3.8, 188), Color(0.16, 0.16, 0.16))
+	for z in range(-74, 108, 4):
 		_add_railway_box(Vector3(128.8, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
 		_add_railway_box(Vector3(131.2, 0.20, float(z)), Vector3(0.16, 0.18, 3.5), Color(0.31, 0.30, 0.28))
 		_add_railway_box(Vector3(130, 0.12, float(z)), Vector3(3.5, 0.16, 0.28), Color(0.25, 0.19, 0.13))
@@ -2043,6 +2049,45 @@ func _build_countryside_railway(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_freight_yard", "Northline freight yard", "The small freight yard handles boxed farm produce and general supplies for the Northline district. Goods are sorted at the shed before being moved onward.", "The yard is between deliveries. The stacked crates are ready for the next scheduled collection.", Vector3(119, 0, 91), "E  INSPECT")
 	_add_world_interactable("northline_goods_shed", "Northline goods shed", "The shed stores market produce and rural supplies awaiting collection. The loading apron keeps the station road clear.", "The goods shed is tidy and ready for the next shipment.", Vector3(116, 0, 85), "E  LOOK")
 	_add_world_interactable("northline_freight_car", "Parked freight wagon", "This stationary goods wagon is used for boxed produce and general freight. It is currently being prepared for its next scheduled loading.", "The freight wagon is secured in the yard and awaiting its next loading.", Vector3(126, 0, 79), "E  INSPECT")
+
+	# A shallow drainage channel passes beneath a short raised railway deck.
+	_add_flat_surface(Vector3(130, 0.025, 22), Vector2(12, 2.8), Color(0.10, 0.19, 0.21))
+	_add_railway_box(Vector3(130, -0.35, 20.7), Vector3(4.8, 0.7, 0.55), Color(0.34, 0.33, 0.30))
+	_add_railway_box(Vector3(130, -0.35, 23.3), Vector3(4.8, 0.7, 0.55), Color(0.34, 0.33, 0.30))
+	_add_railway_box(Vector3(130, 0.34, 22), Vector3(4.2, 0.22, 5.2), Color(0.38, 0.34, 0.27))
+	_add_world_interactable("northline_rail_drainage_bridge", "Northline railway drainage bridge", "The railway crosses a shallow drainage channel on a short reinforced deck. Stone-colored supports protect the banks and keep the track bed level.", "The drainage channel runs beneath the rural railway before continuing toward the farm fields.", Vector3(134, 0, 22), "E  INSPECT")
+
+	# A compact signal cabin oversees the rural junction and station approach.
+	_add_building(Vector3(122, 0, 43), Vector3(7, 4.2, 6))
+	_add_railway_box(Vector3(122, 2.25, 39.85), Vector3(4.5, 0.35, 0.18), Color(0.22, 0.25, 0.27))
+	_add_railway_box(Vector3(122, 3.25, 43), Vector3(2.4, 0.16, 2.2), Color(0.18, 0.20, 0.21))
+	_add_world_interactable("northline_signal_cabin", "Northline signal cabin", "The signal cabin oversees the branch junction, rural passenger platform, and freight siding. Its route board records the local railway movements.", "The signal cabin remains staffed during scheduled passenger and freight movements.", Vector3(122, 0, 39.5), "E  INSPECT")
+	for signal_z in [49.0, 60.0]:
+		_add_railway_box(Vector3(133.1, 2.2, signal_z), Vector3(0.18, 4.4, 0.18), Color(0.16, 0.17, 0.18))
+		_add_railway_box(Vector3(133.1, 4.35, signal_z), Vector3(0.72, 0.9, 0.42), Color(0.12, 0.13, 0.14))
+		_add_railway_box(Vector3(133.1, 4.45, signal_z - 0.13), Vector3(0.22, 0.22, 0.12), Color(0.72, 0.16, 0.12))
+		_add_railway_box(Vector3(133.1, 4.16, signal_z - 0.13), Vector3(0.22, 0.22, 0.12), Color(0.82, 0.67, 0.18))
+	_add_world_interactable("northline_branch_signals", "Northline branch signals", "These fixed signal heads identify the rural branch and station approach. The signal cabin coordinates passenger movements through the junction.", "The branch signals mark the approach to Northline Fields and the freight siding.", Vector3(135, 0, 54), "E  READ")
+
+	# The farm track now reaches the freight-side crossing on the extended railway.
+	_add_flat_surface(Vector3(132, 0.035, 96), Vector2(16, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(132, 0.05, 91.8), Vector2(16, 1.5), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(132, 0.05, 100.2), Vector2(16, 1.5), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(130, 0.25, 96), Vector2(7.8, 8.2), Color(0.39, 0.36, 0.30))
+	for x_mark in range(127, 134, 2):
+		_add_flat_surface(Vector3(float(x_mark), 0.27, 96), Vector2(0.55, 7.6), Color(0.88, 0.82, 0.66))
+	for post_z in [91.6, 100.4]:
+		_add_railway_box(Vector3(126.2, 1.5, post_z), Vector3(0.32, 3.0, 0.32), Color(0.16, 0.17, 0.18))
+		_add_railway_box(Vector3(126.2, 3.1, post_z), Vector3(0.8, 0.8, 0.55), Color(0.12, 0.13, 0.14))
+		_add_railway_box(Vector3(126.2, 3.15, post_z - 0.18), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
+		_add_railway_box(Vector3(126.2, 3.15, post_z + 0.18), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
+		_add_railway_box(Vector3(126.2, 1.55, post_z), Vector3(0.24, 0.24, 0.24), Color(0.88, 0.78, 0.58))
+	# Static striped barrier arms make the crossing legible without adding physics or timers.
+	for segment in range(7):
+		var arm_tint := Color(0.88, 0.84, 0.72) if segment % 2 == 0 else Color(0.72, 0.16, 0.12)
+		_add_railway_box(Vector3(126.2 + float(segment) * 0.9, 1.95, 91.6), Vector3(0.92, 0.12, 0.14), arm_tint)
+		_add_railway_box(Vector3(126.2 + float(segment) * 0.9, 1.95, 100.4), Vector3(0.92, 0.12, 0.14), arm_tint)
+	_add_world_interactable("northline_farm_level_crossing", "Northline farm railway crossing", "The farm track crosses the rural passenger line here. Road markings, warning posts, and lowered-style barrier arms identify the railway right of way. Stop and check the crossing before proceeding.", "The level crossing links the farm track with the freight yard approach. Use the marked crossing and remain clear of the railway.", Vector3(137, 0, 96), "E  INSPECT")
 
 	var station_master := _add_npc("Ruth Calder", "northline_station_ruth", "Welcome to Northline Fields. This platform serves the farms and the small freight yard. The town connection is listed on the timetable.", Vector3(103, 0.45, 53.5))
 	var yard_worker := _add_npc("Owen Price", "northline_yard_owen", "I help sort the produce and supplies that pass through the goods shed. The farm track makes it easy to reach the collection yard.", Vector3(119, 0, 94))
