@@ -168,3 +168,11 @@
 - Made ambient civilian traffic wait at controlled points until the green phase.
 - Added zebra-style pedestrian crossings across the district's main road junctions.
 - Added live signal-phase information to the HUD.
+
+
+## 024 — Parking and roadside life
+
+- Added three marked off-street parking areas around the civic district, market, and residential lane.
+- Added five parked civilian cars, including a marked taxi, using a reusable visual-only vehicle script.
+- Added parking signs, street bins, a newspaper box, planters, and pedestrian bollards.
+- Kept parked vehicles non-colliding and physics-free.
