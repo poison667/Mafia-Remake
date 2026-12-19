@@ -302,3 +302,14 @@
 - Added Martin Hale and Sylvia Reed with individual dialogue and lightweight cabin/clearing/trail routines.
 - Reused existing procedural geometry, NPC, world-interactable, and resident-schedule systems; no new dependencies or physics-heavy systems.
 - GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
+
+
+## Milestone 032 — Ridgeview Lodge and mountain road
+
+- Added a winding gravel mountain road climbing through the western countryside to a hilltop plateau.
+- Added hillside trees, roadside fencing, lighting, and a mountain route information point.
+- Built Ridgeview Lodge with a veranda, visitor notice, and a hilltop valley lookout with benches.
+- Added contextual interactions for the mountain road, lookout, lodge notice, and veranda.
+- Added Eleanor Finch and Daniel Cross with individual dialogue and lightweight lodge/overlook routines.
+- Reused existing procedural geometry, NPC, world-interactable, and resident-schedule systems; no new dependencies or physics-heavy systems.
+- GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
