@@ -2221,6 +2221,9 @@ func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
 	# The 8-unit east-west street connects the hamlet spur, farm track, and visitor-centre access.
 	_add_flat_surface(Vector3(-90, 0.045, 92), Vector2(8, 48), Color(0.075, 0.082, 0.09))
 	_add_flat_surface(Vector3(-54, 0.05, 116), Vector2(72, 8), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-60, 0.08, 126.5), Vector2(52, 2.4), Color(0.43, 0.41, 0.36))
+	for x in [-80.0, -60.0, -40.0]:
+		_add_flat_surface(Vector3(x, 0.085, 124.5), Vector2(2.4, 2.4), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(-30, 0.055, 106), Vector2(8, 20), Color(0.075, 0.082, 0.09))
 	_add_flat_surface(Vector3(-54, 0.065, 109.5), Vector2(72, 2.2), Color(0.31, 0.30, 0.27))
 	_add_flat_surface(Vector3(-54, 0.065, 122.5), Vector2(72, 2.2), Color(0.31, 0.30, 0.27))
@@ -2257,8 +2260,10 @@ func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
 	]
 	for spec in business_specs:
 		var exterior := Vector3(float(spec["x"]), 0, 134)
-		_add_shopfront(String(spec["sign"]), exterior, spec["color"], String(spec["id"]), String(spec["name"]), "Welcome to " + String(spec["name"]) + ". The shop serves Northline residents and the surrounding farms.", "The shop is open and the counter is ready for local customers.")
-		_build_northline_shop_room(String(spec["name"]), Vector3(float(spec["x"]), -18, 134), player_ref, String(spec["item_id"]), String(spec["item_name"]), int(spec["price"]), spec["item_color"], String(spec["description"]))
+		var trim_color: Color = spec["color"]
+		var item_color: Color = spec["item_color"]
+		_add_shopfront(String(spec["sign"]), exterior, trim_color, String(spec["id"]), String(spec["name"]), "Welcome to " + String(spec["name"]) + ". The shop serves Northline residents and the surrounding farms.", "The shop is open and the counter is ready for local customers.")
+		_build_northline_shop_room(String(spec["name"]), Vector3(float(spec["x"]), -18, 134), player_ref, String(spec["item_id"]), String(spec["item_name"]), int(spec["price"]), item_color, String(spec["description"]))
 
 	# Northline Town Hall gives the square a staffed civic service point.
 	var hall_at := Vector3(-80, 0, 104)
@@ -2273,7 +2278,7 @@ func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
 	hall_sign.rotation.y = PI
 	add_child(hall_sign)
 	_build_northline_public_room("Northline Town Hall", hall_at, player_ref)
-	_add_world_interactable("northline_town_hall_notice", "Town Hall public notice", "The public notice lists office hours, local meeting dates, community maintenance updates, and information about the town's shared facilities.", "The town hall notice is current and remains the main source for local civic announcements.", Vector3(-80, 0, 99.0), "E  READ")
+	_add_world_interactable("northline_town_hall_notice", "Town Hall public notice", "The public notice lists office hours, local meeting dates, community maintenance updates, and information about the town's shared facilities.", "The town hall notice is current and remains the main source for local civic announcements.", Vector3(-87, 0, 104), "E  READ")
 
 	# A compact public convenience block and drinking fountain serve the square.
 	_add_building(Vector3(-40, 0, 104), Vector3(8, 4.0, 5.5))
