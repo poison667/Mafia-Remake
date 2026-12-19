@@ -28,3 +28,10 @@
 - Added an exterior entrance and interior return portal.
 - Added local JSON save/load for player transform, mission progress, and cash.
 - Bound F5 to save and F9 to load.
+
+## 006 — Streetscape and atmosphere
+
+- Added road asphalt, dashed lane markings, sidewalks, and a paved diner approach.
+- Added street lamps and benches to make the blockout feel inhabited.
+- Added a lightweight procedural dusk environment with ambient sky lighting and distance fog.
+- Kept street lights shadow-free to reduce rendering overhead.
