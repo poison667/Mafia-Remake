@@ -489,6 +489,7 @@
 - Added Northline Pharmacy and Northline Home Stores as enterable businesses with shop counters and household stock.
 - Added customer parking (18 × 16), Northline Trade Warehouse (22 × 14), covered loading apron, three marked stock pallets/bays, and a fenced 22 × 20 service yard.
 - Added an enterable warehouse office on a separate Y=-108 interior layer; the Northline retail interiors use Y=-90.
+- Added a 7-unit-wide perimeter road at X=148 between Z=95 and Z=145, joining the commercial avenue to the existing farm track and the original goods-depot access route.
 - Added Helen Morris, David Mercer, Grace Nolan, Victor Hayes, and Patrick Cole with three-phase routines, plus two pedestrian loops.
 - Reused existing shop manager, counter, portal, NPC, schedule, surface, and interaction systems. No new external dependency, navigation mesh, or physics-heavy vehicle simulation.
 - GitHub source readback completed; Godot parser/runtime validation remains pending.
