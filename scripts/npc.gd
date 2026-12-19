@@ -2,6 +2,8 @@ extends StaticBody3D
 
 signal interacted(target_id: String, response: String)
 
+const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
+
 @export var character_name := "Local Resident"
 @export var character_id := "resident"
 @export_multiline var greeting := "Good evening. The neighborhood has been changing lately."
@@ -9,17 +11,11 @@ var conversations := 0
 
 func _ready() -> void:
 	add_to_group("talkable")
-	var body_mesh := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.34
-	capsule.height = 1.7
-	body_mesh.mesh = capsule
-	body_mesh.position.y = 0.85
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.34, 0.24, 0.18)
-	body_mesh.material_override = mat
-	add_child(body_mesh)
-
+	var appearance := CHARACTER_VISUAL_SCRIPT.new()
+	appearance.name = "CharacterAppearance"
+	var hue := float(abs(character_id.hash()) % 100) / 100.0
+	appearance.set("clothing_color", Color.from_hsv(hue, 0.28, 0.48))
+	add_child(appearance)
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.34
@@ -27,12 +23,11 @@ func _ready() -> void:
 	collision.shape = shape
 	collision.position.y = 0.85
 	add_child(collision)
-
 	var tag := Label3D.new()
 	tag.text = character_name
-	tag.position.y = 2.0
+	tag.position.y = 2.12
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.font_size = 28
+	tag.font_size = 24
 	add_child(tag)
 
 func interact() -> String:
