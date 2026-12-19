@@ -99,6 +99,7 @@ func _ready() -> void:
 	_build_outskirts(player)
 	_build_farmland(player)
 	_build_riverside_country(player)
+	_build_lakeside_settlement(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1733,6 +1734,75 @@ func _build_riverside_country(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("willow_run_waterway", "Willow Run waterway", "Willow Run winds down from the northern hills and supplies the surrounding farms. Smooth stones and reeds mark the shallow banks.", "The water moves slowly beneath the bridge. The riverside path continues north and south along the western bank.", Vector3(50.5, 0, 73), "E  INSPECT")
 	_add_world_interactable("willow_bend_rest", "Willow Bend rest stop", "A quiet stopping place beside the water, used by farm workers walking between the hamlet and the fields.", "The bench looks out over Willow Run and the old bridge.", Vector3(49.2, 0, 62), "E  INSPECT")
 	_add_world_interactable("northline_river_marker", "Northline riverside marker", "A painted waymarker identifies the Willow Run footpath and the bridge crossing toward the orchard and produce yard.", "The marker points back toward Northline Hamlet and east toward the farm track.", Vector3(49.2, 0, 124), "E  READ")
+
+
+func _build_lakeside_settlement(player_ref: CharacterBody3D) -> void:
+	# A quiet lake and its access lane sit west of the farm fields, inside the expanded countryside.
+	_add_flat_surface(Vector3(-111, 0.026, 113), Vector2(34, 28), Color(0.10, 0.23, 0.28))
+	_add_flat_surface(Vector3(-111, 0.035, 97.5), Vector2(40, 2.4), Color(0.36, 0.34, 0.27))
+	_add_flat_surface(Vector3(-111, 0.035, 128.5), Vector2(40, 2.4), Color(0.36, 0.34, 0.27))
+
+	# A compact dirt-and-gravel lane links the existing hamlet road to the lake shore.
+	_add_flat_surface(Vector3(-103, 0.03, 83), Vector2(7, 32), Color(0.20, 0.19, 0.16))
+	_add_flat_surface(Vector3(-108, 0.04, 98), Vector2(17, 2.0), Color(0.34, 0.31, 0.25))
+	_add_flat_surface(Vector3(-103, 0.04, 67), Vector2(7, 3.0), Color(0.20, 0.19, 0.16))
+	_add_rural_fence(Vector3(-119, 0, 83), 6, 2.5)
+	_add_rural_tree(Vector3(-126, 0, 88))
+	_add_rural_tree(Vector3(-128, 0, 119))
+	_add_rural_tree(Vector3(-91, 0, 126))
+
+	# Lakeside cabins and a small working hut form a separate rural destination.
+	_add_building(Vector3(-91, 0, 105), Vector3(10, 6, 9))
+	_add_room_box(Vector3(-91, 3.15, 100.35), Vector3(6.5, 0.35, 0.22), Color(0.28, 0.20, 0.14))
+	_add_world_interactable("willow_lake_cabin", "Willow Lake cabin", "The small lakeside cabin belongs to a family who help maintain the shore path. A weathered notice lists the quiet hours and local walking routes.", "The cabin is kept tidy, with a fresh route notice pinned beside the door.", Vector3(-91, 0, 99.8), "E  INSPECT")
+	_add_building(Vector3(-124, 0, 103), Vector3(8, 5, 7))
+	_add_world_interactable("willow_lake_fishing_hut", "Lakeside fishing hut", "The hut stores baskets, oars, and simple shoreline equipment. Its owner asks visitors to leave the dock clear for the small boats.", "The fishing hut is quiet. A handwritten tide and weather note hangs by the door.", Vector3(-124, 0, 99.2), "E  INSPECT")
+
+	# Timber dock: surface, side rails, support posts, and a simple visual-only rowboat.
+	_add_flat_surface(Vector3(-111, 0.18, 112), Vector2(4.2, 15), Color(0.31, 0.23, 0.16))
+	for x in [-113.0, -109.0]:
+		for z in [106.0, 110.0, 114.0, 118.0]:
+			_add_room_box(Vector3(x, -0.35, z), Vector3(0.22, 1.1, 0.22), Color(0.25, 0.18, 0.12))
+	for z in [104.8, 119.2]:
+		_add_room_box(Vector3(-111, 0.48, z), Vector3(4.2, 0.16, 0.18), Color(0.43, 0.31, 0.20))
+	for plank in range(7):
+		_add_flat_surface(Vector3(-111, 0.285, 106.5 + float(plank) * 1.8), Vector2(3.8, 0.12), Color(0.48, 0.35, 0.22))
+	_add_room_box(Vector3(-116.5, 0.48, 115.5), Vector3(3.8, 0.12, 1.5), Color(0.23, 0.20, 0.16))
+	_add_room_box(Vector3(-116.5, 0.9, 115.5), Vector3(2.6, 0.75, 0.85), Color(0.30, 0.22, 0.15))
+	_add_world_interactable("willow_lake_dock", "Willow Lake boat dock", "The narrow timber dock is used for short, calm-water trips and shoreline maintenance. The rowboat is tied up until the weather clears.", "The rowboat remains secured beside the dock. The lake is calm, and the shore path is open.", Vector3(-111, 0, 102.5), "E  INSPECT")
+
+	# Scenic seating, a route board, and a small visual boat complete the lakeside stop.
+	_add_bench(Vector3(-96, 0, 117))
+	_add_streetlamp(Vector3(-95, 0, 112))
+	_add_world_interactable("willow_lake_overlook", "Willow Lake overlook", "From this rise the whole lake is visible, with the Northline hills beyond the far bank. The path loops back toward the hamlet.", "The overlook is a peaceful place to watch the light move across the water.", Vector3(-96, 0, 121), "E  LOOK")
+	_add_world_interactable("willow_lake_route_board", "Willow Lake route board", "The board marks the lakeside cabin, fishing hut, public dock, and the connecting path back to Northline Hamlet.", "The route board still points back toward the hamlet and along the lake shore.", Vector3(-103, 0, 94), "E  READ")
+
+	var boat_hull := MeshInstance3D.new()
+	var hull_mesh := BoxMesh.new()
+	hull_mesh.size = Vector3(2.0, 0.38, 4.8)
+	boat_hull.mesh = hull_mesh
+	boat_hull.position = Vector3(-116.5, 0.12, 122.5)
+	boat_hull.rotation.y = -0.18
+	var hull_material := StandardMaterial3D.new()
+	hull_material.albedo_color = Color(0.28, 0.20, 0.14)
+	boat_hull.material_override = hull_material
+	add_child(boat_hull)
+	var seat := MeshInstance3D.new()
+	var seat_mesh := BoxMesh.new()
+	seat_mesh.size = Vector3(1.4, 0.18, 0.25)
+	seat.mesh = seat_mesh
+	seat.position = Vector3(-116.5, 0.42, 122.5)
+	seat.material_override = hull_material
+	add_child(seat)
+
+	var fisherman := _add_npc("Caleb Turner", "willow_lake_caleb", "I keep the dock in order and look after the little rowboat. The lake is best enjoyed slowly; the shore path has a fine view of the hills.", Vector3(-101, 0, 109))
+	var caretaker := _add_npc("Nora Whitaker", "willow_lake_nora", "I maintain the cabin and the route board. Visitors are welcome as long as they leave the dock clear and respect the quiet shore.", Vector3(-94, 0, 103))
+	var lakeside_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	lakeside_schedule.setup([
+		{"actor": fisherman, "home": Vector3(-101, 0, 109), "garden": Vector3(-111, 0, 102), "lane": Vector3(-96, 0, 117)},
+		{"actor": caretaker, "home": Vector3(-94, 0, 103), "garden": Vector3(-96, 0, 121), "lane": Vector3(-103, 0, 94)}
+	])
+	add_child(lakeside_schedule)
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
