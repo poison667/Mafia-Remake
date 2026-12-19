@@ -2548,7 +2548,7 @@ func _build_northline_commercial_industrial_district(player_ref: CharacterBody3D
 	warehouse_sign.modulate = Color(0.95, 0.84, 0.64)
 	warehouse_sign.rotation.y = PI
 	add_child(warehouse_sign)
-	_add_world_interactable("northline_trade_warehouse", "Northline Trade Warehouse", "The warehouse receives packaged household goods and shop stock before they are distributed to Northline retailers and nearby settlements.", "The warehouse stores shop stock and household consignments for the regional delivery network.", Vector3(96, 0, 163.2), "E  INSPECT")
+	_add_world_interactable("northline_trade_warehouse", "Northline Trade Warehouse", "The warehouse receives packaged household goods and shop stock before they are distributed to Northline retailers and nearby settlements.", "The warehouse stores shop stock and household consignments for the regional delivery network.", Vector3(84, 0, 171), "E  INSPECT")
 	_add_world_interactable("northline_warehouse_loading_bay", "Warehouse loading apron", "The marked loading apron separates incoming pallets from outgoing shop orders. The delivery manifest is checked before stock leaves the site.", "The loading apron is clear and the pallet bays are ready for the next scheduled collection.", Vector3(107, 0, 160), "E  INSPECT")
 	_add_world_interactable("northline_warehouse_stock_bays", "Warehouse stock bays", "Three marked bays hold grocery stock, household supplies, and general retail cartons for Northline's shops.", "The three stock bays remain assigned to grocery, household, and general retail consignments.", Vector3(85, 0, 160), "E  INSPECT")
 	_build_northline_warehouse_office(Vector3(96, 0, 171), player_ref)
