@@ -2932,7 +2932,7 @@ func _build_northline_rural_link() -> void:
 		19: "Westfield North",
 		23: "Lower Mountain Junction"
 	})
-	add_child(rural_bus)
 	rural_bus.route_status_changed.connect(_on_transit_status_changed)
+	add_child(rural_bus)
 	_add_world_interactable("northline_rural_link_board", "Northline Rural Link route map", "The Northline Rural Link serves Bell Street West, Northline Hamlet, Lower Mountain Junction, Westfield North, Westfield Central, and Westfield South. It provides a continuous public transport connection between the town and the countryside settlements.", "The Rural Link remains in service. The six marked stops connect Bell Street with the hamlet and Westfield's three residential sections.", Vector3(-70, 0, -5.5), "E  READ ROUTE")
 
