@@ -264,3 +264,12 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added Ellis Cottage and Finch Cottage with gardens, mailboxes, property signs, and two new household residents.
 - Added Edith Palmer, Robert Hayes, and Nell Carter with lightweight daily routines.
 - Reused the existing procedural geometry, interaction, portal, NPC, and resident-schedule systems. The world remains 280 × 280; Godot parser/runtime validation remains pending.
+
+## Milestone 046 — Northline Rural Link
+
+- Added a continuous rural shuttle route connecting Bell Street West, Northline Hamlet, Lower Mountain Junction, and three Westfield stops.
+- The route follows existing road geometry: the west end of Main Avenue, the Northline hamlet spur, the winding lower mountain road, the Westfield access spur, and Westfield Lane.
+- Added six covered bus stops with route information interactions and a regional route board.
+- Added a short marked pedestrian connection between the Northline Hamlet stop and the settlement lane.
+- Extended the existing lightweight bus controller with a configurable destination display name so the town loop and rural shuttle can share one script.
+- Kept the 280 × 280 world footprint and Compatibility-renderer-friendly visual-only vehicle approach. Godot parser/runtime validation remains pending.
