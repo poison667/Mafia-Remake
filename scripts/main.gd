@@ -2076,17 +2076,17 @@ func _build_countryside_railway(player_ref: CharacterBody3D) -> void:
 	_add_flat_surface(Vector3(130, 0.25, 96), Vector2(7.8, 8.2), Color(0.39, 0.36, 0.30))
 	for x_mark in range(127, 134, 2):
 		_add_flat_surface(Vector3(float(x_mark), 0.27, 96), Vector2(0.55, 7.6), Color(0.88, 0.82, 0.66))
-	for post_z in [91.6, 100.4]:
-		_add_railway_box(Vector3(126.2, 1.5, post_z), Vector3(0.32, 3.0, 0.32), Color(0.16, 0.17, 0.18))
-		_add_railway_box(Vector3(126.2, 3.1, post_z), Vector3(0.8, 0.8, 0.55), Color(0.12, 0.13, 0.14))
-		_add_railway_box(Vector3(126.2, 3.15, post_z - 0.18), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
-		_add_railway_box(Vector3(126.2, 3.15, post_z + 0.18), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
-		_add_railway_box(Vector3(126.2, 1.55, post_z), Vector3(0.24, 0.24, 0.24), Color(0.88, 0.78, 0.58))
-	# Static striped barrier arms make the crossing legible without adding physics or timers.
+	for post_x in [126.2, 133.8]:
+		_add_railway_box(Vector3(post_x, 1.5, 96), Vector3(0.32, 3.0, 0.32), Color(0.16, 0.17, 0.18))
+		_add_railway_box(Vector3(post_x, 3.1, 96), Vector3(0.8, 0.8, 0.55), Color(0.12, 0.13, 0.14))
+		_add_railway_box(Vector3(post_x, 3.15, 95.82), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
+		_add_railway_box(Vector3(post_x, 3.15, 96.18), Vector3(0.24, 0.24, 0.12), Color(0.78, 0.15, 0.12))
+		_add_railway_box(Vector3(post_x, 1.55, 96), Vector3(0.24, 0.24, 0.24), Color(0.88, 0.78, 0.58))
+	# Static striped barrier arms span the road width without physics or timers.
 	for segment in range(7):
 		var arm_tint := Color(0.88, 0.84, 0.72) if segment % 2 == 0 else Color(0.72, 0.16, 0.12)
-		_add_railway_box(Vector3(126.2 + float(segment) * 0.9, 1.95, 91.6), Vector3(0.92, 0.12, 0.14), arm_tint)
-		_add_railway_box(Vector3(126.2 + float(segment) * 0.9, 1.95, 100.4), Vector3(0.92, 0.12, 0.14), arm_tint)
+		_add_railway_box(Vector3(126.2, 1.95, 92.8 + float(segment) * 1.05), Vector3(0.14, 0.12, 1.08), arm_tint)
+		_add_railway_box(Vector3(133.8, 1.95, 92.8 + float(segment) * 1.05), Vector3(0.14, 0.12, 1.08), arm_tint)
 	_add_world_interactable("northline_farm_level_crossing", "Northline farm railway crossing", "The farm track crosses the rural passenger line here. Road markings, warning posts, and lowered-style barrier arms identify the railway right of way. Stop and check the crossing before proceeding.", "The level crossing links the farm track with the freight yard approach. Use the marked crossing and remain clear of the railway.", Vector3(137, 0, 96), "E  INSPECT")
 
 	var station_master := _add_npc("Ruth Calder", "northline_station_ruth", "Welcome to Northline Fields. This platform serves the farms and the small freight yard. The town connection is listed on the timetable.", Vector3(103, 0.45, 53.5))
