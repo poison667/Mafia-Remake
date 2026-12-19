@@ -468,3 +468,14 @@
 - Extended the Northline Rural Link through the town centre with a new Town Square stop; the original Bell Street Loop is unchanged.
 - World footprint remains 280 × 280 units. No new manager, external dependency, navigation mesh, or physics-heavy vehicle system.
 - GitHub source readback completed; Godot parser/runtime validation remains pending.
+
+
+## Milestone 048 — Northline residential quarter
+
+- Added a residential street (70 × 7 units) with a 6 × 24-unit access spur to the existing farm track.
+- Added four enterable homes: Oakfield House, Maple Row House, Cedar Cottage, and Linden House. Each has a separate interior, entrance/exit portal, mailbox, kitchen garden, and low-cost landscaping.
+- Added a shared residential green, neighbourhood noticeboard, and mail kiosk.
+- Added Daniel Oak, Clara Maple, Peter Cedar, and Martha Linden with existing three-phase home/garden/lane routines.
+- Added two lightweight pedestrian loops and a marked path connecting the quarter to Northline Town Square.
+- World footprint remains 280 × 280; interiors use a separate underground Y layer within the existing map's X/Z bounds. No new external dependencies or manager.
+- GitHub source readback completed; Godot parser/runtime validation remains pending.
