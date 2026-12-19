@@ -1,12 +1,12 @@
 # MRemake — Original Open-World Narrative Prototype
 
-A clean-start Godot 4 project for an original mid-century open-world narrative game. It takes broad inspiration from classic crime dramas while using original characters, locations, writing, and systems.
+A clean-start Godot 4 project for an original mid-century open-world narrative game. It uses original characters, locations, writing, and systems.
 
 ## Current status
 
-**Milestone 002 — NPC interaction.** The project now includes three named neighborhood residents, an interaction ray, individual greetings, repeat-conversation responses, and an on-screen dialogue panel.
+**Milestone 003 — First mission loop.** The player can begin a neighborhood favor with Nico, inspect the community noticeboard, and return to Nico to complete the objective chain. A journal panel tracks the current objective.
 
-This is an early prototype foundation, not a finished game. Runtime validation requires Godot 4.4+.
+This remains an early prototype. Godot runtime validation is pending.
 
 ## Open the project
 
@@ -21,8 +21,9 @@ This is an early prototype foundation, not a finished game. Runtime validation r
 - Mouse — look
 - Shift — sprint
 - Space — jump
-- E — interact
-- Escape — release/capture mouse
+- E — interact with residents and objects
+- J — toggle mission journal
+- Escape — release mouse; click to recapture
 
 ## Design principles
 
@@ -35,14 +36,14 @@ This is an early prototype foundation, not a finished game. Runtime validation r
 ## Roadmap
 
 - [x] 001 — clean project foundation and first street blockout
-- [ ] 002 — NPC dialogue and interaction framework
-- [ ] 003 — mission framework and objective tracking
+- [x] 002 — NPC dialogue and interaction framework
+- [x] 003 — first mission loop and objective journal
 - [ ] 004 — vehicle traversal prototype
 - [ ] 005 — enterable interiors and save system
 - [ ] 006 — expanded district, ambience, and optimization
 
 ## Validation
 
-Static project checks are performed before commits. A successful GitHub commit does not imply that the project has been launched in Godot; runtime status is reported separately.
+Source references and GitHub read-back are checked before each milestone is reported. A successful commit does not imply the project has launched in Godot; runtime status is reported separately.
 
 See [CHANGELOG.md](CHANGELOG.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
