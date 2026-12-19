@@ -59,9 +59,9 @@ func _try_interact() -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return
-	var object: Object = hit.get("collider")
-	if object != null and object.is_in_group("talkable") and object.has_method("interact"):
-		dialogue_started.emit(object.interact())
+	var collider := hit.get("collider") as Node
+	if collider != null and collider.is_in_group("talkable") and collider.has_method("interact"):
+		dialogue_started.emit(collider.call("interact"))
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
