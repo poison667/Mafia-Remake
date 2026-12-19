@@ -4,13 +4,14 @@ class_name SaveManager
 const SAVE_PATH := "user://mremake_save.json"
 signal save_message(message: String)
 
-func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null) -> bool:
+func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null) -> bool:
 	var payload := {
 		"version": 1,
 		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
 		"player_rotation_y": player.rotation.y,
 		"mission": mission_manager.get_save_data(),
-		"shops": shop_manager.get_save_data() if shop_manager != null else {}
+		"shops": shop_manager.get_save_data() if shop_manager != null else {},
+		"errands": errand_manager.get_save_data() if errand_manager != null else {}
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -21,7 +22,7 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	save_message.emit("Game saved.")
 	return true
 
-func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null) -> bool:
+func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null) -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		save_message.emit("No save file exists yet. Press F5 to create one.")
 		return false
@@ -54,5 +55,8 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	var shop_data: Variant = data.get("shops", {})
 	if shop_manager != null and shop_data is Dictionary:
 		shop_manager.load_save_data(shop_data)
+	var errand_data: Variant = data.get("errands", {})
+	if errand_manager != null and errand_data is Dictionary:
+		errand_manager.load_save_data(errand_data)
 	save_message.emit("Game loaded.")
 	return true
