@@ -144,3 +144,11 @@
 - Added stall browsing interactions and a public market noticeboard.
 - Added three named stallholders and two additional pedestrian route loops around the market.
 - Used existing lightweight procedural geometry and interaction systems.
+
+
+## 021 — Bell Street Loop transit
+
+- Added four bus shelters with route markers and stop-information interactions.
+- Added an autonomous low-poly bus following a continuous town loop with timed stops.
+- Added live transit status to the HUD.
+- Kept transit movement lightweight and non-blocking.
