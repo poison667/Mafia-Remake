@@ -7,6 +7,7 @@ const MISSION_MANAGER_SCRIPT := preload("res://scripts/mission_manager.gd")
 const VEHICLE_SCRIPT := preload("res://scripts/vehicle.gd")
 const INTERIOR_PORTAL_SCRIPT := preload("res://scripts/interior_portal.gd")
 const SAVE_MANAGER_SCRIPT := preload("res://scripts/save_manager.gd")
+const AMBIENCE_SCRIPT := preload("res://scripts/ambience_controller.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -18,6 +19,8 @@ var player: CharacterBody3D
 
 func _ready() -> void:
 	_build_city()
+	_build_street_details()
+	_build_ambience()
 	_build_hud()
 	mission_manager = MISSION_MANAGER_SCRIPT.new()
 	mission_manager.mission_changed.connect(_on_mission_changed)
@@ -89,6 +92,101 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	collision.shape = shape
 	body.add_child(collision)
 	add_child(body)
+
+func _build_street_details() -> void:
+	_add_flat_surface(Vector3(0, 0.015, 1), Vector2(100, 12), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(0, 0.035, -7.5), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(0, 0.035, 9.5), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	for x in range(-44, 45, 8):
+		_add_flat_surface(Vector3(float(x), 0.03, 1), Vector2(3.5, 0.16), Color(0.72, 0.68, 0.52))
+	for x in [-30.0, -10.0, 10.0, 30.0]:
+		_add_streetlamp(Vector3(x, 0, -8.2))
+	_add_bench(Vector3(-21, 0, 9.0))
+	_add_bench(Vector3(23, 0, 9.0))
+	_add_flat_surface(Vector3(12, 0.045, -8), Vector2(8, 5), Color(0.28, 0.27, 0.24))
+
+func _add_flat_surface(at: Vector3, dimensions: Vector2, tint: Color) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = dimensions
+	mesh_instance.mesh = plane
+	mesh_instance.position = at
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	mesh_instance.material_override = material
+	add_child(mesh_instance)
+
+func _add_streetlamp(at: Vector3) -> void:
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.07
+	pole_mesh.bottom_radius = 0.11
+	pole_mesh.height = 4.8
+	pole.mesh = pole_mesh
+	pole.position = at + Vector3(0, 2.4, 0)
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.12, 0.13, 0.14)
+	pole.material_override = metal
+	add_child(pole)
+	var arm := MeshInstance3D.new()
+	var arm_mesh := BoxMesh.new()
+	arm_mesh.size = Vector3(0.85, 0.08, 0.08)
+	arm.mesh = arm_mesh
+	arm.position = at + Vector3(0.38, 4.65, 0)
+	arm.material_override = metal
+	add_child(arm)
+	var bulb := MeshInstance3D.new()
+	var bulb_mesh := SphereMesh.new()
+	bulb_mesh.radius = 0.16
+	bulb_mesh.height = 0.32
+	bulb.mesh = bulb_mesh
+	bulb.position = at + Vector3(0.72, 4.52, 0)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(1.0, 0.77, 0.48)
+	glow.emission_enabled = true
+	glow.emission = Color(1.0, 0.55, 0.25)
+	glow.emission_energy_multiplier = 1.4
+	bulb.material_override = glow
+	add_child(bulb)
+	var light := OmniLight3D.new()
+	light.position = at + Vector3(0.72, 4.25, 0)
+	light.light_color = Color(1.0, 0.72, 0.48)
+	light.light_energy = 0.55
+	light.omni_range = 9.0
+	light.shadow_enabled = false
+	add_child(light)
+
+func _add_bench(at: Vector3) -> void:
+	var seat := MeshInstance3D.new()
+	var seat_mesh := BoxMesh.new()
+	seat_mesh.size = Vector3(2.0, 0.16, 0.55)
+	seat.mesh = seat_mesh
+	seat.position = at + Vector3(0, 0.55, 0)
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.28, 0.17, 0.1)
+	seat.material_override = wood
+	add_child(seat)
+	var back := MeshInstance3D.new()
+	var back_mesh := BoxMesh.new()
+	back_mesh.size = Vector3(2.0, 0.65, 0.12)
+	back.mesh = back_mesh
+	back.position = at + Vector3(0, 0.9, -0.22)
+	back.material_override = wood
+	add_child(back)
+	for x_offset in [-0.78, 0.78]:
+		var leg := MeshInstance3D.new()
+		var leg_mesh := BoxMesh.new()
+		leg_mesh.size = Vector3(0.12, 0.55, 0.12)
+		leg.mesh = leg_mesh
+		leg.position = at + Vector3(x_offset, 0.28, 0)
+		var iron := StandardMaterial3D.new()
+		iron.albedo_color = Color(0.1, 0.11, 0.12)
+		leg.material_override = iron
+		add_child(leg)
+
+func _build_ambience() -> void:
+	var ambience := AMBIENCE_SCRIPT.new()
+	add_child(ambience)
 
 func _build_npcs() -> void:
 	_add_npc("Nico Bellini", "nico", "The neighborhood board has a notice about a community clean-up. Take a look and come tell me what it says.", Vector3(0, 0, 4))
