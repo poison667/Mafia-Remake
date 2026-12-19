@@ -79,6 +79,7 @@ func _ready() -> void:
 	_build_interior(player)
 	_build_shop_interiors(player)
 	_build_residential_district(player)
+	_build_public_square(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -517,6 +518,86 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 	keeper.position = Vector3(x, y, z + 3.15)
 	add_child(keeper)
 	keeper.interacted.connect(_show_dialogue)
+
+
+func _build_public_square(player_ref: CharacterBody3D) -> void:
+	# A small civic square connects the original avenue to a new public reading room.
+	_add_flat_surface(Vector3(48, 0.045, -22), Vector2(28, 20), Color(0.29, 0.27, 0.23))
+	_add_flat_surface(Vector3(48, 0.06, -32), Vector2(18, 2.0), Color(0.38, 0.34, 0.28))
+	_add_bench(Vector3(39, 0, -18))
+	_add_bench(Vector3(57, 0, -18))
+	_add_streetlamp(Vector3(36, 0, -28))
+	_add_streetlamp(Vector3(60, 0, -28))
+	_add_building(Vector3(50, 0, -39), Vector3(18, 9, 12))
+	var civic_trim := StandardMaterial3D.new()
+	civic_trim.albedo_color = Color(0.25, 0.31, 0.32)
+	var civic_sign := Label3D.new()
+	civic_sign.text = "BELL STREET PUBLIC READING ROOM"
+	civic_sign.position = Vector3(50, 4.0, -45.15)
+	civic_sign.font_size = 24
+	civic_sign.modulate = Color(0.95, 0.84, 0.65)
+	civic_sign.rotation.y = PI
+	add_child(civic_sign)
+	for side in [-1.0, 1.0]:
+		var window := MeshInstance3D.new()
+		var window_mesh := BoxMesh.new()
+		window_mesh.size = Vector3(3.8, 2.4, 0.12)
+		window.mesh = window_mesh
+		window.position = Vector3(50 + side * 5.1, 1.8, -45.12)
+		var glass := StandardMaterial3D.new()
+		glass.albedo_color = Color(0.12, 0.20, 0.22)
+		window.material_override = glass
+		add_child(window)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "the Bell Street Public Reading Room"
+	entrance.target_id = "enter_reading_room"
+	entrance.destination_position = Vector3(50, -16.8, -34.0)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(50, 0, -32.7)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_add_world_interactable("public_square_notice", "Public square notice case", "The notice case lists the reading room hours, a neighborhood book exchange, and the next community meeting.", "The latest notice invites residents to leave a book for someone else to discover.", Vector3(42, 0, -18.5), "E  READ")
+	_build_reading_room(player_ref)
+
+func _build_reading_room(player_ref: CharacterBody3D) -> void:
+	var center := Vector3(50, -18, -39)
+	var x := center.x
+	var y := center.y
+	var z := center.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(16, 0.24, 12), Color(0.27, 0.24, 0.20))
+	_add_room_box(Vector3(x, y + 2.0, z + 6.0), Vector3(16, 4, 0.25), Color(0.34, 0.30, 0.25))
+	_add_room_box(Vector3(x - 8.0, y + 2.0, z), Vector3(0.25, 4, 12), Color(0.34, 0.30, 0.25))
+	_add_room_box(Vector3(x + 8.0, y + 2.0, z), Vector3(0.25, 4, 12), Color(0.34, 0.30, 0.25))
+	# Split front wall leaves a clear entrance.
+	_add_room_box(Vector3(x - 5.5, y + 2.0, z - 6.0), Vector3(5, 4, 0.25), Color(0.34, 0.30, 0.25))
+	_add_room_box(Vector3(x + 5.5, y + 2.0, z - 6.0), Vector3(5, 4, 0.25), Color(0.34, 0.30, 0.25))
+	# Reading tables and bookcases are simple collision-enabled blockout furniture.
+	_add_room_box(Vector3(x - 4.5, y + 1.0, z + 1.0), Vector3(3.6, 0.25, 1.8), Color(0.31, 0.21, 0.14))
+	_add_room_box(Vector3(x + 4.5, y + 1.0, z + 1.0), Vector3(3.6, 0.25, 1.8), Color(0.31, 0.21, 0.14))
+	_add_room_box(Vector3(x - 6.9, y + 1.25, z - 1.5), Vector3(1.4, 2.5, 7.0), Color(0.25, 0.18, 0.13))
+	_add_room_box(Vector3(x + 6.9, y + 1.25, z - 1.5), Vector3(1.4, 2.5, 7.0), Color(0.25, 0.18, 0.13))
+	var room_sign := Label3D.new()
+	room_sign.text = "READING ROOM  |  BOOK EXCHANGE"
+	room_sign.position = Vector3(x, y + 3.2, z - 5.6)
+	room_sign.font_size = 24
+	room_sign.modulate = Color(0.95, 0.84, 0.65)
+	room_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(room_sign)
+	_add_world_interactable("reading_room_catalogue", "Reading room catalogue", "The catalogue is handwritten and carefully organized. The shelves hold local history, travel books, and well-loved novels.", "A small card asks visitors to return books to the correct shelf or leave a note for the next reader.", Vector3(x, y, z + 3.5), "E  BROWSE")
+	_add_world_interactable("reading_room_exchange", "Community book exchange", "A shelf is reserved for books residents are happy to pass along. A few titles have handwritten recommendations tucked inside.", "The exchange shelf has gained another book. Someone recommends a travel journal from the top row.", Vector3(x - 4.0, y, z - 2.5), "E  INSPECT")
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the public square"
+	exit_portal.target_id = "exit_reading_room"
+	exit_portal.destination_position = Vector3(50, 1.2, -29.5)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 5.0)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+
 
 func _build_residential_district(player_ref: CharacterBody3D) -> void:
 	# A quieter residential lane extends Bell Street beyond the storefronts.
