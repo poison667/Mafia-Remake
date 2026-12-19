@@ -10,6 +10,8 @@ const INTERIOR_PORTAL_SCRIPT := preload("res://scripts/interior_portal.gd")
 const SAVE_MANAGER_SCRIPT := preload("res://scripts/save_manager.gd")
 const AMBIENCE_SCRIPT := preload("res://scripts/ambience_controller.gd")
 const WORLD_INTERACTABLE_SCRIPT := preload("res://scripts/world_interactable.gd")
+const SHOP_MANAGER_SCRIPT := preload("res://scripts/shop_manager.gd")
+const SHOP_COUNTER_SCRIPT := preload("res://scripts/shop_counter.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -17,6 +19,7 @@ var objective_label: Label
 var journal_panel: PanelContainer
 var mission_manager: Node
 var save_manager: Node
+var shop_manager: Node
 var player: CharacterBody3D
 
 func _ready() -> void:
@@ -29,6 +32,9 @@ func _ready() -> void:
 	mission_manager.mission_changed.connect(_on_mission_changed)
 	mission_manager.mission_finished.connect(_on_mission_finished)
 	add_child(mission_manager)
+	shop_manager = SHOP_MANAGER_SCRIPT.new()
+	shop_manager.setup(mission_manager)
+	add_child(shop_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
@@ -42,13 +48,14 @@ func _ready() -> void:
 	_build_noticeboard()
 	_build_vehicle(player)
 	_build_interior(player)
+	_build_shop_interiors(player)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager)
+		save_manager.save_game(player, mission_manager, shop_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager)
+		save_manager.load_game(player, mission_manager, shop_manager)
 		get_viewport().set_input_as_handled()
 
 func _build_city() -> void:
@@ -386,6 +393,73 @@ func _build_interior(player_ref: CharacterBody3D) -> void:
 	interior_sign.font_size = 30
 	interior_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(interior_sign)
+
+
+func _build_shop_interiors(player_ref: CharacterBody3D) -> void:
+	_build_shop_room("Bell Street Grocery", Vector3(-18, -18, 47), player_ref, "bread", "Fresh Bread", 5, Color(0.55, 0.36, 0.19), "A warm loaf from the neighborhood bakery. Adds a small reminder of home to your inventory.")
+	_build_shop_room("Northline Books", Vector3(0, -18, 47), player_ref, "book", "Bell Street Guidebook", 8, Color(0.28, 0.39, 0.48), "A pocket guide to the district, with notes on its streets and local history.")
+	_build_shop_room("Ward & Sons Tailor", Vector3(18, -18, 47), player_ref, "coat", "Wool Overcoat", 15, Color(0.31, 0.25, 0.29), "A neatly folded wool overcoat, made by the Ward family.")
+
+func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: CharacterBody3D, item_id: String, item_name: String, price: int, item_color: Color, item_description: String) -> void:
+	var x := room_center.x
+	var y := room_center.y
+	var z := room_center.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 10), Color(0.25, 0.22, 0.19))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(12, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
+	# The front wall is split to leave a clear doorway.
+	_add_room_box(Vector3(x - 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 3.5, y + 2.0, z - 5.0), Vector3(5, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x, y + 1.0, z + 1.5), Vector3(7.5, 1.0, 1.2), Color(0.28, 0.19, 0.13))
+	_add_room_box(Vector3(x - 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
+	_add_room_box(Vector3(x + 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
+	var sign := Label3D.new()
+	sign.text = shop_name
+	sign.position = Vector3(x, y + 3.35, z - 4.55)
+	sign.font_size = 26
+	sign.modulate = Color(0.96, 0.84, 0.65)
+	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(sign)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = shop_name
+	entrance.target_id = "enter_" + item_id
+	entrance.destination_position = Vector3(x, 1.2, 40.8)
+	entrance.destination_rotation_y = 0.0
+	entrance.position = Vector3(x, 0, 42.2)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the street"
+	exit_portal.target_id = "exit_" + item_id
+	exit_portal.destination_position = Vector3(x, 1.2, 41.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+	var item_display := MeshInstance3D.new()
+	var item_mesh := BoxMesh.new()
+	item_mesh.size = Vector3(0.8, 0.45, 0.55)
+	item_display.mesh = item_mesh
+	item_display.position = Vector3(x, y + 1.75, z + 0.9)
+	var item_material := StandardMaterial3D.new()
+	item_material.albedo_color = item_color
+	item_display.material_override = item_material
+	add_child(item_display)
+	var counter := StaticBody3D.new()
+	counter.set_script(SHOP_COUNTER_SCRIPT)
+	counter.set("item_id", item_id)
+	counter.set("item_name", item_name)
+	counter.set("item_price", price)
+	counter.set("item_description", item_description)
+	counter.set("shop_manager", shop_manager)
+	counter.position = Vector3(x, y, z + 0.9)
+	add_child(counter)
+	counter.interacted.connect(_show_dialogue)
 
 func _add_room_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
 	var body := StaticBody3D.new()
