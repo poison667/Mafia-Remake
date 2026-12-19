@@ -261,3 +261,12 @@
 - Added mechanic Leon Mercer with contextual dialogue.
 - Reused existing building, portal, NPC, and world-interactable helpers; no external assets or physics-heavy systems.
 - GitHub source read-back completed; Godot parser/runtime validation remains pending.
+
+
+## Milestone 028 — Countryside life and produce collection
+
+- Added a short rural lane spur and a marked produce collection yard connected directly to the Northline farm track.
+- Built a sorting/loading area with a weighing table, stacked produce crates, and a contextual delivery-board interaction describing the next Bell Street Market collection.
+- Added independent daily routines for Graham Pike and Iris Bell, moving between their rural home positions, shared work areas, and orchard-side paths.
+- Reused the existing resident schedule controller and procedural geometry helpers; crates remain visual-only and the yard adds no physics-heavy systems.
+- Godot parser/runtime validation remains pending.
