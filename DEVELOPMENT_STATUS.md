@@ -52,6 +52,16 @@
 - Kept decorative trees and fence meshes visual-only to avoid unnecessary physics overhead.
 - GitHub source read-back completed; Godot parser/runtime validation remains pending.
 
+## Milestone 027 — Northline farmland and orchard
+
+- Expanded the ground plane and collision footprint to 280 × 280 units for the additional countryside.
+- Added an eastbound rural farm track branching behind Northline Hamlet, with roadside shoulders, markings, and lamps.
+- Added two cultivated field plots with visible crop rows, a small orchard, and a farm packing shed.
+- Added inspection points for the crop fields, orchard, packing shed, and farm-track sign.
+- Added Graham Pike and Iris Bell as local farm and orchard residents.
+- Reused existing rural tree/fence, building, NPC, and world-interactable helpers; no external assets or heavy simulation.
+- GitHub source read-back completed; Godot parser/runtime validation remains pending.
+
 ## Validation
 
 - GitHub source files are read back after commits.
