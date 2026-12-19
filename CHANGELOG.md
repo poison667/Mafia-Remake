@@ -431,3 +431,12 @@
 - Preserved movement, collision, camera, interaction, dialogue, and save systems.
 - Added an environment asset review and art-direction document. No reviewed free assembled map directly matches the mid-century setting, so the current world geography remains canonical while the visual kit is rebuilt.
 - Godot runtime verification is still required.
+
+
+## Visual Foundation 001 — Character presentation and environment direction
+
+- Added a shared procedural humanoid appearance for the player, NPCs, and pedestrians, with velocity-driven limb motion.
+- Added a reusable period-style façade treatment to the building helper: varied masonry tones, framed windows, stone base, doors, and cornices.
+- Consolidated the permanent HUD into a compact translucent panel.
+- Reviewed free assembled-map candidates and documented why none is a direct match for the mid-century setting.
+- Added a Godot 4.8 headless CI workflow; its first execution is pending.
