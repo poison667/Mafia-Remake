@@ -241,3 +241,13 @@
 - Added Martin Hale and Sylvia Reed with lightweight daily routines.
 - Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 032 — Ridgeview Lodge and mountain road
+
+- Added a winding mountain road and a hilltop plateau in the western countryside.
+- Built Ridgeview Lodge, its veranda, visitor notice, and a scenic valley lookout.
+- Added hillside vegetation, roadside details, benches, and contextual exploration interactions.
+- Added Eleanor Finch and Daniel Cross with lightweight daily routines.
+- Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
+- Godot parser/runtime validation remains pending.
