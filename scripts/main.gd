@@ -19,6 +19,7 @@ const SOCIAL_MANAGER_SCRIPT := preload("res://scripts/social_manager.gd")
 const WORLD_ACTIVITY_SCRIPT := preload("res://scripts/world_activity_manager.gd")
 const TOWN_BUS_SCRIPT := preload("res://scripts/town_bus.gd")
 const TRAFFIC_SCRIPT := preload("res://scripts/traffic_manager.gd")
+const TRAFFIC_SIGNAL_SCRIPT := preload("res://scripts/traffic_signal.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -40,6 +41,8 @@ var activity_manager: Node
 var activity_label: Label
 var transit_label: Label
 var traffic_label: Label
+var signal_label: Label
+var traffic_signal_controller: Node
 var storefront_status_labels: Array[Label3D] = []
 
 func _ready() -> void:
@@ -88,6 +91,7 @@ func _ready() -> void:
 	_build_town_services(player)
 	_build_market_district()
 	_build_public_transport()
+	_build_traffic_controls()
 	_build_traffic()
 	_build_residential_residents()
 	_build_errand_pickup()
@@ -808,6 +812,11 @@ func _build_hud() -> void:
 	traffic_label.add_theme_font_size_override("font_size", 15)
 	traffic_label.text = "TRAFFIC  |  Local traffic is moving normally."
 	layer.add_child(traffic_label)
+	signal_label = Label.new()
+	signal_label.position = Vector2(22, 172)
+	signal_label.add_theme_font_size_override("font_size", 15)
+	signal_label.text = "SIGNALS  |  Traffic lights operating."
+	layer.add_child(signal_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -1086,6 +1095,39 @@ func _build_market_district() -> void:
 
 
 
+func _build_traffic_controls() -> void:
+	# Two controlled junctions coordinate vehicle signals and marked pedestrian crossings.
+	traffic_signal_controller = TRAFFIC_SIGNAL_SCRIPT.new()
+	traffic_signal_controller.set("signal_positions", PackedVector3Array([
+		Vector3(47.2, 0, 8.0), Vector3(47.2, 0, 27.0), Vector3(-48.0, 0, 27.0)
+	]))
+	add_child(traffic_signal_controller)
+	traffic_signal_controller.signal_state_changed.connect(_on_signal_state_changed)
+	_add_crosswalk_horizontal(42.0, 1.0)
+	_add_crosswalk_horizontal(-40.0, 1.0)
+	_add_crosswalk_horizontal(42.0, 34.0)
+	_add_crosswalk_horizontal(-40.0, 34.0)
+	_add_crosswalk_vertical(42.0, 17.5)
+	_add_crosswalk_vertical(-40.0, 17.5)
+
+
+func _add_crosswalk_horizontal(center_x: float, center_z: float) -> void:
+	# White transverse bars across an east-west carriageway.
+	for offset in range(-5, 6):
+		_add_flat_surface(Vector3(center_x + float(offset) * 0.72, 0.065, center_z), Vector2(0.34, 8.0), Color(0.78, 0.77, 0.69))
+
+
+func _add_crosswalk_vertical(center_x: float, center_z: float) -> void:
+	# White transverse bars across a north-south connector.
+	for offset in range(-5, 6):
+		_add_flat_surface(Vector3(center_x, 0.065, center_z + float(offset) * 0.72), Vector2(8.0, 0.34), Color(0.78, 0.77, 0.69))
+
+
+func _on_signal_state_changed(message: String) -> void:
+	if signal_label != null:
+		signal_label.text = "SIGNALS  |  " + message
+
+
 func _build_traffic() -> void:
 	# The route follows the existing avenue, both north-south connectors, and Bell Street.
 	var traffic := TRAFFIC_SCRIPT.new()
@@ -1096,6 +1138,8 @@ func _build_traffic() -> void:
 		Vector3(-42, 0, 17.5), Vector3(-42, 0, 1)
 	]))
 	traffic.set("vehicle_start_indices", PackedInt32Array([0, 3, 6, 8]))
+	traffic.set("controlled_waypoint_indices", PackedInt32Array([3, 4, 6]))
+	traffic.set("signal_controller", traffic_signal_controller)
 	traffic.set("vehicle_colors", [
 		Color(0.42, 0.18, 0.14),
 		Color(0.18, 0.27, 0.34),
