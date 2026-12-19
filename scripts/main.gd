@@ -98,6 +98,7 @@ func _ready() -> void:
 	_build_service_station(player)
 	_build_outskirts(player)
 	_build_farmland(player)
+	_build_riverside_country(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1702,6 +1703,36 @@ func _build_farmland(player_ref: CharacterBody3D) -> void:
 		{"actor": iris, "home": Vector3(84, 0, 96), "garden": Vector3(92, 0, 113), "lane": Vector3(84, 0, 103)}
 	])
 	add_child(rural_schedule)
+
+
+func _build_riverside_country(player_ref: CharacterBody3D) -> void:
+	# Willow Run follows the eastern fields. Its shallow channel is a visual surface,
+	# while the existing farm track receives a raised bridge deck across it.
+	_add_flat_surface(Vector3(60, 0.026, 97), Vector2(8, 86), Color(0.12, 0.25, 0.29))
+	_add_flat_surface(Vector3(54.8, 0.035, 97), Vector2(2.2, 86), Color(0.35, 0.34, 0.27))
+	_add_flat_surface(Vector3(65.2, 0.035, 97), Vector2(2.2, 86), Color(0.35, 0.34, 0.27))
+
+	# A simple timber-and-stone bridge preserves the farm track connection.
+	_add_flat_surface(Vector3(60, 0.20, 96), Vector2(22, 10), Color(0.29, 0.27, 0.23))
+	_add_flat_surface(Vector3(60, 0.225, 91.35), Vector2(20, 0.22), Color(0.68, 0.59, 0.43))
+	_add_flat_surface(Vector3(60, 0.225, 100.65), Vector2(20, 0.22), Color(0.68, 0.59, 0.43))
+	for x in [51.0, 55.0, 59.0, 63.0, 67.0, 71.0]:
+		_add_flat_surface(Vector3(x, 0.235, 96), Vector2(0.16, 8.7), Color(0.43, 0.32, 0.22))
+	_add_room_box(Vector3(54, -0.8, 96), Vector3(1.8, 2.2, 8.5), Color(0.35, 0.34, 0.31))
+	_add_room_box(Vector3(66, -0.8, 96), Vector3(1.8, 2.2, 8.5), Color(0.35, 0.34, 0.31))
+	_add_world_interactable("willow_run_bridge", "Willow Run bridge", "The timber deck carries the Northline farm track over Willow Run. Stone supports keep the crossing above the seasonal water.", "The bridge remains the main farm-track crossing between the western fields and the orchard road.", Vector3(60, 0, 90.5), "E  INSPECT")
+
+	# A narrow riverside footpath, resting place, and local landmarks make the waterway a destination.
+	_add_flat_surface(Vector3(49.2, 0.045, 97), Vector2(2.2, 78), Color(0.43, 0.39, 0.30))
+	_add_flat_surface(Vector3(49.2, 0.052, 65), Vector2(9, 8), Color(0.34, 0.32, 0.25))
+	_add_bench(Vector3(46.8, 0, 65))
+	_add_streetlamp(Vector3(45.5, 0, 67))
+	_add_rural_tree(Vector3(45.5, 0, 76))
+	_add_rural_tree(Vector3(45.5, 0, 116))
+	_add_rural_tree(Vector3(45.5, 0, 128))
+	_add_world_interactable("willow_run_waterway", "Willow Run waterway", "Willow Run winds down from the northern hills and supplies the surrounding farms. Smooth stones and reeds mark the shallow banks.", "The water moves slowly beneath the bridge. The riverside path continues north and south along the western bank.", Vector3(50.5, 0, 73), "E  INSPECT")
+	_add_world_interactable("willow_bend_rest", "Willow Bend rest stop", "A quiet stopping place beside the water, used by farm workers walking between the hamlet and the fields.", "The bench looks out over Willow Run and the old bridge.", Vector3(49.2, 0, 62), "E  INSPECT")
+	_add_world_interactable("northline_river_marker", "Northline riverside marker", "A painted waymarker identifies the Willow Run footpath and the bridge crossing toward the orchard and produce yard.", "The marker points back toward Northline Hamlet and east toward the farm track.", Vector3(49.2, 0, 124), "E  READ")
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
