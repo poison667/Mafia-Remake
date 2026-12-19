@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to support the new district.
+**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to 200 × 200 units to support the new district.
 
 **Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
 
