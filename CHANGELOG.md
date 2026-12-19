@@ -221,3 +221,13 @@
 - Added a riverside walking path, Willow Bend rest stop, bench, trees, and a countryside route marker.
 - Added inspection and information interactions for the bridge, waterway, and rest stop.
 - Reused existing lightweight procedural geometry and interaction systems; Godot parser/runtime validation remains pending.
+
+
+## 030 — Willow Lake lakeside settlement
+
+- Added a new lake destination and a connecting rural lane from Northline Hamlet.
+- Added a cabin, fishing hut, timber dock, and tied visual-only rowboat.
+- Added a scenic overlook, shore route board, benches, trees, and contextual inspection interactions.
+- Added Caleb Turner and Nora Whitaker with lightweight lakeside daily routines.
+- Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
+- Godot parser/runtime validation remains pending.
