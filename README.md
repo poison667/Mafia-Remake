@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 027 — Northline farmland and orchard.** The countryside now extends east of the hamlet along a rural farm track, with cultivated fields, crop rows, an orchard, packing shed, farm signage, and two additional local residents. The ground footprint has been expanded to support the new area.
+**Milestone 028 — Northline countryside life.** The farm track now branches into a produce collection yard with a sorting table, stacked crates, delivery information, and a direct connection to the packing shed. Graham Pike and Iris Bell follow lightweight rural routines between their work areas, the collection yard, and the orchard.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
