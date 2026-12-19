@@ -152,3 +152,11 @@
 - Added an autonomous low-poly bus following a continuous town loop with timed stops.
 - Added live transit status to the HUD.
 - Kept transit movement lightweight and non-blocking.
+
+
+## 022 — Town traffic
+
+- Added four civilian cars circulating around the connected town street loop.
+- Added simple low-poly vehicle models and distinct paint colors.
+- Added periodic traffic status to the HUD.
+- Kept traffic actors lightweight and non-colliding.
