@@ -204,3 +204,12 @@
 - Added inspection interactions for the fields, orchard, shed, and track sign.
 - Added rural residents Graham Pike and Iris Bell.
 - Reused lightweight procedural geometry and existing interaction helpers; Godot parser/runtime validation remains pending.
+
+
+## 028 — Countryside life and produce collection
+
+- Added a farm-lane spur connecting the Northline track to a dedicated produce collection yard.
+- Added a marked sorting/loading area, weighing table, stacked produce crates, and an interactive delivery board for Bell Street Market collections.
+- Added independent repeating rural routines for Graham Pike and Iris Bell using the existing lightweight resident schedule controller.
+- Kept the new props visual-only where possible and reused existing procedural world systems.
+- Godot parser/runtime validation remains pending.
