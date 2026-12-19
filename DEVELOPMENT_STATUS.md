@@ -503,3 +503,15 @@
 - Added four dispatch/receiving interactions and a dedicated retail logistics HUD status line.
 - Extended F5/F9 save data with backward-compatible delivery progress, stock levels, and last logistics status.
 - No external dependencies, physics vehicles, or navigation meshes. Godot parser/runtime validation remains pending.
+
+
+## Visual Foundation 001 — Character presentation and production direction
+
+- Added reusable `scripts/character_visual.gd`, a lightweight humanoid appearance made from low-cost meshes.
+- Replaced the player capsule render while retaining the collision capsule, camera, movement, interaction, and save behavior.
+- Updated stationary NPCs and pedestrians to use the shared appearance component; pedestrians and the player get a simple velocity-driven limb swing.
+- Reworked the HUD into one compact, translucent status panel rather than a long stack of unframed labels.
+- Upgraded the shared building helper with varied muted wall colors, framed front windows, stone base trim, entry doors, and cornices; Bell Street's north-side buildings now face the avenue.
+- Reviewed free assembled map candidates. None is a direct match for the mid-century setting; the current 360 × 360 world geography remains canonical while its art kit is upgraded.
+- Added a Godot 4.8 headless validation workflow to GitHub Actions so future commits can be checked by an actual engine runner.
+- Source readback completed. The new CI workflow has not yet reported a run, and the current visual changes still require a fresh Godot launch on the user's machine.
