@@ -85,3 +85,8 @@ Added the Bell Street Post & Civic Office beside the public square, with an ente
 ## Milestone 020 — Bell Street Market
 
 Expanded the commercial district with an open-air market square, three covered stalls (produce, flowers and garden supplies, and household goods), a public market noticeboard, and two additional pedestrian walking loops. George Bell, Lydia Hart, and Frank Doyle staff the stalls, while Nora Ellis and Peter Shaw add foot traffic around the market. The market uses lightweight procedural geometry and existing dialogue/interactable systems.
+
+
+## Milestone 021 — Bell Street Loop transit
+
+Added four marked bus stops serving Main Avenue, Market Square, Northline Street, and the West Connector. A low-poly town bus now follows a continuous route through the existing street network, pauses at each stop, and reports its current stop/departure state in the HUD. Each stop has an E-key route-information interaction. The bus is deliberately non-colliding and uses a lightweight Node3D route controller so it cannot obstruct the player or add vehicle physics overhead.
