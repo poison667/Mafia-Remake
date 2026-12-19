@@ -1,0 +1,76 @@
+# MRemake — World Architecture
+
+## 1. Current world envelope
+
+The current ground plane is a single square measuring **280 × 280 Godot world units**.
+
+- X extent: **-140 to +140**
+- Z extent: **-140 to +140**
+- Planar area: **78,400 square world units**
+- Coordinate origin: **(0, 0, 0)**, in the original town core.
+- Vertical axis: **Y**; horizontal world layout uses **X/Z**.
+- Working scale convention: **1 world unit ≈ 1 metre** for layout planning. This is a design convention, not a measured real-world scale.
+
+The 280 × 280 figure describes the current ground plane, not 78,400 units of fully detailed or independently traversable content. Density varies by district. The game currently builds the world as one scene at startup; world streaming and chunk loading are not implemented.
+
+## 2. District and landmark plan
+
+Coordinates below are approximate district anchors, not exact boundaries.
+
+| District / system | Approximate anchor or extent | Architectural role |
+|---|---:|---|
+| Bell Street town core | (0, 0) | Main streets, shops, diner, civic and social spaces |
+| Residential lane | Z ≈ 59–79 | Homes, gardens, resident schedules and relationships |
+| Civic / public square | (48, -22) | Reading room, café, civic office and public services |
+| Market district | (51, 47) | Open-air stalls and local commerce |
+| Northline Hamlet | X ≈ -90 to -30, Z ≈ 68–91 | Rural settlement, homes, well and general store |
+| Northline farmland | X ≈ -30 to 126, Z ≈ 96–137 | Fields, orchard, packing shed and produce logistics |
+| Willow Run | X ≈ 60, Z ≈ 54–140 | Riverside corridor and farm-track bridge |
+| Willow Lake | (-111, 113) | Lakeside cabins, dock and recreation loop |
+| Northline woodland | X ≈ -128, Z ≈ 35–90 | Ranger cabin, forest trail and clearing |
+| Ridgeview Lodge | (-128, -93) | Mountain road, lodge and valley lookout |
+| Ridgeview wildlife reserve | (-91, -73) | Meadow, pond, bird hide and observation loop |
+| Pine Hollow Campground | (-58, -116) | Cabins, tent pitches and shared visitor facilities |
+| Railway corridor | X ≈ 50–130 | Town station, rural station and freight operations |
+
+## 3. M042 site plan — Pine Hollow
+
+Pine Hollow occupies a compact site in the western/north-western part of the current world envelope, approximately centred on **(-58, -116)**.
+
+- A 5-unit-wide access track branches from the Ridgeview Lodge approach.
+- The campground footprint is approximately 36 × 26 units.
+- Reception and two rental cabins define the built edge.
+- Three tent pitches occupy the open central site.
+- The covered communal shelter, shared fire circle, wash block, benches and lighting form the service core.
+- A signed pedestrian connection returns toward the Ridgeview countryside paths.
+
+The site is placed away from the Ridgeview wildlife reserve's main observation points and does not require expanding the current ground plane.
+
+## 4. Runtime architecture
+
+The project uses a procedural world-builder pattern in `scripts/main.gd`:
+
+1. `_ready()` creates the base town, managers, player, and district builders.
+2. District functions create geometry and connect their local interactions.
+3. Reusable helpers create buildings, surfaces, props, NPCs, and interactable targets.
+4. `RESIDENT_SCHEDULE_SCRIPT` provides lightweight three-phase civilian routines.
+5. Existing managers own persistent gameplay state such as missions, shops, social relationships, errands, and freight.
+
+The current world is a single startup-built scene. It does not yet use streamed sectors, a tile database, scene portals between loaded regions, or an asset-addressing system.
+
+## 5. Rendering and performance strategy
+
+- Godot Compatibility renderer is the target for low-end hardware.
+- Most environment assets are low-poly procedural meshes and simple materials.
+- Ambient traffic, bus, train and wildlife set dressing avoid expensive simulation where possible.
+- Static environment props should not receive unnecessary per-frame scripts.
+- New districts should reuse established helpers and avoid multiplying high-cost dynamic lights, shadow casters, physics bodies, or complex navigation agents.
+
+## 6. Scale and expansion policy
+
+The current 280 × 280 ground plane is the baseline. Future expansion should be deliberate:
+
+- Expand the ground plane only when a district needs space beyond the current ±140 X/Z envelope.
+- Prefer filling and connecting existing districts before pushing the map boundary outward.
+- Record new district anchors, access roads, approximate footprints, and system dependencies here.
+- Treat world units as a consistent layout scale; do not describe the map as real kilometres without a separate scale calibration.
