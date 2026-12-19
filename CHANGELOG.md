@@ -374,3 +374,16 @@
 - Added configurable bus destination signage to the shared town bus controller.
 - Preserved the existing Bell Street Loop and 280 × 280 world footprint.
 - Godot parser/runtime validation remains pending.
+
+
+
+## 047 — Northline town expansion
+
+- Extended the hamlet road south to a new town grid and added an east-west commercial street connected to the farm track and visitor-centre access.
+- Added Northline Town Square, civic notice case, benches, street lighting, public drinking fountain, and public facilities.
+- Added Northline Town Hall with an enterable meeting room and public register.
+- Added enterable bakery, café, and hardware shop interiors with local counter items.
+- Added five named civilians with schedule-driven routines and two pedestrian routes.
+- Extended the Northline Rural Link to Northline Town Square and added the corresponding bus stop.
+- Kept the existing 280 × 280 world envelope and lightweight Compatibility-renderer approach.
+- Godot parser/runtime validation remains pending.
