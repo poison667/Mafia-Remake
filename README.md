@@ -59,12 +59,21 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 008 — district expansion and richer world interactions
 - [x] 009 — enterable shops, purchases, and persistent inventory
 - [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
-- [x] 011 — residential lane, three enterable homes, and furnished interiors\n- [x] 012 — named residential characters, caretaker, and shared community garden\n- [x] 013 — lightweight resident schedules and neighborhood activity status
-- [x] 014 — resident relationships, one-time social favor, and persistent social progress\n- [x] 015 — personal resident favors, shared memories, and relationship-aware dialogue
+- [x] 011 — residential lane, three enterable homes, and furnished interiors
+- [x] 012 — named residential characters, caretaker, and shared community garden
+- [x] 013 — lightweight resident schedules and neighborhood activity status
+- [x] 014 — resident relationships, one-time social favor, and persistent social progress
+- [x] 015 — personal resident favors, shared memories, and relationship-aware dialogue
 - [x] 016 — ambient neighborhood events, resident social moments, and storefront activity
 - [x] 017 — public square, enterable reading room, and community book exchange
 - [x] 018 — Corner Cup café, furnished public interior, civilian characters, and town calendar
-- [x] 024 — off-street parking bays, parked civilian cars, and roadside details
+- [x] 019 — civic office, mail services, and town routines
+- [x] 020 — Bell Street Market and additional pedestrian loops
+- [x] 021 — Bell Street Loop public transit
+- [x] 022 — civilian traffic circulation
+- [x] 023 — traffic signals and pedestrian crossings
+- [x] 024 — parking bays, parked civilian cars, and roadside details
+- [x] 025 — Northline Service station, forecourt pumps, and enterable workshop office
 
 ## Validation
 
@@ -106,3 +115,8 @@ Added synchronized three-color traffic signals at key street junctions, with tim
 ## Milestone 024 — Parking and roadside life
 
 Added three compact off-street parking bays serving the civic, market, and residential areas, with painted stall dividers, parking signs, and five parked civilian cars including a marked taxi. Added street bins, a newspaper box, planters, and a short bollard row to give public spaces more street-level detail. Parked vehicles are decorative, non-colliding models and do not run physics or per-frame scripts.
+
+
+## Milestone 025 — Northline Service
+
+Added a roadside service station on the west approach to town, connected to an extended section of Main Avenue. The forecourt includes a canopy, two visual fuel pumps, a service-hours board, and a separate workshop frontage. The enterable service office has a counter, service records, and mechanic Leon Mercer. All new geometry is procedural and uses the existing interaction and interior-portal systems.
