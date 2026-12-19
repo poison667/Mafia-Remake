@@ -650,7 +650,7 @@ func _on_relationships_changed() -> void:
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	var controls := Label.new()
-	controls.text = "MREMAKE  |  WASD Move   SPACE Jump/Brake   SHIFT Sprint   E Interact/Enter/Exit   J Journal   F5 Save   F9 Load   ESC Mouse"
+	controls.text = "MREMAKE  |  WASD Move   SPACE Jump/Brake   SHIFT Sprint   E Interact/Enter/Exit   J Journal   R Relationships   F5 Save   F9 Load   ESC Mouse"
 	controls.position = Vector2(22, 18)
 	layer.add_child(controls)
 	dialogue_panel = PanelContainer.new()
