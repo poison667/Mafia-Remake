@@ -24,8 +24,8 @@ func _ready() -> void:
 func register_interaction(target_id: String) -> void:
 	if RESIDENTS.has(target_id) and not met_residents.has(target_id):
 		met_residents.append(target_id)
-		relationship_scores[target_id] = 3
-		social_message.emit("%s appreciates you taking the time to talk. Relationship +3." % RESIDENTS[target_id])
+		relationship_scores[target_id] = 5
+		social_message.emit("%s appreciates you taking the time to talk. Relationship +5." % RESIDENTS[target_id])
 		relationships_changed.emit()
 
 	if target_id == "residential_caretaker":
@@ -34,8 +34,8 @@ func register_interaction(target_id: String) -> void:
 			social_message.emit("Walter: Could you read the garden care notice and let me know what it asks?")
 		elif favor_state == FavorState.NOTICE_READ:
 			favor_state = FavorState.COMPLETED
-			relationship_scores[target_id] = mini(100, int(relationship_scores.get(target_id, 0)) + 7)
-			social_message.emit("Walter: Thanks for checking the notice. The garden will be ready for the weekend. Relationship +7.")
+			relationship_scores[target_id] = mini(100, int(relationship_scores.get(target_id, 0)) + 15)
+			social_message.emit("Walter: Thanks for checking the notice. The garden will be ready for the weekend. Relationship +15.")
 			relationships_changed.emit()
 	elif target_id == "social_garden_notice" and favor_state == FavorState.OFFERED:
 		favor_state = FavorState.NOTICE_READ
@@ -47,7 +47,7 @@ func get_relationship_summary() -> String:
 	for character_id in RESIDENTS:
 		var score := int(relationship_scores.get(character_id, 0))
 		var status := "New face"
-		if score >= 30:
+		if score >= 20:
 			status = "Trusted"
 		elif score >= 10:
 			status = "Neighborly"
