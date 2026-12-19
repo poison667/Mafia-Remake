@@ -2551,6 +2551,7 @@ func _build_northline_commercial_industrial_district(player_ref: CharacterBody3D
 	_add_world_interactable("northline_trade_warehouse", "Northline Trade Warehouse", "The warehouse receives packaged household goods and shop stock before they are distributed to Northline retailers and nearby settlements.", "The warehouse stores shop stock and household consignments for the regional delivery network.", Vector3(96, 0, 163.2), "E  INSPECT")
 	_add_world_interactable("northline_warehouse_loading_bay", "Warehouse loading apron", "The marked loading apron separates incoming pallets from outgoing shop orders. The delivery manifest is checked before stock leaves the site.", "The loading apron is clear and the pallet bays are ready for the next scheduled collection.", Vector3(107, 0, 160), "E  INSPECT")
 	_add_world_interactable("northline_warehouse_stock_bays", "Warehouse stock bays", "Three marked bays hold grocery stock, household supplies, and general retail cartons for Northline's shops.", "The three stock bays remain assigned to grocery, household, and general retail consignments.", Vector3(85, 0, 160), "E  INSPECT")
+	_build_northline_warehouse_office(Vector3(96, 0, 171), player_ref)
 
 	# A compact service yard supports the warehouse without adding vehicle physics.
 	_add_flat_surface(Vector3(130, 0.055, 170), Vector2(22, 20), Color(0.30, 0.30, 0.28))
@@ -2563,6 +2564,19 @@ func _build_northline_commercial_industrial_district(player_ref: CharacterBody3D
 	_add_room_box(Vector3(134.0, 0.65, 174), Vector3(2.8, 1.2, 2.0), Color(0.43, 0.32, 0.21))
 	_add_world_interactable("northline_service_yard", "Northline warehouse service yard", "The fenced service yard holds maintenance supplies, empty pallets, and the small equipment used to keep the local delivery fleet in service.", "The service yard is organised for routine warehouse maintenance and dispatch support.", Vector3(130, 0, 158.5), "E  INSPECT")
 	_add_world_interactable("northline_service_yard_manifest", "Service yard dispatch board", "The board records outgoing shop replenishment, warehouse maintenance checks, and the next scheduled delivery collection.", "The dispatch board is up to date with the next shop-stock collection.", Vector3(116, 0, 158.5), "E  READ")
+
+
+	# A perimeter service road links the new warehouse avenue to the existing farm track.
+	# From there, deliveries follow the established track west to the original goods-depot spur.
+	_add_flat_surface(Vector3(148, 0.065, 120), Vector2(7, 50), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(143, 0.08, 145), Vector2(10, 8), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(142, 0.08, 96), Vector2(12, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(144.2, 0.09, 120), Vector2(2.0, 50), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(151.8, 0.09, 120), Vector2(2.0, 50), Color(0.31, 0.30, 0.27))
+	_add_streetlamp(Vector3(153, 0, 132))
+	_add_streetlamp(Vector3(153, 0, 108))
+	_add_world_interactable("northline_commercial_farm_road_link", "Commercial and farm-road service link", "This perimeter road joins the commercial avenue to the existing farm track. Deliveries can follow the farm track west to the Northline Goods Depot service-road junction, avoiding the customer shopping frontage.", "The signed perimeter route remains the connection between the commercial avenue, farm track, and existing goods depot.", Vector3(148, 0, 120), "E  READ ROUTE")
+	_add_country_route_marker(Vector3(148, 0, 98), "FARM TRACK  |  GOODS DEPOT")
 
 	# Named staff and visitors use the established three-phase routine controller.
 	var supermarket_manager := _add_npc("Helen Morris", "northline_supermarket_manager", "Welcome to Northline Supermarket. We stock everyday groceries and household essentials for the town and surrounding farms.", Vector3(6, 0, 153))
