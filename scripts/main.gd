@@ -116,6 +116,7 @@ func _ready() -> void:
 	_build_countryside_road_network(player)
 	_build_westfield_homesteads(player)
 	_build_westfield_community(player)
+	_build_northline_rural_link()
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2867,4 +2868,71 @@ func _build_westfield_public_room(room_name: String, room_id: String, exterior: 
 	add_child(exit_portal)
 	exit_portal.setup(player_ref)
 	exit_portal.interacted.connect(_on_world_interaction)
+
+func _build_northline_rural_link() -> void:
+	# A single lightweight shuttle links Bell Street, Northline Hamlet, and Westfield.
+	# The route follows the existing town avenue, hamlet spur, mountain bends,
+	# Westfield access road, and Westfield Lane.
+	_add_flat_surface(Vector3(-97.0, 0.055, 55.0), Vector2(2.2, 26.0), Color(0.42, 0.40, 0.35))
+	_add_flat_surface(Vector3(-93.5, 0.06, 68.0), Vector2(7.0, 2.2), Color(0.42, 0.40, 0.35))
+	_add_room_box(Vector3(-97.0, 0.9, 43.0), Vector3(0.14, 1.8, 0.14), Color(0.26, 0.20, 0.14))
+	_add_room_box(Vector3(-97.0, 1.65, 43.0), Vector3(2.2, 0.9, 0.14), Color(0.34, 0.28, 0.18))
+	_add_country_route_marker(Vector3(-95.5, 0, 66.5), "NORTHLINE HAMLET  |  WESTFIELD")
+
+	_add_bus_stop("BELL STREET WEST", Vector3(-70, 0, 1), "rural_link_bell_street_stop", "Bell Street West bus stop", "The Northline Rural Link connects the west end of Bell Street with Northline Hamlet and Westfield. The route follows the lower mountain road before turning onto Westfield Lane.", "The Rural Link continues between Bell Street, the hamlet, and Westfield. Check the posted route board for stop information.")
+	_add_bus_stop("NORTHLINE HAMLET", Vector3(-90, 0, 43), "rural_link_hamlet_stop", "Northline Hamlet bus stop", "This stop serves the Northline General Store, the old village well, and the surrounding countryside homes. The Rural Link continues to Westfield and Bell Street.", "The hamlet stop remains part of the regular Northline Rural Link.")
+	_add_bus_stop("LOWER MOUNTAIN JUNCTION", Vector3(-103, 0, -12), "rural_link_mountain_stop", "Lower mountain junction bus stop", "The lower mountain junction is the transfer point between the hamlet road and Westfield access road. Follow the marked route toward Ridgeview or Westfield Lane.", "The lower junction connects the Northline hamlet approach, Ridgeview mountain road, and Westfield.")
+	_add_bus_stop("WESTFIELD NORTH", Vector3(-43, 0, -30), "rural_link_westfield_north", "Westfield North bus stop", "Westfield North serves Ashcroft Farm and the upper part of the residential lane. The community footpath leads east to the rural post point and public green.", "Westfield North remains the closest stop to the upper homesteads.")
+	_add_bus_stop("WESTFIELD CENTRAL", Vector3(-43, 0, -53), "rural_link_westfield_central", "Westfield Central bus stop", "Westfield Central serves Meadowgate House and the pedestrian route to Westfield School and Community Hall.", "Westfield Central connects the residential lane with the school and community hall.")
+	_add_bus_stop("WESTFIELD SOUTH", Vector3(-43, 0, -76), "rural_link_westfield_south", "Westfield South bus stop", "Westfield South serves Brookside Farm and the signed footpath toward Ellis Cottage and Finch Cottage.", "Westfield South remains the closest stop to the southern cottages.")
+
+	var rural_bus = TOWN_BUS_SCRIPT.new()
+	rural_bus.set("route_display_name", "NORTHLINE RURAL LINK")
+	rural_bus.set("travel_speed", 6.0)
+	rural_bus.set("stop_duration", 5.0)
+	rural_bus.set("route_points", PackedVector3Array([
+		Vector3(-40, 0, 1),
+		Vector3(-70, 0, 1),
+		Vector3(-90, 0, 1),
+		Vector3(-88, 0, 20),
+		Vector3(-90, 0, 35),
+		Vector3(-90, 0, 43),
+		Vector3(-90, 0, 35),
+		Vector3(-88, 0, 20),
+		Vector3(-95, 0, 4),
+		Vector3(-103, 0, -12),
+		Vector3(-86, 0, -12),
+		Vector3(-72, 0, -12),
+		Vector3(-43, 0, -12),
+		Vector3(-43, 0, -30),
+		Vector3(-43, 0, -53),
+		Vector3(-43, 0, -76),
+		Vector3(-43, 0, -83),
+		Vector3(-43, 0, -76),
+		Vector3(-43, 0, -53),
+		Vector3(-43, 0, -30),
+		Vector3(-43, 0, -12),
+		Vector3(-72, 0, -12),
+		Vector3(-86, 0, -12),
+		Vector3(-103, 0, -12),
+		Vector3(-95, 0, 4),
+		Vector3(-88, 0, 20),
+		Vector3(-90, 0, 1),
+		Vector3(-70, 0, 1)
+	]))
+	rural_bus.set("stop_names", {
+		1: "Bell Street West",
+		5: "Northline Hamlet",
+		9: "Lower Mountain Junction",
+		13: "Westfield North",
+		14: "Westfield Central",
+		15: "Westfield South",
+		17: "Westfield South",
+		18: "Westfield Central",
+		19: "Westfield North",
+		23: "Lower Mountain Junction"
+	})
+	add_child(rural_bus)
+	rural_bus.route_status_changed.connect(_on_transit_status_changed)
+	_add_world_interactable("northline_rural_link_board", "Northline Rural Link route map", "The Northline Rural Link serves Bell Street West, Northline Hamlet, Lower Mountain Junction, Westfield North, Westfield Central, and Westfield South. It provides a continuous public transport connection between the town and the countryside settlements.", "The Rural Link remains in service. The six marked stops connect Bell Street with the hamlet and Westfield's three residential sections.", Vector3(-70, 0, -5.5), "E  READ ROUTE")
 
