@@ -1,0 +1,54 @@
+extends Node
+class_name SaveManager
+
+const SAVE_PATH := "user://mremake_save.json"
+signal save_message(message: String)
+
+func save_game(player: CharacterBody3D, mission_manager: Node) -> bool:
+	var payload := {
+		"version": 1,
+		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
+		"player_rotation_y": player.rotation.y,
+		"mission": mission_manager.get_save_data()
+	}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		save_message.emit("Save failed: could not open the save file.")
+		return false
+	file.store_string(JSON.stringify(payload, "\t"))
+	file.close()
+	save_message.emit("Game saved.")
+	return true
+
+func load_game(player: CharacterBody3D, mission_manager: Node) -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		save_message.emit("No save file exists yet. Press F5 to create one.")
+		return false
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		save_message.emit("Load failed: save file could not be opened.")
+		return false
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		save_message.emit("Load failed: save data is invalid.")
+		return false
+	var data: Dictionary = parsed
+	var position_data: Variant = data.get("player_position", [])
+	if not position_data is Array or position_data.size() != 3:
+		save_message.emit("Load failed: player position is invalid.")
+		return false
+	for coordinate in position_data:
+		if not (coordinate is int or coordinate is float):
+			save_message.emit("Load failed: player position is invalid.")
+			return false
+	var mission_data: Variant = data.get("mission", {})
+	if not mission_data is Dictionary:
+		save_message.emit("Load failed: mission data is invalid.")
+		return false
+	player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
+	player.rotation.y = float(data.get("player_rotation_y", 0.0))
+	player.velocity = Vector3.ZERO
+	mission_manager.load_save_data(mission_data)
+	save_message.emit("Game loaded.")
+	return true
