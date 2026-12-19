@@ -97,6 +97,7 @@ func _ready() -> void:
 	_build_parking_and_roadside_details()
 	_build_service_station(player)
 	_build_outskirts(player)
+	_build_farmland(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -120,7 +121,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(200, 200)
+	plane.size = Vector2(280, 280)
 	ground.mesh = plane
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.16, 0.18, 0.19)
@@ -129,7 +130,7 @@ func _build_city() -> void:
 	floor_body.add_child(ground)
 	var floor_collision := CollisionShape3D.new()
 	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(200, 0.4, 200)
+	floor_shape.size = Vector3(280, 0.4, 280)
 	floor_collision.shape = floor_shape
 	floor_collision.position.y = -0.2
 	floor_body.add_child(floor_collision)
@@ -1639,3 +1640,42 @@ func _build_northline_farmhouse_interior(player_ref: CharacterBody3D) -> void:
 	add_child(exit_portal)
 	exit_portal.setup(player_ref)
 	exit_portal.interacted.connect(_on_world_interaction)
+
+
+func _build_farmland(player_ref: CharacterBody3D) -> void:
+	# A farm track continues east from the hamlet behind its buildings, avoiding the residential lane.
+	_add_flat_surface(Vector3(48, 0.026, 96), Vector2(156, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(48, 0.04, 91.8), Vector2(156, 1.5), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(48, 0.04, 100.2), Vector2(156, 1.5), Color(0.31, 0.30, 0.27))
+	for x in range(-24, 125, 12):
+		_add_flat_surface(Vector3(float(x), 0.034, 96), Vector2(3.0, 0.14), Color(0.68, 0.64, 0.51))
+	_add_streetlamp(Vector3(4, 0, 88))
+	_add_streetlamp(Vector3(88, 0, 88))
+	_add_streetlamp(Vector3(126, 0, 88))
+
+	# Open fields are low-cost colored surfaces with simple crop rows.
+	_add_flat_surface(Vector3(28, 0.018, 119), Vector2(56, 36), Color(0.20, 0.27, 0.16))
+	_add_flat_surface(Vector3(94, 0.018, 119), Vector2(56, 36), Color(0.24, 0.29, 0.17))
+	for row in range(8):
+		var z := 105.0 + float(row) * 4.0
+		_add_flat_surface(Vector3(28, 0.038, z), Vector2(50, 0.22), Color(0.34, 0.38, 0.20))
+		_add_flat_surface(Vector3(94, 0.038, z), Vector2(50, 0.22), Color(0.34, 0.38, 0.20))
+	for x in range(8):
+		_add_rural_tree(Vector3(67 + float(x % 4) * 5.0, 0, 107 + float(x / 4) * 18.0))
+	_add_rural_fence(Vector3(0, 0, 139), 10, 3.0)
+	_add_rural_fence(Vector3(87, 0, 139), 10, 3.0)
+
+	# A compact orchard and packing shed add a distinct destination at the far end of the track.
+	for row in range(3):
+		for column in range(5):
+			var tree_x := 76.0 + float(column) * 6.0
+			var tree_z := 112.0 + float(row) * 7.0
+			_add_rural_tree(Vector3(tree_x, 0, tree_z))
+	_add_building(Vector3(126, 0, 113), Vector3(13, 6, 11))
+	_add_room_box(Vector3(126, 3.35, 107.35), Vector3(7.0, 0.45, 0.22), Color(0.29, 0.24, 0.16))
+	_add_world_interactable("northline_farm_shed", "Northline farm packing shed", "The packing shed stores crates, baskets, and tools used during the harvest. A slate board lists the week's collection schedule.", "The collection board is updated when the next produce wagon is due.", Vector3(126, 0, 106.2), "E  INSPECT")
+	_add_world_interactable("northline_crop_fields", "Northline crop fields", "Rows of seasonal crops stretch across the fields. The farmer keeps the paths clear for the harvest and checks the irrigation channels each morning.", "The crop rows are growing steadily. The next field inspection is noted on the shed board.", Vector3(28, 0, 101), "E  INSPECT")
+	_add_world_interactable("northline_orchard", "Northline orchard", "The orchard is planted in tidy rows, with small wooden markers identifying each variety. Harvest baskets are stacked beside the track.", "The orchard is quiet until the next picking day.", Vector3(91, 0, 105), "E  INSPECT")
+	_add_world_interactable("northline_track_sign", "Farm track sign", "The sign points toward the Northline crop fields, orchard, and packing shed. The track is maintained by the surrounding farms.", "The farm track continues east toward the orchard and packing shed.", Vector3(8, 0, 96), "E  READ")
+	_add_npc("Graham Pike", "northline_farmer_graham", "I help coordinate the fields and orchard. The packing shed keeps the harvest organized before the produce goes into town.", Vector3(112, 0, 96))
+	_add_npc("Iris Bell", "northline_orchard_iris", "The orchard takes patience. We keep the rows tidy and leave the best fruit for the market deliveries.", Vector3(84, 0, 96))
