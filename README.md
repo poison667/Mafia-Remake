@@ -254,3 +254,13 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added Clara Ashcroft, Thomas Meadow, and Ruth Brook with lightweight home/garden/lane routines.
 - Reused the existing procedural building, surface, fence, tree, interaction, NPC, and resident-schedule systems.
 - Kept the current 280 × 280 world footprint; Godot parser/runtime validation remains pending.
+
+## Milestone 045 — Westfield community and rural services
+
+- Added Westfield School with an enterable classroom, classroom desks, reading noticeboard, and school term information.
+- Added Westfield Community Hall with an enterable meeting room, public meeting register, and gathering space.
+- Added a covered rural post point with household mail sorting, parcel shelf, and collection information.
+- Added a public community green, benches, trees, events notice case, and a pedestrian spine connecting Westfield Lane to the new services.
+- Added Ellis Cottage and Finch Cottage with gardens, mailboxes, property signs, and two new household residents.
+- Added Edith Palmer, Robert Hayes, and Nell Carter with lightweight daily routines.
+- Reused the existing procedural geometry, interaction, portal, NPC, and resident-schedule systems. The world remains 280 × 280; Godot parser/runtime validation remains pending.
