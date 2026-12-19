@@ -128,3 +128,11 @@
 - Added menu and town-calendar interactions.
 - Added three named civilian characters with original dialogue.
 - Reused existing procedural geometry, NPC, and portal systems.
+
+
+## 019 — Civic office and town routines
+
+- Added the Bell Street Post & Civic Office with an enterable, furnished interior.
+- Added public service counter, mail sorting shelves, waiting area, information board, and exterior post box.
+- Added civic clerk Evelyn Ward, courier Thomas Gray, and news vendor Ada Finch.
+- Added lightweight public-district movement routines for the courier and news vendor.
