@@ -42,6 +42,16 @@
 - Added a separate ambience controller with procedural dusk sky, sky-based ambient light, filmic tonemapping, and subtle distance fog.
 - Kept the Compatibility renderer and avoided real-time lamp shadows to limit rendering cost.
 
+## Milestone 026 — Northline countryside settlement
+
+- Added a rural road branching from the western approach of Main Avenue and connecting to a small countryside hamlet.
+- Added a farmhouse, general store, barn, old stone well, cultivated field plot, roadside trees, timber fencing, and rural signage/interactions.
+- Added Mabel Carter and Elias Ford as local residents with contextual dialogue.
+- Added an enterable, furnished farmhouse interior with a kitchen-note interaction and return portal.
+- Reused the existing procedural building, room, NPC, world-interactable, and interior-portal systems; no external assets or new dependencies.
+- Kept decorative trees and fence meshes visual-only to avoid unnecessary physics overhead.
+- GitHub source read-back completed; Godot parser/runtime validation remains pending.
+
 ## Validation
 
 - GitHub source files are read back after commits.
