@@ -96,3 +96,12 @@
 - Furnished each interior with simple collision-enabled furniture props and a local inspection interaction.
 - Reused the existing portal and room-building systems; no new heavy rendering or navigation dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 012 — Residential life and neighborhood characters
+
+- Added Arthur Miller, June Parker, and Helen Brooks inside their respective homes, each with original first-visit and repeat dialogue through the existing NPC framework.
+- Added Walter Price as the residential lane caretaker, with dialogue introducing the shared neighborhood space.
+- Added a small community garden and bench area with an inspectable interaction.
+- Kept the additions on the existing lightweight NPC, interaction, and procedural-geometry systems; no navigation meshes or new dependencies.
+- Godot parser/runtime validation remains pending.
