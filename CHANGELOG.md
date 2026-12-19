@@ -194,3 +194,13 @@
 - Added local residents Mabel Carter and Elias Ford with contextual dialogue.
 - Added an enterable furnished farmhouse interior, kitchen-note interaction, and return portal.
 - Reused existing procedural geometry and interaction systems; Godot parser/runtime validation remains pending.
+
+
+## 027 — Northline farmland and orchard
+
+- Expanded the ground/collision footprint to 280 × 280 units.
+- Added an eastbound farm track connecting Northline Hamlet to the wider countryside.
+- Added two crop fields with visible rows, an orchard, roadside details, and a farm packing shed.
+- Added inspection interactions for the fields, orchard, shed, and track sign.
+- Added rural residents Graham Pike and Iris Bell.
+- Reused lightweight procedural geometry and existing interaction helpers; Godot parser/runtime validation remains pending.
