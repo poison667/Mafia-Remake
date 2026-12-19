@@ -2712,15 +2712,15 @@ func _build_westfield_community(player_ref: CharacterBody3D) -> void:
 	_add_flat_surface(Vector3(25, 0.075, -68), Vector2(30, 2.8), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(10, 0.08, -100), Vector2(2.8, 28), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(24.5, 0.085, -114), Vector2(31, 3.2), Color(0.24, 0.22, 0.19))
-	_add_flat_surface(Vector3(20, 0.09, -107), Vector2(3.0, 7.5), Color(0.25, 0.23, 0.20))
-	_add_flat_surface(Vector3(40, 0.09, -107), Vector2(3.0, 7.5), Color(0.25, 0.23, 0.20))
+	_add_flat_surface(Vector3(20, 0.09, -108.5), Vector2(3.0, 7.8), Color(0.25, 0.23, 0.20))
+	_add_flat_surface(Vector3(40, 0.09, -108.5), Vector2(3.0, 7.8), Color(0.25, 0.23, 0.20))
 	_add_streetlamp(Vector3(10, 0, -28))
 	_add_streetlamp(Vector3(10, 0, -53))
 	_add_streetlamp(Vector3(10, 0, -82))
 
 	# Community green and school frontage.
 	_add_flat_surface(Vector3(38, 0.035, -39), Vector2(19, 16), Color(0.27, 0.34, 0.23))
-	_add_flat_surface(Vector3(15, 0.045, -35), Vector2(10, 2.4), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(15, 0.045, -39), Vector2(10, 2.4), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(29, 0.045, -47.5), Vector2(35, 2.4), Color(0.43, 0.41, 0.36))
 	_add_bench(Vector3(33, 0, -35))
 	_add_bench(Vector3(43, 0, -43))
