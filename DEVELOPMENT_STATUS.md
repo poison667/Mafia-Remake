@@ -197,3 +197,13 @@
 - Added E-key route-information interactions at all four shelters.
 - Kept the bus non-colliding and implemented it as a lightweight Node3D route controller; no navigation server, vehicle physics, or external assets required.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 022 — Town traffic
+
+- Added four distinct low-poly civilian cars in muted period-appropriate colors.
+- Added a continuous traffic loop following the main avenue, east and west connectors, and secondary commercial street.
+- Vehicles turn at route corners and circulate independently of the Bell Street Loop bus.
+- Added a dedicated traffic-status HUD line.
+- Cars are visual-only Node3D actors without collision or physics simulation to preserve performance.
+- Godot parser/runtime validation remains pending.
