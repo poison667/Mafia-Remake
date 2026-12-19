@@ -223,3 +223,12 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added low-cost static bird models, meadow planting, woodland-edge trees, trail markers, and resting points.
 - Added wildlife volunteer Elise Porter and naturalist Ben Carter with lightweight daily routines.
 - Wildlife activities focus on observation, nature walks, and non-intrusive community sightings; Godot parser/runtime validation remains pending.
+
+
+## Milestone 042 — Pine Hollow Campground
+
+- Added a signed access road branching from the Ridgeview Lodge approach to a new countryside campground.
+- Added reception, two rental cabins, three marked tent pitches, a communal picnic shelter, wash block, shared fire circle, benches, and site signage.
+- Added a signed pedestrian link back toward Ridgeview Lodge and the wildlife reserve.
+- Added campground caretaker Mara Ellis and visitor Simon Reed with lightweight schedule-driven routines.
+- Reused existing procedural geometry, interaction, NPC, and resident-schedule systems; Godot parser/runtime validation remains pending.
