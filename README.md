@@ -4,9 +4,9 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 005 — Enterable diner interior and save/load.** The street now has an interactable diner entrance leading to a furnished interior blockout and a return portal. F5 saves the player transform, mission progress, completed count, and cash; F9 restores them from a local JSON save. The Compatibility renderer and lightweight procedural geometry remain in use.
+**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
 
-This remains an early prototype. Godot runtime validation is pending.
+The previous diner interior and F5/F9 save system remain in place. This is still an early prototype; Godot runtime validation is pending.
 
 ## Open the project
 
@@ -33,6 +33,7 @@ This remains an early prototype. Godot runtime validation is pending.
 - Modular GDScript systems and data-driven content.
 - Godot Compatibility renderer for modest hardware.
 - Non-graphic narrative presentation.
+- Prefer reusable low-cost geometry over high-poly assets.
 - Each milestone is committed with a changelog and validation notes.
 
 ## Roadmap
@@ -42,7 +43,8 @@ This remains an early prototype. Godot runtime validation is pending.
 - [x] 003 — first mission loop and objective journal
 - [x] 004 — basic enter/exit vehicle traversal
 - [x] 005 — enterable diner interior and local save/load
-- [ ] 006 — expanded district, ambience, and optimization
+- [x] 006 — streetscape details and visual atmosphere
+- [ ] 007 — pedestrian routines and district activity
 
 ## Validation
 
