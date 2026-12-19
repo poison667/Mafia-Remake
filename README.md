@@ -126,3 +126,8 @@ Added a rural spur from the west approach of Main Avenue, leading to a compact s
 ## Milestone 027 — Northline farmland and orchard
 
 Extended the world footprint and continued the countryside eastward with a farm track connecting the hamlet to two cultivated field plots, visible crop rows, a small orchard, and a packing shed. Added farm-track signage and inspection interactions for the fields, orchard, and shed. Graham Pike and Iris Bell add local conversations. The new area uses simple surfaces and the existing rural-prop and interaction helpers.
+
+
+## Milestone 029 — Willow Run riverside route
+
+Added Willow Run, a narrow countryside waterway running beside the eastern fields, with a raised timber-and-stone bridge carrying the existing farm track across it. A riverside footpath, Willow Bend rest stop, bridge inspection, waterway information, and route marker create a connected scenic destination without adding physics-heavy systems.
