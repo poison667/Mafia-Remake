@@ -82,6 +82,7 @@ func _ready() -> void:
 	_build_public_square(player)
 	_build_town_cafe(player)
 	_build_town_services(player)
+	_build_market_district()
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1042,3 +1043,50 @@ func _build_civic_office_interior(player_ref: CharacterBody3D) -> void:
 	add_child(exit_portal)
 	exit_portal.setup(player_ref)
 	exit_portal.interacted.connect(_on_world_interaction)
+
+
+func _build_market_district() -> void:
+	# The open-air market fills the remaining Bell Street commercial frontage.
+	_add_flat_surface(Vector3(51, 0.045, 47), Vector2(30, 15), Color(0.34, 0.31, 0.26))
+	_add_flat_surface(Vector3(51, 0.052, 39.0), Vector2(30, 2.5), Color(0.30, 0.29, 0.25))
+	_add_flat_surface(Vector3(51, 0.052, 55.0), Vector2(30, 2.5), Color(0.30, 0.29, 0.25))
+	_add_streetlamp(Vector3(37, 0, 42))
+	_add_streetlamp(Vector3(65, 0, 42))
+	_add_bench(Vector3(51, 0, 54))
+	_add_market_stall("BELL STREET PRODUCE", Vector3(41, 0, 47), Color(0.39, 0.27, 0.16), "market_produce", "Produce stall", "Crates display apples, pears, carrots, and greens delivered from nearby farms. A small chalkboard lists the day's seasonal selection.", "The produce seller is sorting the next crate. Fresh deliveries arrive each morning.")
+	_add_market_stall("FLOWER & GARDEN", Vector3(51, 0, 47), Color(0.37, 0.25, 0.28), "market_flowers", "Flower and garden stall", "Buckets of cut flowers sit beside seed packets and small gardening tools. The seller knows which plants thrive in the local climate.", "The flower buckets have been refreshed. A handwritten card recommends the hardy late-season varieties.")
+	_add_market_stall("HOUSEHOLD GOODS", Vector3(61, 0, 47), Color(0.24, 0.32, 0.34), "market_household", "Household goods stall", "The stall carries simple household wares: folded linens, jars, brushes, and small kitchen items.", "The stallholder has rearranged the display and put out a few new kitchen items.")
+	_add_world_interactable("market_noticeboard", "Market noticeboard", "The market board lists stallholders, delivery days, and the Saturday community market. A note reminds visitors to keep the central walkway clear.", "The board has the week's delivery schedule and the next market-day announcement.", Vector3(69, 0, 48), "E  READ")
+	_add_npc("George Bell", "market_produce_vendor", "Morning. I bring the produce in from the farms outside town. The best things are usually the simplest and freshest.", Vector3(41, 0, 43.5))
+	_add_npc("Lydia Hart", "market_flower_vendor", "Welcome. These flowers came in at first light. I also keep seeds for anyone starting a window box or garden bed.", Vector3(51, 0, 43.5))
+	_add_npc("Frank Doyle", "market_goods_vendor", "Have a look around. Most of these useful little things are made nearby, and I can tell you where they came from.", Vector3(61, 0, 43.5))
+	# Two lightweight walking loops create foot traffic around, rather than through, the stalls.
+	_add_pedestrian("Nora Ellis", "market_pedestrian_nora", Color(0.37, 0.34, 0.40), PackedVector3Array([
+		Vector3(34, 0, 54.5), Vector3(47, 0, 54.5), Vector3(66, 0, 54.5), Vector3(72, 0, 48), Vector3(66, 0, 41.5), Vector3(47, 0, 41.5), Vector3(34, 0, 47)
+	]))
+	_add_pedestrian("Peter Shaw", "market_pedestrian_peter", Color(0.29, 0.37, 0.34), PackedVector3Array([
+		Vector3(70, 0, 52), Vector3(66, 0, 56), Vector3(45, 0, 56), Vector3(35, 0, 50), Vector3(35, 0, 43), Vector3(49, 0, 42), Vector3(68, 0, 43)
+	]))
+
+
+func _add_market_stall(stall_name: String, center: Vector3, canopy_color: Color, target_id: String, display_name: String, first_text: String, repeat_text: String) -> void:
+	# Four simple supports and a flat canopy keep the stalls inexpensive to render.
+	var x := center.x
+	var z := center.z
+	var post_color := Color(0.19, 0.16, 0.13)
+	for offset_x in [-2.7, 2.7]:
+		for offset_z in [-1.8, 1.8]:
+			_add_room_box(Vector3(x + offset_x, 1.45, z + offset_z), Vector3(0.12, 2.9, 0.12), post_color)
+	_add_room_box(Vector3(x, 3.0, z), Vector3(5.8, 0.22, 4.0), canopy_color)
+	_add_room_box(Vector3(x, 0.72, z - 1.55), Vector3(5.2, 1.35, 0.85), Color(0.29, 0.19, 0.12))
+	_add_room_box(Vector3(x - 1.55, 1.55, z - 1.55), Vector3(1.0, 0.42, 0.75), canopy_color.lightened(0.22))
+	_add_room_box(Vector3(x, 1.55, z - 1.55), Vector3(1.0, 0.42, 0.75), canopy_color.lightened(0.22))
+	_add_room_box(Vector3(x + 1.55, 1.55, z - 1.55), Vector3(1.0, 0.42, 0.75), canopy_color.lightened(0.22))
+	var sign := Label3D.new()
+	sign.text = stall_name
+	sign.position = Vector3(x, 2.45, z - 2.05)
+	sign.font_size = 18
+	sign.modulate = Color(0.98, 0.87, 0.68)
+	sign.rotation.y = PI
+	add_child(sign)
+	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(x, 0, z - 2.8), "E  BROWSE")
