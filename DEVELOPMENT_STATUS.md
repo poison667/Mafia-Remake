@@ -35,6 +35,13 @@
 - F5 stores player position/rotation and mission state, objective progress, completion count, and cash.
 - F9 validates and restores saved player and mission data; malformed or missing saves return a HUD message.
 
+## Milestone 006 — Streetscape and visual atmosphere
+
+- Added an asphalt road surface, dashed center markings, and two sidewalk strips.
+- Added a paved approach at the diner entrance, four street lamps, and two low-cost bench props.
+- Added a separate ambience controller with procedural dusk sky, sky-based ambient light, filmic tonemapping, and subtle distance fog.
+- Kept the Compatibility renderer and avoided real-time lamp shadows to limit rendering cost.
+
 ## Validation
 
 - GitHub source files are read back after commits.
