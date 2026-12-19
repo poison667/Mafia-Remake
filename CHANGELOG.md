@@ -261,3 +261,13 @@
 - Added railway service announcements to the HUD.
 - Added Harold Bennett and Lily Morgan as station-area residents.
 - Godot parser/runtime validation remains pending.
+
+
+## 034 — Northline Fields station and freight yard
+
+- Extended the railway into the rural farm district.
+- Built Northline Fields passenger platform with shelter, benches, and timetable information.
+- Added a freight yard, goods shed, loading apron, stacked supplies, and a stationary freight wagon.
+- Added station, farm path, freight yard, shed, and wagon inspection interactions.
+- Added Ruth Calder and Owen Price as new rural railway characters.
+- Godot parser/runtime validation remains pending.
