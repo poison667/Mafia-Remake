@@ -472,7 +472,7 @@
 
 ## Milestone 048 — Northline residential quarter
 
-- Added a residential street (70 × 7 units) with a 6 × 24-unit access spur to the existing farm track.
+- Added a residential street (90 × 7 units) with a 6 × 24-unit access spur to the existing farm track.
 - Added four enterable homes: Oakfield House, Maple Row House, Cedar Cottage, and Linden House. Each has a separate interior, entrance/exit portal, mailbox, kitchen garden, and low-cost landscaping.
 - Added a shared residential green, neighbourhood noticeboard, and mail kiosk.
 - Added Daniel Oak, Clara Maple, Peter Cedar, and Martha Linden with existing three-phase home/garden/lane routines.
