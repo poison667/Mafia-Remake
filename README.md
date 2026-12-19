@@ -32,6 +32,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - E — interact; enter/exit the car, diner, and shops
 - J — toggle mission journal
 - I — toggle inventory
+- R — neighborhood relationships and Walter’s garden-care favor
 - E — enter/exit Miller House, Parker Apartments, and Holloway Flats
 - F5 — save game to `user://mremake_save.json`
 - F9 — load the local save
@@ -59,6 +60,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 009 — enterable shops, purchases, and persistent inventory
 - [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
 - [x] 011 — residential lane, three enterable homes, and furnished interiors\n- [x] 012 — named residential characters, caretaker, and shared community garden\n- [x] 013 — lightweight resident schedules and neighborhood activity status
+- [x] 014 — resident relationships, one-time social favor, and persistent social progress
 
 ## Validation
 
