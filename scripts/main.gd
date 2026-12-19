@@ -9,6 +9,7 @@ const VEHICLE_SCRIPT := preload("res://scripts/vehicle.gd")
 const INTERIOR_PORTAL_SCRIPT := preload("res://scripts/interior_portal.gd")
 const SAVE_MANAGER_SCRIPT := preload("res://scripts/save_manager.gd")
 const AMBIENCE_SCRIPT := preload("res://scripts/ambience_controller.gd")
+const WORLD_INTERACTABLE_SCRIPT := preload("res://scripts/world_interactable.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -21,6 +22,7 @@ var player: CharacterBody3D
 func _ready() -> void:
 	_build_city()
 	_build_street_details()
+	_build_district_expansion()
 	_build_ambience()
 	_build_hud()
 	mission_manager = MISSION_MANAGER_SCRIPT.new()
@@ -185,6 +187,108 @@ func _add_bench(at: Vector3) -> void:
 		iron.albedo_color = Color(0.1, 0.11, 0.12)
 		leg.material_override = iron
 		add_child(leg)
+
+
+func _build_district_expansion() -> void:
+	# A connected secondary street extends the walkable district northward.
+	_add_flat_surface(Vector3(0, 0.025, 34), Vector2(100, 10), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(0, 0.04, 27), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(0, 0.04, 41), Vector2(100, 3), Color(0.31, 0.30, 0.27))
+	# Short connector joins the original avenue to the new street.
+	_add_flat_surface(Vector3(-40, 0.026, 17.5), Vector2(9, 33), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-33.5, 0.04, 17.5), Vector2(2, 33), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-46.5, 0.04, 17.5), Vector2(2, 33), Color(0.31, 0.30, 0.27))
+	for z in range(30, 40, 5):
+		_add_flat_surface(Vector3(-40, 0.032, float(z)), Vector2(0.16, 2.0), Color(0.72, 0.68, 0.52))
+	for x in [-30.0, 0.0, 30.0]:
+		_add_streetlamp(Vector3(x, 0, 26.0))
+	_add_shopfront("BELL STREET GROCERY", Vector3(-18, 0, 47), Color(0.43, 0.32, 0.20), "shop_grocery", "The Bell Street Grocery", "Fresh bread, fruit, and everyday supplies. The owner keeps the shop open late for the neighborhood.", "The grocer is arranging tomorrow's delivery. Come by again.")
+	_add_shopfront("NORTHLINE BOOKS", Vector3(0, 0, 47), Color(0.25, 0.34, 0.38), "shop_books", "Northline Books", "A narrow little bookshop with travel guides, local history, and a shelf of well-worn mysteries.", "The shopkeeper is reading behind the counter. The shelves are open to browse.")
+	_add_shopfront("WARD & SONS TAILOR", Vector3(18, 0, 47), Color(0.36, 0.25, 0.29), "shop_tailor", "Ward & Sons Tailor", "A family tailoring business. A hand-written sign promises careful repairs and made-to-measure coats.", "The tailor is finishing an order. The fitting room is occupied.")
+	_build_clock_landmark()
+
+func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id: String, display_name: String, first_text: String, repeat_text: String) -> void:
+	_add_building(at, Vector3(12, 9, 8))
+	var window_material := StandardMaterial3D.new()
+	window_material.albedo_color = Color(0.10, 0.18, 0.21)
+	window_material.metallic = 0.12
+	var trim_material := StandardMaterial3D.new()
+	trim_material.albedo_color = trim_color
+	# Street-facing awning and broad display windows.
+	var awning := MeshInstance3D.new()
+	var awning_mesh := BoxMesh.new()
+	awning_mesh.size = Vector3(11.2, 0.35, 0.8)
+	awning.mesh = awning_mesh
+	awning.position = at + Vector3(0, 3.0, -4.05)
+	awning.material_override = trim_material
+	add_child(awning)
+	for side in [-1.0, 1.0]:
+		var window := MeshInstance3D.new()
+		var window_mesh := BoxMesh.new()
+		window_mesh.size = Vector3(3.0, 2.1, 0.12)
+		window.mesh = window_mesh
+		window.position = at + Vector3(side * 3.45, 1.65, -4.08)
+		window.material_override = window_material
+		add_child(window)
+	var sign := Label3D.new()
+	sign.text = sign_text
+	sign.position = at + Vector3(0, 4.15, -4.12)
+	sign.font_size = 28
+	sign.modulate = Color(0.95, 0.84, 0.64)
+	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	add_child(sign)
+	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(at.x, 0, at.z - 4.7), "E  BROWSE")
+
+func _build_clock_landmark() -> void:
+	var base := MeshInstance3D.new()
+	var base_mesh := BoxMesh.new()
+	base_mesh.size = Vector3(3.2, 0.7, 3.2)
+	base.mesh = base_mesh
+	base.position = Vector3(34, 0.35, 47)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.39, 0.37, 0.33)
+	base.material_override = stone
+	add_child(base)
+	var tower := MeshInstance3D.new()
+	var tower_mesh := CylinderMesh.new()
+	tower_mesh.top_radius = 0.85
+	tower_mesh.bottom_radius = 1.15
+	tower_mesh.height = 5.8
+	tower.mesh = tower_mesh
+	tower.position = Vector3(34, 3.55, 47)
+	tower.material_override = stone
+	add_child(tower)
+	var clock_face := MeshInstance3D.new()
+	var face_mesh := CylinderMesh.new()
+	face_mesh.top_radius = 0.66
+	face_mesh.bottom_radius = 0.66
+	face_mesh.height = 0.12
+	clock_face.mesh = face_mesh
+	clock_face.position = Vector3(34, 5.2, 45.82)
+	clock_face.rotation_degrees.x = 90
+	var face_material := StandardMaterial3D.new()
+	face_material.albedo_color = Color(0.83, 0.77, 0.63)
+	clock_face.material_override = face_material
+	add_child(clock_face)
+	var title := Label3D.new()
+	title.text = "BELL STREET"
+	title.position = Vector3(34, 6.5, 45.8)
+	title.font_size = 26
+	title.modulate = Color(0.95, 0.84, 0.64)
+	add_child(title)
+	_add_world_interactable("landmark_clock", "Bell Street Clock", "The old neighborhood clock was donated by local shopkeepers. Its hands have been five minutes slow for as long as anyone can remember.", "The clock still keeps its familiar five-minute delay. People use it as a meeting point anyway.", Vector3(34, 0, 42.4), "E  INSPECT")
+
+func _add_world_interactable(target_id: String, display_name: String, first_text: String, repeat_text: String, at: Vector3, prompt: String) -> void:
+	var item := StaticBody3D.new()
+	item.set_script(WORLD_INTERACTABLE_SCRIPT)
+	item.set("target_id", target_id)
+	item.set("display_name", display_name)
+	item.set("first_text", first_text)
+	item.set("repeat_text", repeat_text)
+	item.set("prompt_text", prompt)
+	item.position = at
+	add_child(item)
+	item.interacted.connect(_on_world_interaction)
 
 func _build_ambience() -> void:
 	var ambience := AMBIENCE_SCRIPT.new()
