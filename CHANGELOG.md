@@ -41,3 +41,10 @@
 - Added four named sidewalk residents following looping waypoint routes.
 - Added walking, waypoint pauses, facing direction, and repeatable ambient conversations.
 - Kept pedestrian visuals and movement deliberately lightweight for the Compatibility renderer.
+
+## 008 — District expansion
+
+- Added a connected secondary street, sidewalks, and a connector to the original avenue.
+- Built three named storefront exteriors with distinct awnings, display windows, and signage.
+- Added the Bell Street clock landmark.
+- Added reusable E-key inspection/browse interactions with contextual first-visit and repeat dialogue.
