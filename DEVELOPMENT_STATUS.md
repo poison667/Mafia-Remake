@@ -187,3 +187,13 @@
 - Added two additional civilian pedestrians with looping routes around the market perimeter to increase visible foot traffic without pathfinding overhead.
 - Reused existing procedural geometry, pedestrian, NPC, and world-interactable systems; no new dependencies or heavy assets.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 021 — Bell Street Loop transit
+
+- Added four marked bus stops: Main Avenue, Market Square, Northline Street, and West Connector.
+- Added a low-poly town bus that continuously follows a closed loop across the original avenue, west connector, and secondary commercial street.
+- Added timed dwell periods at each stop, with route status and departure updates displayed in the HUD.
+- Added E-key route-information interactions at all four shelters.
+- Kept the bus non-colliding and implemented it as a lightweight Node3D route controller; no navigation server, vehicle physics, or external assets required.
+- Godot parser/runtime validation remains pending.
