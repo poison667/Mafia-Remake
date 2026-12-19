@@ -55,3 +55,11 @@
 - Added shop counters and purchasable bread, a district guidebook, and a wool overcoat.
 - Added cash checks, duplicate-purchase prevention, and inventory tracking.
 - Extended save/load data to preserve purchased items.
+
+
+## 010 — Living neighborhood economy
+
+- Added a live wallet display and I-key inventory panel.
+- Added three shopkeeper characters with contextual dialogue.
+- Added a neighborhood parcel errand with a $12 reward and saved progress.
+- Extended save data for errand progress while retaining compatibility with older saves.
