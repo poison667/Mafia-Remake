@@ -146,3 +146,12 @@
 - Added a compact HUD activity line so the district communicates changes without flooding the dialogue panel.
 - Kept activity updates timer-driven and data-light; no navigation, animation rigs, or additional rendering dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 017 — Public square and reading room
+
+- Added a paved civic square with benches, street lamps, and a public notice case.
+- Added the Bell Street Public Reading Room exterior and an E-key entrance/return portal.
+- Built a walkable interior with reading tables, bookcases, a catalogue interaction, and a community book exchange.
+- Kept the public space on existing portal, interaction, and procedural-geometry systems; no new dependencies.
+- Godot parser/runtime validation remains pending.
