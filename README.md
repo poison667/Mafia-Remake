@@ -4,19 +4,11 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 026 — Northline countryside settlement.** Added a rural road branching from the west approach, a compact hamlet with farmhouse, general store, barn, old well, field plot, roadside trees and fencing, two local residents, and an enterable furnished farmhouse.
+**Milestone 026 — Northline countryside settlement.** The west side of the world now extends beyond Northline Service into a small rural hamlet. It includes a connected country road, farmhouse, general store, barn, old well, cultivated plot, roadside trees and fencing, two local residents, and an enterable furnished farmhouse interior.
 
-**Milestone 017 — Public square and reading room.** Added a civic plaza, enterable public reading room, catalogue and community book exchange interactions. **Milestone 016 — Living neighborhood activity.** Added ambient resident social moments, rotating neighborhood activity updates, and visible storefront status signs. **Milestone 015 — Resident memories and personal favors.** Added four distinct resident favor chains, persistent shared memories, and relationship-aware dialogue. **Milestone 014 — Neighborhood relationships.** Added persistent resident trust scores and a relationship panel.\n\n**Milestone 013 — Resident daily schedules.** Added a lightweight in-game neighborhood routine: the four residential characters rotate between their homes, the shared garden, and the residential lane. A small HUD status label shows the current neighborhood phase.\n\n**Milestone 012 — Residential life and neighborhood characters.** Added Arthur Miller, June Parker, Helen Brooks, and residential caretaker Walter Price, each with contextual dialogue. Added a shared community garden and seating area to make the residential lane feel lived in.\n\n**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to 200 × 200 units to support the new district.
+Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
-**Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
-
-**Milestone 009 — Shop interiors and local services.** All three storefronts now have separate enterable interiors, return portals, display counters, and one purchasable item each. Purchases deduct from the mission cash balance, add the item to inventory, and are included in F5/F9 saves.
-
-**Milestone 008 — District expansion and local interactions.** Added a connected secondary street and connector, three storefronts (grocery, bookshop, tailor), and the Bell Street clock landmark. Each location has a reusable E-key interaction with first-visit and repeat dialogue. The district remains procedural and lightweight.
-
-**Milestone 006 — District streetscape and atmosphere.** The central road now has asphalt, dashed center markings, sidewalks, a diner approach pad, street lamps, and benches. A lightweight atmosphere controller adds a procedural dusk sky, ambient sky lighting, filmic tonemapping, and subtle distance fog. These additions use simple geometry and a small number of lights to stay suitable for modest hardware.
-
-The previous diner interior and F5/F9 save system remain in place. This is still an early prototype; Godot runtime validation is pending.
+Godot parser/runtime validation is pending; GitHub source read-back is checked after each milestone commit.
 
 ## Open the project
 
