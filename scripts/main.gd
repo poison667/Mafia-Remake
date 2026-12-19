@@ -100,6 +100,7 @@ func _ready() -> void:
 	_build_farmland(player)
 	_build_riverside_country(player)
 	_build_lakeside_settlement(player)
+	_build_woodland_trail(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1803,6 +1804,43 @@ func _build_lakeside_settlement(player_ref: CharacterBody3D) -> void:
 		{"actor": caretaker, "home": Vector3(-94, 0, 103), "garden": Vector3(-96, 0, 121), "lane": Vector3(-103, 0, 94)}
 	])
 	add_child(lakeside_schedule)
+
+
+func _build_woodland_trail(player_ref: CharacterBody3D) -> void:
+	# A narrow woodland lane branches west from the Northline Hamlet road.
+	_add_flat_surface(Vector3(-108, 0.03, 35), Vector2(40, 6), Color(0.19, 0.18, 0.15))
+	_add_flat_surface(Vector3(-128, 0.032, 59), Vector2(6, 48), Color(0.19, 0.18, 0.15))
+	_add_flat_surface(Vector3(-128, 0.045, 82), Vector2(15, 8), Color(0.31, 0.29, 0.23))
+	_add_flat_surface(Vector3(-117, 0.05, 76), Vector2(12, 12), Color(0.28, 0.27, 0.21))
+	_add_flat_surface(Vector3(-128, 0.05, 46), Vector2(12, 10), Color(0.30, 0.28, 0.22))
+
+	# Dense but inexpensive tree placement frames the trail and keeps a clear walking corridor.
+	for z in range(35, 91, 8):
+		_add_rural_tree(Vector3(-136, 0, float(z)))
+		_add_rural_tree(Vector3(-120, 0, float(z) + 3.0))
+	for z in [43.0, 57.0, 71.0, 85.0]:
+		_add_rural_tree(Vector3(-113, 0, z))
+		_add_rural_tree(Vector3(-139, 0, z + 4.0))
+	_add_rural_fence(Vector3(-116, 0, 39), 5, 2.0)
+	_add_streetlamp(Vector3(-122, 0, 48))
+	_add_bench(Vector3(-116.5, 0, 77))
+
+	# A small ranger cabin serves as the trail's staffed information point.
+	_add_building(Vector3(-119, 0, 48), Vector3(9, 5.5, 8))
+	_add_room_box(Vector3(-119, 2.9, 43.85), Vector3(6.5, 0.3, 0.2), Color(0.29, 0.20, 0.13))
+	_add_world_interactable("northline_ranger_cabin", "Northline ranger cabin", "The cabin is a base for maintaining the woodland paths. A simple map shows the forest loop, clearing, and return route to the hamlet.", "The ranger cabin remains open as an information point. The trail map is kept up to date.", Vector3(-119, 0, 43.2), "E  INSPECT")
+	_add_world_interactable("northline_woodland_trail", "Northline woodland trail", "A marked footpath winds between the trees. Small wooden markers help walkers follow the loop without disturbing the surrounding woodland.", "The woodland path continues north toward the clearing and bends back toward the ranger cabin.", Vector3(-128, 0, 61), "E  INSPECT")
+	_add_world_interactable("northline_forest_clearing", "Forest clearing", "The trees open onto a quiet clearing with a bench and a view of the surrounding hills. It is a popular resting point for walkers.", "The clearing is quiet. The trail markers point back toward the ranger cabin and Northline Hamlet.", Vector3(-117, 0, 76), "E  LOOK")
+	_add_world_interactable("northline_woodland_waymarker", "Woodland route marker", "The marker identifies the ranger cabin, forest clearing, and the connecting path back to Northline Hamlet.", "The route marker points south toward the hamlet and north toward the forest clearing.", Vector3(-128, 0, 84), "E  READ")
+
+	var ranger := _add_npc("Martin Hale", "northline_ranger_martin", "I look after the woodland paths and keep the route markers in order. The clearing is a good place to pause before heading back to the hamlet.", Vector3(-119, 0, 53))
+	var guide := _add_npc("Sylvia Reed", "northline_woodland_sylvia", "I walk the forest loop most mornings. The trees make a welcome break from the open fields and busy market road.", Vector3(-116, 0, 75))
+	var woodland_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	woodland_schedule.setup([
+		{"actor": ranger, "home": Vector3(-119, 0, 53), "garden": Vector3(-117, 0, 76), "lane": Vector3(-128, 0, 61)},
+		{"actor": guide, "home": Vector3(-116, 0, 75), "garden": Vector3(-128, 0, 84), "lane": Vector3(-119, 0, 53)}
+	])
+	add_child(woodland_schedule)
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
