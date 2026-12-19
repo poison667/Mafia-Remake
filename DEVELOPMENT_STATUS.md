@@ -479,3 +479,16 @@
 - Added two lightweight pedestrian loops and a marked path connecting the quarter to Northline Town Square.
 - World footprint remains 280 × 280; interiors use a separate underground Y layer within the existing map's X/Z bounds. No new external dependencies or manager.
 - GitHub source readback completed; Godot parser/runtime validation remains pending.
+
+
+## Milestone 049 — Northline commercial and industrial district
+
+- Expanded the ground plane and floor collision from 280 × 280 to 360 × 360 units; the new X/Z bounds are -180 to +180.
+- Added the northern commercial avenue (140 × 8 units, centre X=68/Z=145), a 6 × 20-unit access connector at X=-4, and a 7 × 18-unit loading spur at X=96.
+- Added Northline Supermarket (20 × 12 exterior footprint) with a larger walkable interior, four aisle fixtures, staffed counter, and a one-time purchasable grocery basket.
+- Added Northline Pharmacy and Northline Home Stores as enterable businesses with shop counters and household stock.
+- Added customer parking (18 × 16), Northline Trade Warehouse (22 × 14), covered loading apron, three marked stock pallets/bays, and a fenced 22 × 20 service yard.
+- Added an enterable warehouse office on a separate Y=-108 interior layer; the Northline retail interiors use Y=-90.
+- Added Helen Morris, David Mercer, Grace Nolan, Victor Hayes, and Patrick Cole with three-phase routines, plus two pedestrian loops.
+- Reused existing shop manager, counter, portal, NPC, schedule, surface, and interaction systems. No new external dependency, navigation mesh, or physics-heavy vehicle simulation.
+- GitHub source readback completed; Godot parser/runtime validation remains pending.
