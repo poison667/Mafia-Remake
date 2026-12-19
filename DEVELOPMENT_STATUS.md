@@ -345,3 +345,13 @@
 - Added a marked farm-road level crossing with warning posts and striped visual barrier arms.
 - Kept railway props lightweight and visual-only; no new physics, animation timers, or dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 036 — Northline freight operations
+
+- Added a covered freight loading dock with three clearly marked produce pallet bays, a handling trolley, and a loading manifest.
+- Added an interactive dispatch-check sequence: read the manifest, inspect the produce pallets, inspect the waiting wagon, and report the completed check to Owen Price.
+- Completing the one-time freight check awards $20 through the existing wallet system.
+- Freight job progress is included in F5/F9 save data; older saves default to an available freight check.
+- Reused the existing world interaction and mission cash systems; no physics-heavy freight simulation or new external dependencies.
+- Godot parser/runtime validation remains pending.
