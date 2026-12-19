@@ -112,3 +112,10 @@
 - Added timed social moments around the garden and residential lane.
 - Added storefront status signs that update with the neighborhood routine.
 - Added a dedicated HUD activity line to keep ambient updates separate from player dialogue.
+
+
+## 017 — Public square and reading room
+
+- Added a civic square with benches, lamps, and a public notice case.
+- Added an enterable public reading room with tables, bookcases, and return portal.
+- Added catalogue and community book exchange interactions.
