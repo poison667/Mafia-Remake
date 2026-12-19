@@ -229,3 +229,15 @@
 - Added a reusable parked-vehicle visual script. Parked cars have no collision, physics body, or per-frame processing.
 - Kept the additions procedural and compatible with the lightweight Compatibility-renderer approach.
 - GitHub source read-back completed; Godot parser/runtime validation remains pending.
+
+
+## Milestone 025 — Northline Service station
+
+- Extended Main Avenue westward and added a short access road to a new roadside service forecourt.
+- Added the Northline Service office and separate workshop frontage with period-style signage.
+- Added a forecourt canopy and two decorative fuel pumps with E-key inspection interactions.
+- Added a service-hours board and workshop entrance information interaction.
+- Added an enterable, furnished service office with a counter and maintenance records.
+- Added mechanic Leon Mercer with contextual dialogue.
+- Reused existing building, portal, NPC, and world-interactable helpers; no external assets or physics-heavy systems.
+- GitHub source read-back completed; Godot parser/runtime validation remains pending.
