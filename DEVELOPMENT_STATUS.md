@@ -176,3 +176,14 @@
 - Added lightweight three-phase movement routines for the courier and news vendor using the existing resident schedule manager.
 - Reused existing procedural geometry, NPC, and portal systems; no new dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 020 — Bell Street Market
+
+- Added a paved open-air market area along the Bell Street commercial frontage, with pedestrian approaches, benches, and street lighting.
+- Added three covered market stalls: seasonal produce, flowers and garden supplies, and household goods.
+- Added contextual E-key browsing interactions for each stall and a public market noticeboard with delivery and market-day information.
+- Added three stallholders: George Bell, Lydia Hart, and Frank Doyle.
+- Added two additional civilian pedestrians with looping routes around the market perimeter to increase visible foot traffic without pathfinding overhead.
+- Reused existing procedural geometry, pedestrian, NPC, and world-interactable systems; no new dependencies or heavy assets.
+- Godot parser/runtime validation remains pending.
