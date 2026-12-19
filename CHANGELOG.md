@@ -407,6 +407,7 @@
 - Added an enterable supermarket with aisle shelving and a grocery counter item.
 - Added enterable pharmacy and home-goods storefronts with purchasable stock.
 - Added public parking, a dedicated trade warehouse, loading apron, stock bays, service yard, and warehouse office.
+- Connected the new commercial avenue to the existing farm track and Northline Goods Depot using a perimeter service road.
 - Added five new civilians with schedule-driven routines and two pedestrian routes.
 - Reused existing procedural geometry, shop, portal, NPC, and schedule systems.
 - Godot parser/runtime validation remains pending.
