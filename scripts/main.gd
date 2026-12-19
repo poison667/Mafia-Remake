@@ -101,6 +101,7 @@ func _ready() -> void:
 	_build_riverside_country(player)
 	_build_lakeside_settlement(player)
 	_build_woodland_trail(player)
+	_build_mountain_lodge(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1841,6 +1842,52 @@ func _build_woodland_trail(player_ref: CharacterBody3D) -> void:
 		{"actor": guide, "home": Vector3(-116, 0, 75), "garden": Vector3(-128, 0, 84), "lane": Vector3(-119, 0, 53)}
 	])
 	add_child(woodland_schedule)
+
+
+func _build_mountain_lodge(player_ref: CharacterBody3D) -> void:
+	# A winding gravel road climbs the western edge of the map to a hilltop lodge.
+	_add_flat_surface(Vector3(-88, 0.035, 20), Vector2(8, 34), Color(0.20, 0.19, 0.16))
+	_add_flat_surface(Vector3(-95, 0.045, 4), Vector2(22, 8), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-103, 0.055, -12), Vector2(8, 30), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-111, 0.065, -26), Vector2(24, 8), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-122, 0.075, -43), Vector2(8, 30), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-128, 0.09, -58), Vector2(22, 8), Color(0.25, 0.23, 0.19))
+	_add_flat_surface(Vector3(-128, 0.095, -76), Vector2(8, 28), Color(0.25, 0.23, 0.19))
+	_add_flat_surface(Vector3(-128, 0.11, -90), Vector2(24, 8), Color(0.29, 0.27, 0.22))
+
+	# Hillside vegetation and simple roadside markers frame the ascent.
+	for z in [10.0, -3.0, -18.0, -34.0, -50.0, -68.0, -84.0]:
+		_add_rural_tree(Vector3(-113, 0, z))
+		_add_rural_tree(Vector3(-139, 0, z + 5.0))
+	_add_rural_fence(Vector3(-119, 0, -7), 5, 2.0)
+	_add_rural_fence(Vector3(-137, 0, -55), 4, 2.0)
+	_add_streetlamp(Vector3(-121, 0, -18))
+	_add_streetlamp(Vector3(-121, 0, -61))
+	_add_world_interactable("northline_mountain_road", "Northline mountain road", "The gravel road climbs in a series of bends toward the ridge lodge. Painted markers identify the lower woodland turn and the upper lookout.", "The mountain road remains open. Take the marked bends slowly and follow the lodge signs.", Vector3(-103, 0, -22), "E  READ")
+
+	# Hilltop lodge and overlook occupy a small plateau within the existing ground boundary.
+	_add_flat_surface(Vector3(-128, 0.13, -91), Vector2(34, 25), Color(0.36, 0.33, 0.27))
+	_add_building(Vector3(-128, 0, -93), Vector3(14, 7, 11))
+	_add_room_box(Vector3(-128, 3.65, -98.4), Vector3(10, 0.35, 0.2), Color(0.28, 0.20, 0.13))
+	_add_flat_surface(Vector3(-128, 0.16, -76), Vector2(20, 12), Color(0.39, 0.36, 0.29))
+	_add_bench(Vector3(-120, 0, -76))
+	_add_bench(Vector3(-136, 0, -76))
+	_add_streetlamp(Vector3(-118, 0, -83))
+	_add_world_interactable("northline_hilltop_lookout", "Northline hilltop lookout", "The ridge opens onto a broad view of the valley, the farm fields, Willow Run, and the distant lake. A simple timber rail marks the safe edge of the viewing area.", "The lookout remains quiet. The valley and the Northline countryside are visible below.", Vector3(-128, 0, -70), "E  LOOK")
+	_add_world_interactable("northline_lodge_notice", "Ridgeview Lodge notice", "The lodge notice lists walking routes, visitor hours, and a reminder to keep the hilltop paths clear.", "The lodge notice is unchanged. The lower road leads back toward the woodland and hamlet.", Vector3(-128, 0, -86), "E  READ")
+	_add_world_interactable("northline_lodge_veranda", "Ridgeview Lodge veranda", "The veranda has a few chairs and a sheltered view across the valley. Visitors often stop here after the climb.", "The veranda is a sheltered place to rest before returning down the mountain road.", Vector3(-119, 0, -91), "E  INSPECT")
+
+	# A small decorative signpost and lodge staff make the ridge feel inhabited.
+	_add_room_box(Vector3(-139, 1.1, -70), Vector3(0.18, 2.2, 0.18), Color(0.27, 0.20, 0.13))
+	_add_room_box(Vector3(-137.8, 1.8, -70), Vector3(2.4, 0.12, 0.5), Color(0.48, 0.37, 0.22))
+	var host := _add_npc("Eleanor Finch", "ridgeview_host_eleanor", "Welcome to Ridgeview Lodge. The road is a little winding, but the lookout makes the climb worthwhile. There is a route board by the veranda.", Vector3(-122, 0, -89))
+	var walker := _add_npc("Daniel Cross", "ridgeview_walker_daniel", "I come up here for the view whenever the weather is clear. The woodland trail below is a pleasant way back to Northline.", Vector3(-136, 0, -74))
+	var ridge_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	ridge_schedule.setup([
+		{"actor": host, "home": Vector3(-122, 0, -89), "garden": Vector3(-128, 0, -76), "lane": Vector3(-119, 0, -91)},
+		{"actor": walker, "home": Vector3(-136, 0, -74), "garden": Vector3(-128, 0, -70), "lane": Vector3(-128, 0, -86)}
+	])
+	add_child(ridge_schedule)
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
