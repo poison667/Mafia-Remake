@@ -55,6 +55,7 @@ func _process(delta: float) -> void:
 
 
 func _build_car(root: Node3D, paint_color: Color) -> void:
+	# Cars are decorative Node3D models only: no collision shapes, rigid bodies, or physics queries.
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = paint_color
 	var body := MeshInstance3D.new()
