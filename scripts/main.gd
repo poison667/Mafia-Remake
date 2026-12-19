@@ -14,6 +14,7 @@ const SHOP_MANAGER_SCRIPT := preload("res://scripts/shop_manager.gd")
 const SHOP_COUNTER_SCRIPT := preload("res://scripts/shop_counter.gd")
 const SHOPKEEPER_SCRIPT := preload("res://scripts/shopkeeper.gd")
 const ERRAND_MANAGER_SCRIPT := preload("res://scripts/errand_manager.gd")
+const RESIDENT_SCHEDULE_SCRIPT := preload("res://scripts/resident_schedule.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -27,6 +28,7 @@ var player: CharacterBody3D
 var wallet_label: Label
 var inventory_panel: PanelContainer
 var inventory_label: Label
+var schedule_label: Label
 
 func _ready() -> void:
 	_build_city()
@@ -328,7 +330,7 @@ func _build_npcs() -> void:
 	_add_npc("Rosa Moretti", "rosa", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, 0))
 	_add_npc("Eddie Walsh", "eddie", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(-5, 0, 0))
 
-func _add_npc(person_name: String, character_id: String, greeting: String, at: Vector3) -> void:
+func _add_npc(person_name: String, character_id: String, greeting: String, at: Vector3) -> StaticBody3D:
 	var npc := StaticBody3D.new()
 	npc.set_script(NPC_SCRIPT)
 	npc.set("character_name", person_name)
@@ -337,6 +339,7 @@ func _add_npc(person_name: String, character_id: String, greeting: String, at: V
 	npc.position = at
 	add_child(npc)
 	npc.interacted.connect(_on_world_interaction)
+	return npc
 
 func _build_pedestrians() -> void:
 	_add_pedestrian("Marta Klein", "pedestrian_marta", Color(0.31, 0.38, 0.43), PackedVector3Array([
@@ -505,16 +508,29 @@ func _build_residential_district(player_ref: CharacterBody3D) -> void:
 
 
 func _build_residential_residents() -> void:
-	# Residents are placed inside their own homes so the interiors feel occupied.
-	_add_npc("Arthur Miller", "resident_arthur", "I have lived in Miller House for years. The street has changed, but the neighbors still look out for one another.", Vector3(85.5, -18, 80.5))
-	_add_npc("June Parker", "resident_june", "I help keep the Parker Apartments noticeboard up to date. There is always something happening in the building.", Vector3(109.5, -18, 80.5))
-	_add_npc("Helen Brooks", "resident_helen", "I look after the shared spaces at Holloway Flats. A little care keeps a building feeling like home.", Vector3(133.5, -18, 80.5))
-	_add_npc("Walter Price", "residential_caretaker", "Good evening. I help the residents with small building matters. The community garden is open to everyone who treats it with care.", Vector3(8, 0, 68.5))
+	# Residents begin at home, then follow a simple shared daily routine.
+	var arthur := _add_npc("Arthur Miller", "resident_arthur", "I have lived in Miller House for years. The street has changed, but the neighbors still look out for one another.", Vector3(85.5, -18, 80.5))
+	var june := _add_npc("June Parker", "resident_june", "I help keep the Parker Apartments noticeboard up to date. There is always something happening in the building.", Vector3(109.5, -18, 80.5))
+	var helen := _add_npc("Helen Brooks", "resident_helen", "I look after the shared spaces at Holloway Flats. A little care keeps a building feeling like home.", Vector3(133.5, -18, 80.5))
+	var walter := _add_npc("Walter Price", "residential_caretaker", "Good evening. I help the residents with small building matters. The community garden is open to everyone who treats it with care.", Vector3(8, 0, 68.5))
 	# A small shared green space gives the residential lane a recognizable meeting point.
 	_add_bench(Vector3(40, 0, 68))
 	_add_room_box(Vector3(40, 0.28, 73), Vector3(5.5, 0.56, 2.2), Color(0.29, 0.23, 0.16))
 	_add_room_box(Vector3(40, 0.58, 73), Vector3(4.9, 0.12, 1.6), Color(0.25, 0.34, 0.22))
 	_add_world_interactable("residential_garden", "Residential community garden", "A small shared garden cared for by the people who live along the lane. A hand-painted sign asks visitors to leave the beds tidy.", "The garden is growing steadily. Someone has added a few fresh seedlings.", Vector3(40, 0, 75), "E  INSPECT")
+	schedule_label = Label.new()
+	schedule_label.position = Vector2(22, 78)
+	schedule_label.add_theme_font_size_override("font_size", 16)
+	get_tree().root.add_child.call_deferred(schedule_label)
+	var routines := RESIDENT_SCHEDULE_SCRIPT.new()
+	routines.phase_changed.connect(_on_resident_phase_changed)
+	add_child(routines)
+	routines.setup([
+		{"actor": arthur, "home": Vector3(85.5, -18, 80.5), "garden": Vector3(37, 0, 70), "lane": Vector3(-3, 0, 68)},
+		{"actor": june, "home": Vector3(109.5, -18, 80.5), "garden": Vector3(40, 0, 70), "lane": Vector3(2, 0, 68)},
+		{"actor": helen, "home": Vector3(133.5, -18, 80.5), "garden": Vector3(43, 0, 70), "lane": Vector3(5, 0, 68)},
+		{"actor": walter, "home": Vector3(8, 0, 68.5), "garden": Vector3(40, 0, 75.5), "lane": Vector3(-7, 0, 68.5)}
+	])
 
 func _build_residential_house(building_name: String, house_id: String, exterior: Vector3, interior: Vector3, player_ref: CharacterBody3D, wall_color: Color) -> void:
 	_add_building(exterior, Vector3(14, 9, 12))
@@ -688,6 +704,10 @@ func _toggle_journal() -> void:
 func _on_cash_changed(amount: int) -> void:
 	if wallet_label != null:
 		wallet_label.text = "WALLET   $%d" % amount
+
+func _on_resident_phase_changed(phase_name: String) -> void:
+	if schedule_label != null:
+		schedule_label.text = "RESIDENTS  |  " + phase_name.to_upper()
 
 func _on_inventory_changed(summary: String) -> void:
 	if inventory_label != null:
