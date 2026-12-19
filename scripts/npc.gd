@@ -1,6 +1,9 @@
 extends StaticBody3D
 
+signal interacted(target_id: String, response: String)
+
 @export var character_name := "Local Resident"
+@export var character_id := "resident"
 @export_multiline var greeting := "Good evening. The neighborhood has been changing lately."
 var conversations := 0
 
@@ -34,6 +37,10 @@ func _ready() -> void:
 
 func interact() -> String:
 	conversations += 1
+	var response := ""
 	if conversations == 1:
-		return "%s: %s" % [character_name, greeting]
-	return "%s: Good to see you again. Keep your eyes open around here." % character_name
+		response = "%s: %s" % [character_name, greeting]
+	else:
+		response = "%s: Good to see you again. Keep your eyes open around here." % character_name
+	interacted.emit(character_id, response)
+	return response
