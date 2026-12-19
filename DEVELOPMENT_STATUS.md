@@ -270,3 +270,13 @@
 - Added independent daily routines for Graham Pike and Iris Bell, moving between their rural home positions, shared work areas, and orchard-side paths.
 - Reused the existing resident schedule controller and procedural geometry helpers; crates remain visual-only and the yard adds no physics-heavy systems.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 029 — Willow Run riverside route
+
+- Added Willow Run as a visual countryside waterway alongside the eastern fields.
+- Raised the farm-track crossing into a timber-deck bridge with stone supports and simple edge detailing.
+- Added a riverside footpath, Willow Bend rest stop, bench, trees, and route waymarker.
+- Added contextual interactions for the bridge, waterway, and rest stop.
+- Reused existing procedural surface, prop, building, and interaction helpers; the waterway and footpath remain lightweight visual geometry.
+- Godot parser/runtime validation remains pending.
