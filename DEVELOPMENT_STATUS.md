@@ -335,3 +335,13 @@
 - Added Ruth Calder and Owen Price with dialogue and lightweight station/yard routines.
 - Reused the existing railway geometry helper, NPC, world-interactable, and resident-schedule systems.
 - GitHub source read-back is checked after commits; Godot parser/runtime validation remains pending.
+
+
+## Milestone 035 — Northline railway operations
+
+- Extended the rural railway to the farm-track crossing and completed a passenger route that calls at both Bell Street East and Northline Fields.
+- Added a short reinforced drainage bridge beneath the countryside track.
+- Built a rural signal cabin, fixed branch signal heads, and contextual railway inspection points.
+- Added a marked farm-road level crossing with warning posts and striped visual barrier arms.
+- Kept railway props lightweight and visual-only; no new physics, animation timers, or dependencies.
+- Godot parser/runtime validation remains pending.
