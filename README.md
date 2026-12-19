@@ -75,3 +75,8 @@ See [CHANGELOG.md](CHANGELOG.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.
 ## Milestone 018 — Town café and public life
 
 The Corner Cup café now connects to the east side of the public square. It has an enterable, furnished interior with a counter, display, tables, seating, menu, and community calendar. Clara Bennett, Samuel Price, and café proprietor Miriam Cole add new conversations to the public district. All additions use existing interaction and portal systems with lightweight procedural geometry.
+
+
+## Milestone 019 — Civic office and town routines
+
+Added the Bell Street Post & Civic Office beside the public square, with an enterable interior, public service counter, mail shelves, waiting area, service information board, and exterior post box. Evelyn Ward staffs the office, while courier Thomas Gray and news vendor Ada Finch add civilian conversations and lightweight daily movement between public locations.
