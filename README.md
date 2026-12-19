@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 031 — Northline woodland trail.** A new woodland route branches from Northline Hamlet and leads to a ranger cabin, forest clearing, marked footpaths, and additional exploration points. Willow Lake, Willow Run, and the farm district remain connected.
+**Milestone 032 — Ridgeview Lodge and mountain road.** A winding countryside road now climbs to a hilltop lodge and valley lookout, with new hillside scenery, visitor information points, and two residents with lightweight daily routines. Northline's woodland, lake, river, and farm districts remain connected.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -139,3 +139,8 @@ Added Willow Run, a narrow countryside waterway running beside the eastern field
 ## Milestone 031 — Northline woodland trail
 
 A woodland lane now branches west from Northline Hamlet and winds through a compact forest to a ranger cabin and a small clearing. Trail markers, benches, trees, and two residents with lightweight routines create another walkable countryside destination. The implementation reuses existing procedural geometry, interaction, NPC, and schedule systems.
+
+
+## Milestone 032 — Ridgeview Lodge and mountain road
+
+A winding gravel road climbs from the western countryside to Ridgeview Lodge on a small hilltop plateau. The route adds hillside trees, roadside markers, a veranda, visitor notice, and a lookout over the Northline valley. Eleanor Finch and Daniel Cross add local dialogue and lightweight lodge/overlook routines. Existing procedural geometry and interaction systems are reused.
