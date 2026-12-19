@@ -207,3 +207,14 @@
 - Added a dedicated traffic-status HUD line.
 - Cars are visual-only Node3D actors without collision or physics simulation to preserve performance.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 023 — Junctions and pedestrian crossings
+
+- Added synchronized traffic signal units at three key junction locations, with visible red, amber, and green lamps.
+- Added a timed signal cycle and a shared vehicle-proceed state.
+- Updated ambient traffic so cars hold at controlled route points during amber and red phases and resume on green.
+- Added marked pedestrian crossings at the avenue, secondary street, and connector intersections.
+- Added a HUD line reporting the current signal phase.
+- Reused procedural meshes and the existing lightweight traffic controller; no external assets or physics-heavy systems.
+- Godot parser/runtime validation remains pending.
