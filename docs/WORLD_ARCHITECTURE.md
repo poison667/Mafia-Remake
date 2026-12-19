@@ -74,3 +74,46 @@ The current 280 × 280 ground plane is the baseline. Future expansion should be 
 - Prefer filling and connecting existing districts before pushing the map boundary outward.
 - Record new district anchors, access roads, approximate footprints, and system dependencies here.
 - Treat world units as a consistent layout scale; do not describe the map as real kilometres without a separate scale calibration.
+
+
+## 7. Milestone 043 — countryside road graph
+
+The countryside districts now have a documented continuous route graph:
+
+```text
+Bell Street / Main Avenue
+        |
+Northline Hamlet
+        |
+Lower mountain-road junction
+        |
+Winding Ridgeview mountain road
+        |
+Ridgeview Lodge plateau
+        |---------------- Pine Hollow access road
+        |                         |
+        |                    Pine Hollow Campground
+        |                         |
+        |                 New 4.8-unit connector
+        |                         |
+        +---------------- Ridgeview Wildlife Reserve
+```
+
+The road graph is a navigation/layout relationship, not a vehicle traffic simulation. Existing road surfaces are lightweight visual planes over the shared ground plane; the new connector follows that same approach.
+
+### M043 connector geometry
+
+| Segment | Approximate centre | Surface dimensions |
+|---|---:|---:|
+| Camp branch | (-87.5, -103) | 11 × 4.8 |
+| First bend | (-82, -99.5) | 4.8 × 7 |
+| Cross-link | (-86.5, -96) | 9 × 4.8 |
+| Reserve approach | (-91, -90) | 4.8 × 12 |
+
+All coordinates are X/Z, with Y omitted from the table. The new road remains within the existing ±140 world boundary.
+
+### Wayfinding and roadside detail
+
+Five wooden route markers identify Northline Hamlet, the lower mountain road, Ridgeview Lodge, Pine Hollow, and the wildlife reserve. Four E-key information points describe the hamlet junction, lower mountain junction, lodge junction, and campground-to-reserve connector.
+
+The connector uses the existing procedural surface and prop helpers. It has no dedicated road physics, navigation mesh, or vehicle AI route in this milestone.
