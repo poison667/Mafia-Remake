@@ -318,3 +318,8 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added warehouse dispatch, loading, supermarket receiving, and pharmacy/home-store receiving interactions.
 - Added a retail logistics HUD line and F5/F9 persistence for delivery progress and store stock.
 - Reused existing shop, cash, interaction, and save systems. The delivery van has no collision or physics. Godot parser/runtime validation remains pending.
+
+
+## Visual production direction
+
+Map expansion is paused while the existing Bell Street vertical slice receives a coherent visual foundation. The player, NPCs, and pedestrians now share a reusable lightweight humanoid appearance with simple walk-cycle motion. See [Visual Foundation and Environment Direction](docs/ART_DIRECTION.md) for the map-asset review and production priorities. This remains a source-level update; launch testing is still required.
