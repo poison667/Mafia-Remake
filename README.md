@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 001 — Foundation scaffold.** This repository is being rebuilt cleanly as a modular Godot project. The first milestone establishes project settings, a procedural street blockout, a third-person character controller, interaction handling, and a minimal HUD.
+**Milestone 002 — NPC interaction.** The project now includes three named neighborhood residents, an interaction ray, individual greetings, repeat-conversation responses, and an on-screen dialogue panel.
 
 This is an early prototype foundation, not a finished game. Runtime validation requires Godot 4.4+.
 
