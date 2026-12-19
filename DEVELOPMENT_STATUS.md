@@ -136,3 +136,13 @@
 - Expanded the R-key panel to show each resident's relationship, latest shared memory, and current favor objective.
 - F5/F9 now persist memories and all four favor states. Existing Milestone 014 Walter favor saves are migrated into the new state structure; older saves remain supported.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 016 — Living neighborhood activity
+
+- Added a lightweight world activity manager that emits phase-aware neighborhood updates and ambient events on a 48-second interval.
+- Added resident social moments that correspond to the existing shared garden and residential-lane schedule, without awarding automatic relationship points or interrupting player conversations.
+- Added storefront status signs that reflect the residents' current routine: daily preparation, neighborhood opening hours, and late shopping.
+- Added a compact HUD activity line so the district communicates changes without flooding the dialogue panel.
+- Kept activity updates timer-driven and data-light; no navigation, animation rigs, or additional rendering dependencies.
+- Godot parser/runtime validation remains pending.
