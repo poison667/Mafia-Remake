@@ -286,3 +286,13 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added five town residents with lightweight daily routines and two pedestrian loops.
 - Extended the Northline Rural Link through the new town centre and added a town-square stop.
 - Kept the world at 280 × 280 units with no new external dependencies. Godot parser/runtime validation remains pending.
+
+
+## Milestone 048 — Northline residential quarter
+
+- Added a residential street and farm-track access spur on the eastern side of Northline.
+- Built four enterable homes—Oakfield House, Maple Row House, Cedar Cottage, and Linden House—with separate furnished interiors, mailbox/entrance portals, kitchen gardens, fences, and trees.
+- Added a shared residential green, neighbourhood noticeboard, and shared mail kiosk.
+- Added four named residents with lightweight daily routines and two pedestrian loops.
+- Connected the residential quarter to Northline Town Square by a marked pedestrian route.
+- Kept the 280 × 280 world footprint and reused the existing residential-house, portal, NPC, schedule, and pedestrian systems. Godot parser/runtime validation remains pending.
