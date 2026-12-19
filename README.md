@@ -195,3 +195,13 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added a persistent delivery activity: dispatch the route, confirm the produce stop, confirm the hamlet stop, and report back to Henry Vale for a one-time $18 reward.
 - Extended freight save data with backward-compatible route progress; existing saves begin with the new route available.
 - Reused existing road, sign, NPC, interaction, schedule, and wallet systems; Godot parser/runtime validation remains pending.
+
+
+## Milestone 039 — Northline countryside visitor centre
+
+- Added a signed access spur, visitor parking, and an accessible approach from the farm track.
+- Built an enterable countryside visitor centre with reception, seating, regional wall map, and destination brochures.
+- Added a regional route map covering Northline Hamlet, Willow Run, Willow Lake, the woodland trail, Ridgeview Lodge, farm destinations, and passenger rail connections.
+- Added a public picnic shelter, visitor facilities block, drinking fountain, and bicycle racks.
+- Added visitor coordinator Grace Holloway and traveller Peter Lang with lightweight daily routines.
+- Reused existing procedural geometry, portal, interaction, NPC, and resident-schedule systems; Godot parser/runtime validation remains pending.
