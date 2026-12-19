@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 033 — Bell Street East railway.** A new northern rail corridor, passenger station, platform, timetable information point, and looping passenger train extend public transport beyond the existing bus network.
+**Milestone 034 — Northline Fields station and freight yard.** The railway now extends south into the farm district, with a rural passenger platform, goods shed, loading apron, and stationary freight wagon.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -149,3 +149,8 @@ A winding gravel road climbs from the western countryside to Ridgeview Lodge on 
 ## Milestone 033 — Bell Street East railway
 
 Added a low-poly railway loop along the northern edge of the eastern town district, with a passenger platform, covered waiting area, small station building, pedestrian access path, and timetable information point. A lightweight visual-only passenger train circulates continuously and pauses at Bell Street East for boarding. Harold Bennett and Lily Morgan add station dialogue and simple daily routines. The railway uses a dedicated controller script and does not add physics-heavy vehicle simulation.
+
+
+## Milestone 034 — Northline Fields station and freight yard
+
+Extended the eastern railway corridor into the Northline farm district. Northline Fields adds a rural passenger platform, covered waiting area, station access path, and timetable interactions. A separate freight yard includes a goods shed, loading apron, stacked supplies, and a stationary freight wagon. Ruth Calder and Owen Price add station and yard dialogue with lightweight routines. The new rail-side infrastructure reuses the existing procedural railway and resident systems.
