@@ -36,9 +36,11 @@ func load_save_data(data: Dictionary) -> void:
 
 func get_inventory_summary() -> String:
 	if inventory.is_empty():
-		return "Inventory: empty"
-	var names: Array[String] = []
+		return "No items yet. Visit a shop to browse its stock."
+	var entries: Array[String] = []
 	for item in inventory.values():
 		if item is Dictionary:
-			names.append(str(item.get("name", "Unknown item")))
-	return "Inventory: " + ", ".join(names)
+			var item_name := str(item.get("name", "Unknown item"))
+			var description := str(item.get("description", "No description available."))
+			entries.append(item_name + "\n" + description)
+	return "\n\n".join(entries)
