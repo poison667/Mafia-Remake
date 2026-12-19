@@ -387,3 +387,14 @@
 - Extended the Northline Rural Link to Northline Town Square and added the corresponding bus stop.
 - Kept the existing 280 × 280 world envelope and lightweight Compatibility-renderer approach.
 - Godot parser/runtime validation remains pending.
+
+
+## 048 — Northline residential quarter
+
+- Added a new residential street and farm-track access spur east of Northline's town centre.
+- Added four enterable homes with separate interiors, entrance/exit portals, mailboxes, kitchen gardens, fences, and trees.
+- Added a shared neighbourhood green, noticeboard, and mail kiosk.
+- Added four household residents with daily routines and two pedestrian loops.
+- Added a pedestrian connection from the residential quarter to Northline Town Square.
+- Retained the 280 × 280 world footprint and existing lightweight procedural systems.
+- Godot parser/runtime validation remains pending.
