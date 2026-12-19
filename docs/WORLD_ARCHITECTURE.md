@@ -38,7 +38,7 @@ Coordinates below are approximate district anchors, not exact boundaries.
 Pine Hollow occupies a compact site in the western/north-western part of the current world envelope, approximately centred on **(-58, -116)**.
 
 - A 5-unit-wide access track branches from the Ridgeview Lodge approach.
-- The campground footprint is approximately 36 × 26 units.
+- The campground's main landscaped pad is approximately 42 × 26 units; the access track extends beyond this footprint.
 - Reception and two rental cabins define the built edge.
 - Three tent pitches occupy the open central site.
 - The covered communal shelter, shared fire circle, wash block, benches and lighting form the service core.
