@@ -80,6 +80,7 @@ func _ready() -> void:
 	_build_shop_interiors(player)
 	_build_residential_district(player)
 	_build_public_square(player)
+	_build_town_cafe(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -868,3 +869,90 @@ func _on_inventory_changed(summary: String) -> void:
 
 func _toggle_inventory() -> void:
 	inventory_panel.visible = not inventory_panel.visible
+
+
+func _build_town_cafe(player_ref: CharacterBody3D) -> void:
+	# The café extends the civic square eastward without adding a heavy new district.
+	_add_flat_surface(Vector3(68, 0.05, -22), Vector2(14, 12), Color(0.32, 0.29, 0.24))
+	_add_flat_surface(Vector3(75, 0.045, -22), Vector2(8, 4), Color(0.29, 0.27, 0.23))
+	_add_building(Vector3(82, 0, -20), Vector3(16, 9, 12))
+	var awning := MeshInstance3D.new()
+	var awning_mesh := BoxMesh.new()
+	awning_mesh.size = Vector3(13.5, 0.42, 0.9)
+	awning.mesh = awning_mesh
+	awning.position = Vector3(82, 3.0, -26.25)
+	var awning_material := StandardMaterial3D.new()
+	awning_material.albedo_color = Color(0.43, 0.20, 0.14)
+	awning.material_override = awning_material
+	add_child(awning)
+	var cafe_sign := Label3D.new()
+	cafe_sign.text = "THE CORNER CUP"
+	cafe_sign.position = Vector3(82, 4.15, -26.18)
+	cafe_sign.font_size = 34
+	cafe_sign.modulate = Color(0.98, 0.83, 0.62)
+	cafe_sign.rotation.y = PI
+	add_child(cafe_sign)
+	for side in [-1.0, 1.0]:
+		var window := MeshInstance3D.new()
+		var window_mesh := BoxMesh.new()
+		window_mesh.size = Vector3(3.8, 2.5, 0.12)
+		window.mesh = window_mesh
+		window.position = Vector3(82 + side * 5.0, 1.75, -26.12)
+		var glass := StandardMaterial3D.new()
+		glass.albedo_color = Color(0.10, 0.18, 0.19)
+		window.material_override = glass
+		add_child(window)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "The Corner Cup café"
+	entrance.target_id = "enter_corner_cup"
+	entrance.destination_position = Vector3(82, -16.8, -23.2)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(82, 0, -26.5)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_build_cafe_interior(player_ref)
+	_add_npc("Clara Bennett", "cafe_clara", "I keep the town calendar here. The café is where people catch up on the small things that make a neighborhood feel like home.", Vector3(62, 0, -17))
+	_add_npc("Samuel Price", "cafe_samuel", "I stop here after the morning paper. The reading room and this square have made the east end feel lively again.", Vector3(68, -18, -17))
+
+
+func _build_cafe_interior(player_ref: CharacterBody3D) -> void:
+	var x := 82.0
+	var y := -18.0
+	var z := -20.0
+	var wall := Color(0.36, 0.27, 0.21)
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(14, 0.24, 10), Color(0.29, 0.23, 0.18))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(14, 4, 0.25), wall)
+	_add_room_box(Vector3(x - 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	_add_room_box(Vector3(x + 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	# Split the street-facing wall around the entrance.
+	_add_room_box(Vector3(x - 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	_add_room_box(Vector3(x + 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	# Counter, display case, and two compact seating areas.
+	_add_room_box(Vector3(x, y + 0.65, z + 3.2), Vector3(8.5, 1.3, 1.0), Color(0.25, 0.15, 0.10))
+	_add_room_box(Vector3(x - 4.2, y + 1.15, z + 2.3), Vector3(1.4, 0.55, 0.8), Color(0.52, 0.35, 0.20))
+	for table_x in [x - 3.4, x + 3.4]:
+		_add_room_box(Vector3(table_x, y + 0.95, z - 1.0), Vector3(2.0, 0.18, 1.5), Color(0.34, 0.22, 0.14))
+		_add_room_box(Vector3(table_x - 0.65, y + 0.45, z - 2.0), Vector3(0.75, 0.9, 0.75), Color(0.25, 0.18, 0.13))
+		_add_room_box(Vector3(table_x + 0.65, y + 0.45, z - 2.0), Vector3(0.75, 0.9, 0.75), Color(0.25, 0.18, 0.13))
+	var interior_sign := Label3D.new()
+	interior_sign.text = "THE CORNER CUP  |  COFFEE & CONVERSATION"
+	interior_sign.position = Vector3(x, y + 3.2, z - 4.6)
+	interior_sign.font_size = 22
+	interior_sign.modulate = Color(0.98, 0.83, 0.62)
+	interior_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(interior_sign)
+	_add_world_interactable("corner_cup_menu", "Corner Cup menu", "Today's simple menu lists coffee, tea, warm bread, and a rotating soup. The prices are written in chalk beside the counter.", "The menu changes with the season, but the owner keeps the familiar favorites.", Vector3(x - 2.0, y, z + 2.0), "E  READ MENU")
+	_add_world_interactable("corner_cup_calendar", "Town café community calendar", "A community calendar lists the reading room discussion, a neighborhood music evening, and a Saturday market.", "Someone has added a note about the next public meeting. The calendar is open to everyone.", Vector3(x + 4.8, y, z - 3.0), "E  READ")
+	_add_npc("Miriam Cole", "cafe_miriam", "Welcome to The Corner Cup. Take a seat if you like; the regulars are always happy to share the latest neighborhood news.", Vector3(82, y, z + 1.8))
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the public square"
+	exit_portal.target_id = "exit_corner_cup"
+	exit_portal.destination_position = Vector3(82, 1.2, -29.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
