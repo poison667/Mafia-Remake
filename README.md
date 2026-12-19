@@ -4,6 +4,8 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
+**Milestone 026 — Northline countryside settlement.** Added a rural road branching from the west approach, a compact hamlet with farmhouse, general store, barn, old well, field plot, roadside trees and fencing, two local residents, and an enterable furnished farmhouse.
+
 **Milestone 017 — Public square and reading room.** Added a civic plaza, enterable public reading room, catalogue and community book exchange interactions. **Milestone 016 — Living neighborhood activity.** Added ambient resident social moments, rotating neighborhood activity updates, and visible storefront status signs. **Milestone 015 — Resident memories and personal favors.** Added four distinct resident favor chains, persistent shared memories, and relationship-aware dialogue. **Milestone 014 — Neighborhood relationships.** Added persistent resident trust scores and a relationship panel.\n\n**Milestone 013 — Resident daily schedules.** Added a lightweight in-game neighborhood routine: the four residential characters rotate between their homes, the shared garden, and the residential lane. A small HUD status label shows the current neighborhood phase.\n\n**Milestone 012 — Residential life and neighborhood characters.** Added Arthur Miller, June Parker, Helen Brooks, and residential caretaker Walter Price, each with contextual dialogue. Added a shared community garden and seating area to make the residential lane feel lived in.\n\n**Milestone 011 — Residential district and enterable homes.** Extended the map into a residential lane with three distinct buildings, street furniture/lighting, readable building nameplates, mailboxes, and three furnished enterable interiors with return portals. Expanded the ground/collision footprint to 200 × 200 units to support the new district.
 
 **Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
@@ -74,6 +76,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 023 — traffic signals and pedestrian crossings
 - [x] 024 — parking bays, parked civilian cars, and roadside details
 - [x] 025 — Northline Service station, forecourt pumps, and enterable workshop office
+- [x] 026 — Northline rural road, countryside hamlet, local residents, and enterable farmhouse
 
 ## Validation
 
@@ -120,3 +123,8 @@ Added three compact off-street parking bays serving the civic, market, and resid
 ## Milestone 025 — Northline Service
 
 Added a roadside service station on the west approach to town, connected to an extended section of Main Avenue. The forecourt includes a canopy, two visual fuel pumps, a service-hours board, and a separate workshop frontage. The enterable service office has a counter, service records, and mechanic Leon Mercer. All new geometry is procedural and uses the existing interaction and interior-portal systems.
+
+
+## Milestone 026 — Northline countryside settlement
+
+Added a rural spur from the west approach of Main Avenue, leading to a compact settlement beyond the service station. The hamlet includes a farmhouse, general store, barn, old stone well, cultivated plot, roadside trees, and timber fencing. Mabel Carter and Elias Ford add local conversations. The farmhouse has a furnished enterable interior with an inspection interaction and return portal. New content uses existing procedural geometry, NPC, interaction, and portal systems.
