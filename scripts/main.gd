@@ -2427,12 +2427,12 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 	# A compact residential grid occupies the open eastern edge of Northline.
 	# It sits north of the farm track and east of the town square, avoiding the
 	# original hamlet plots and the existing Northline commercial frontage.
-	_add_flat_surface(Vector3(25, 0.055, 72), Vector2(70, 7), Color(0.075, 0.082, 0.09))
-	_add_flat_surface(Vector3(40, 0.06, 84), Vector2(6, 24), Color(0.075, 0.082, 0.09))
-	_add_flat_surface(Vector3(25, 0.07, 67.8), Vector2(70, 2.2), Color(0.31, 0.30, 0.27))
-	_add_flat_surface(Vector3(25, 0.07, 76.2), Vector2(70, 2.2), Color(0.31, 0.30, 0.27))
-	_add_flat_surface(Vector3(36.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
-	_add_flat_surface(Vector3(43.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(35, 0.055, 72), Vector2(90, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(70, 0.06, 84), Vector2(6, 24), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(35, 0.07, 67.8), Vector2(90, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(35, 0.07, 76.2), Vector2(90, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(66.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(73.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
 	_add_flat_surface(Vector3(-10, 0.08, 89), Vector2(2.4, 28), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(8, 0.08, 89), Vector2(2.4, 28), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(25, 0.085, 84), Vector2(2.4, 22), Color(0.43, 0.41, 0.36))
@@ -2469,24 +2469,25 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 	add_child(residential_schedule)
 
 	# Shared green, mailbox kiosk, and neighbourhood noticeboard create a social centre.
-	_add_flat_surface(Vector3(64, 0.035, 84), Vector2(15, 17), Color(0.27, 0.34, 0.23))
-	_add_bench(Vector3(59, 0, 80))
-	_add_bench(Vector3(69, 0, 80))
-	_add_rural_tree(Vector3(59, 0, 90))
-	_add_rural_tree(Vector3(69, 0, 90))
-	_add_world_interactable("northline_residential_green", "Northline residential green", "A small shared green gives the new residential quarter a place to meet. The benches and planted edges are maintained by the households along the lane.", "The residential green is tidy and the neighbours have left the benches ready for visitors.", Vector3(64, 0, 84), "E  INSPECT")
-	_add_world_interactable("northline_residential_notice", "Northline neighbourhood noticeboard", "The board lists household notices, garden rota updates, and dates for the next town-square gathering.", "The neighbourhood board has the latest household and community notices.", Vector3(64, 0, 77), "E  READ")
-	_add_world_interactable("northline_residential_mail_kiosk", "Northline shared mail kiosk", "A covered shared mail kiosk serves the four new homes and carries household circulars from the town hall.", "The mail kiosk is sorted and ready for the next delivery.", Vector3(52, 0, 77), "E  INSPECT")
+	_add_flat_surface(Vector3(88, 0.035, 84), Vector2(15, 17), Color(0.27, 0.34, 0.23))
+	_add_bench(Vector3(83, 0, 80))
+	_add_bench(Vector3(93, 0, 80))
+	_add_rural_tree(Vector3(83, 0, 90))
+	_add_rural_tree(Vector3(93, 0, 90))
+	_add_world_interactable("northline_residential_green", "Northline residential green", "A small shared green gives the new residential quarter a place to meet. The benches and planted edges are maintained by the households along the lane.", "The residential green is tidy and the neighbours have left the benches ready for visitors.", Vector3(88, 0, 84), "E  INSPECT")
+	_add_world_interactable("northline_residential_notice", "Northline neighbourhood noticeboard", "The board lists household notices, garden rota updates, and dates for the next town-square gathering.", "The neighbourhood board has the latest household and community notices.", Vector3(88, 0, 77), "E  READ")
+	_add_world_interactable("northline_residential_mail_kiosk", "Northline shared mail kiosk", "A covered shared mail kiosk serves the four new homes and carries household circulars from the town hall.", "The mail kiosk is sorted and ready for the next delivery.", Vector3(76, 0, 77), "E  INSPECT")
 
 	# A marked pedestrian connection links the town square to the new homes.
-	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6)
+	_add_flat_surface(Vector3(76.5, 0.085, 84), Vector2(23, 2.6), Color(0.43, 0.41, 0.36)), Color(0.43, 0.41, 0.36))
 	_add_flat_surface(Vector3(65, 0.08, 89.5), Vector2(2.6, 27), Color(0.43, 0.41, 0.36))
 	_add_world_interactable("northline_residential_route_marker", "Residential quarter route marker", "The marked path leads from Northline Town Square to the residential green and the farm-track connection. The regional bus stop is a short walk west along the commercial street.", "The pedestrian route remains open between the square, homes, and farm track.", Vector3(65, 0, 103), "E  READ")
 	_add_pedestrian("Northline Neighbour", "northline_residential_pedestrian", Color(0.35, 0.39, 0.34), PackedVector3Array([
 		Vector3(-10, 0, 103), Vector3(35, 0, 103), Vector3(65, 0, 89), Vector3(65, 0, 72), Vector3(20, 0, 72), Vector3(-10, 0, 72)
 	]))
 	_add_pedestrian("Northline Resident", "northline_residential_walker", Color(0.42, 0.34, 0.28), PackedVector3Array([
-		Vector3(0, 0, 72), Vector3(18, 0, 72), Vector3(40, 0, 72), Vector3(64, 0, 84), Vector3(40, 0, 72)
+		Vector3(0, 0, 72), Vector3(18, 0, 72), Vector3(40, 0, 72), Vector3(88, 0, 84), Vector3(40, 0, 72)
 	]))
 
 
