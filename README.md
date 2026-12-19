@@ -273,3 +273,16 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added a short marked pedestrian connection between the Northline Hamlet stop and the settlement lane.
 - Extended the existing lightweight bus controller with a configurable destination display name so the town loop and rural shuttle can share one script.
 - Kept the 280 × 280 world footprint and Compatibility-renderer-friendly visual-only vehicle approach. Godot parser/runtime validation remains pending.
+
+
+
+## Milestone 047 — Northline town expansion
+
+- Expanded Northline from the original hamlet into a connected small-town centre south of the settlement lane.
+- Added an 8-unit-wide commercial street and connected it to the hamlet road, existing farm track, and countryside visitor-centre access.
+- Built Northline Town Square with benches, lighting, a public notice case, and a regional transport board.
+- Added three enterable businesses: Northline Bakery, Northline Café, and Northline Hardware, each with an interior counter and one purchasable local item.
+- Added an enterable Northline Town Hall, public meeting register, public convenience block, and drinking fountain.
+- Added five town residents with lightweight daily routines and two pedestrian loops.
+- Extended the Northline Rural Link through the new town centre and added a town-square stop.
+- Kept the world at 280 × 280 units with no new external dependencies. Godot parser/runtime validation remains pending.
