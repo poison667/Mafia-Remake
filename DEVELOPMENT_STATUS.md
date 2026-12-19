@@ -455,3 +455,16 @@
 - Extended `scripts/town_bus.gd` with a configurable route display name; the original Bell Street Loop retains its existing default name.
 - Route uses existing road geometry and does not introduce vehicle physics or navigation meshes.
 - World footprint remains 280 × 280. Godot parser/runtime validation remains pending.
+
+
+
+## Milestone 047 — Northline town expansion
+
+- Added a connected Northline town grid south of the original hamlet, including a new 8-unit-wide commercial street and links to the existing farm track and visitor-centre access.
+- Built Northline Town Square with benches, lamps, a public notice case, drinking fountain, and regional transport information.
+- Added three enterable businesses—Northline Bakery, Northline Café, and Northline Hardware—with local shop counters and purchasable items.
+- Added an enterable Town Hall with a public meeting register and a separate public convenience block.
+- Added five civilians with three-phase home/square/street routines and two lightweight pedestrian loops.
+- Extended the Northline Rural Link through the town centre with a new Town Square stop; the original Bell Street Loop is unchanged.
+- World footprint remains 280 × 280 units. No new manager, external dependency, navigation mesh, or physics-heavy vehicle system.
+- GitHub source readback completed; Godot parser/runtime validation remains pending.
