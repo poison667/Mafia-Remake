@@ -213,10 +213,10 @@ func _build_pedestrians() -> void:
 		Vector3(24, 0, 9.5), Vector3(5, 0, 9.5), Vector3(-15, 0, 9.5), Vector3(-35, 0, 9.5)
 	]))
 	_add_pedestrian("Peter Novak", "pedestrian_peter", Color(0.34, 0.39, 0.31), PackedVector3Array([
-		Vector3(-33, 0, -7.5), Vector3(-12, 0, -7.5), Vector3(9, 0, -7.5), Vector3(30, 0, -7.5)
+		Vector3(-33, 0, -6.6), Vector3(-12, 0, -6.6), Vector3(9, 0, -6.6), Vector3(30, 0, -6.6)
 	]))
 	_add_pedestrian("Elsie Ward", "pedestrian_elsie", Color(0.43, 0.34, 0.38), PackedVector3Array([
-		Vector3(32, 0, 9.5), Vector3(12, 0, 9.5), Vector3(-8, 0, 9.5), Vector3(-28, 0, 9.5)
+		Vector3(32, 0, 8.6), Vector3(12, 0, 8.6), Vector3(-8, 0, 8.6), Vector3(-28, 0, 8.6)
 	]))
 
 func _add_pedestrian(person_name: String, person_id: String, clothing_color: Color, route: PackedVector3Array) -> void:
