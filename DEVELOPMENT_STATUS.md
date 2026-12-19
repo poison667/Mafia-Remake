@@ -27,6 +27,14 @@
 - Added a parked vehicle to the initial street blockout.
 - Vehicle physics are intentionally arcade-style and do not simulate real-world driving.
 
+## Milestone 005 — Enterable interior and persistence
+
+- Added a reusable E-key interior portal that transfers the player between the street and a diner interior.
+- Built a compact diner room from collision-enabled procedural geometry and simple furniture props.
+- Added a JSON save manager using Godot's `user://` storage.
+- F5 stores player position/rotation and mission state, objective progress, completion count, and cash.
+- F9 validates and restores saved player and mission data; malformed or missing saves return a HUD message.
+
 ## Validation
 
 - GitHub source files are read back after commits.
