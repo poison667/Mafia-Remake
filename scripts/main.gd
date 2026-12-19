@@ -22,6 +22,7 @@ const TRAFFIC_SCRIPT := preload("res://scripts/traffic_manager.gd")
 const TRAFFIC_SIGNAL_SCRIPT := preload("res://scripts/traffic_signal.gd")
 const PARKED_VEHICLE_SCRIPT := preload("res://scripts/parked_vehicle.gd")
 const PASSENGER_TRAIN_SCRIPT := preload("res://scripts/passenger_train.gd")
+const FREIGHT_MANAGER_SCRIPT := preload("res://scripts/freight_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -29,6 +30,7 @@ var objective_label: Label
 var journal_panel: PanelContainer
 var mission_manager: Node
 var save_manager: Node
+var freight_manager: Node
 var shop_manager: Node
 var errand_manager: Node
 var player: CharacterBody3D
@@ -71,6 +73,10 @@ func _ready() -> void:
 	social_manager.social_message.connect(_queue_errand_message)
 	social_manager.relationships_changed.connect(_on_relationships_changed)
 	add_child(social_manager)
+	freight_manager = FREIGHT_MANAGER_SCRIPT.new()
+	freight_manager.freight_message.connect(_queue_errand_message)
+	freight_manager.setup(mission_manager)
+	add_child(freight_manager)
 	activity_manager = WORLD_ACTIVITY_SCRIPT.new()
 	activity_manager.activity_changed.connect(_on_world_activity_changed)
 	add_child(activity_manager)
@@ -114,10 +120,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
 		_toggle_inventory()
@@ -876,6 +882,7 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	mission_manager.register_interaction(target_id)
 	errand_manager.register_interaction(target_id)
 	social_manager.register_interaction(target_id)
+	freight_manager.register_interaction(target_id)
 
 func _on_mission_changed(title: String, objective: String) -> void:
 	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
@@ -2049,6 +2056,22 @@ func _build_countryside_railway(player_ref: CharacterBody3D) -> void:
 	_add_world_interactable("northline_freight_yard", "Northline freight yard", "The small freight yard handles boxed farm produce and general supplies for the Northline district. Goods are sorted at the shed before being moved onward.", "The yard is between deliveries. The stacked crates are ready for the next scheduled collection.", Vector3(119, 0, 91), "E  INSPECT")
 	_add_world_interactable("northline_goods_shed", "Northline goods shed", "The shed stores market produce and rural supplies awaiting collection. The loading apron keeps the station road clear.", "The goods shed is tidy and ready for the next shipment.", Vector3(116, 0, 85), "E  LOOK")
 	_add_world_interactable("northline_freight_car", "Parked freight wagon", "This stationary goods wagon is used for boxed produce and general freight. It is currently being prepared for its next scheduled loading.", "The freight wagon is secured in the yard and awaiting its next loading.", Vector3(126, 0, 79), "E  INSPECT")
+	# Working loading apron: pallet bays, dock edge, covered sorting area, and a hand trolley.
+	_add_flat_surface(Vector3(121, 0.12, 88), Vector2(11, 5.5), Color(0.43, 0.39, 0.32))
+	_add_railway_box(Vector3(120.5, 0.48, 85.1), Vector3(8.5, 0.55, 0.35), Color(0.27, 0.27, 0.25))
+	_add_railway_box(Vector3(120.5, 2.8, 91.8), Vector3(9.5, 0.22, 5.2), Color(0.24, 0.27, 0.28))
+	for support_x in [116.2, 124.8]:
+		_add_railway_box(Vector3(support_x, 1.45, 91.8), Vector3(0.22, 2.9, 0.22), Color(0.22, 0.24, 0.24))
+	for bay in range(3):
+		var bay_x := 117.0 + float(bay) * 3.4
+		_add_railway_box(Vector3(bay_x, 0.32, 86.8), Vector3(2.6, 0.18, 2.2), Color(0.24, 0.21, 0.17))
+		_add_railway_box(Vector3(bay_x, 0.78, 86.8), Vector3(2.1, 0.78, 1.7), [Color(0.48, 0.31, 0.18), Color(0.39, 0.43, 0.25), Color(0.53, 0.39, 0.22)][bay])
+		_add_railway_box(Vector3(bay_x, 1.22, 86.8), Vector3(2.12, 0.08, 1.72), Color(0.28, 0.22, 0.16))
+	_add_railway_box(Vector3(114.8, 0.65, 87.0), Vector3(0.75, 0.12, 1.1), Color(0.12, 0.13, 0.13))
+	_add_railway_box(Vector3(114.8, 1.05, 87.0), Vector3(0.12, 0.72, 0.12), Color(0.18, 0.19, 0.18))
+	_add_world_interactable("northline_freight_manifest", "Freight loading manifest", "The manifest lists the market produce and rural supplies due for dispatch. Check the paperwork before the yard crew starts loading.", "The manifest is pinned beside the loading apron. The current consignment is awaiting inspection.", Vector3(113.8, 0, 87), "E  READ")
+	_add_world_interactable("northline_freight_pallets", "Produce loading pallets", "Three pallet bays are marked for boxed vegetables, orchard fruit, and general farm goods. The consignment is ready for a final count.", "The pallet bays are checked and staged beside the loading dock.", Vector3(121, 0, 84.5), "E  INSPECT")
+	_add_world_interactable("northline_loading_dock", "Freight loading dock", "The covered dock keeps produce dry while crates are sorted and transferred to the waiting wagon.", "The loading dock is clear. The pallet bays are ready for the next collection.", Vector3(121, 0, 94.5), "E  INSPECT")
 
 	# A shallow drainage channel passes beneath a short raised railway deck.
 	_add_flat_surface(Vector3(130, 0.025, 22), Vector2(12, 2.8), Color(0.10, 0.19, 0.21))
