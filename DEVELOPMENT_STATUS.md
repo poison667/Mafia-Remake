@@ -85,3 +85,14 @@
 - Added persistent errand state to F5/F9 saves; older save files default to an available errand.
 - Kept the activity non-combat and the new characters built from low-cost primitive meshes.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 011 — Residential district and enterable homes
+
+- Extended the ground plane and collision footprint to 150 × 150 units.
+- Added a residential lane north of the Bell Street storefronts, with asphalt, sidewalks, dashed markings, and three low-cost street lamps.
+- Added three distinct residential exteriors: Miller House, Parker Apartments, and Holloway Flats, each with windows, trim, nameplate, and an inspectable mailbox.
+- Added E-key entry portals and separate furnished interiors for all three buildings, with return portals to the residential lane.
+- Furnished each interior with simple collision-enabled furniture props and a local inspection interaction.
+- Reused the existing portal and room-building systems; no new heavy rendering or navigation dependencies.
+- Godot parser/runtime validation remains pending.
