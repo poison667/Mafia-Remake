@@ -113,6 +113,7 @@ func _ready() -> void:
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
+	_build_delivery_network(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -2190,6 +2191,40 @@ func _build_goods_depot(player_ref: CharacterBody3D) -> void:
 		{"actor": delivery_driver, "home": Vector3(94, 0, 87), "garden": Vector3(96, 0, 78), "lane": Vector3(86, 0, 94)}
 	])
 	add_child(depot_schedule)
+
+
+
+func _build_delivery_network(player_ref: CharacterBody3D) -> void:
+	# Rural delivery route follows the farm track and adds a short connection to the hamlet store.
+	_add_flat_surface(Vector3(-52, 0.035, 93), Vector2(7, 12), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-52, 0.05, 86.5), Vector2(7, 1.4), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(22, 0.035, 96), Vector2(112, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(22, 0.05, 92.2), Vector2(112, 1.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(22, 0.05, 99.8), Vector2(112, 1.2), Color(0.31, 0.30, 0.27))
+	# A marked turnout gives the rural delivery vehicle a safe place to pause near the collection yard.
+	_add_flat_surface(Vector3(107, 0.065, 108), Vector2(13, 9), Color(0.34, 0.32, 0.28))
+	for x in [102.0, 112.0]:
+		_add_railway_box(Vector3(x, 0.22, 108), Vector3(0.18, 0.12, 7.2), Color(0.82, 0.76, 0.62))
+	for z in [104.5, 111.5]:
+		_add_railway_box(Vector3(107, 0.22, z), Vector3(10.2, 0.12, 0.18), Color(0.82, 0.76, 0.62))
+
+	# Route marker posts use the same low-cost visual language as existing rural signs.
+	for marker_at in [Vector3(86, 0, 96), Vector3(107, 0, 108), Vector3(-52, 0, 89)]:
+		_add_railway_box(marker_at + Vector3(0, 1.1, 0), Vector3(0.18, 2.2, 0.18), Color(0.22, 0.24, 0.22))
+		_add_railway_box(marker_at + Vector3(0.95, 1.65, 0), Vector3(2.0, 0.62, 0.14), Color(0.28, 0.34, 0.29))
+	_add_world_interactable("northline_delivery_route_board", "Northline rural delivery route", "The local delivery loop links the goods depot, farm produce collection yard, Northline Hamlet store, and railway freight yard. Follow the marked farm track and use the signed stopping areas.", "The rural delivery loop remains in service. Its regular stops are the produce collection yard and the hamlet general store.", Vector3(86, 0, 96), "E  READ")
+	_add_world_interactable("northline_delivery_produce_stop", "Farm produce delivery stop", "This marked turnout serves the produce collection yard. Crates from the fields and orchard are checked here before being transferred to the depot or railway freight shed.", "The produce stop is clear. The collection yard is ready for the next scheduled pickup.", Vector3(107, 0, 108), "E  INSPECT")
+	_add_world_interactable("northline_delivery_hamlet_stop", "Northline Hamlet delivery stop", "This roadside stop serves the hamlet general store. Household supplies and town parcels are unloaded here for local residents.", "The hamlet stop is ready for the next delivery. The general store is just up the lane.", Vector3(-52, 0, 89), "E  INSPECT")
+	_add_world_interactable("northline_delivery_depot_dispatch", "Rural route dispatch board", "The dispatch sheet lists two stops: collect the produce consignment at the farm yard, then confirm the household-goods drop at Northline Hamlet. Return to Henry Vale when both stops are checked.", "The route sheet is posted at the depot. Complete the produce and hamlet stops before signing back in.", Vector3(80, 0, 79), "E  READ")
+
+	var farm_collector := _add_npc("Beatrice Lane", "northline_produce_beatrice", "I coordinate the farm collection point. The crates are sorted by field and orchard before the depot truck takes them onward.", Vector3(108, 0, 105))
+	var hamlet_shopkeeper := _add_npc("Arthur Webb", "northline_hamlet_arthur", "The delivery stop is useful for the general store. It keeps our everyday supplies moving without sending every cart into the town centre.", Vector3(-52, 0, 85))
+	var route_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	route_schedule.setup([
+		{"actor": farm_collector, "home": Vector3(108, 0, 105), "garden": Vector3(109, 0, 112), "lane": Vector3(107, 0, 108)},
+		{"actor": hamlet_shopkeeper, "home": Vector3(-52, 0, 85), "garden": Vector3(-60, 0, 91), "lane": Vector3(-52, 0, 89)}
+	])
+	add_child(route_schedule)
 
 
 func _add_rural_crate(at: Vector3, tint: Color) -> void:
