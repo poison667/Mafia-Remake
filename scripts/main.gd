@@ -1099,9 +1099,9 @@ func _build_market_district() -> void:
 
 func _build_parking_and_roadside_details() -> void:
 	# Small off-street bays sit beyond the public-district and market walkways.
-	_build_parking_bay(Vector3(94, 0, -43), 14.0, 8.0, [
-		{"offset": -4.2, "color": Color(0.34, 0.37, 0.39), "taxi": false},
-		{"offset": 4.2, "color": Color(0.72, 0.66, 0.48), "taxi": true}
+	_build_parking_bay(Vector3(92, 0, -38), 12.0, 8.0, [
+		{"offset": -3.3, "color": Color(0.34, 0.37, 0.39), "taxi": false},
+		{"offset": 3.3, "color": Color(0.72, 0.66, 0.48), "taxi": true}
 	])
 	_build_parking_bay(Vector3(77, 0, 48), 16.0, 8.0, [
 		{"offset": -4.2, "color": Color(0.37, 0.22, 0.18), "taxi": false},
@@ -1115,7 +1115,7 @@ func _build_parking_and_roadside_details() -> void:
 	_add_newspaper_box(Vector3(76, 0, -30))
 	_add_planter(Vector3(35, 0, -17))
 	_add_planter(Vector3(61, 0, -17))
-	_add_bollard_row(Vector3(33, 0, 42), 4)
+	_add_bollard_row(Vector3(29, 0, 42), 4)
 
 
 func _build_parking_bay(center: Vector3, width: float, depth: float, vehicles: Array) -> void:
