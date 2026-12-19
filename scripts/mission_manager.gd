@@ -9,6 +9,7 @@ enum MissionState { NOT_STARTED, ACTIVE, COMPLETED }
 var state := MissionState.NOT_STARTED
 var objective_index := 0
 var completed_count := 0
+var cash_balance := 0
 
 const MISSION_TITLE := "A Favor for the Neighborhood"
 const OBJECTIVES := [
@@ -35,7 +36,8 @@ func register_interaction(target_id: String) -> void:
 	elif objective_index == 2 and target_id == "nico":
 		state = MissionState.COMPLETED
 		completed_count += 1
-		mission_finished.emit("Neighborhood favor completed. You earned $25 and a little local respect.")
+		cash_balance += 25
+		mission_finished.emit("Neighborhood favor completed. You earned $25. Current cash: $%d." % cash_balance)
 		_emit_status()
 
 func _emit_status() -> void:
@@ -44,4 +46,5 @@ func _emit_status() -> void:
 		objective = OBJECTIVES[objective_index]
 	elif state == MissionState.COMPLETED:
 		objective = "Completed: A Favor for the Neighborhood. Explore the district."
+	objective += "\\n\\nCash: $%d" % cash_balance
 	mission_changed.emit(MISSION_TITLE, objective)
