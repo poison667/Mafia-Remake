@@ -125,3 +125,14 @@
 - Extended F5/F9 persistence with relationship scores, met-resident records, and favor state. Older saves without social data remain supported.
 - Kept the system non-combat, data-light, and compatible with the existing HUD and interaction framework.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 015 — Personal favors, memories, and relationship consequences
+
+- Expanded the social manager with one distinct, non-combat favor for each residential character: Arthur's mailbox note, June's apartment noticeboard, Helen's seedling inspection, and Walter's garden-care notice.
+- Each favor has a clear offer, inspection, and report-back progression; completion is one-time and grants relationship progress.
+- Added per-character shared-memory records for first meetings and completed favors.
+- NPC dialogue now reflects favor progress, completed help, and higher trust tiers rather than repeating a generic greeting.
+- Expanded the R-key panel to show each resident's relationship, latest shared memory, and current favor objective.
+- F5/F9 now persist memories and all four favor states. Existing Milestone 014 Walter favor saves are migrated into the new state structure; older saves remain supported.
+- Godot parser/runtime validation remains pending.
