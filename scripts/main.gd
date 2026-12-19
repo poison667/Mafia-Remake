@@ -2451,17 +2451,17 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 	for home in homes:
 		var x: float = home["x"]
 		var exterior := Vector3(x, 0, 88)
-		var interior := Vector3(x + 160.0, -72, 88)
+		var interior := Vector3(x - 100.0, -72, 88)
 		var wall_color: Color = home["wall"]
 		var garden_color: Color = home["garden"]
-		_add_flat_surface(Vector3(x, 0.025, 96), Vector2(16, 9), Color(0.25, 0.29, 0.19))
+		_add_flat_surface(Vector3(x, 0.025, 104), Vector2(7, 4.5), Color(0.25, 0.29, 0.19))
 		_build_residential_house(String(home["name"]).to_upper(), String(home["id"]), exterior, interior, player_ref, wall_color)
-		_add_flat_surface(Vector3(x, 0.045, 96), Vector2(7, 4.5), garden_color)
+		_add_flat_surface(Vector3(x, 0.045, 104), Vector2(7, 4.5), garden_color)
 		for row in range(3):
-			_add_flat_surface(Vector3(x, 0.075, 94.7 + float(row) * 1.2), Vector2(5.8, 0.15), Color(0.40, 0.39, 0.22))
-		_add_rural_fence(Vector3(x - 6.0, 0, 99.5), 5, 2.8)
-		_add_rural_tree(Vector3(x + 6.5, 0, 96.5))
-		_add_world_interactable(String(home["id"]) + "_garden", String(home["name"]) + " kitchen garden", "The household garden has three tidy planting rows, a small tool box, and a rain barrel. Residents share seasonal produce with neighbours.", "The garden is being maintained and the next planting note is pinned by the back door.", Vector3(x, 0, 99), "E  INSPECT")
+			_add_flat_surface(Vector3(x, 0.075, 102.7 + float(row) * 1.2), Vector2(5.8, 0.15), Color(0.40, 0.39, 0.22))
+		_add_rural_fence(Vector3(x - 3.0, 0, 107.5), 4, 2.0)
+		_add_rural_tree(Vector3(x + 5.0, 0, 104.5))
+		_add_world_interactable(String(home["id"]) + "_garden", String(home["name"]) + " kitchen garden", "The household garden has three tidy planting rows, a small tool box, and a rain barrel. Residents share seasonal produce with neighbours.", "The garden is being maintained and the next planting note is pinned by the back door.", Vector3(x, 0, 106), "E  INSPECT")
 		var resident := _add_npc(String(home["resident"]), String(home["id"]) + "_resident", String(home["greeting"]), Vector3(x, 0, 80))
 		schedule_entries.append({"actor":resident,"home":Vector3(x,0,80),"garden":Vector3(x,0,96),"lane":Vector3(x,0,72)})
 	var residential_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
@@ -2480,10 +2480,10 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 
 	# A marked pedestrian connection links the town square to the new homes.
 	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6), Color(0.43, 0.41, 0.36))
-	_add_flat_surface(Vector3(36, 0.08, 89.5), Vector2(2.6, 27), Color(0.43, 0.41, 0.36))
-	_add_world_interactable("northline_residential_route_marker", "Residential quarter route marker", "The marked path leads from Northline Town Square to the residential green and the farm-track connection. The regional bus stop is a short walk west along the commercial street.", "The pedestrian route remains open between the square, homes, and farm track.", Vector3(36, 0, 103), "E  READ")
+	_add_flat_surface(Vector3(65, 0.08, 89.5), Vector2(2.6, 27), Color(0.43, 0.41, 0.36))
+	_add_world_interactable("northline_residential_route_marker", "Residential quarter route marker", "The marked path leads from Northline Town Square to the residential green and the farm-track connection. The regional bus stop is a short walk west along the commercial street.", "The pedestrian route remains open between the square, homes, and farm track.", Vector3(65, 0, 103), "E  READ")
 	_add_pedestrian("Northline Neighbour", "northline_residential_pedestrian", Color(0.35, 0.39, 0.34), PackedVector3Array([
-		Vector3(-10, 0, 103), Vector3(20, 0, 103), Vector3(36, 0, 89), Vector3(20, 0, 72), Vector3(-10, 0, 72)
+		Vector3(-10, 0, 103), Vector3(35, 0, 103), Vector3(65, 0, 89), Vector3(65, 0, 72), Vector3(20, 0, 72), Vector3(-10, 0, 72)
 	]))
 	_add_pedestrian("Northline Resident", "northline_residential_walker", Color(0.42, 0.34, 0.28), PackedVector3Array([
 		Vector3(0, 0, 72), Vector3(18, 0, 72), Vector3(40, 0, 72), Vector3(64, 0, 84), Vector3(40, 0, 72)
