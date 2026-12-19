@@ -119,6 +119,7 @@ func _ready() -> void:
 	_build_northline_rural_link()
 	_build_northline_town_expansion(player)
 	_build_northline_residential_quarter(player)
+	_build_northline_commercial_industrial_district(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -147,7 +148,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(280, 280)
+	plane.size = Vector2(360, 360)
 	ground.mesh = plane
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.16, 0.18, 0.19)
@@ -156,7 +157,7 @@ func _build_city() -> void:
 	floor_body.add_child(ground)
 	var floor_collision := CollisionShape3D.new()
 	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(280, 0.4, 280)
+	floor_shape.size = Vector3(360, 0.4, 360)
 	floor_collision.shape = floor_shape
 	floor_collision.position.y = -0.2
 	floor_body.add_child(floor_collision)
@@ -2341,7 +2342,7 @@ func _build_northline_shop_room(shop_name: String, room_center: Vector3, player_
 	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
 	entrance.portal_name = shop_name
 	entrance.target_id = "enter_" + item_id
-	entrance.destination_position = Vector3(x, -16.8, z - 2.8)
+	entrance.destination_position = Vector3(x, y + 1.2, z - 2.8)
 	entrance.destination_rotation_y = PI
 	entrance.position = Vector3(x, 0, z - 5.8)
 	add_child(entrance)
@@ -2489,6 +2490,204 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 	_add_pedestrian("Northline Resident", "northline_residential_walker", Color(0.42, 0.34, 0.28), PackedVector3Array([
 		Vector3(0, 0, 72), Vector3(18, 0, 72), Vector3(40, 0, 72), Vector3(88, 0, 84), Vector3(40, 0, 72)
 	]))
+
+
+
+func _build_northline_commercial_industrial_district(player_ref: CharacterBody3D) -> void:
+	# M049 adds a second commercial frontage north of the existing town centre.
+	# The access road starts at the eastern end of the existing shopfront walk,
+	# then runs to a new east-west distributor road and a separate loading spur.
+	_add_flat_surface(Vector3(-4,  0.06, 136), Vector2(6, 20), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(68, 0.065, 145), Vector2(140, 8), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(68, 0.08, 138.5), Vector2(140, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(68, 0.08, 151.5), Vector2(140, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(32, 0.085, 157.5), Vector2(72, 2.6), Color(0.43, 0.41, 0.36))
+	for x in range(0, 137, 12):
+		_add_flat_surface(Vector3(float(x), 0.075, 145), Vector2(4.0, 0.16), Color(0.72, 0.68, 0.52))
+	for x in [-1.0, 23.0, 47.0, 71.0, 95.0, 119.0]:
+		_add_streetlamp(Vector3(x, 0, 138.0))
+
+	# Three street-facing businesses form a continuous shopping frontage.
+	_build_northline_supermarket(Vector3(6, 0, 166), Vector3(6, -90, 166), player_ref)
+	var retail_specs := [
+		{"x":30.0,"name":"Northline Pharmacy","sign":"NORTHLINE PHARMACY","id":"northline_pharmacy","item_id":"northline_first_aid_kit","item_name":"Household First Aid Kit","price":14,"color":Color(0.32,0.42,0.40),"item_color":Color(0.74,0.74,0.66),"description":"A basic household first-aid kit stocked by the Northline pharmacy."},
+		{"x":54.0,"name":"Northline Home Stores","sign":"NORTHLINE HOME STORES","id":"northline_home_stores","item_id":"northline_home_supplies","item_name":"Home Supplies Bundle","price":10,"color":Color(0.42,0.34,0.25),"item_color":Color(0.52,0.39,0.25),"description":"A practical bundle of everyday household supplies from the Northline shopping street."}
+	]
+	for spec in retail_specs:
+		var exterior := Vector3(float(spec["x"]), 0, 166)
+		var trim_color: Color = spec["color"]
+		var item_color: Color = spec["item_color"]
+		_add_shopfront(String(spec["sign"]), exterior, trim_color, String(spec["id"]), String(spec["name"]), "Welcome to " + String(spec["name"]) + ". This business serves Northline households and nearby farms.", "The shop is open and the counter is ready for local customers.")
+		_build_northline_shop_room(String(spec["name"]), Vector3(float(spec["x"]), -90, 166), player_ref, String(spec["item_id"]), String(spec["item_name"]), int(spec["price"]), item_color, String(spec["description"]))
+
+	# Public parking separates customer circulation from the warehouse loading area.
+	_add_flat_surface(Vector3(76, 0.055, 168), Vector2(18, 16), Color(0.30, 0.30, 0.28))
+	for x in [68.5, 72.5, 76.5, 80.5, 84.5]:
+		_add_flat_surface(Vector3(x, 0.09, 168), Vector2(0.14, 13.0), Color(0.82, 0.79, 0.69))
+	_add_flat_surface(Vector3(76, 0.09, 160.2), Vector2(18, 0.18), Color(0.82, 0.79, 0.69))
+	_add_world_interactable("northline_commercial_parking", "Northline shopping parking", "Marked public parking serves the supermarket and shopping frontage. The separate service road keeps delivery vehicles clear of the customer bays.", "The customer parking area is shared by the supermarket and neighbouring shops.", Vector3(76, 0, 159), "E  INSPECT")
+
+	# The warehouse occupies its own eastern plot with a one-way-feeling loading spur.
+	_add_flat_surface(Vector3(96, 0.065, 154), Vector2(7, 18), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(96, 0.08, 161.5), Vector2(22, 8), Color(0.34, 0.32, 0.28))
+	_add_building(Vector3(96, 0, 171), Vector3(22, 8, 14))
+	_add_room_box(Vector3(96, 4.15, 164.05), Vector3(22.5, 0.25, 0.35), Color(0.22, 0.25, 0.26))
+	for x in [86.5, 105.5]:
+		for z in [165.0, 177.0]:
+			_add_room_box(Vector3(x, 2.0, z), Vector3(0.22, 4.0, 0.22), Color(0.22, 0.24, 0.24))
+	for bay in range(3):
+		var pallet_x := 89.0 + float(bay) * 6.8
+		_add_room_box(Vector3(pallet_x, 0.55, 160.5), Vector3(3.2, 0.12, 2.6), Color(0.29, 0.21, 0.14))
+		_add_room_box(Vector3(pallet_x, 1.05, 160.5), Vector3(2.7, 0.9, 2.2), [Color(0.43,0.31,0.20),Color(0.34,0.40,0.27),Color(0.48,0.39,0.25)][bay])
+	_add_room_box(Vector3(96, 1.0, 158.5), Vector3(2.8, 2.0, 1.4), Color(0.37, 0.39, 0.38))
+	_add_room_box(Vector3(96, 2.1, 158.5), Vector3(2.9, 0.14, 1.5), Color(0.20, 0.22, 0.22))
+	var warehouse_sign := Label3D.new()
+	warehouse_sign.text = "NORTHLINE TRADE WAREHOUSE"
+	warehouse_sign.position = Vector3(96, 5.3, 163.85)
+	warehouse_sign.font_size = 22
+	warehouse_sign.modulate = Color(0.95, 0.84, 0.64)
+	warehouse_sign.rotation.y = PI
+	add_child(warehouse_sign)
+	_add_world_interactable("northline_trade_warehouse", "Northline Trade Warehouse", "The warehouse receives packaged household goods and shop stock before they are distributed to Northline retailers and nearby settlements.", "The warehouse stores shop stock and household consignments for the regional delivery network.", Vector3(96, 0, 163.2), "E  INSPECT")
+	_add_world_interactable("northline_warehouse_loading_bay", "Warehouse loading apron", "The marked loading apron separates incoming pallets from outgoing shop orders. The delivery manifest is checked before stock leaves the site.", "The loading apron is clear and the pallet bays are ready for the next scheduled collection.", Vector3(107, 0, 160), "E  INSPECT")
+	_add_world_interactable("northline_warehouse_stock_bays", "Warehouse stock bays", "Three marked bays hold grocery stock, household supplies, and general retail cartons for Northline's shops.", "The three stock bays remain assigned to grocery, household, and general retail consignments.", Vector3(85, 0, 160), "E  INSPECT")
+
+	# A compact service yard supports the warehouse without adding vehicle physics.
+	_add_flat_surface(Vector3(130, 0.055, 170), Vector2(22, 20), Color(0.30, 0.30, 0.28))
+	for x in [119.0, 141.0]:
+		_add_room_box(Vector3(x, 0.75, 170), Vector3(0.18, 1.5, 20), Color(0.30, 0.31, 0.29))
+	for z in [160.0, 180.0]:
+		_add_room_box(Vector3(130, 0.75, z), Vector3(22, 1.5, 0.18), Color(0.30, 0.31, 0.29))
+	_add_room_box(Vector3(125.5, 0.8, 165), Vector3(3.0, 1.5, 2.2), Color(0.39, 0.29, 0.19))
+	_add_room_box(Vector3(125.5, 1.65, 165), Vector3(3.1, 0.14, 2.3), Color(0.22, 0.23, 0.22))
+	_add_room_box(Vector3(134.0, 0.65, 174), Vector3(2.8, 1.2, 2.0), Color(0.43, 0.32, 0.21))
+	_add_world_interactable("northline_service_yard", "Northline warehouse service yard", "The fenced service yard holds maintenance supplies, empty pallets, and the small equipment used to keep the local delivery fleet in service.", "The service yard is organised for routine warehouse maintenance and dispatch support.", Vector3(130, 0, 158.5), "E  INSPECT")
+	_add_world_interactable("northline_service_yard_manifest", "Service yard dispatch board", "The board records outgoing shop replenishment, warehouse maintenance checks, and the next scheduled delivery collection.", "The dispatch board is up to date with the next shop-stock collection.", Vector3(116, 0, 158.5), "E  READ")
+
+	# Named staff and visitors use the established three-phase routine controller.
+	var supermarket_manager := _add_npc("Helen Morris", "northline_supermarket_manager", "Welcome to Northline Supermarket. We stock everyday groceries and household essentials for the town and surrounding farms.", Vector3(6, 0, 153))
+	var pharmacy_clerk := _add_npc("David Mercer", "northline_pharmacy_clerk", "The pharmacy carries ordinary household health supplies and a small range of everyday essentials.", Vector3(30, 0, 153))
+	var home_store_owner := _add_npc("Grace Nolan", "northline_home_store_owner", "The home store carries practical items for the houses and cottages around Northline.", Vector3(54, 0, 153))
+	var warehouse_manager := _add_npc("Victor Hayes", "northline_warehouse_manager", "I coordinate shop replenishment from the trade warehouse. Orders are sorted by retailer before the delivery run.", Vector3(96, 0, 158))
+	var yard_coordinator := _add_npc("Patrick Cole", "northline_yard_coordinator", "The service yard keeps the warehouse equipment and delivery supplies organised.", Vector3(130, 0, 158))
+	var commercial_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	commercial_schedule.setup([
+		{"actor":supermarket_manager,"home":Vector3(6,0,153),"garden":Vector3(76,0,159),"lane":Vector3(6,0,157)},
+		{"actor":pharmacy_clerk,"home":Vector3(30,0,153),"garden":Vector3(76,0,159),"lane":Vector3(30,0,157)},
+		{"actor":home_store_owner,"home":Vector3(54,0,153),"garden":Vector3(76,0,159),"lane":Vector3(54,0,157)},
+		{"actor":warehouse_manager,"home":Vector3(96,0,158),"garden":Vector3(107,0,160),"lane":Vector3(96,0,154)},
+		{"actor":yard_coordinator,"home":Vector3(130,0,158),"garden":Vector3(130,0,170),"lane":Vector3(116,0,158)}
+	])
+	add_child(commercial_schedule)
+
+	_add_pedestrian("Northline Shopper", "northline_shopping_pedestrian", Color(0.36, 0.40, 0.42), PackedVector3Array([
+		Vector3(0,0,157), Vector3(30,0,157), Vector3(54,0,157), Vector3(76,0,157), Vector3(54,0,157)
+	]))
+	_add_pedestrian("Warehouse Courier", "northline_warehouse_pedestrian", Color(0.43, 0.34, 0.27), PackedVector3Array([
+		Vector3(96,0,151), Vector3(96,0,158), Vector3(116,0,158), Vector3(130,0,170), Vector3(116,0,158)
+	]))
+	_add_country_route_marker(Vector3(68, 0, 143), "NORTHLINE SHOPS  |  WAREHOUSE")
+	_add_world_interactable("northline_commercial_route_board", "Northline commercial district route board", "The commercial avenue links the supermarket and shops to the trade warehouse, service yard, public parking, and the existing town centre. The southern access road returns to Northline Town Square.", "The commercial district remains connected to the town centre by its signed access road.", Vector3(-4, 0, 140), "E  READ ROUTE")
+
+
+func _build_northline_supermarket(exterior: Vector3, interior: Vector3, player_ref: CharacterBody3D) -> void:
+	_add_flat_surface(exterior + Vector3(0, 0.025, 0), Vector2(22, 14), Color(0.34, 0.32, 0.28))
+	_add_building(exterior, Vector3(20, 8, 12))
+	_add_room_box(exterior + Vector3(0, 4.15, -6.05), Vector3(20.5, 0.25, 0.3), Color(0.26, 0.31, 0.29))
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.10, 0.18, 0.21)
+	for side in [-1.0, 1.0]:
+		_add_room_box(exterior + Vector3(side * 6.2, 2.0, -6.12), Vector3(5.2, 2.3, 0.12), Color(0.10, 0.18, 0.21))
+	var sign := Label3D.new()
+	sign.text = "NORTHLINE SUPERMARKET"
+	sign.position = exterior + Vector3(0, 5.2, -6.18)
+	sign.font_size = 27
+	sign.modulate = Color(0.95, 0.84, 0.64)
+	sign.rotation.y = PI
+	add_child(sign)
+	_add_world_interactable("northline_supermarket", "Northline Supermarket", "The town's first full-size supermarket stocks groceries, fresh produce, and everyday household essentials for Northline and the surrounding countryside.", "The supermarket is open, with fresh produce and household staples arranged along the main aisles.", Vector3(exterior.x, 0, exterior.z - 6.8), "E  BROWSE")
+
+	var x := interior.x
+	var y := interior.y
+	var z := interior.z
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(20, 0.24, 12), Color(0.25, 0.22, 0.19))
+	_add_room_box(Vector3(x, y + 2.0, z + 6.0), Vector3(20, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x - 10.0, y + 2.0, z), Vector3(0.25, 4, 12), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 10.0, y + 2.0, z), Vector3(0.25, 4, 12), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x - 6.0, y + 2.0, z - 6.0), Vector3(8, 4, 0.25), Color(0.34, 0.29, 0.24))
+	_add_room_box(Vector3(x + 6.0, y + 2.0, z - 6.0), Vector3(8, 4, 0.25), Color(0.34, 0.29, 0.24))
+	for shelf_x in [-6.0, -2.0, 2.0, 6.0]:
+		_add_room_box(Vector3(x + shelf_x, y + 0.8, z + 0.6), Vector3(1.0, 1.6, 5.0), Color(0.39, 0.31, 0.22))
+		_add_room_box(Vector3(x + shelf_x, y + 1.7, z + 0.6), Vector3(1.05, 0.12, 5.1), Color(0.27, 0.23, 0.18))
+	_add_room_box(Vector3(x, y + 1.0, z + 4.0), Vector3(7.5, 1.0, 1.2), Color(0.28, 0.19, 0.13))
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "Northline Supermarket"
+	entrance.target_id = "enter_northline_supermarket"
+	entrance.destination_position = Vector3(x, y + 1.2, z - 3.2)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(exterior.x, 0, exterior.z - 6.8)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "Northline Commercial Avenue"
+	exit_portal.target_id = "exit_northline_supermarket"
+	exit_portal.destination_position = Vector3(exterior.x, 1.2, exterior.z - 8.2)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.8)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+	var counter := StaticBody3D.new()
+	counter.set_script(SHOP_COUNTER_SCRIPT)
+	counter.set("item_id", "northline_supermarket_basket")
+	counter.set("item_name", "Weekly Grocery Basket")
+	counter.set("item_price", 18)
+	counter.set("item_description", "A small basket of everyday groceries and fresh produce from the Northline Supermarket.")
+	counter.set("shop_manager", shop_manager)
+	counter.position = Vector3(x, y, z + 4.0)
+	add_child(counter)
+	counter.interacted.connect(_show_dialogue)
+	var keeper := StaticBody3D.new()
+	keeper.set_script(SHOPKEEPER_SCRIPT)
+	keeper.set("keeper_name", "Northline Supermarket manager")
+	keeper.set("greeting", "Welcome. The main aisles carry groceries, fresh produce, and everyday household essentials.")
+	keeper.position = Vector3(x, y, z + 4.8)
+	add_child(keeper)
+	keeper.interacted.connect(_show_dialogue)
+
+
+func _build_northline_warehouse_office(exterior: Vector3, player_ref: CharacterBody3D) -> void:
+	var interior := Vector3(exterior.x, -108, exterior.z)
+	_add_room_box(Vector3(interior.x, interior.y - 0.12, interior.z), Vector3(10, 0.24, 8), Color(0.25, 0.23, 0.20))
+	_add_room_box(Vector3(interior.x, interior.y + 2.0, interior.z + 4.0), Vector3(10, 4, 0.25), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(interior.x - 5.0, interior.y + 2.0, interior.z), Vector3(0.25, 4, 8), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(interior.x + 5.0, interior.y + 2.0, interior.z), Vector3(0.25, 4, 8), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(interior.x, interior.y + 2.0, interior.z - 4.0), Vector3(10, 4, 0.25), Color(0.32, 0.31, 0.27))
+	_add_room_box(Vector3(interior.x, interior.y + 0.8, interior.z + 1.2), Vector3(4.0, 0.9, 1.2), Color(0.29, 0.21, 0.15))
+	_add_world_interactable("northline_warehouse_office_manifest", "Warehouse office manifest", "The office manifest lists supermarket, pharmacy, and home-store replenishment orders, with each consignment assigned to a separate loading bay.", "The warehouse office manifest is current and ready for the next shop-stock dispatch.", Vector3(interior.x, interior.y, interior.z + 2.5), "E  READ")
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "Northline Trade Warehouse Office"
+	entrance.target_id = "enter_northline_warehouse_office"
+	entrance.destination_position = Vector3(interior.x, interior.y + 1.2, interior.z - 2.5)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(exterior.x, 0, exterior.z - 7.4)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "Northline loading apron"
+	exit_portal.target_id = "exit_northline_warehouse_office"
+	exit_portal.destination_position = Vector3(exterior.x, 1.2, exterior.z - 9.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(interior.x, interior.y, interior.z - 3.5)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
 
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
