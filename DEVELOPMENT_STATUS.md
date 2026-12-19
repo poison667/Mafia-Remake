@@ -114,3 +114,14 @@
 - Added a compact HUD status label that reports the current neighborhood phase.
 - The controller updates on a low-frequency interval and uses simple position movement; no navigation server, pathfinding, or new dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 014 — Neighborhood relationships and social favors
+
+- Added a reusable social manager tracking first conversations and relationship scores for Arthur, June, Helen, and Walter.
+- Added relationship tiers (New face, Friendly, Neighborly, Trusted) and an R-key neighborhood relationships panel.
+- Added Walter's one-time garden-care favor: accept the request, read the garden notice, and report back to Walter.
+- Repeated conversations do not farm relationship points; first meetings and the completed favor are unique progress events.
+- Extended F5/F9 persistence with relationship scores, met-resident records, and favor state. Older saves without social data remain supported.
+- Kept the system non-combat, data-light, and compatible with the existing HUD and interaction framework.
+- Godot parser/runtime validation remains pending.
