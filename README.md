@@ -205,3 +205,12 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 - Added a public picnic shelter, visitor facilities block, drinking fountain, and bicycle racks.
 - Added visitor coordinator Grace Holloway and traveller Peter Lang with lightweight daily routines.
 - Reused existing procedural geometry, portal, interaction, NPC, and resident-schedule systems; Godot parser/runtime validation remains pending.
+
+
+## Milestone 040 — Willow Lake recreation and nature loop
+
+- Added a marked west-bank walking path that connects the existing Willow Lake shore routes.
+- Added a birdwatching shelter, shoreline nature guide, trail markers, benches, and lighting.
+- Added a north-shore recreation green with picnic seating and a loop information point.
+- Added Olivia Marsh and George Ellis with lightweight schedule-driven routines.
+- Reused existing procedural geometry, world interactions, NPCs, and resident schedules; Godot parser/runtime validation remains pending.
