@@ -136,3 +136,11 @@
 - Added public service counter, mail sorting shelves, waiting area, information board, and exterior post box.
 - Added civic clerk Evelyn Ward, courier Thomas Gray, and news vendor Ada Finch.
 - Added lightweight public-district movement routines for the courier and news vendor.
+
+
+## 020 — Bell Street Market
+
+- Added a paved open-air market square with three covered stalls for produce, flowers and garden supplies, and household goods.
+- Added stall browsing interactions and a public market noticeboard.
+- Added three named stallholders and two additional pedestrian route loops around the market.
+- Used existing lightweight procedural geometry and interaction systems.
