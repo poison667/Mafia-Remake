@@ -4,7 +4,7 @@ class_name SaveManager
 const SAVE_PATH := "user://mremake_save.json"
 signal save_message(message: String)
 
-func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null) -> bool:
+func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null) -> bool:
 	var payload := {
 		"version": 1,
 		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
@@ -12,7 +12,8 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		"mission": mission_manager.get_save_data(),
 		"shops": shop_manager.get_save_data() if shop_manager != null else {},
 		"errands": errand_manager.get_save_data() if errand_manager != null else {},
-		"social": social_manager.get_save_data() if social_manager != null else {}
+		"social": social_manager.get_save_data() if social_manager != null else {},
+		"freight": freight_manager.get_save_data() if freight_manager != null else {}
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -23,7 +24,7 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	save_message.emit("Game saved.")
 	return true
 
-func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null) -> bool:
+func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null) -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		save_message.emit("No save file exists yet. Press F5 to create one.")
 		return false
@@ -62,5 +63,8 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	var social_data: Variant = data.get("social", {})
 	if social_manager != null and social_data is Dictionary:
 		social_manager.load_save_data(social_data)
+	var freight_data: Variant = data.get("freight", {})
+	if freight_manager != null and freight_data is Dictionary:
+		freight_manager.load_save_data(freight_data)
 	save_message.emit("Game loaded.")
 	return true
