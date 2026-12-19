@@ -107,7 +107,7 @@ func _limb(part_name: String, at: Vector3, radius: float, height: float, materia
 	mesh.radius = radius
 	mesh.height = height
 	mesh_instance.mesh = mesh
-	mesh_instance.position.y = -height * 0.36
+	mesh_instance.position.y = 0.0
 	mesh_instance.material_override = material
 	pivot.add_child(mesh_instance)
 	return pivot
