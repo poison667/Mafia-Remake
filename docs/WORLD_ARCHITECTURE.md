@@ -146,3 +146,34 @@ Clara Ashcroft, Thomas Meadow, and Ruth Brook each use the existing three-phase 
 ### Connectivity and footprint
 
 The access spur joins the lower mountain-road approach; Westfield Lane branches south from it and serves all three driveways. The district remains inside the existing **-140 to +140 X/Z** ground envelope. The world remains a single startup-built scene with no streaming or chunk loading.
+
+## 9. Milestone 045 — Westfield community and rural services
+
+The M045 public-service cluster occupies the open eastern side of Westfield. A pedestrian spine branches from the lane near **(-43, -18)**, runs east to **(10, -18)**, then south toward the two southern cottages. A short branch reaches the school and hall frontage.
+
+### Map dimensions and placements
+
+All coordinates below are X/Z centres; Y is omitted unless noted.
+
+| Element | Centre | Approximate footprint |
+|---|---:|---:|
+| Main pedestrian link | (-16.5, -18) | 53 × 2.8 |
+| North–south footpath | (10, -52.5) | 2.8 × 69 |
+| School approach spur | (15, -58) | 10 × 2.8 |
+| Westfield School | (20, -62) | 12 × 9 |
+| Community Hall | (39, -62) | 13 × 10 |
+| Community Green | (38, -39) | 19 × 16 |
+| Rural post point | (20, -35) | 10 × 7 |
+| Southern cottage lane | (24.5, -98) | 31 × 3.2 |
+| Ellis Cottage | (20, -101) | 10 × 8.5 |
+| Finch Cottage | (40, -101) | 10 × 8.5 |
+
+The public buildings use separate interior rooms at Y = -36, keeping their walkable interiors away from the surface-level world. Both public buildings have paired entrance/exit portals and simple furnished interiors.
+
+### Pedestrian and civilian systems
+
+The pedestrian network is a set of low-cost paved surfaces rather than a vehicle road or navigation mesh. Five new civilians—Edith Palmer, Robert Hayes, Nell Carter, Martha Ellis, and Peter Finch—share the existing three-phase schedule controller. Their routine destinations are home/service frontage, the community green, and the pedestrian lane.
+
+### World boundary and technical scope
+
+M045 does not change the existing **280 × 280** ground plane or its **-140 to +140** X/Z bounds. No new manager, external dependency, physics-heavy traffic, or world-streaming system is added. The school and hall interiors are built at startup using the existing static room geometry and portal system.
