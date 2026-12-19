@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 032 — Ridgeview Lodge and mountain road.** A winding countryside road now climbs to a hilltop lodge and valley lookout, with new hillside scenery, visitor information points, and two residents with lightweight daily routines. Northline's woodland, lake, river, and farm districts remain connected.
+**Milestone 033 — Bell Street East railway.** A new northern rail corridor, passenger station, platform, timetable information point, and looping passenger train extend public transport beyond the existing bus network.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -144,3 +144,8 @@ A woodland lane now branches west from Northline Hamlet and winds through a comp
 ## Milestone 032 — Ridgeview Lodge and mountain road
 
 A winding gravel road climbs from the western countryside to Ridgeview Lodge on a small hilltop plateau. The route adds hillside trees, roadside markers, a veranda, visitor notice, and a lookout over the Northline valley. Eleanor Finch and Daniel Cross add local dialogue and lightweight lodge/overlook routines. Existing procedural geometry and interaction systems are reused.
+
+
+## Milestone 033 — Bell Street East railway
+
+Added a low-poly railway loop along the northern edge of the eastern town district, with a passenger platform, covered waiting area, small station building, pedestrian access path, and timetable information point. A lightweight visual-only passenger train circulates continuously and pauses at Bell Street East for boarding. Harold Bennett and Lily Morgan add station dialogue and simple daily routines. The railway uses a dedicated controller script and does not add physics-heavy vehicle simulation.
