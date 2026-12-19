@@ -35,3 +35,9 @@
 - Added street lamps and benches to make the blockout feel inhabited.
 - Added a lightweight procedural dusk environment with ambient sky lighting and distance fog.
 - Kept street lights shadow-free to reduce rendering overhead.
+
+## 007 — Pedestrian routines
+
+- Added four named sidewalk residents following looping waypoint routes.
+- Added walking, waypoint pauses, facing direction, and repeatable ambient conversations.
+- Kept pedestrian visuals and movement deliberately lightweight for the Compatibility renderer.
