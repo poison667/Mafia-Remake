@@ -78,7 +78,7 @@ func _register_depot_interaction(target_id: String) -> void:
 
 
 func _register_route_interaction(target_id: String) -> void:
-	if route_state == 3:
+	if route_state == 4:
 		if target_id == "northline_delivery_route_board":
 			freight_message.emit("The rural delivery loop is signed off. Henry has filed the completed route sheet.")
 		return
@@ -93,13 +93,13 @@ func _register_route_interaction(target_id: String) -> void:
 				freight_message.emit("Produce consignment confirmed. Check the household-goods delivery stop at Northline Hamlet.")
 		2:
 			if target_id == "northline_delivery_hamlet_stop":
-				route_state = 2
+				route_state = 3
 				freight_message.emit("Hamlet delivery confirmed. Return to Henry Vale at the goods depot and sign off the route.")
 			elif target_id == "northline_depot_henry":
-				freight_message.emit("The produce stop is still waiting to be checked. Complete both route stops before signing off.")
-		# The final stop is recorded separately so the player can return to the depot.
-	if route_state == 2 and target_id == "northline_depot_henry":
-		route_state = 3
+				freight_message.emit("The hamlet delivery is still waiting to be checked. Complete both route stops before signing off.")
+		# The final depot sign-off is only available after both delivery stops.
+	if route_state == 3 and target_id == "northline_depot_henry":
+		route_state = 4
 		mission_manager.cash_balance += 18
 		mission_manager._emit_status()
 		freight_message.emit("Henry: Both delivery stops are confirmed. The rural loop is complete. You earned $18.")
@@ -110,4 +110,4 @@ func get_save_data() -> Dictionary:
 func load_save_data(data: Dictionary) -> void:
 	state = clampi(int(data.get("state", JobState.AVAILABLE)), JobState.AVAILABLE, JobState.COMPLETED)
 	depot_state = clampi(int(data.get("depot_state", 0)), 0, 4)
-	route_state = clampi(int(data.get("route_state", 0)), 0, 3)
+	route_state = clampi(int(data.get("route_state", 0)), 0, 4)
