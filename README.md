@@ -237,3 +237,12 @@ Extended the eastern railway corridor into the Northline farm district. Northlin
 ## World architecture
 
 See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map dimensions, coordinate conventions, district plan, and runtime architecture.
+
+
+## Milestone 043 — Northline Countryside Road Network
+
+- Added a signed 4.8-unit-wide rural connector between Pine Hollow Campground and the southern entrance to Ridgeview Meadow Wildlife Reserve.
+- Confirmed the wider route graph through the existing mountain road: Northline Hamlet → lower mountain junction → Ridgeview Lodge → Pine Hollow, with the reserve reached by the new connector and existing reserve approach.
+- Added five wooden directional markers, four route-information interactions, reflective bend posts, two low-cost lamps, and roadside trees.
+- Reused existing flat-surface, prop, interaction, and rural landscaping helpers; no new dependencies or physics-heavy road simulation.
+- Godot parser/runtime validation remains pending.
