@@ -21,3 +21,10 @@
 - Added player-to-vehicle camera and control handoff.
 - Added arcade acceleration, reverse, steering, coasting, and braking.
 - Added the vehicle to the initial district blockout.
+
+## 005 — Interiors and save/load
+
+- Added a reusable portal script and a walkable diner interior blockout.
+- Added an exterior entrance and interior return portal.
+- Added local JSON save/load for player transform, mission progress, and cash.
+- Bound F5 to save and F9 to load.
