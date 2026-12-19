@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 003 — First mission loop.** The player can begin a neighborhood favor with Nico, inspect the community noticeboard, and return to Nico to complete the objective chain. A journal panel tracks the current objective.
+**Milestone 004 — Basic vehicle traversal.** A parked sedan can be entered and exited. While driving, WASD controls acceleration, reverse, and steering; Space acts as a brake. The vehicle uses a lightweight CharacterBody3D controller and the Compatibility renderer.
 
 This remains an early prototype. Godot runtime validation is pending.
 
@@ -17,11 +17,11 @@ This remains an early prototype. Godot runtime validation is pending.
 
 ## Controls
 
-- WASD — move
+- WASD — walk; while driving, accelerate/reverse/steer
 - Mouse — look
-- Shift — sprint
-- Space — jump
-- E — interact with residents and objects
+- Shift — sprint on foot
+- Space — jump on foot; brake while driving
+- E — interact; enter or exit the car
 - J — toggle mission journal
 - Escape — release mouse; click to recapture
 
@@ -38,7 +38,7 @@ This remains an early prototype. Godot runtime validation is pending.
 - [x] 001 — clean project foundation and first street blockout
 - [x] 002 — NPC dialogue and interaction framework
 - [x] 003 — first mission loop and objective journal
-- [ ] 004 — vehicle traversal prototype
+- [x] 004 — basic enter/exit vehicle traversal
 - [ ] 005 — enterable interiors and save system
 - [ ] 006 — expanded district, ambience, and optimization
 
