@@ -406,3 +406,13 @@
 - Added Elise Porter and Ben Carter with schedule-driven reserve and nature-walk routines.
 - Reused existing procedural geometry, world interactions, NPCs, and resident schedules; no new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 042 — Pine Hollow Campground
+
+- Added a compact campground on the western countryside edge, connected to the Ridgeview Lodge approach by a signed access road.
+- Added reception, two rental cabins, three tent pitches, covered communal shelter, wash block, shared fire circle, and visitor amenities.
+- Added a marked walking connection toward the Ridgeview countryside paths.
+- Added Mara Ellis and Simon Reed with schedule-driven routines.
+- Reused existing procedural geometry, world interactions, NPCs, and resident schedules; no new external dependencies.
+- Godot parser/runtime validation remains pending.
