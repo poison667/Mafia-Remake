@@ -552,9 +552,9 @@ func _build_public_square(player_ref: CharacterBody3D) -> void:
 	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
 	entrance.portal_name = "the Bell Street Public Reading Room"
 	entrance.target_id = "enter_reading_room"
-	entrance.destination_position = Vector3(50, -16.8, -34.0)
+	entrance.destination_position = Vector3(50, -16.8, -43.2)
 	entrance.destination_rotation_y = PI
-	entrance.position = Vector3(50, 0, -32.7)
+	entrance.position = Vector3(50, 0, -45.5)
 	add_child(entrance)
 	entrance.setup(player_ref)
 	entrance.interacted.connect(_on_world_interaction)
@@ -591,7 +591,7 @@ func _build_reading_room(player_ref: CharacterBody3D) -> void:
 	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
 	exit_portal.portal_name = "the public square"
 	exit_portal.target_id = "exit_reading_room"
-	exit_portal.destination_position = Vector3(50, 1.2, -29.5)
+	exit_portal.destination_position = Vector3(50, 1.2, -48.0)
 	exit_portal.destination_rotation_y = PI
 	exit_portal.position = Vector3(x, y, z - 5.0)
 	add_child(exit_portal)
