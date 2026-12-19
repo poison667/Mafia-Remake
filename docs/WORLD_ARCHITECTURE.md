@@ -117,3 +117,32 @@ All coordinates are X/Z, with Y omitted from the table. The new road remains wit
 Five wooden route markers identify Northline Hamlet, the lower mountain road, Ridgeview Lodge, Pine Hollow, and the wildlife reserve. Four E-key information points describe the hamlet junction, lower mountain junction, lodge junction, and campground-to-reserve connector.
 
 The connector uses the existing procedural surface and prop helpers. It has no dedicated road physics, navigation mesh, or vehicle AI route in this milestone.
+
+## 8. Milestone 044 — Westfield homestead district
+
+Westfield is a compact residential-rural pocket east of the lower Ridgeview mountain-road approach. It fills part of the existing western interior rather than extending the map boundary.
+
+### Site dimensions and road geometry
+
+- Primary access spur: centre **(-72, -12)**, approximately **56 × 4.8 units**, joining the existing lower mountain-road surface.
+- Westfield Lane: centre **(-43, -49)**, approximately **4.8 × 74 units**, running south from the access spur.
+- Three property driveways: centres near **(-35.5, -30)**, **(-35.5, -53)**, and **(-35.5, -76)**; each approximately **19.8 × 4.8 units**.
+- Approximate developed envelope: **X -33 to -2, Z -88 to -18** (about **31 × 70 units**, including yards and lane frontage).
+
+### Property schedule
+
+| Property | Farmhouse centre | Outbuilding centre | Character |
+|---|---:|---:|---|
+| Ashcroft Farm | (-22, -30) | (-5, -29) | Warm earth walls and red-brown trim |
+| Meadowgate House | (-22, -53) | (-5, -52) | Muted green-grey walls and green trim |
+| Brookside Farm | (-22, -76) | (-5, -75) | Sandstone walls and neutral trim |
+
+All listed coordinates are X/Z; farmhouse and barn dimensions are approximately 12 × 9.5 and 8.5 × 7 units respectively. Each household plot also has a vegetable garden, mailbox, named frontage, low timber boundaries, and three inspection targets.
+
+### Civilian routine architecture
+
+Clara Ashcroft, Thomas Meadow, and Ruth Brook each use the existing three-phase resident schedule controller. Their shared cycle moves each actor between a home position, the household garden, and Westfield Lane. No new manager, navigation mesh, or per-frame custom system is introduced.
+
+### Connectivity and footprint
+
+The access spur joins the lower mountain-road approach; Westfield Lane branches south from it and serves all three driveways. The district remains inside the existing **-140 to +140 X/Z** ground envelope. The world remains a single startup-built scene with no streaming or chunk loading.
