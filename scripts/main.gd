@@ -4,6 +4,7 @@ const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const NPC_SCRIPT := preload("res://scripts/npc.gd")
 const NOTICEBOARD_SCRIPT := preload("res://scripts/noticeboard.gd")
 const MISSION_MANAGER_SCRIPT := preload("res://scripts/mission_manager.gd")
+const VEHICLE_SCRIPT := preload("res://scripts/vehicle.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -25,6 +26,7 @@ func _ready() -> void:
 	add_child(player)
 	_build_npcs()
 	_build_noticeboard()
+	_build_vehicle(player)
 
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
@@ -94,10 +96,18 @@ func _build_noticeboard() -> void:
 	add_child(board)
 	board.interacted.connect(_on_world_interaction)
 
+func _build_vehicle(player: CharacterBody3D) -> void:
+	var car := CharacterBody3D.new()
+	car.set_script(VEHICLE_SCRIPT)
+	car.position = Vector3(8, 0, 8)
+	add_child(car)
+	car.setup(player)
+	car.vehicle_message.connect(_show_dialogue)
+
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	var controls := Label.new()
-	controls.text = "MREMAKE  |  WASD Move   SPACE Jump   SHIFT Sprint   E Interact   J Journal   ESC Mouse"
+	controls.text = "MREMAKE  |  WASD Move   SPACE Jump/Brake   SHIFT Sprint   E Interact/Exit   J Journal   ESC Mouse"
 	controls.position = Vector2(22, 18)
 	layer.add_child(controls)
 
