@@ -62,6 +62,7 @@ func _ready() -> void:
 	_build_interior(player)
 	_build_shop_interiors(player)
 	_build_residential_district(player)
+	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
 	_on_inventory_changed(shop_manager.get_inventory_summary())
@@ -501,6 +502,19 @@ func _build_residential_district(player_ref: CharacterBody3D) -> void:
 	_build_residential_house("PARKER APARTMENTS", "parker", Vector3(0, 0, 79), Vector3(112, -18, 79), player_ref, Color(0.30, 0.35, 0.37))
 	_build_residential_house("HOLLOWAY FLATS", "holloway", Vector3(25, 0, 79), Vector3(136, -18, 79), player_ref, Color(0.39, 0.30, 0.29))
 	_add_world_interactable("residential_notice", "Residential lane notice", "A small notice lists the building caretakers and quiet hours. Someone has underlined the reminder to keep the front steps clear.", "The notice is still pinned neatly beside the lane.", Vector3(0, 0, 67.2), "E  READ")
+
+
+func _build_residential_residents() -> void:
+	# Residents are placed inside their own homes so the interiors feel occupied.
+	_add_npc("Arthur Miller", "resident_arthur", "I have lived in Miller House for years. The street has changed, but the neighbors still look out for one another.", Vector3(85.5, -18, 80.5))
+	_add_npc("June Parker", "resident_june", "I help keep the Parker Apartments noticeboard up to date. There is always something happening in the building.", Vector3(109.5, -18, 80.5))
+	_add_npc("Helen Brooks", "resident_helen", "I look after the shared spaces at Holloway Flats. A little care keeps a building feeling like home.", Vector3(133.5, -18, 80.5))
+	_add_npc("Walter Price", "residential_caretaker", "Good evening. I help the residents with small building matters. The community garden is open to everyone who treats it with care.", Vector3(8, 0, 68.5))
+	# A small shared green space gives the residential lane a recognizable meeting point.
+	_add_bench(Vector3(40, 0, 68))
+	_add_room_box(Vector3(40, 0.28, 73), Vector3(5.5, 0.56, 2.2), Color(0.29, 0.23, 0.16))
+	_add_room_box(Vector3(40, 0.58, 73), Vector3(4.9, 0.12, 1.6), Color(0.25, 0.34, 0.22))
+	_add_world_interactable("residential_garden", "Residential community garden", "A small shared garden cared for by the people who live along the lane. A hand-painted sign asks visitors to leave the beds tidy.", "The garden is growing steadily. Someone has added a few fresh seedlings.", Vector3(40, 0, 75), "E  INSPECT")
 
 func _build_residential_house(building_name: String, house_id: String, exterior: Vector3, interior: Vector3, player_ref: CharacterBody3D, wall_color: Color) -> void:
 	_add_building(exterior, Vector3(14, 9, 12))
