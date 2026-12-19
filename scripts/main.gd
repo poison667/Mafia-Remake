@@ -18,6 +18,7 @@ const RESIDENT_SCHEDULE_SCRIPT := preload("res://scripts/resident_schedule.gd")
 const SOCIAL_MANAGER_SCRIPT := preload("res://scripts/social_manager.gd")
 const WORLD_ACTIVITY_SCRIPT := preload("res://scripts/world_activity_manager.gd")
 const TOWN_BUS_SCRIPT := preload("res://scripts/town_bus.gd")
+const TRAFFIC_SCRIPT := preload("res://scripts/traffic_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -38,6 +39,7 @@ var social_label: Label
 var activity_manager: Node
 var activity_label: Label
 var transit_label: Label
+var traffic_label: Label
 var storefront_status_labels: Array[Label3D] = []
 
 func _ready() -> void:
@@ -86,6 +88,7 @@ func _ready() -> void:
 	_build_town_services(player)
 	_build_market_district()
 	_build_public_transport()
+	_build_traffic()
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -800,6 +803,11 @@ func _build_hud() -> void:
 	transit_label.add_theme_font_size_override("font_size", 15)
 	transit_label.text = "TRANSIT  |  Bell Street Loop is in service."
 	layer.add_child(transit_label)
+	traffic_label = Label.new()
+	traffic_label.position = Vector2(22, 148)
+	traffic_label.add_theme_font_size_override("font_size", 15)
+	traffic_label.text = "TRAFFIC  |  Local traffic is moving normally."
+	layer.add_child(traffic_label)
 	inventory_panel = PanelContainer.new()
 	inventory_panel.position = Vector2(900, 285)
 	inventory_panel.size = Vector2(340, 210)
@@ -1076,6 +1084,31 @@ func _build_market_district() -> void:
 		Vector3(70, 0, 52), Vector3(66, 0, 56), Vector3(45, 0, 56), Vector3(35, 0, 50), Vector3(35, 0, 43), Vector3(49, 0, 42), Vector3(68, 0, 43)
 	]))
 
+
+
+func _build_traffic() -> void:
+	# The route follows the existing avenue, both north-south connectors, and Bell Street.
+	var traffic := TRAFFIC_SCRIPT.new()
+	traffic.set("route_points", PackedVector3Array([
+		Vector3(-43, 0, -2.2), Vector3(0, 0, -2.2), Vector3(43, 0, -2.2),
+		Vector3(44, 0, 1), Vector3(44, 0, 17.5), Vector3(44, 0, 30.0),
+		Vector3(0, 0, 30.0), Vector3(-42, 0, 30.0),
+		Vector3(-42, 0, 17.5), Vector3(-42, 0, 1)
+	]))
+	traffic.set("vehicle_start_indices", PackedInt32Array([0, 3, 6, 8]))
+	traffic.set("vehicle_colors", [
+		Color(0.42, 0.18, 0.14),
+		Color(0.18, 0.27, 0.34),
+		Color(0.48, 0.42, 0.28),
+		Color(0.22, 0.31, 0.25)
+	])
+	add_child(traffic)
+	traffic.traffic_status_changed.connect(_on_traffic_status_changed)
+
+
+func _on_traffic_status_changed(message: String) -> void:
+	if traffic_label != null:
+		traffic_label.text = "TRAFFIC  |  " + message
 
 
 func _build_public_transport() -> void:
