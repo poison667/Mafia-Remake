@@ -1080,6 +1080,10 @@ func _build_market_district() -> void:
 
 func _build_public_transport() -> void:
 	# A compact loop follows the existing main avenue, connector, and secondary street.
+	# A matching east-side connector closes the route between the two existing streets.
+	_add_flat_surface(Vector3(42, 0.026, 17.5), Vector2(9, 33), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(35.5, 0.04, 17.5), Vector2(2, 33), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(48.5, 0.04, 17.5), Vector2(2, 33), Color(0.31, 0.30, 0.27))
 	_add_flat_surface(Vector3(0, 0.048, -7.5), Vector2(4.0, 2.2), Color(0.31, 0.30, 0.27))
 	_add_bus_stop("MAIN AVENUE", Vector3(0, 0, -7.5), "bus_stop_main", "Main Avenue stop", "The Bell Street Loop stops here beside the main avenue. Buses run continuously between the avenue, market square, and Northline Street.", "The next Bell Street Loop bus will arrive after its circuit of the district.")
 	_add_bus_stop("MARKET SQUARE", Vector3(42, 0, 38), "bus_stop_market", "Market Square stop", "This stop serves the open-air market and the east end of Bell Street. The route connects the market with the main avenue and west connector.", "The market stop remains in service. Check the route board for the loop's stops.")
