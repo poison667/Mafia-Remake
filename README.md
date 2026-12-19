@@ -64,6 +64,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 016 — ambient neighborhood events, resident social moments, and storefront activity
 - [x] 017 — public square, enterable reading room, and community book exchange
 - [x] 018 — Corner Cup café, furnished public interior, civilian characters, and town calendar
+- [x] 024 — off-street parking bays, parked civilian cars, and roadside details
 
 ## Validation
 
@@ -100,3 +101,8 @@ Added four low-poly civilian cars in distinct paint colors, following a continuo
 ## Milestone 023 — Junctions and pedestrian crossings
 
 Added synchronized three-color traffic signals at key street junctions, with timed green, amber, and red phases. Civilian traffic pauses at controlled route points during red and amber phases, then resumes on green. Added zebra-style pedestrian crossings across the main avenue, secondary street, and both connectors, plus a dedicated HUD signal-state indicator.
+
+
+## Milestone 024 — Parking and roadside life
+
+Added three compact off-street parking bays serving the civic, market, and residential areas, with painted stall dividers, parking signs, and five parked civilian cars including a marked taxi. Added street bins, a newspaper box, planters, and a short bollard row to give public spaces more street-level detail. Parked vehicles are decorative, non-colliding models and do not run physics or per-frame scripts.
