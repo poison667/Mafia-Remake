@@ -396,3 +396,13 @@
 - Added Olivia Marsh and George Ellis with lightweight daily routines.
 - Reused existing procedural geometry, interaction, NPC, and schedule systems; no new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 041 — Ridgeview Meadow Wildlife Reserve
+
+- Added a signed countryside footpath branching from the existing mountain road to a protected meadow and pond habitat.
+- Added a marked nature loop, raised observation deck, screened wildlife hide, habitat information point, and community wildlife survey board.
+- Added lightweight static bird visuals, woodland-edge trees, meadow ground, benches, and path lighting.
+- Added Elise Porter and Ben Carter with schedule-driven reserve and nature-walk routines.
+- Reused existing procedural geometry, world interactions, NPCs, and resident schedules; no new external dependencies.
+- Godot parser/runtime validation remains pending.
