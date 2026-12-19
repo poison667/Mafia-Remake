@@ -111,6 +111,7 @@ func _ready() -> void:
 	_build_willow_lake_recreation(player)
 	_build_woodland_trail(player)
 	_build_mountain_lodge(player)
+	_build_ridgeview_wildlife_reserve(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -1955,6 +1956,108 @@ func _build_mountain_lodge(player_ref: CharacterBody3D) -> void:
 		{"actor": walker, "home": Vector3(-136, 0, -74), "garden": Vector3(-128, 0, -70), "lane": Vector3(-128, 0, -86)}
 	])
 	add_child(ridge_schedule)
+
+
+
+func _build_ridgeview_wildlife_reserve(player_ref: CharacterBody3D) -> void:
+	# A signed footpath branches from the existing mountain road to a protected meadow.
+	_add_flat_surface(Vector3(-102, 0.045, -26), Vector2(22, 2.8), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-91, 0.05, -43), Vector2(2.8, 34), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-91, 0.055, -61), Vector2(2.8, 10), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-98, 0.055, -74), Vector2(14, 2.8), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-91, 0.055, -84), Vector2(2.8, 20), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-81, 0.055, -74), Vector2(20, 2.8), Color(0.39, 0.35, 0.27))
+	_add_flat_surface(Vector3(-81, 0.055, -66), Vector2(2.8, 16), Color(0.39, 0.35, 0.27))
+
+	# Meadow habitat, shallow pond, and a planted woodland edge.
+	_add_flat_surface(Vector3(-91, 0.025, -73), Vector2(25, 23), Color(0.22, 0.31, 0.19))
+	_add_flat_surface(Vector3(-97, 0.04, -77), Vector2(6.5, 4.2), Color(0.12, 0.25, 0.29))
+	for tree_at in [
+		Vector3(-105, 0, -64), Vector3(-103, 0, -84), Vector3(-96, 0, -88),
+		Vector3(-82, 0, -87), Vector3(-74, 0, -79), Vector3(-74, 0, -62),
+		Vector3(-101, 0, -60), Vector3(-84, 0, -59)
+	]:
+		_add_rural_tree(tree_at)
+	_add_rural_fence(Vector3(-105, 0, -88), 5, 3.0)
+	_add_rural_fence(Vector3(-75, 0, -57), 5, 2.0)
+
+	# Raised observation deck and a quiet, sheltered wildlife viewing point.
+	_add_room_box(Vector3(-80, 0.28, -74), Vector3(7.0, 0.42, 5.0), Color(0.31, 0.23, 0.15))
+	for support_x in [-82.8, -77.2]:
+		for support_z in [-75.8, -72.2]:
+			_add_room_box(Vector3(support_x, -0.42, support_z), Vector3(0.18, 1.0, 0.18), Color(0.24, 0.18, 0.12))
+	for rail_x in [-83.3, -76.7]:
+		_add_room_box(Vector3(rail_x, 1.05, -74), Vector3(0.12, 1.1, 4.8), Color(0.28, 0.20, 0.13))
+	_add_bench(Vector3(-80, 0.5, -74))
+	_add_world_interactable("ridgeview_reserve_observation_deck", "Ridgeview reserve observation deck", "The raised deck overlooks the meadow and pond. Visitors are asked to keep voices low and observe wildlife from the marked platform.", "The observation deck remains open. The best views are from the marked platform, away from the pond edge.", Vector3(-80, 0, -70.8), "E  OBSERVE")
+
+	_add_flat_surface(Vector3(-101, 0.045, -75), Vector2(6, 7), Color(0.29, 0.30, 0.22))
+	_add_room_box(Vector3(-101, 2.4, -75), Vector3(5.5, 0.18, 6.5), Color(0.25, 0.21, 0.16))
+	for support_x in [-103.3, -98.7]:
+		for support_z in [-77.6, -72.4]:
+			_add_room_box(Vector3(support_x, 1.2, support_z), Vector3(0.14, 2.4, 0.14), Color(0.24, 0.19, 0.13))
+	_add_world_interactable("ridgeview_wildlife_hide", "Meadow wildlife hide", "This screened shelter gives visitors a quiet view toward the pond and meadow. The reserve guide asks everyone to remain behind the viewing rail and leave animals undisturbed.", "The hide is a quiet observation point. Please keep the approach clear and leave the habitat undisturbed.", Vector3(-101, 0, -70.8), "E  LOOK")
+	_add_world_interactable("ridgeview_reserve_habitat", "Meadow and pond habitat", "The reserve protects a small pond, grassland, and woodland edge. The habitat guide explains how reeds, wildflowers, and native trees provide food and shelter for local wildlife.", "The habitat remains protected. The marked loop links the pond, meadow, observation deck, and woodland edge.", Vector3(-91, 0, -80.8), "E  READ")
+	_add_world_interactable("ridgeview_reserve_survey", "Community wildlife survey board", "The volunteer survey records bird sightings, seasonal plant changes, and pond conditions. Visitors can contribute observations by noting the date, location, and species they recognise without disturbing the animals.", "The survey board is ready for new sightings. Volunteers review observations during the weekly nature walk.", Vector3(-91, 0, -59.2), "E  READ")
+	_add_bench(Vector3(-91, 0, -86))
+	_add_streetlamp(Vector3(-106, 0, -70))
+	_add_streetlamp(Vector3(-72, 0, -72))
+
+	# Small, static low-poly birds provide inexpensive visual wildlife without simulation overhead.
+	_add_reserve_bird(Vector3(-96, 1.05, -80), Color(0.38, 0.43, 0.39))
+	_add_reserve_bird(Vector3(-88, 1.25, -84), Color(0.54, 0.43, 0.29))
+	_add_reserve_bird(Vector3(-76, 2.0, -61), Color(0.36, 0.43, 0.48))
+	_add_reserve_bird(Vector3(-104, 1.8, -63), Color(0.49, 0.48, 0.37))
+	_add_world_interactable("ridgeview_reserve_trail", "Ridgeview nature trail", "The short loop follows the meadow edge and links both observation points. Keep to the marked path, give wildlife room, and take all litter back to the visitor centre.", "The reserve loop remains open. The observation deck and screened hide are connected by the marked meadow path.", Vector3(-91, 0, -65.5), "E  READ")
+
+	var volunteer := _add_npc("Elise Porter", "ridgeview_reserve_volunteer", "I help with the weekly wildlife survey and keep the observation points tidy. The pond hide is best visited quietly, especially in the morning.", Vector3(-91, 0, -71))
+	var naturalist := _add_npc("Ben Carter", "ridgeview_reserve_naturalist", "I lead occasional nature walks here. We look for birdlife, identify meadow plants, and record what we see without disturbing the habitat.", Vector3(-80, 0, -74))
+	var reserve_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	reserve_schedule.setup([
+		{"actor": volunteer, "home": Vector3(-91, 0, -71), "garden": Vector3(-101, 0, -75), "lane": Vector3(-91, 0, -59)},
+		{"actor": naturalist, "home": Vector3(-80, 0, -74), "garden": Vector3(-91, 0, -86), "lane": Vector3(-80, 0, -70)}
+	])
+	add_child(reserve_schedule)
+
+
+func _add_reserve_bird(at: Vector3, tint: Color) -> void:
+	var bird := Node3D.new()
+	bird.position = at
+	add_child(bird)
+	var body := MeshInstance3D.new()
+	var body_mesh := SphereMesh.new()
+	body_mesh.radius = 0.28
+	body_mesh.height = 0.52
+	body.mesh = body_mesh
+	body.scale = Vector3(1.25, 0.8, 0.85)
+	var feathers := StandardMaterial3D.new()
+	feathers.albedo_color = tint
+	body.material_override = feathers
+	bird.add_child(body)
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.16
+	head_mesh.height = 0.3
+	head.mesh = head_mesh
+	head.position = Vector3(0.27, 0.14, -0.02)
+	head.material_override = feathers
+	bird.add_child(head)
+	var wing := MeshInstance3D.new()
+	var wing_mesh := BoxMesh.new()
+	wing_mesh.size = Vector3(0.12, 0.12, 0.42)
+	wing.mesh = wing_mesh
+	wing.position = Vector3(-0.02, 0.02, 0.18)
+	wing.material_override = feathers
+	bird.add_child(wing)
+	var beak := MeshInstance3D.new()
+	var beak_mesh := BoxMesh.new()
+	beak_mesh.size = Vector3(0.2, 0.08, 0.08)
+	beak.mesh = beak_mesh
+	beak.position = Vector3(0.48, 0.13, -0.02)
+	var beak_material := StandardMaterial3D.new()
+	beak_material.albedo_color = Color(0.68, 0.52, 0.28)
+	beak.material_override = beak_material
+	bird.add_child(beak)
 
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
