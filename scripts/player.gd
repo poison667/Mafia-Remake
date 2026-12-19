@@ -1,9 +1,11 @@
 extends CharacterBody3D
 
 signal dialogue_started(text: String)
+signal journal_toggle_requested
 
 @export var walk_speed := 5.0
 @export var sprint_speed := 8.0
+@export var jump_velocity := 6.0
 @export var mouse_sensitivity := 0.002
 var camera_pivot: Node3D
 var camera: Camera3D
@@ -46,6 +48,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -1.1, 0.8)
 	if event.is_action_pressed("interact"):
 		_try_interact()
+	elif event.is_action_pressed("journal"):
+		journal_toggle_requested.emit()
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -66,6 +70,8 @@ func _try_interact() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= 20.0 * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = jump_velocity
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
