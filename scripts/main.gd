@@ -425,8 +425,8 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
 	entrance.portal_name = shop_name
 	entrance.target_id = "enter_" + item_id
-	entrance.destination_position = Vector3(x, 1.2, 40.8)
-	entrance.destination_rotation_y = 0.0
+	entrance.destination_position = Vector3(x, -16.8, 44.2)
+	entrance.destination_rotation_y = PI
 	entrance.position = Vector3(x, 0, 42.2)
 	add_child(entrance)
 	entrance.setup(player_ref)
