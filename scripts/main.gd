@@ -2,16 +2,29 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const NPC_SCRIPT := preload("res://scripts/npc.gd")
+const NOTICEBOARD_SCRIPT := preload("res://scripts/noticeboard.gd")
+const MISSION_MANAGER_SCRIPT := preload("res://scripts/mission_manager.gd")
+
 var dialogue_label: Label
+var dialogue_panel: PanelContainer
+var objective_label: Label
+var journal_panel: PanelContainer
+var mission_manager: Node
 
 func _ready() -> void:
 	_build_city()
-	_build_dialogue_ui()
+	_build_hud()
+	mission_manager = MISSION_MANAGER_SCRIPT.new()
+	add_child(mission_manager)
+	mission_manager.mission_changed.connect(_on_mission_changed)
+	mission_manager.mission_finished.connect(_on_mission_finished)
 	var player := PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
 	player.dialogue_started.connect(_show_dialogue)
+	player.journal_toggle_requested.connect(_toggle_journal)
 	add_child(player)
 	_build_npcs()
+	_build_noticeboard()
 
 func _build_city() -> void:
 	var ground := MeshInstance3D.new()
@@ -60,44 +73,77 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	add_child(body)
 
 func _build_npcs() -> void:
-	_add_npc("Nico Bellini", "The bakery is doing well, but the whole street could use a little good news.", Vector3(0, 0, 4))
-	_add_npc("Rosa Moretti", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, 0))
-	_add_npc("Eddie Walsh", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(-5, 0, 0))
+	_add_npc("Nico Bellini", "nico", "The neighborhood board has a notice about a community clean-up. Take a look and come tell me what it says.", Vector3(0, 0, 4))
+	_add_npc("Rosa Moretti", "rosa", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, 0))
+	_add_npc("Eddie Walsh", "eddie", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(-5, 0, 0))
 
-func _add_npc(person_name: String, greeting: String, at: Vector3) -> void:
+func _add_npc(person_name: String, character_id: String, greeting: String, at: Vector3) -> void:
 	var npc := StaticBody3D.new()
 	npc.set_script(NPC_SCRIPT)
 	npc.set("character_name", person_name)
+	npc.set("character_id", character_id)
 	npc.set("greeting", greeting)
 	npc.position = at
 	add_child(npc)
+	npc.interacted.connect(_on_world_interaction)
 
-func _build_dialogue_ui() -> void:
+func _build_noticeboard() -> void:
+	var board := StaticBody3D.new()
+	board.set_script(NOTICEBOARD_SCRIPT)
+	board.position = Vector3(0, 0, -5)
+	add_child(board)
+	board.interacted.connect(_on_world_interaction)
+
+func _build_hud() -> void:
 	var layer := CanvasLayer.new()
-	var panel := PanelContainer.new()
-	panel.position = Vector2(24, 560)
-	panel.size = Vector2(900, 120)
-	panel.visible = false
-	panel.name = "DialoguePanel"
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 12)
-	panel.add_child(margin)
-	dialogue_label = Label.new()
-	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dialogue_label.add_theme_font_size_override("font_size", 20)
-	margin.add_child(dialogue_label)
-	layer.add_child(panel)
 	var controls := Label.new()
-	controls.text = "MREMAKE  |  WASD Move   SHIFT Sprint   E Talk   ESC Mouse"
+	controls.text = "MREMAKE  |  WASD Move   SPACE Jump   SHIFT Sprint   E Interact   J Journal   ESC Mouse"
 	controls.position = Vector2(22, 18)
 	layer.add_child(controls)
+
+	dialogue_panel = PanelContainer.new()
+	dialogue_panel.position = Vector2(24, 550)
+	dialogue_panel.size = Vector2(900, 130)
+	dialogue_panel.visible = false
+	var dialogue_margin := MarginContainer.new()
+	_set_margins(dialogue_margin, 16)
+	dialogue_panel.add_child(dialogue_margin)
+	dialogue_label = Label.new()
+	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_label.add_theme_font_size_override("font_size", 19)
+	dialogue_margin.add_child(dialogue_label)
+	layer.add_child(dialogue_panel)
+
+	journal_panel = PanelContainer.new()
+	journal_panel.position = Vector2(900, 70)
+	journal_panel.size = Vector2(340, 190)
+	journal_panel.visible = false
+	var journal_margin := MarginContainer.new()
+	_set_margins(journal_margin, 14)
+	journal_panel.add_child(journal_margin)
+	objective_label = Label.new()
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objective_label.add_theme_font_size_override("font_size", 17)
+	journal_margin.add_child(objective_label)
+	layer.add_child(journal_panel)
 	add_child(layer)
-	set_meta("dialogue_panel", panel)
+
+func _set_margins(container: MarginContainer, amount: int) -> void:
+	for side in ["left", "right", "top", "bottom"]:
+		container.add_theme_constant_override("margin_" + side, amount)
 
 func _show_dialogue(text: String) -> void:
-	dialogue_label.text = text + "\n\nPress E to talk again, or look away to continue exploring."
-	var panel: PanelContainer = get_meta("dialogue_panel")
-	panel.visible = true
+	dialogue_label.text = text
+	dialogue_panel.visible = true
+
+func _on_world_interaction(target_id: String, _response: String) -> void:
+	mission_manager.register_interaction(target_id)
+
+func _on_mission_changed(title: String, objective: String) -> void:
+	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
+
+func _on_mission_finished(message: String) -> void:
+	_show_dialogue(message)
+
+func _toggle_journal() -> void:
+	journal_panel.visible = not journal_panel.visible
