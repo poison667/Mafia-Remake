@@ -1085,8 +1085,7 @@ func _build_public_transport() -> void:
 	_add_bus_stop("MARKET SQUARE", Vector3(42, 0, 38), "bus_stop_market", "Market Square stop", "This stop serves the open-air market and the east end of Bell Street. The route connects the market with the main avenue and west connector.", "The market stop remains in service. Check the route board for the loop's stops.")
 	_add_bus_stop("NORTHLINE STREET", Vector3(0, 0, 38), "bus_stop_northline", "Northline Street stop", "The Northline Street stop is a short walk from the public square, reading room, and civic buildings.", "The Northline Street stop serves the public district throughout the day.")
 	_add_bus_stop("WEST CONNECTOR", Vector3(-46, 0, 34), "bus_stop_west", "West Connector stop", "The west connector stop links the secondary street with the original avenue. The bus returns along the same neighborhood loop.", "The west connector remains part of the regular Bell Street Loop.")
-	var bus := Node3D.new()
-	bus.set_script(TOWN_BUS_SCRIPT)
+	var bus = TOWN_BUS_SCRIPT.new()
 	bus.set("route_points", PackedVector3Array([
 		Vector3(-40, 0, 1), Vector3(0, 0, 1), Vector3(38, 0, 1),
 		Vector3(42, 0, 17.5), Vector3(42, 0, 34), Vector3(0, 0, 34),
