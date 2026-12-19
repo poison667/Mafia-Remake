@@ -2067,7 +2067,7 @@ func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
 	_add_flat_surface(Vector3(-102, 0.14, -91), Vector2(18, 5), Color(0.23, 0.21, 0.18))
 	_add_flat_surface(Vector3(-93, 0.13, -98), Vector2(5, 14), Color(0.23, 0.21, 0.18))
 	_add_flat_surface(Vector3(-76, 0.12, -105), Vector2(34, 5), Color(0.23, 0.21, 0.18))
-	_add_flat_surface(Vector3(-58, 0.11, -116), Vector2(36, 26), Color(0.28, 0.31, 0.22))
+	_add_flat_surface(Vector3(-59, 0.11, -116), Vector2(42, 26), Color(0.28, 0.31, 0.22))
 	_add_flat_surface(Vector3(-58, 0.13, -105), Vector2(25, 4), Color(0.36, 0.33, 0.27))
 	_add_flat_surface(Vector3(-58, 0.14, -127), Vector2(27, 3), Color(0.36, 0.33, 0.27))
 
@@ -2095,7 +2095,7 @@ func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
 	for pitch in [
 		{"at": Vector3(-69, 0.8, -107), "name": "Pine Hollow tent pitch A"},
 		{"at": Vector3(-47, 0.8, -107), "name": "Pine Hollow tent pitch B"},
-		{"at": Vector3(-58, 0.8, -119), "name": "Pine Hollow tent pitch C"}
+		{"at": Vector3(-78, 0.8, -116), "name": "Pine Hollow tent pitch C"}
 	]:
 		var tent := Node3D.new()
 		tent.position = pitch["at"]
