@@ -74,3 +74,14 @@
 - Added a reusable shop manager that checks available cash, prevents duplicate purchases, deducts the price, and tracks owned items.
 - Extended F5/F9 persistence to include shop inventory while retaining compatibility with older saves that do not contain shop data.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 010 — Living neighborhood economy
+
+- Added a wallet HUD that refreshes whenever the shared cash balance changes.
+- Added an I-key inventory panel that displays purchased item names and descriptions are retained in the inventory records.
+- Added a lightweight shopkeeper character to each shop interior, with first and repeat dialogue.
+- Added a one-time neighborhood parcel errand: speak with Rosa, collect the parcel, and deliver it to Eddie at the diner for a $12 reward.
+- Added persistent errand state to F5/F9 saves; older save files default to an available errand.
+- Kept the activity non-combat and the new characters built from low-cost primitive meshes.
+- Godot parser/runtime validation remains pending.
