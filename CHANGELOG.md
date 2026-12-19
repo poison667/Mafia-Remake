@@ -398,3 +398,15 @@
 - Added a pedestrian connection from the residential quarter to Northline Town Square.
 - Retained the 280 × 280 world footprint and existing lightweight procedural systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 049 — Northline commercial and industrial district
+
+- Expanded the world ground plane and collision to 360 × 360 units to support the next connected northern district.
+- Built a commercial avenue, access connector, customer frontage walk, and dedicated warehouse loading spur.
+- Added an enterable supermarket with aisle shelving and a grocery counter item.
+- Added enterable pharmacy and home-goods storefronts with purchasable stock.
+- Added public parking, a dedicated trade warehouse, loading apron, stock bays, service yard, and warehouse office.
+- Added five new civilians with schedule-driven routines and two pedestrian routes.
+- Reused existing procedural geometry, shop, portal, NPC, and schedule systems.
+- Godot parser/runtime validation remains pending.
