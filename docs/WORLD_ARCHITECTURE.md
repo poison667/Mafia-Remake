@@ -127,7 +127,7 @@ Westfield is a compact residential-rural pocket east of the lower Ridgeview moun
 - Primary access spur: centre **(-72, -12)**, approximately **56 × 4.8 units**, joining the existing lower mountain-road surface.
 - Westfield Lane: centre **(-43, -49)**, approximately **4.8 × 74 units**, running south from the access spur.
 - Three property driveways: centres near **(-35.5, -30)**, **(-35.5, -53)**, and **(-35.5, -76)**; each approximately **19.8 × 4.8 units**.
-- Approximate developed envelope: **X -33 to -2, Z -88 to -18** (about **31 × 70 units**, including yards and lane frontage).
+- Approximate developed envelope: **X -46 to 0, Z -81 to -9** (about **46 × 72 units**, including lane frontage, driveways, houses, barns, and yards).
 
 ### Property schedule
 
