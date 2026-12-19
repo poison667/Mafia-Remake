@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Milestone 026 — Northline countryside settlement.** The west side of the world now extends beyond Northline Service into a small rural hamlet. It includes a connected country road, farmhouse, general store, barn, old well, cultivated plot, roadside trees and fencing, two local residents, and an enterable furnished farmhouse interior.
+**Milestone 027 — Northline farmland and orchard.** The countryside now extends east of the hamlet along a rural farm track, with cultivated fields, crop rows, an orchard, packing shed, farm signage, and two additional local residents. The ground footprint has been expanded to support the new area.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -69,6 +69,7 @@ Godot parser/runtime validation is pending; GitHub source read-back is checked a
 - [x] 024 — parking bays, parked civilian cars, and roadside details
 - [x] 025 — Northline Service station, forecourt pumps, and enterable workshop office
 - [x] 026 — Northline rural road, countryside hamlet, local residents, and enterable farmhouse
+- [x] 027 — extended farm track, crop fields, orchard, packing shed, and rural characters
 
 ## Validation
 
@@ -120,3 +121,8 @@ Added a roadside service station on the west approach to town, connected to an e
 ## Milestone 026 — Northline countryside settlement
 
 Added a rural spur from the west approach of Main Avenue, leading to a compact settlement beyond the service station. The hamlet includes a farmhouse, general store, barn, old stone well, cultivated plot, roadside trees, and timber fencing. Mabel Carter and Elias Ford add local conversations. The farmhouse has a furnished enterable interior with an inspection interaction and return portal. New content uses existing procedural geometry, NPC, interaction, and portal systems.
+
+
+## Milestone 027 — Northline farmland and orchard
+
+Extended the world footprint and continued the countryside eastward with a farm track connecting the hamlet to two cultivated field plots, visible crop rows, a small orchard, and a packing shed. Added farm-track signage and inspection interactions for the fields, orchard, and shed. Graham Pike and Iris Bell add local conversations. The new area uses simple surfaces and the existing rural-prop and interaction helpers.
