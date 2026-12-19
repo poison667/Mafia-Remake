@@ -60,15 +60,15 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	add_child(body)
 
 func _build_npcs() -> void:
-	_add_npc("Nico Bellini", "The bakery is doing well, but the whole street could use a little good news.", Vector3(-5, 0, 1))
-	_add_npc("Rosa Moretti", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, -2))
-	_add_npc("Eddie Walsh", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(11, 0, 4))
+	_add_npc("Nico Bellini", "The bakery is doing well, but the whole street could use a little good news.", Vector3(0, 0, 4))
+	_add_npc("Rosa Moretti", "I keep notes on everyone who comes through this neighborhood. Old habits.", Vector3(5, 0, 0))
+	_add_npc("Eddie Walsh", "The diner stays busy when the weather turns. People like a warm place to talk.", Vector3(-5, 0, 0))
 
 func _add_npc(person_name: String, greeting: String, at: Vector3) -> void:
 	var npc := StaticBody3D.new()
 	npc.set_script(NPC_SCRIPT)
-	npc.character_name = person_name
-	npc.greeting = greeting
+	npc.set("character_name", person_name)
+	npc.set("greeting", greeting)
 	npc.position = at
 	add_child(npc)
 
