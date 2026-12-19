@@ -251,3 +251,13 @@
 - Added Eleanor Finch and Daniel Cross with lightweight daily routines.
 - Reused existing procedural geometry, NPC, interaction, and resident-schedule systems.
 - Godot parser/runtime validation remains pending.
+
+
+## 033 — Bell Street East railway
+
+- Added a northern railway loop, rails, sleepers, and Bell Street East passenger station.
+- Added a covered platform, waiting area, station building, timetable board, and pedestrian access.
+- Added a visual-only passenger train controller with a repeating route and station boarding pause.
+- Added railway service announcements to the HUD.
+- Added Harold Bennett and Lily Morgan as station-area residents.
+- Godot parser/runtime validation remains pending.
