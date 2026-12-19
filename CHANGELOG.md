@@ -365,3 +365,12 @@
 - Added Ellis Cottage and Finch Cottage with gardens, mailboxes, and two new residents.
 - Added three service staff and lightweight daily routines for all five new civilians.
 - Kept the world footprint at 280 × 280 units. Godot parser/runtime validation remains pending.
+
+## 046 — Northline Rural Link
+
+- Added a rural shuttle connecting Bell Street, Northline Hamlet, the lower mountain junction, and Westfield.
+- Added six covered bus stops and a regional route information board.
+- Added a marked pedestrian link between the Northline Hamlet stop and settlement lane.
+- Added configurable bus destination signage to the shared town bus controller.
+- Preserved the existing Bell Street Loop and 280 × 280 world footprint.
+- Godot parser/runtime validation remains pending.
