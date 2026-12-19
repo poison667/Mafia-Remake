@@ -176,3 +176,12 @@
 - Added five parked civilian cars, including a marked taxi, using a reusable visual-only vehicle script.
 - Added parking signs, street bins, a newspaper box, planters, and pedestrian bollards.
 - Kept parked vehicles non-colliding and physics-free.
+
+
+## 025 — Northline Service station
+
+- Extended the west approach of Main Avenue and added a connecting service-station access lane.
+- Added Northline Service with forecourt canopy, two decorative pumps, service-hours board, and workshop frontage.
+- Added an enterable service office with a counter, maintenance records, and mechanic Leon Mercer.
+- Reused existing procedural geometry, NPC dialogue, and interior portal systems.
+- Godot parser/runtime validation remains pending.
