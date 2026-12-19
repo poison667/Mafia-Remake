@@ -13,9 +13,9 @@ func _ready() -> void:
 	add_to_group("talkable")
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(1.5, 1.4, 1.0)
+	shape.size = Vector3(1.5, 2.8, 1.0)
 	collision.shape = shape
-	collision.position.y = 0.7
+	collision.position.y = 1.4
 	add_child(collision)
 	var tag := Label3D.new()
 	tag.text = "%s  $%d\nE  PURCHASE" % [item_name, item_price]
