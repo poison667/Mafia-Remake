@@ -44,7 +44,7 @@ func register_interaction(target_id: String) -> void:
 			elif target_id == "northline_retail_supermarket_drop":
 				_set_message("The supermarket delivery is already confirmed. Complete the pharmacy and home-store drop.")
 		4:
-			if target_id == "northline_retail_warehouse_signoff":
+			if target_id == "northline_warehouse_manager":
 				delivery_state = 5
 				for store_id in stock_levels.keys():
 					stock_levels[store_id] = 100
@@ -70,7 +70,7 @@ func record_purchase(item_id: String) -> void:
 	if not ITEM_TO_STORE.has(item_id):
 		return
 	var store_id: String = ITEM_TO_STORE[item_id]
-	stock_levels[store_id] = maxi(0, int(stock_levels.get(store_id, 0)) - 22)
+	stock_levels[store_id] = maxi(0, int(stock_levels.get(store_id, 0)) - 100)
 	_emit_status()
 
 func get_save_data() -> Dictionary:
