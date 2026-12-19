@@ -6,6 +6,7 @@ signal route_status_changed(message: String)
 @export var stop_names: Dictionary = {}
 @export var travel_speed := 5.2
 @export var stop_duration := 4.5
+@export var route_display_name := "BELL STREET LOOP"
 
 var waypoint_index := 1
 var pause_remaining := 0.0
@@ -16,7 +17,7 @@ func _ready() -> void:
 	if route_points.size() > 2:
 		global_position = route_points[0]
 		waypoint_index = 1
-		route_status_changed.emit("Bell Street Loop is running.")
+		route_status_changed.emit(route_display_name + " is running.")
 
 
 func _process(delta: float) -> void:
@@ -80,7 +81,7 @@ func _build_bus() -> void:
 	add_child(front_glass)
 
 	var destination_sign := Label3D.new()
-	destination_sign.text = "BELL STREET LOOP"
+	destination_sign.text = route_display_name
 	destination_sign.position = Vector3(0, 2.9, -2.48)
 	destination_sign.font_size = 16
 	destination_sign.modulate = Color(0.98, 0.85, 0.62)
