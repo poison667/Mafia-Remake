@@ -4,6 +4,8 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
+**Milestone 010 — Living neighborhood economy.** Added a wallet HUD, an I-key inventory panel, three shopkeeper characters, and a repeat-safe neighborhood parcel errand that rewards $12. Errand progress and shop inventory are saved with F5/F9.
+
 **Milestone 009 — Shop interiors and local services.** All three storefronts now have separate enterable interiors, return portals, display counters, and one purchasable item each. Purchases deduct from the mission cash balance, add the item to inventory, and are included in F5/F9 saves.
 
 **Milestone 008 — District expansion and local interactions.** Added a connected secondary street and connector, three storefronts (grocery, bookshop, tailor), and the Bell Street clock landmark. Each location has a reusable E-key interaction with first-visit and repeat dialogue. The district remains procedural and lightweight.
@@ -27,6 +29,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - Space — jump on foot; brake while driving
 - E — interact; enter/exit the car, diner, and shops
 - J — toggle mission journal
+- I — toggle inventory
 - F5 — save game to `user://mremake_save.json`
 - F9 — load the local save
 - Escape — release mouse; click to recapture
@@ -51,6 +54,7 @@ The previous diner interior and F5/F9 save system remain in place. This is still
 - [x] 007 — pedestrian routines and district activity
 - [x] 008 — district expansion and richer world interactions
 - [x] 009 — enterable shops, purchases, and persistent inventory
+- [x] 010 — wallet/inventory HUD, shopkeepers, and saved neighborhood errands
 
 ## Validation
 
