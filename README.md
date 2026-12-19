@@ -95,3 +95,8 @@ Added four marked bus stops serving Main Avenue, Market Square, Northline Street
 ## Milestone 022 — Town traffic
 
 Added four low-poly civilian cars in distinct paint colors, following a continuous loop along the existing main avenue, north-south connectors, and Bell Street. Vehicles turn at route corners and circulate independently of the bus. A compact HUD line reports the ambient traffic state. Traffic cars are visual-only Node3D actors with no collision or physics simulation, keeping the system inexpensive on low-end hardware.
+
+
+## Milestone 023 — Junctions and pedestrian crossings
+
+Added synchronized three-color traffic signals at key street junctions, with timed green, amber, and red phases. Civilian traffic pauses at controlled route points during red and amber phases, then resumes on green. Added zebra-style pedestrian crossings across the main avenue, secondary street, and both connectors, plus a dedicated HUD signal-state indicator.
