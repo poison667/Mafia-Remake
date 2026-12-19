@@ -355,3 +355,13 @@
 - Freight job progress is included in F5/F9 save data; older saves default to an available freight check.
 - Reused the existing world interaction and mission cash systems; no physics-heavy freight simulation or new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 037 — Northline goods depot and countryside logistics
+
+- Added a dedicated road-goods depot with covered receiving apron, three marked storage bays, depot signage, and a visual-only delivery truck.
+- Connected the depot by service roads to the farm track and Northline Fields station approach.
+- Added depot clerk Martha Cole and delivery driver Henry Vale with lightweight routines.
+- Added a persistent four-step stock audit with a one-time $15 reward.
+- Extended freight-manager save data; existing saves default to an available depot audit.
+- Godot parser/runtime validation remains pending.
