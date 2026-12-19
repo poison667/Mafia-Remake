@@ -314,3 +314,11 @@
 - Added regional route information for countryside destinations and passenger rail connections.
 - Added two visitor-centre civilians with lightweight daily routines.
 - Godot parser/runtime validation remains pending.
+
+
+## 040 — Willow Lake recreation and nature loop
+
+- Added a west-bank walking trail, north-shore recreation green, birdwatching shelter, and nature guide.
+- Added trail markers, benches, lighting, and public route interactions.
+- Added two lakeside civilians with lightweight daily routines.
+- Godot parser/runtime validation remains pending.
