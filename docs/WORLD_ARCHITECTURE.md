@@ -149,7 +149,7 @@ The access spur joins the lower mountain-road approach; Westfield Lane branches 
 
 ## 9. Milestone 045 — Westfield community and rural services
 
-The M045 public-service cluster occupies the open eastern side of Westfield. A pedestrian spine branches from the lane near **(-43, -18)**, runs east to **(10, -18)**, then south toward the two southern cottages. A short branch reaches the school and hall frontage.
+The M045 public-service cluster occupies the open eastern side of Westfield. A pedestrian spine branches from the lane near **(-43, -18)**, runs east to **(10, -18)**, then south to the southern cottage lane at **Z = -114**. Side spurs connect the rural post point, community green, and the school/hall frontage.
 
 ### Map dimensions and placements
 
@@ -158,13 +158,16 @@ All coordinates below are X/Z centres; Y is omitted unless noted.
 | Element | Centre | Approximate footprint |
 |---|---:|---:|
 | Main pedestrian link | (-16.5, -18) | 53 × 2.8 |
-| North–south footpath | (10, -52.5) | 2.8 × 69 |
-| School approach spur | (15, -58) | 10 × 2.8 |
+| North–south footpath, upper segment | (10, -52.5) | 2.8 × 69 |
+| North–south footpath, southern extension | (10, -100) | 2.8 × 28 |
+| Post point approach | (15, -35) | 10 × 2.4 |
+| School and hall frontage path | (25, -68) | 30 × 2.8 |
 | Westfield School | (20, -62) | 12 × 9 |
 | Community Hall | (39, -62) | 13 × 10 |
 | Community Green | (38, -39) | 19 × 16 |
 | Rural post point | (20, -35) | 10 × 7 |
-| Southern cottage lane | (24.5, -98) | 31 × 3.2 |
+| Southern cottage lane | (24.5, -114) | 31 × 3.2 |
+| Cottage driveways | (20, -107), (40, -107) | 3 × 7.5 each |
 | Ellis Cottage | (20, -101) | 10 × 8.5 |
 | Finch Cottage | (40, -101) | 10 × 8.5 |
 
