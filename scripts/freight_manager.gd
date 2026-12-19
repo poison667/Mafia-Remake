@@ -6,6 +6,7 @@ signal freight_message(message: String)
 enum JobState { AVAILABLE, MANIFEST_CHECKED, PALLETS_CHECKED, WAGON_CHECKED, COMPLETED }
 
 var state := JobState.AVAILABLE
+var depot_state := 0
 var mission_manager: Node
 
 const REWARD := 20
@@ -14,6 +15,10 @@ func setup(manager: Node) -> void:
 	mission_manager = manager
 
 func register_interaction(target_id: String) -> void:
+	# The road depot has its own one-time stock audit, separate from the rail-yard check.
+	if target_id in ["northline_depot_manifest", "northline_depot_inventory", "northline_depot_loading_bay", "northline_depot_clerk"] or target_id == "northline_depot_clerk":
+		_register_depot_interaction(target_id)
+		return
 	if state == JobState.COMPLETED:
 		if target_id == "northline_freight_manifest":
 			freight_message.emit("The freight manifest is marked complete. Owen has filed the dispatch record.")
@@ -40,8 +45,36 @@ func register_interaction(target_id: String) -> void:
 			elif target_id == "northline_freight_manifest":
 				freight_message.emit("The manifest is checked. Finish the wagon inspection and report to Owen Price.")
 
+func _register_depot_interaction(target_id: String) -> void:
+	if depot_state == 4:
+		if target_id == "northline_depot_manifest":
+			freight_message.emit("The goods depot stock audit is complete. Martha has filed the receiving sheet.")
+		return
+	match depot_state:
+		0:
+			if target_id == "northline_depot_manifest":
+				depot_state = 1
+				freight_message.emit("Manifest reviewed. Inspect the three storage bays and confirm the stock categories.")
+		1:
+			if target_id == "northline_depot_inventory":
+				depot_state = 2
+				freight_message.emit("Storage count confirmed. Inspect the receiving and dispatch bay before reporting to Martha Cole.")
+		2:
+			if target_id == "northline_depot_loading_bay":
+				depot_state = 3
+				freight_message.emit("Dispatch bay checked. Report the completed stock audit to Martha Cole.")
+		3:
+			if target_id == "northline_depot_clerk":
+				depot_state = 4
+				mission_manager.cash_balance += 15
+				mission_manager._emit_status()
+				freight_message.emit("Martha: The depot records are balanced. Thanks for checking the incoming stock. You earned $15.")
+			elif target_id == "northline_depot_manifest":
+				freight_message.emit("The manifest is already reviewed. Finish the storage and loading-bay checks, then report to Martha.")
+
 func get_save_data() -> Dictionary:
-	return {"state": int(state)}
+	return {"state": int(state), "depot_state": depot_state}
 
 func load_save_data(data: Dictionary) -> void:
 	state = clampi(int(data.get("state", JobState.AVAILABLE)), JobState.AVAILABLE, JobState.COMPLETED)
+	depot_state = clampi(int(data.get("depot_state", 0)), 0, 4)
