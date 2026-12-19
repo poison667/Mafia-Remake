@@ -11,6 +11,8 @@ signal traffic_status_changed(message: String)
 	Color(0.22, 0.31, 0.25)
 ]
 @export var cruise_speed := 6.0
+@export var controlled_waypoint_indices := PackedInt32Array([3, 4, 6])
+var signal_controller: Node
 
 var traffic_cars: Array[Node3D] = []
 var waypoint_indices: Array[int] = []
@@ -37,6 +39,8 @@ func _process(delta: float) -> void:
 		return
 	for i in range(traffic_cars.size()):
 		var car := traffic_cars[i]
+		if controlled_waypoint_indices.has(waypoint_indices[i]) and signal_controller != null and not signal_controller.can_vehicles_proceed():
+			continue
 		var destination := route_points[waypoint_indices[i]]
 		var offset := destination - car.global_position
 		offset.y = 0.0
