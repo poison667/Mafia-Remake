@@ -155,3 +155,13 @@
 - Built a walkable interior with reading tables, bookcases, a catalogue interaction, and a community book exchange.
 - Kept the public space on existing portal, interaction, and procedural-geometry systems; no new dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 018 — Town café and public life
+
+- Added The Corner Cup café exterior on the east side of the civic square, with a paved pedestrian connection and storefront signage.
+- Added an E-key entrance and return portal for a furnished café interior.
+- Built a counter, display case, tables, chairs, menu interaction, and community calendar using existing procedural geometry helpers.
+- Added three civilian characters: Clara Bennett, Samuel Price, and café proprietor Miriam Cole, each with individual dialogue.
+- Reused existing NPC, world-interactable, and interior-portal systems; no new dependencies or heavyweight assets.
+- Godot parser/runtime validation remains pending.
