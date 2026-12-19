@@ -95,6 +95,7 @@ func _ready() -> void:
 	_build_traffic_controls()
 	_build_traffic()
 	_build_parking_and_roadside_details()
+	_build_service_station(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -1246,6 +1247,120 @@ func _add_bollard_row(start: Vector3, count: int) -> void:
 		stone.albedo_color = Color(0.29, 0.30, 0.29)
 		bollard.material_override = stone
 		add_child(bollard)
+
+
+func _build_service_station(player_ref: CharacterBody3D) -> void:
+	# A small roadside station extends the town west without adding a heavy new district.
+	_add_flat_surface(Vector3(-70, 0.025, 1), Vector2(40, 12), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-70, 0.04, -7.5), Vector2(40, 3), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-70, 0.04, 9.5), Vector2(40, 3), Color(0.31, 0.30, 0.27))
+	for x in [-86.0, -78.0, -70.0, -62.0, -54.0]:
+		_add_flat_surface(Vector3(x, 0.032, 1), Vector2(3.5, 0.16), Color(0.72, 0.68, 0.52))
+	_add_flat_surface(Vector3(-74, 0.03, -12.5), Vector2(9, 15), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(-74, 0.045, -23), Vector2(26, 25), Color(0.22, 0.23, 0.22))
+	_add_flat_surface(Vector3(-74, 0.06, -35.4), Vector2(26, 1.2), Color(0.36, 0.34, 0.29))
+	_add_streetlamp(Vector3(-91, 0, -8))
+	_add_streetlamp(Vector3(-57, 0, -8))
+
+	# Office and workshop sit on opposite sides of a shared forecourt.
+	_add_building(Vector3(-84, 0, -31), Vector3(12, 7, 10))
+	_add_building(Vector3(-64, 0, -31), Vector3(12, 7, 10))
+	_add_room_box(Vector3(-84, 3.8, -36.1), Vector3(5.0, 1.2, 0.18), Color(0.18, 0.27, 0.30))
+	_add_room_box(Vector3(-64, 2.0, -36.12), Vector3(7.5, 4.0, 0.18), Color(0.16, 0.18, 0.18))
+	_add_room_box(Vector3(-64, 4.15, -36.0), Vector3(8.2, 0.28, 0.35), Color(0.65, 0.61, 0.50))
+	_add_room_box(Vector3(-64, 1.6, -36.0), Vector3(8.2, 0.18, 0.35), Color(0.65, 0.61, 0.50))
+
+	var station_sign := Label3D.new()
+	station_sign.text = "NORTHLINE SERVICE"
+	station_sign.position = Vector3(-84, 4.0, -36.25)
+	station_sign.font_size = 24
+	station_sign.modulate = Color(0.96, 0.84, 0.64)
+	station_sign.rotation.y = PI
+	add_child(station_sign)
+	var garage_sign := Label3D.new()
+	garage_sign.text = "SERVICE BAY"
+	garage_sign.position = Vector3(-64, 4.5, -36.25)
+	garage_sign.font_size = 22
+	garage_sign.modulate = Color(0.96, 0.84, 0.64)
+	garage_sign.rotation.y = PI
+	add_child(garage_sign)
+
+	# A simple canopy and two visual fuel pumps make the forecourt readable.
+	_add_room_box(Vector3(-74, 4.0, -19), Vector3(15, 0.28, 8), Color(0.20, 0.27, 0.29))
+	for x in [-80.0, -68.0]:
+		for z in [-22.0, -16.0]:
+			_add_room_box(Vector3(x, 2.0, z), Vector3(0.16, 4.0, 0.16), Color(0.15, 0.16, 0.16))
+	_add_service_pump(Vector3(-78, 0, -19), "station_pump_regular", "Regular pump", "The regular pump is clean and operational. A small sign lists the station's posted service hours.", "The regular pump is ready for the next visitor.")
+	_add_service_pump(Vector3(-70, 0, -19), "station_pump_premium", "Premium pump", "The premium pump has a separate nozzle and a faded price board. The station attendant handles all forecourt enquiries.", "The premium pump is available during station hours.")
+	_add_world_interactable("station_service_board", "Northline service board", "The board lists forecourt hours, the workshop's inspection schedule, and a note asking drivers to keep the entrance clear.", "The service board still lists the workshop hours and inspection schedule.", Vector3(-74, 0, -9.8), "E  READ")
+	_add_world_interactable("station_workshop_door", "Workshop service entrance", "The workshop handles routine vehicle inspections and general maintenance. The mechanic can explain the service schedule inside.", "The workshop is open for routine inspections and general maintenance.", Vector3(-64, 0, -36.4), "E  INSPECT")
+
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "the Northline Service office"
+	entrance.target_id = "enter_service_station"
+	entrance.destination_position = Vector3(-84, -16.8, -29.0)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(-84, 0, -36.5)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_build_service_station_interior(player_ref)
+
+
+func _add_service_pump(at: Vector3, target_id: String, display_name: String, first_text: String, repeat_text: String) -> void:
+	_add_room_box(at + Vector3(0, 0.68, 0), Vector3(0.9, 1.36, 0.72), Color(0.70, 0.68, 0.59))
+	_add_room_box(at + Vector3(0, 1.43, 0), Vector3(0.78, 0.18, 0.62), Color(0.18, 0.25, 0.28))
+	_add_room_box(at + Vector3(0, 1.02, -0.38), Vector3(0.48, 0.30, 0.04), Color(0.08, 0.12, 0.13))
+	var hose := MeshInstance3D.new()
+	var hose_mesh := TorusMesh.new()
+	hose_mesh.inner_radius = 0.045
+	hose_mesh.outer_radius = 0.075
+	hose.mesh = hose_mesh
+	hose.position = at + Vector3(0.55, 0.95, 0.05)
+	hose.rotation_degrees.x = 90
+	var rubber := StandardMaterial3D.new()
+	rubber.albedo_color = Color(0.055, 0.06, 0.06)
+	hose.material_override = rubber
+	add_child(hose)
+	_add_world_interactable(target_id, display_name, first_text, repeat_text, at + Vector3(0, 0, -0.8), "E  INSPECT")
+
+
+func _build_service_station_interior(player_ref: CharacterBody3D) -> void:
+	var x := -84.0
+	var y := -18.0
+	var z := -31.0
+	var wall := Color(0.32, 0.34, 0.33)
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(10, 0.24, 12), Color(0.27, 0.25, 0.21))
+	_add_room_box(Vector3(x, y + 2.0, z + 6.0), Vector3(10, 4, 0.25), wall)
+	_add_room_box(Vector3(x - 5.0, y + 2.0, z), Vector3(0.25, 4, 12), wall)
+	_add_room_box(Vector3(x + 5.0, y + 2.0, z), Vector3(0.25, 4, 12), wall)
+	# Split the street-facing wall to leave a clear entrance.
+	_add_room_box(Vector3(x - 3.5, y + 2.0, z - 6.0), Vector3(3, 4, 0.25), wall)
+	_add_room_box(Vector3(x + 3.5, y + 2.0, z - 6.0), Vector3(3, 4, 0.25), wall)
+	_add_room_box(Vector3(x, y + 0.72, z + 2.0), Vector3(6.8, 1.44, 0.9), Color(0.24, 0.17, 0.12))
+	_add_room_box(Vector3(x - 3.6, y + 1.2, z - 1.0), Vector3(1.0, 2.4, 2.8), Color(0.22, 0.23, 0.22))
+	_add_room_box(Vector3(x + 3.6, y + 1.2, z - 1.0), Vector3(1.0, 2.4, 2.8), Color(0.22, 0.23, 0.22))
+	var sign := Label3D.new()
+	sign.text = "NORTHLINE SERVICE  |  OFFICE"
+	sign.position = Vector3(x, y + 3.25, z - 5.6)
+	sign.font_size = 20
+	sign.modulate = Color(0.96, 0.84, 0.64)
+	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(sign)
+	_add_world_interactable("service_station_counter", "Workshop service counter", "The mechanic's schedule lists routine inspections, tire checks, and general maintenance appointments. The station is a neighborhood stop for local drivers.", "The service counter is quiet between appointments. The mechanic can answer questions about the workshop.", Vector3(x, y, z + 1.2), "E  ASK")
+	_add_world_interactable("service_station_records", "Workshop service records", "A ledger records ordinary maintenance visits from residents and delivery drivers. The entries are neatly organized by date.", "The ledger contains the latest routine inspection entries.", Vector3(x - 3.5, y, z - 1.0), "E  READ")
+	_add_npc("Leon Mercer", "service_mechanic", "Welcome to Northline Service. I handle routine inspections and general vehicle maintenance. The service board outside lists the workshop hours.", Vector3(x, y, z - 2.5))
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the Northline Service forecourt"
+	exit_portal.target_id = "exit_service_station"
+	exit_portal.destination_position = Vector3(-84, 1.2, -39.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 5.0)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
 
 
 func _build_traffic_controls() -> void:
