@@ -118,6 +118,7 @@ func _ready() -> void:
 	_build_westfield_community(player)
 	_build_northline_rural_link()
 	_build_northline_town_expansion(player)
+	_build_northline_residential_quarter(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2419,6 +2420,74 @@ func _build_northline_public_room(room_name: String, exterior: Vector3, player_r
 	exit_portal.setup(player_ref)
 	exit_portal.interacted.connect(_on_world_interaction)
 	_add_world_interactable("northline_town_hall_council_table", "Town Hall council table", "The council table is used for ordinary residents' meetings and local service planning. The meeting register records decisions and follow-up notices.", "The council table is ready for the next residents' meeting.", Vector3(x, y, z + 0.2), "E  INSPECT")
+
+
+
+func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
+	# A compact residential grid occupies the open eastern edge of Northline.
+	# It sits north of the farm track and east of the town square, avoiding the
+	# original hamlet plots and the existing Northline commercial frontage.
+	_add_flat_surface(Vector3(25, 0.055, 72), Vector2(70, 7), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(40, 0.06, 84), Vector2(6, 24), Color(0.075, 0.082, 0.09))
+	_add_flat_surface(Vector3(25, 0.07, 67.8), Vector2(70, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(25, 0.07, 76.2), Vector2(70, 2.2), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(36.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(43.5, 0.075, 84), Vector2(2.0, 24), Color(0.31, 0.30, 0.27))
+	_add_flat_surface(Vector3(-10, 0.08, 89), Vector2(2.4, 28), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(8, 0.08, 89), Vector2(2.4, 28), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(25, 0.085, 84), Vector2(2.4, 22), Color(0.43, 0.41, 0.36))
+	_add_streetlamp(Vector3(-2, 0, 72))
+	_add_streetlamp(Vector3(24, 0, 72))
+	_add_streetlamp(Vector3(52, 0, 72))
+	_add_streetlamp(Vector3(40, 0, 91))
+
+	var homes := [
+		{"id":"northline_oak","name":"Oakfield House","resident":"Daniel Oak","greeting":"Welcome to Oakfield House. We moved closer to the town square so the shops and bus stop are easy to reach.","x":0.0,"wall":Color(0.42,0.34,0.27),"garden":Color(0.20,0.30,0.17)},
+		{"id":"northline_maple","name":"Maple Row House","resident":"Clara Maple","greeting":"Good day. I keep the little garden behind Maple Row and walk into the square most afternoons.","x":18.0,"wall":Color(0.32,0.37,0.34),"garden":Color(0.22,0.31,0.18)},
+		{"id":"northline_cedar","name":"Cedar Cottage","resident":"Peter Cedar","greeting":"Hello. Cedar Cottage is a quiet place, but the new residential street makes it easy to meet neighbours.","x":36.0,"wall":Color(0.39,0.30,0.25),"garden":Color(0.24,0.30,0.17)},
+		{"id":"northline_linden","name":"Linden House","resident":"Martha Linden","greeting":"Welcome. I help keep the shared green tidy and like seeing the town become a proper neighbourhood.","x":54.0,"wall":Color(0.35,0.36,0.30),"garden":Color(0.21,0.29,0.17)}
+	]
+	var schedule_entries: Array = []
+	for home in homes:
+		var x: float = home["x"]
+		var exterior := Vector3(x, 0, 88)
+		var interior := Vector3(x + 160.0, -72, 88)
+		var wall_color: Color = home["wall"]
+		var garden_color: Color = home["garden"]
+		_add_flat_surface(Vector3(x, 0.025, 96), Vector2(16, 9), Color(0.25, 0.29, 0.19))
+		_build_residential_house(String(home["name"]).to_upper(), String(home["id"]), exterior, interior, player_ref, wall_color)
+		_add_flat_surface(Vector3(x, 0.045, 96), Vector2(7, 4.5), garden_color)
+		for row in range(3):
+			_add_flat_surface(Vector3(x, 0.075, 94.7 + float(row) * 1.2), Vector2(5.8, 0.15), Color(0.40, 0.39, 0.22))
+		_add_rural_fence(Vector3(x - 6.0, 0, 99.5), 5, 2.8)
+		_add_rural_tree(Vector3(x + 6.5, 0, 96.5))
+		_add_world_interactable(String(home["id"]) + "_garden", String(home["name"]) + " kitchen garden", "The household garden has three tidy planting rows, a small tool box, and a rain barrel. Residents share seasonal produce with neighbours.", "The garden is being maintained and the next planting note is pinned by the back door.", Vector3(x, 0, 99), "E  INSPECT")
+		var resident := _add_npc(String(home["resident"]), String(home["id"]) + "_resident", String(home["greeting"]), Vector3(x, 0, 80))
+		schedule_entries.append({"actor":resident,"home":Vector3(x,0,80),"garden":Vector3(x,0,96),"lane":Vector3(x,0,72)})
+	var residential_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	residential_schedule.setup(schedule_entries)
+	add_child(residential_schedule)
+
+	# Shared green, mailbox kiosk, and neighbourhood noticeboard create a social centre.
+	_add_flat_surface(Vector3(64, 0.035, 84), Vector2(15, 17), Color(0.27, 0.34, 0.23))
+	_add_bench(Vector3(59, 0, 80))
+	_add_bench(Vector3(69, 0, 80))
+	_add_rural_tree(Vector3(59, 0, 90))
+	_add_rural_tree(Vector3(69, 0, 90))
+	_add_world_interactable("northline_residential_green", "Northline residential green", "A small shared green gives the new residential quarter a place to meet. The benches and planted edges are maintained by the households along the lane.", "The residential green is tidy and the neighbours have left the benches ready for visitors.", Vector3(64, 0, 84), "E  INSPECT")
+	_add_world_interactable("northline_residential_notice", "Northline neighbourhood noticeboard", "The board lists household notices, garden rota updates, and dates for the next town-square gathering.", "The neighbourhood board has the latest household and community notices.", Vector3(64, 0, 77), "E  READ")
+	_add_world_interactable("northline_residential_mail_kiosk", "Northline shared mail kiosk", "A covered shared mail kiosk serves the four new homes and carries household circulars from the town hall.", "The mail kiosk is sorted and ready for the next delivery.", Vector3(52, 0, 77), "E  INSPECT")
+
+	# A marked pedestrian connection links the town square to the new homes.
+	_add_flat_surface(Vector3(-12, 0.075, 103), Vector2(96, 2.6), Color(0.43, 0.41, 0.36))
+	_add_flat_surface(Vector3(36, 0.08, 89.5), Vector2(2.6, 27), Color(0.43, 0.41, 0.36))
+	_add_world_interactable("northline_residential_route_marker", "Residential quarter route marker", "The marked path leads from Northline Town Square to the residential green and the farm-track connection. The regional bus stop is a short walk west along the commercial street.", "The pedestrian route remains open between the square, homes, and farm track.", Vector3(36, 0, 103), "E  READ")
+	_add_pedestrian("Northline Neighbour", "northline_residential_pedestrian", Color(0.35, 0.39, 0.34), PackedVector3Array([
+		Vector3(-10, 0, 103), Vector3(20, 0, 103), Vector3(36, 0, 89), Vector3(20, 0, 72), Vector3(-10, 0, 72)
+	]))
+	_add_pedestrian("Northline Resident", "northline_residential_walker", Color(0.42, 0.34, 0.28), PackedVector3Array([
+		Vector3(0, 0, 72), Vector3(18, 0, 72), Vector3(40, 0, 72), Vector3(64, 0, 84), Vector3(40, 0, 72)
+	]))
 
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
