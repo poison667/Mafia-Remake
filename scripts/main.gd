@@ -112,6 +112,7 @@ func _ready() -> void:
 	_build_woodland_trail(player)
 	_build_mountain_lodge(player)
 	_build_ridgeview_wildlife_reserve(player)
+	_build_pine_hollow_campground(player)
 	_build_railway(player)
 	_build_countryside_railway(player)
 	_build_goods_depot(player)
@@ -2058,6 +2059,89 @@ func _add_reserve_bird(at: Vector3, tint: Color) -> void:
 	beak_material.albedo_color = Color(0.68, 0.52, 0.28)
 	beak.material_override = beak_material
 	bird.add_child(beak)
+
+
+
+func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
+	# A narrow access road branches from the Ridgeview Lodge approach into a compact camp.
+	_add_flat_surface(Vector3(-102, 0.14, -91), Vector2(18, 5), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-93, 0.13, -98), Vector2(5, 14), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-76, 0.12, -105), Vector2(34, 5), Color(0.23, 0.21, 0.18))
+	_add_flat_surface(Vector3(-58, 0.11, -116), Vector2(36, 26), Color(0.28, 0.31, 0.22))
+	_add_flat_surface(Vector3(-58, 0.13, -105), Vector2(25, 4), Color(0.36, 0.33, 0.27))
+	_add_flat_surface(Vector3(-58, 0.14, -127), Vector2(27, 3), Color(0.36, 0.33, 0.27))
+
+	# Perimeter planting separates the pitches from the access track without closing the site.
+	for tree_at in [
+		Vector3(-76, 0, -111), Vector3(-76, 0, -121), Vector3(-70, 0, -130),
+		Vector3(-46, 0, -130), Vector3(-40, 0, -120), Vector3(-40, 0, -110),
+		Vector3(-66, 0, -101), Vector3(-49, 0, -101)
+	]:
+		_add_rural_tree(tree_at)
+	_add_rural_fence(Vector3(-74, 0, -130), 5, 5.0)
+	_add_rural_fence(Vector3(-44, 0, -130), 2, 4.0)
+
+	# Reception, two rental cabins, and clearly marked tent pitches.
+	_add_building(Vector3(-58, 0, -126), Vector3(10, 5.5, 7))
+	_add_room_box(Vector3(-58, 3.0, -129.55), Vector3(6.5, 0.25, 0.18), Color(0.24, 0.29, 0.27))
+	_add_world_interactable("pine_hollow_camp_reception", "Pine Hollow camp reception", "The reception board lists cabin check-in, tent pitch locations, quiet hours, and the shared facilities. The campground is a small countryside stop linked to Ridgeview Lodge by the signed access track.", "The reception board shows the same site map and visitor guidance. Please keep the access lane clear.", Vector3(-58, 0, -121.9), "E  READ")
+	_add_building(Vector3(-69, 0, -116), Vector3(8, 5, 7))
+	_add_room_box(Vector3(-69, 2.7, -119.55), Vector3(5.0, 0.22, 0.16), Color(0.29, 0.21, 0.14))
+	_add_world_interactable("pine_hollow_cabin_one", "Pine Hollow cabin 1", "A compact timber rental cabin with a porch and a simple furnished interior. The site notice asks guests to keep the shared path clear.", "Cabin 1 is part of the quiet camping area. Reception handles visitor information.", Vector3(-69, 0, -112.2), "E  INSPECT")
+	_add_building(Vector3(-47, 0, -116), Vector3(8, 5, 7))
+	_add_room_box(Vector3(-47, 2.7, -119.55), Vector3(5.0, 0.22, 0.16), Color(0.29, 0.21, 0.14))
+	_add_world_interactable("pine_hollow_cabin_two", "Pine Hollow cabin 2", "The second rental cabin overlooks the tree line. A small notice lists the shared picnic shelter and nature trail connection.", "Cabin 2 is reserved for overnight visitors. The shelter and marked paths remain open to all campers.", Vector3(-47, 0, -112.2), "E  INSPECT")
+
+	for pitch in [
+		{"at": Vector3(-69, 0.8, -107), "name": "Pine Hollow tent pitch A"},
+		{"at": Vector3(-47, 0.8, -107), "name": "Pine Hollow tent pitch B"},
+		{"at": Vector3(-58, 0.8, -119), "name": "Pine Hollow tent pitch C"}
+	]:
+		var tent := Node3D.new()
+		tent.position = pitch["at"]
+		add_child(tent)
+		var canopy := MeshInstance3D.new()
+		var canopy_mesh := PrismMesh.new()
+		canopy_mesh.size = Vector3(3.4, 2.0, 3.0)
+		canopy.mesh = canopy_mesh
+		var canvas := StandardMaterial3D.new()
+		canvas.albedo_color = Color(0.43, 0.35, 0.24)
+		canopy.material_override = canvas
+		tent.add_child(canopy)
+		var pitch_name: String = pitch["name"]
+		_add_world_interactable("pine_hollow_pitch_" + pitch_name.get_slice(" ", pitch_name.get_slice_count() - 1).to_lower(), pitch_name, "A marked tent pitch with enough room for a small tent and visitor gear. Please use the shared facilities and keep the fire circle clear.", "This pitch remains part of the campground's marked visitor area.", pitch["at"] + Vector3(0, -0.8, 2.2), "E  INSPECT")
+
+	# Shared amenities: covered picnic shelter, wash block, tables, bins, and a decorative fire circle.
+	_add_room_box(Vector3(-58, 2.7, -111), Vector3(9, 0.22, 6), Color(0.25, 0.22, 0.17))
+	for support_x in [-62, -54]:
+		for support_z in [-113.5, -108.5]:
+			_add_room_box(Vector3(support_x, 1.35, support_z), Vector3(0.16, 2.7, 0.16), Color(0.25, 0.19, 0.13))
+	_add_room_box(Vector3(-58, 0.62, -111), Vector3(3.0, 0.16, 1.2), Color(0.31, 0.23, 0.15))
+	for leg_x in [-59.2, -56.8]:
+		for leg_z in [-111.4, -110.6]:
+			_add_room_box(Vector3(leg_x, 0.3, leg_z), Vector3(0.12, 0.6, 0.12), Color(0.23, 0.18, 0.12))
+	_add_world_interactable("pine_hollow_picnic_shelter", "Pine Hollow communal shelter", "The covered shelter has shared picnic seating and a posted quiet-hours notice. It is the campground's central meeting point.", "The communal shelter remains available to campers. Please leave the tables tidy for the next visitors.", Vector3(-58, 0, -107.2), "E  INSPECT")
+	_add_room_box(Vector3(-58, 0.16, -116), Vector3(2.8, 0.28, 2.8), Color(0.28, 0.25, 0.22))
+	for stone_angle in range(8):
+		var angle := TAU * float(stone_angle) / 8.0
+		_add_room_box(Vector3(-58 + cos(angle) * 1.65, 0.18, -116 + sin(angle) * 1.65), Vector3(0.45, 0.35, 0.45), Color(0.38, 0.36, 0.32))
+	_add_world_interactable("pine_hollow_fire_circle", "Pine Hollow shared fire circle", "The stone-ringed fire circle is a designated communal feature. The campground notice explains that visitors must follow posted local fire-safety guidance and leave the area clean.", "The fire circle is a shared amenity. Follow the current site notice before using it.", Vector3(-58, 0, -113.7), "E  READ")
+	_add_building(Vector3(-42, 0, -121), Vector3(6, 3.8, 5))
+	_add_world_interactable("pine_hollow_wash_block", "Pine Hollow wash facilities", "The wash block provides shared visitor facilities. The accessible path from reception is kept clear.", "The wash facilities remain available to registered campground visitors.", Vector3(-42, 0, -118.2), "E  INSPECT")
+	_add_bench(Vector3(-64, 0, -124))
+	_add_bench(Vector3(-51, 0, -124))
+	_add_streetlamp(Vector3(-77, 0, -108))
+	_add_streetlamp(Vector3(-39, 0, -108))
+	_add_world_interactable("pine_hollow_trail_link", "Pine Hollow countryside trail", "The signed footpath returns toward Ridgeview Lodge and the wildlife reserve. The route board recommends daylight walking and staying on the marked public path.", "The trail link remains open between the campground access lane and the Ridgeview countryside paths.", Vector3(-77, 0, -101.8), "E  READ")
+
+	var caretaker := _add_npc("Mara Ellis", "pine_hollow_caretaker", "Welcome to Pine Hollow. I look after the cabins, tent pitches, and shared shelter. The site map is posted at reception.", Vector3(-58, 0, -124))
+	var visitor := _add_npc("Simon Reed", "pine_hollow_camper", "I am staying in one of the cabins for a few days. The walking route back toward Ridgeview is a good way to spend the afternoon.", Vector3(-51, 0, -111))
+	var camp_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	camp_schedule.setup([
+		{"actor": caretaker, "home": Vector3(-58, 0, -124), "garden": Vector3(-58, 0, -107), "lane": Vector3(-77, 0, -101.8)},
+		{"actor": visitor, "home": Vector3(-51, 0, -111), "garden": Vector3(-64, 0, -124), "lane": Vector3(-58, 0, -116)}
+	])
+	add_child(camp_schedule)
 
 
 func _build_railway(player_ref: CharacterBody3D) -> void:
