@@ -181,3 +181,39 @@ The pedestrian network is a set of low-cost paved surfaces rather than a vehicle
 ### World boundary and technical scope
 
 M045 does not change the existing **280 × 280** ground plane or its **-140 to +140** X/Z bounds. No new manager, external dependency, physics-heavy traffic, or world-streaming system is added. The school and hall interiors are built at startup using the existing static room geometry and portal system.
+
+## 10. Milestone 046 — Northline Rural Link transit network
+
+M046 adds a regional bus route without expanding the world boundary. The new shuttle shares the existing lightweight bus controller but has its own route points, stop dictionary, speed, dwell time, and destination sign.
+
+### Route geometry
+
+All points are X/Z coordinates. The route joins the west end of Main Avenue, follows the Northline hamlet spur, uses the existing Ridgeview lower mountain-road bends, turns onto the Westfield access spur, and runs along Westfield Lane.
+
+| Route segment | Approximate centreline |
+|---|---|
+| Bell Street approach | (-40, 1) to (-90, 1) |
+| Northline Hamlet spur | (-88, 20) to (-90, 43) |
+| Lower mountain bends | (-88, 20) → (-95, 4) → (-103, -12) |
+| Westfield access road | (-103, -12) to (-43, -12) |
+| Westfield Lane | (-43, -12) to (-43, -83) |
+| Return | Reverses Westfield Lane and the mountain/hamlet approach to Bell Street |
+
+### Stop locations
+
+| Stop | Centre (X, Z) | Service area |
+|---|---:|---|
+| Bell Street West | (-70, 1) | West Main Avenue |
+| Northline Hamlet | (-90, 43) | General Store and village well |
+| Lower Mountain Junction | (-103, -12) | Ridgeview/Westfield road connection |
+| Westfield North | (-43, -30) | Ashcroft Farm |
+| Westfield Central | (-43, -53) | Meadowgate and school/hall pedestrian link |
+| Westfield South | (-43, -76) | Brookside and southern cottages |
+
+The bus stops at each service point for five seconds. The rural shuttle runs at a configured 6 units/second and is visual-only; it has no collision body and does not block the player. The original Bell Street Loop retains its original 5.2 units/second speed, 4.5-second stop dwell, and default destination sign.
+
+### Pedestrian connection and implementation
+
+A 2.2-unit-wide marked path runs beside the Northline hamlet road from the stop area toward the settlement lane. Westfield stops connect to the existing pedestrian spine and community-service paths from M045. All six stops reuse the existing bus shelter and world-interactable helper.
+
+No new manager or external dependency is added. The existing 280 × 280 ground envelope and Compatibility renderer remain unchanged. The project still builds the full world at startup; streaming is not implemented.
