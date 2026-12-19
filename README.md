@@ -308,3 +308,13 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 - Added a perimeter service road from the commercial avenue to the existing farm track, creating a connected delivery route west to the original Northline Goods Depot.
 - Added five named workers and two lightweight pedestrian routes using existing NPC and resident-schedule systems.
 - Kept ambient yard equipment visual-only and reused existing procedural geometry, portal, shop-counter, and interaction systems. Godot parser/runtime validation remains pending.
+
+
+## Milestone 050 — Northline commercial logistics
+
+- Added a retail replenishment manager with a five-stage manifest, loading, delivery, and warehouse sign-off workflow.
+- Connected supermarket, pharmacy, and home-store purchase counters to individual stock ledgers; purchasing the listed stock item depletes that store's available stock, and a completed delivery replenishes all three stores.
+- Added a low-poly visual-only delivery van following the commercial avenue, perimeter road, farm track, and existing Northline Goods Depot junction.
+- Added warehouse dispatch, loading, supermarket receiving, and pharmacy/home-store receiving interactions.
+- Added a retail logistics HUD line and F5/F9 persistence for delivery progress and store stock.
+- Reused existing shop, cash, interaction, and save systems. The delivery van has no collision or physics. Godot parser/runtime validation remains pending.
