@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal dialogue_started(text: String)
+
 @export var walk_speed := 5.0
 @export var sprint_speed := 8.0
 @export var mouse_sensitivity := 0.002
@@ -19,7 +21,6 @@ func _build_body() -> void:
 	collision.shape = capsule
 	collision.position.y = 0.9
 	add_child(collision)
-
 	visual = MeshInstance3D.new()
 	var mesh := CapsuleMesh.new()
 	mesh.radius = 0.38
@@ -30,7 +31,6 @@ func _build_body() -> void:
 	mat.albedo_color = Color(0.19, 0.22, 0.27)
 	visual.material_override = mat
 	add_child(visual)
-
 	camera_pivot = Node3D.new()
 	camera_pivot.position.y = 1.55
 	add_child(camera_pivot)
@@ -44,10 +44,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		camera_pivot.rotate_x(-event.relative.y * mouse_sensitivity)
 		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, -1.1, 0.8)
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("interact"):
+		_try_interact()
+	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _try_interact() -> void:
+	var origin := camera.global_position
+	var target := origin + (-camera.global_transform.basis.z * 3.5)
+	var query := PhysicsRayQueryParameters3D.create(origin, target)
+	query.exclude = [self]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var object: Object = hit.get("collider")
+	if object != null and object.is_in_group("talkable") and object.has_method("interact"):
+		dialogue_started.emit(object.interact())
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
