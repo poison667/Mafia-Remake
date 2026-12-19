@@ -2,11 +2,11 @@
 
 ## 1. Current world envelope
 
-The current ground plane is a single square measuring **280 × 280 Godot world units**.
+The current ground plane is a single square measuring **360 × 360 Godot world units**.
 
-- X extent: **-140 to +140**
-- Z extent: **-140 to +140**
-- Planar area: **78,400 square world units**
+- X extent: **-180 to +180**
+- Z extent: **-180 to +180**
+- Planar area: **129,600 square world units**
 - Coordinate origin: **(0, 0, 0)**, in the original town core.
 - Vertical axis: **Y**; horizontal world layout uses **X/Z**.
 - Working scale convention: **1 world unit ≈ 1 metre** for layout planning. This is a design convention, not a measured real-world scale.
