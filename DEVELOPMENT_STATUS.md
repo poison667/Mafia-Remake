@@ -218,3 +218,14 @@
 - Added a HUD line reporting the current signal phase.
 - Reused procedural meshes and the existing lightweight traffic controller; no external assets or physics-heavy systems.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 024 — Parking areas and roadside details
+
+- Added three off-street parking bays serving the civic district, Bell Street Market, and residential lane.
+- Added painted parking stall dividers, perimeter markings, and clearly visible parking signs.
+- Added five parked civilian vehicles in distinct colors, including one marked taxi.
+- Added street bins, a newspaper box, planters, and a short row of pedestrian bollards around public spaces.
+- Added a reusable parked-vehicle visual script. Parked cars have no collision, physics body, or per-frame processing.
+- Kept the additions procedural and compatible with the lightweight Compatibility-renderer approach.
+- GitHub source read-back completed; Godot parser/runtime validation remains pending.
