@@ -160,3 +160,11 @@
 - Added simple low-poly vehicle models and distinct paint colors.
 - Added periodic traffic status to the HUD.
 - Kept traffic actors lightweight and non-colliding.
+
+
+## 023 — Junctions and pedestrian crossings
+
+- Added timed red, amber, and green traffic signals at key junctions.
+- Made ambient civilian traffic wait at controlled points until the green phase.
+- Added zebra-style pedestrian crossings across the district's main road junctions.
+- Added live signal-phase information to the HUD.
