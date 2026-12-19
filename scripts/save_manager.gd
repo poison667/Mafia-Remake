@@ -25,7 +25,7 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	save_message.emit("Game saved.")
 	return true
 
-func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null) -> bool:
+func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null) -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		save_message.emit("No save file exists yet. Press F5 to create one.")
 		return false
