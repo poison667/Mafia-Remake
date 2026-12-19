@@ -17,7 +17,15 @@ func _build_city() -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.16, 0.18, 0.19)
 	ground.material_override = material
-	add_child(ground)
+	var floor_body := StaticBody3D.new()
+	floor_body.add_child(ground)
+	var floor_collision := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(100, 0.4, 100)
+	floor_collision.shape = floor_shape
+	floor_collision.position.y = -0.2
+	floor_body.add_child(floor_collision)
+	add_child(floor_body)
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -28, 0)
