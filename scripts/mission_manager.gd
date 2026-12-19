@@ -3,6 +3,7 @@ class_name MissionManager
 
 signal mission_changed(title: String, objective: String)
 signal mission_finished(message: String)
+signal cash_changed(amount: int)
 
 enum MissionState { NOT_STARTED, ACTIVE, COMPLETED }
 
@@ -65,3 +66,4 @@ func _emit_status() -> void:
 		objective = "Completed: A Favor for the Neighborhood. Explore the district."
 	objective += "\n\nCash: $%d" % cash_balance
 	mission_changed.emit(MISSION_TITLE, objective)
+	cash_changed.emit(cash_balance)
