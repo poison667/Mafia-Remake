@@ -81,6 +81,7 @@ func _ready() -> void:
 	_build_residential_district(player)
 	_build_public_square(player)
 	_build_town_cafe(player)
+	_build_town_services(player)
 	_build_residential_residents()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
@@ -951,6 +952,91 @@ func _build_cafe_interior(player_ref: CharacterBody3D) -> void:
 	exit_portal.portal_name = "the public square"
 	exit_portal.target_id = "exit_corner_cup"
 	exit_portal.destination_position = Vector3(82, 1.2, -29.0)
+	exit_portal.destination_rotation_y = PI
+	exit_portal.position = Vector3(x, y, z - 4.2)
+	add_child(exit_portal)
+	exit_portal.setup(player_ref)
+	exit_portal.interacted.connect(_on_world_interaction)
+
+
+func _build_town_services(player_ref: CharacterBody3D) -> void:
+	# A compact civic service building gives the public square a practical destination.
+	_add_flat_surface(Vector3(72, 0.045, -38), Vector2(3.0, 30.0), Color(0.34, 0.31, 0.27))
+	_add_flat_surface(Vector3(82, 0.05, -57), Vector2(18, 5), Color(0.30, 0.28, 0.24))
+	_add_building(Vector3(82, 0, -50), Vector3(16, 9, 12))
+	var trim := StandardMaterial3D.new()
+	trim.albedo_color = Color(0.22, 0.29, 0.30)
+	var sign := Label3D.new()
+	sign.text = "BELL STREET POST & CIVIC OFFICE"
+	sign.position = Vector3(82, 4.1, -56.15)
+	sign.font_size = 23
+	sign.modulate = Color(0.96, 0.85, 0.67)
+	sign.rotation.y = PI
+	add_child(sign)
+	for side in [-1.0, 1.0]:
+		var window := MeshInstance3D.new()
+		var pane := BoxMesh.new()
+		pane.size = Vector3(3.0, 2.2, 0.12)
+		window.mesh = pane
+		window.position = Vector3(82 + side * 5.0, 1.8, -56.1)
+		var glass := StandardMaterial3D.new()
+		glass.albedo_color = Color(0.12, 0.19, 0.20)
+		window.material_override = glass
+		add_child(window)
+	var entrance := StaticBody3D.new()
+	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
+	entrance.portal_name = "the Bell Street Post & Civic Office"
+	entrance.target_id = "enter_civic_office"
+	entrance.destination_position = Vector3(82, -16.8, -53.0)
+	entrance.destination_rotation_y = PI
+	entrance.position = Vector3(82, 0, -56.5)
+	add_child(entrance)
+	entrance.setup(player_ref)
+	entrance.interacted.connect(_on_world_interaction)
+	_build_civic_office_interior(player_ref)
+	_add_world_interactable("civic_office_dropbox", "Public post box", "A sturdy blue post box stands outside the civic office. The collection notice lists the afternoon round.", "The collection notice is unchanged. Letters are gathered on the afternoon round.", Vector3(74, 0, -55.0), "E  INSPECT")
+	_add_npc("Thomas Gray", "civic_courier", "I carry letters and notices between the shops, the civic office, and the homes along Bell Street. You learn a lot about a town from its mail.", Vector3(69, 0, -31))
+	_add_npc("Ada Finch", "town_news_vendor", "The morning paper has the council notes, market announcements, and a short piece about the new reading room.", Vector3(62, 0, -24))
+	var civic_routine := RESIDENT_SCHEDULE_SCRIPT.new()
+	add_child(civic_routine)
+	civic_routine.setup([
+		{"actor": get_node_or_null("Thomas Gray"), "home": Vector3(69, 0, -31), "garden": Vector3(72, 0, -43), "lane": Vector3(78, 0, -29)},
+		{"actor": get_node_or_null("Ada Finch"), "home": Vector3(62, 0, -24), "garden": Vector3(47, 0, -22), "lane": Vector3(65, 0, -34)}
+	])
+
+
+func _build_civic_office_interior(player_ref: CharacterBody3D) -> void:
+	var x := 82.0
+	var y := -18.0
+	var z := -50.0
+	var wall := Color(0.32, 0.34, 0.32)
+	_add_room_box(Vector3(x, y - 0.12, z), Vector3(14, 0.24, 10), Color(0.27, 0.25, 0.21))
+	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(14, 4, 0.25), wall)
+	_add_room_box(Vector3(x - 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	_add_room_box(Vector3(x + 7.0, y + 2.0, z), Vector3(0.25, 4, 10), wall)
+	# Split the street-facing wall to preserve a clear portal entrance.
+	_add_room_box(Vector3(x - 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	_add_room_box(Vector3(x + 5.0, y + 2.0, z - 5.0), Vector3(4, 4, 0.25), wall)
+	# Service counter, mail sorting shelves, and a small public waiting area.
+	_add_room_box(Vector3(x, y + 0.7, z + 2.7), Vector3(8.5, 1.4, 1.0), Color(0.25, 0.17, 0.12))
+	_add_room_box(Vector3(x + 4.8, y + 1.3, z - 1.5), Vector3(2.0, 2.6, 4.5), Color(0.24, 0.20, 0.15))
+	_add_room_box(Vector3(x - 4.5, y + 0.55, z - 1.5), Vector3(2.8, 0.18, 1.2), Color(0.34, 0.24, 0.16))
+	_add_room_box(Vector3(x - 4.5, y + 0.45, z - 3.0), Vector3(0.8, 0.9, 0.8), Color(0.25, 0.18, 0.13))
+	var interior_sign := Label3D.new()
+	interior_sign.text = "POST & CIVIC OFFICE"
+	interior_sign.position = Vector3(x, y + 3.2, z - 4.6)
+	interior_sign.font_size = 25
+	interior_sign.modulate = Color(0.96, 0.85, 0.67)
+	interior_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(interior_sign)
+	_add_world_interactable("civic_service_board", "Civic service information", "The board lists office hours, public meeting dates, parcel collection guidance, and the next neighborhood notice deadline.", "The office board has the latest meeting and collection information.", Vector3(x - 4.2, y, z - 3.8), "E  READ")
+	_add_world_interactable("civic_mail_shelves", "Mail sorting shelves", "Rows of labeled pigeonholes hold outgoing notices for local shops and nearby homes. The courier keeps the shelves in order.", "The mail is sorted into its neighborhood routes.", Vector3(x + 4.8, y, z - 1.5), "E  INSPECT")
+	_add_npc("Evelyn Ward", "civic_clerk", "Good day. I handle the public notices and parcel enquiries. The information board has the current office hours and meeting dates.", Vector3(x, y, z + 1.0))
+	var exit_portal := StaticBody3D.new()
+	exit_portal.set_script(INTERIOR_PORTAL_SCRIPT)
+	exit_portal.portal_name = "the public square"
+	exit_portal.target_id = "exit_civic_office"
+	exit_portal.destination_position = Vector3(82, 1.2, -59.0)
 	exit_portal.destination_rotation_y = PI
 	exit_portal.position = Vector3(x, y, z - 4.2)
 	add_child(exit_portal)
