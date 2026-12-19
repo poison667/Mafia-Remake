@@ -289,3 +289,11 @@
 - Added a four-step freight dispatch inspection with Owen Price and a one-time $20 reward.
 - Persisted freight job progress in F5/F9 saves with backward-compatible defaults.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 037 — Northline goods depot and countryside logistics
+
+- Added the Northline Goods Depot with covered receiving, storage bays, delivery truck, and depot staff.
+- Connected the depot to the farm track and Northline Fields station approach.
+- Added a persistent stock-audit activity and a one-time $15 reward.
+- Godot parser/runtime validation remains pending.
