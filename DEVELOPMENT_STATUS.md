@@ -386,3 +386,13 @@
 - Added Grace Holloway and Peter Lang with lightweight schedule-driven routines.
 - Reused existing geometry, portal, interaction, NPC, and schedule systems; no new external dependencies.
 - Godot parser/runtime validation remains pending.
+
+
+## Milestone 040 — Willow Lake recreation and nature loop
+
+- Extended the Willow Lake public walking network with a marked west-bank route and north-shore connection.
+- Added a birdwatching shelter, nature interpretation board, wooden route markers, benches, and path lighting.
+- Added a small recreation green with picnic seating and a route-loop information interaction.
+- Added Olivia Marsh and George Ellis with lightweight daily routines.
+- Reused existing procedural geometry, interaction, NPC, and schedule systems; no new external dependencies.
+- Godot parser/runtime validation remains pending.
