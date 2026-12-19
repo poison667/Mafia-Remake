@@ -331,3 +331,11 @@
 - Added static low-poly bird visuals and woodland-edge landscaping.
 - Added two wildlife-themed civilians with lightweight daily routines.
 - Godot parser/runtime validation remains pending.
+
+
+## 042 — Pine Hollow Campground
+
+- Added a new campground and signed access road branching from Ridgeview Lodge.
+- Added two cabins, three tent pitches, reception, communal shelter, wash facilities, and a shared fire circle.
+- Added a countryside walking link and two campground civilians with daily routines.
+- Godot parser/runtime validation remains pending.
