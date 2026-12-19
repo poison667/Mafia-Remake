@@ -445,3 +445,13 @@
 - Added schoolteacher Edith Palmer, hallkeeper Robert Hayes, and post clerk Nell Carter.
 - All five new civilians use the existing three-phase resident schedule system. No map expansion or new external dependency.
 - Godot parser/runtime validation remains pending.
+
+## Milestone 046 — Northline Rural Link
+
+- Added the Northline Rural Link, a second autonomous visual-only bus route.
+- Connected Bell Street West, Northline Hamlet, Lower Mountain Junction, and Westfield North/Central/South.
+- Added six covered stops, route information interactions, and a regional route board.
+- Added a short pedestrian path from the Northline Hamlet stop toward the settlement lane.
+- Extended `scripts/town_bus.gd` with a configurable route display name; the original Bell Street Loop retains its existing default name.
+- Route uses existing road geometry and does not introduce vehicle physics or navigation meshes.
+- World footprint remains 280 × 280. Godot parser/runtime validation remains pending.
