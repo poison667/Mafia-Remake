@@ -328,3 +328,7 @@ Map expansion is paused while the existing Bell Street vertical slice receives a
 ## Integrated visual production pass
 
 The current production pass addresses architecture, character presentation, Bell Street, vehicles/camera, and a shared quality gate together. The period-style building helper now adds varied masonry, framed windows, vertical piers and parapets; Bell Street gains curb/crossing/street-furniture details and striped shop awnings. The player and human characters receive additional clothing/face detail and velocity-driven gait. The sedan receives period bodywork details, and the player camera now uses a collision-aware spring arm. Diner and shop interiors gain furniture, shelving and warm lighting. See [Visual Direction](docs/ART_DIRECTION.md) and [Quality Standard](docs/QUALITY_STANDARD.md). Geographic expansion remains paused until the Bell Street vertical slice passes review.
+
+## Milestone 051 — Gameplay usability and vehicle feedback
+
+Added stamina-limited sprinting, toggle crouch, camera shoulder switching, mouse-wheel camera distance adjustment, and a contextual E-key interaction prompt. The HUD now displays stamina, a progressing in-game clock, and player X/Z coordinates. Escape opens a pause menu with resume, save, load, and quit actions. The sedan gains a generated horn tone, toggleable headlights, and a speed/status readout. These additions improve the playable loop without increasing map size.
