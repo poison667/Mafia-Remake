@@ -57,6 +57,7 @@ var storefront_status_labels: Array[Label3D] = []
 func _ready() -> void:
 	_build_city()
 	_build_street_details()
+	_build_bell_street_finish()
 	_build_district_expansion()
 	_build_ambience()
 	_build_hud()
@@ -236,6 +237,11 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 				_add_facade_box(body, Vector3(0.96, 1.42, 0.12), Vector3(window_x, window_y, front_z - 0.035), stone)
 				_add_facade_box(body, Vector3(0.72, 1.16, 0.055), Vector3(window_x, window_y, front_z - 0.11), glass)
 				_add_facade_box(body, Vector3(1.02, 0.10, 0.20), Vector3(window_x, window_y - 0.76, front_z - 0.08), stone)
+		# Art-deco vertical piers and a stepped roofline give the block a consistent period profile.
+		for edge in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.22, dimensions.y - 0.55, 0.22), Vector3(edge * (dimensions.x * 0.5 - 0.18), 0, front_z - 0.07), stone)
+		_add_facade_box(body, Vector3(dimensions.x + 0.42, 0.16, 0.38), Vector3(0, dimensions.y * 0.5 - 0.48, front_z - 0.10), stone)
+		_add_facade_box(body, Vector3(dimensions.x + 0.25, 0.28, dimensions.z + 0.25), Vector3(0, dimensions.y * 0.5 + 0.10, 0), stone)
 	add_child(body)
 
 func _facade_material(tint: Color) -> StandardMaterial3D:
@@ -3553,4 +3559,113 @@ func _build_northline_rural_link() -> void:
 	rural_bus.route_status_changed.connect(_on_transit_status_changed)
 	add_child(rural_bus)
 	_add_world_interactable("northline_rural_link_board", "Northline Rural Link route map", "The Northline Rural Link serves Bell Street West, Northline Hamlet, Lower Mountain Junction, Westfield North, Westfield Central, and Westfield South. It provides a continuous public transport connection between the town and the countryside settlements.", "The Rural Link remains in service. The six marked stops connect Bell Street with the hamlet and Westfield's three residential sections.", Vector3(-70, 0, -5.5), "E  READ ROUTE")
+
+
+func _build_bell_street_finish() -> void:
+	# Pedestrian-scale curb line and crossing geometry for the original avenue.
+	for z in [-5.15, 7.15]:
+		_add_flat_surface(Vector3(0, 0.075, z), Vector2(100, 0.22), Color(0.48, 0.46, 0.40))
+	for x in range(-42, 43, 12):
+		_add_flat_surface(Vector3(float(x), 0.045, -8.8), Vector2(0.12, 2.4), Color(0.62, 0.59, 0.51))
+		_add_flat_surface(Vector3(float(x), 0.045, 10.8), Vector2(0.12, 2.4), Color(0.62, 0.59, 0.51))
+	# A compact zebra crossing ties the diner-side walk to the north sidewalk.
+	for stripe in range(7):
+		_add_flat_surface(Vector3(-3.0 + float(stripe) * 1.0, 0.07, 1.0), Vector2(0.48, 6.0), Color(0.78, 0.76, 0.68))
+	# Period street furniture: cast-iron hydrants, enamel street signs and waste bins.
+	for at in [Vector3(-39, 0, 8.2), Vector3(39, 0, -6.8)]:
+		_add_street_hydrant(at)
+	_add_period_street_sign(Vector3(-47.0, 0, -7.0), "BELL ST.")
+	_add_period_street_sign(Vector3(47.0, 0, 10.0), "NORTHLINE AVE.")
+	_add_period_bin(Vector3(-29.0, 0, 9.2))
+	_add_period_bin(Vector3(29.0, 0, -8.8))
+	# Shopfront canopies gain striped valances and brass fascia rails.
+	for shop_x in [-18.0, 0.0, 18.0]:
+		for stripe in range(7):
+			var panel := MeshInstance3D.new()
+			var panel_mesh := BoxMesh.new()
+			panel_mesh.size = Vector3(1.48, 0.16, 0.72)
+			panel.mesh = panel_mesh
+			panel.position = Vector3(shop_x - 4.45 + float(stripe) * 1.48, 3.0, 42.55)
+			var stripe_mat := _facade_material(Color(0.72, 0.66, 0.53) if stripe % 2 == 0 else Color(0.35, 0.25, 0.19))
+			panel.material_override = stripe_mat
+			add_child(panel)
+		_add_flat_surface(Vector3(shop_x, 0.06, 43.1), Vector2(11.5, 1.6), Color(0.34, 0.31, 0.27))
+	# Small planting beds soften the hard edges without adding expensive simulation.
+	for at in [Vector3(-35,0,11.8), Vector3(35,0,11.8)]:
+		_add_period_planter(at)
+
+func _add_street_hydrant(at: Vector3) -> void:
+	var red := _facade_material(Color(0.48, 0.12, 0.075))
+	var base := MeshInstance3D.new()
+	var base_mesh := CylinderMesh.new()
+	base_mesh.top_radius = 0.16
+	base_mesh.bottom_radius = 0.19
+	base_mesh.height = 0.62
+	base.mesh = base_mesh
+	base.position = at + Vector3(0,0.31,0)
+	base.material_override = red
+	add_child(base)
+	var cap := MeshInstance3D.new()
+	var cap_mesh := SphereMesh.new()
+	cap_mesh.radius = 0.18
+	cap_mesh.height = 0.22
+	cap.mesh = cap_mesh
+	cap.position = at + Vector3(0,0.64,0)
+	cap.material_override = red
+	add_child(cap)
+
+func _add_period_street_sign(at: Vector3, wording: String) -> void:
+	var post := MeshInstance3D.new()
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.09,2.8,0.09)
+	post.mesh = post_mesh
+	post.position = at + Vector3(0,1.4,0)
+	post.material_override = _facade_material(Color(0.13,0.14,0.14))
+	add_child(post)
+	var plate := MeshInstance3D.new()
+	var plate_mesh := BoxMesh.new()
+	plate_mesh.size = Vector3(1.25,0.42,0.08)
+	plate.mesh = plate_mesh
+	plate.position = at + Vector3(0,2.45,-0.04)
+	plate.material_override = _facade_material(Color(0.12,0.25,0.22))
+	add_child(plate)
+	var label := Label3D.new()
+	label.text = wording
+	label.position = at + Vector3(0,2.45,-0.09)
+	label.font_size = 18
+	label.modulate = Color(0.9,0.84,0.66)
+	label.rotation.y = PI
+	add_child(label)
+
+func _add_period_bin(at: Vector3) -> void:
+	var bin := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.28
+	mesh.bottom_radius = 0.34
+	mesh.height = 0.82
+	bin.mesh = mesh
+	bin.position = at + Vector3(0,0.41,0)
+	bin.material_override = _facade_material(Color(0.16,0.19,0.18))
+	add_child(bin)
+	var lid := MeshInstance3D.new()
+	var lid_mesh := CylinderMesh.new()
+	lid_mesh.top_radius = 0.30
+	lid_mesh.bottom_radius = 0.30
+	lid_mesh.height = 0.07
+	lid.mesh = lid_mesh
+	lid.position = at + Vector3(0,0.84,0)
+	lid.material_override = _facade_material(Color(0.28,0.30,0.28))
+	add_child(lid)
+
+func _add_period_planter(at: Vector3) -> void:
+	_add_flat_surface(at + Vector3(0,0.16,0), Vector2(2.2,1.0), Color(0.28,0.22,0.17))
+	for i in range(3):
+		var shrub := MeshInstance3D.new()
+		var mesh := SphereMesh.new()
+		mesh.radius = 0.42
+		mesh.height = 0.65
+		shrub.mesh = mesh
+		shrub.position = at + Vector3(-0.62 + float(i) * 0.62,0.62,0)
+		shrub.material_override = _facade_material(Color(0.17,0.25,0.17))
+		add_child(shrub)
 
