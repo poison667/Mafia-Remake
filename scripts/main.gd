@@ -331,7 +331,7 @@ func _build_bell_street_streetscape() -> void:
 			var segment_mid := (segment[0] + segment[1]) * 0.5
 			var segment_length := segment[1] - segment[0]
 			_add_streetscape_box(Vector3(segment_mid, 0.13, z_edge), Vector3(segment_length, 0.26, 0.28), curb)
-			var gutter_z := z_edge + (0.20 if z_edge < 0.0 or z_edge < 34.0 else -0.20)
+			var gutter_z := z_edge + (0.20 if is_equal_approx(z_edge, -5.08) or is_equal_approx(z_edge, 29.08) else -0.20)
 			_add_streetscape_box(Vector3(segment_mid, 0.055, gutter_z), Vector3(segment_length, 0.035, 0.12), gutter)
 	# West and east connectors: kerbs are interrupted at the north-south crosswalk.
 	for x_edge in [-44.58, -35.42, 37.42, 46.58]:
@@ -340,7 +340,7 @@ func _build_bell_street_streetscape() -> void:
 			var segment_mid := (segment[0] + segment[1]) * 0.5
 			var segment_length := segment[1] - segment[0]
 			_add_streetscape_box(Vector3(x_edge, 0.13, segment_mid), Vector3(0.28, 0.26, segment_length), curb)
-			var gutter_x := x_edge + (0.20 if x_edge < 0.0 else -0.20)
+			var gutter_x := x_edge + (0.20 if is_equal_approx(x_edge, -44.58) or is_equal_approx(x_edge, 37.42) else -0.20)
 			_add_streetscape_box(Vector3(gutter_x, 0.055, segment_mid), Vector3(0.12, 0.035, segment_length), gutter)
 	# Modular sidewalk joints; the restrained dark joints sit just above the existing paving.
 	for x in range(-48, 49, 4):
