@@ -187,3 +187,5 @@ A successful headless scene launch is not sufficient to prove that the main scri
 ## Main-scene script load gate
 
 The display-backed verification must instantiate the configured main scene and confirm the procedural builder script loads without GDScript parse errors. Expressions derived from untyped nested arrays or loop values must use explicit types/conversions where inference is ambiguous.
+
+Runtime script-load checks must cover every repeated procedural geometry loop. Fixing one occurrence is not sufficient when the same inferred expression appears in a second road segment loop; the full script must load without parse errors.
