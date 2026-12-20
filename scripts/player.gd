@@ -25,6 +25,7 @@ var interaction_scan_timer := 0.0
 var current_prompt := ""
 
 func _ready() -> void:
+	add_to_group("player_character")
 	_build_body()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -40,6 +41,8 @@ func _build_body() -> void:
 	visual.name = "PlayerAppearance"
 	visual.set("clothing_color", Color(0.16, 0.20, 0.25))
 	visual.set("hair_color", Color(0.10, 0.085, 0.07))
+	visual.set("hat_style", 1)
+	visual.set("accessory_color", Color(0.66, 0.49, 0.25))
 	add_child(visual)
 	camera_pivot = Node3D.new()
 	camera_pivot.name = "CameraPivot"
@@ -129,6 +132,8 @@ func _physics_process(delta: float) -> void:
 
 func _set_crouching(enabled: bool) -> void:
 	is_crouching = enabled
+	if visual != null:
+		visual.set("crouched", enabled)
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collision != null and collision.shape is CapsuleShape3D:
 		collision.position.y = 0.58 if enabled else 0.9
