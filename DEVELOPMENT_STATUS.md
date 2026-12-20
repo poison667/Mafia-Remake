@@ -656,3 +656,15 @@ Completed source changes: player sedan exterior trim and grille; lamp bezels; wh
 ## M062 — Bell Street architectural quality pass
 
 Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: ground-floor stringcourses and fascia; brass accent bands; paired entrance pilasters and transom; upper-window mullions and bracketed sills; stepped roof coping; small rooftop service vents. The pass is attached to the existing `_add_building` generation path and does not alter building shell dimensions, collision, street coordinates, portals, interactions or save data. Godot 4.8 CI and in-editor visual inspection remain required before declaring the pass fully validated.
+
+
+## M063 — Bell Street architectural variation
+- Added four deterministic roof crown treatments to break the repeated skyline.
+- Added compact chimney stacks, cap courses and paired rooftop vents.
+- Added side-elevation window surrounds and glazing on qualifying town-centre buildings.
+- Added masonry corner quoins and a side stringcourse.
+- Added layered visual shop-display forms behind existing ground-floor glazing.
+- Added a rear service-elevation band for secondary-view completeness.
+- Scope is restricted to the original central town block; no new district or map expansion.
+- All additions are visual-only MeshInstance3D children; existing collision, portals, interaction IDs and save data are unchanged.
+- Automated Godot 4.8 validation pending for this commit.
