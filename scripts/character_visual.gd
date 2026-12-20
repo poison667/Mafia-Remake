@@ -13,6 +13,7 @@ var walk_clock := 0.0
 var torso: Node3D
 
 func _ready() -> void:
+	torso = self
 	_build()
 
 func _process(delta: float) -> void:
@@ -35,13 +36,13 @@ func _process(delta: float) -> void:
 		right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 3.0)
 		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 3.0)
 		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 3.0)
+		position.y = move_toward(position.y, 0.0, delta * 0.16)
 
 func _build() -> void:
 	var jacket := _material(clothing_color)
 	var shirt := _material(Color(0.78, 0.72, 0.61))
 	var brass := _material(Color(0.66, 0.49, 0.25))
 	var dark := _material(Color(0.08, 0.065, 0.05))
-	var shirt := _material(Color(0.76, 0.70, 0.57))
 	var skin := _material(skin_color)
 	var hair := _material(hair_color)
 	var trousers := _material(clothing_color.darkened(0.38))
