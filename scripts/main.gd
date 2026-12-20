@@ -3794,7 +3794,7 @@ func _process(delta: float) -> void:
 		map_refresh_timer -= delta
 		if map_refresh_timer <= 0.0:
 			map_refresh_timer = 0.25
-			map_view.set_map_data(navigation_manager.get_locations(), player.global_position, String(navigation_manager.get("waypoint_id")))
+			map_view.call("set_map_data", navigation_manager.get_locations(), player.global_position, String(navigation_manager.get("waypoint_id")))
 	clock_accumulator += delta
 	if clock_accumulator >= 1.0:
 		clock_accumulator = 0.0
@@ -3934,11 +3934,11 @@ func _build_navigation_ui() -> void:
 	close_button.pressed.connect(_toggle_world_map)
 	footer.add_child(close_button)
 	hud_layer.add_child(map_panel)
-	map_view.set_map_data(navigation_manager.get_locations(), player.global_position if player != null else Vector3.ZERO, "")
+	map_view.call("set_map_data", navigation_manager.get_locations(), player.global_position if player != null else Vector3.ZERO, "")
 
 func _on_map_destination_selected(id: String) -> void:
 	navigation_manager.set_waypoint(id)
-	map_view.set_map_data(navigation_manager.get_locations(), player.global_position, id)
+	map_view.call("set_map_data", navigation_manager.get_locations(), player.global_position, id)
 
 func _toggle_world_map() -> void:
 	map_open = not map_open
