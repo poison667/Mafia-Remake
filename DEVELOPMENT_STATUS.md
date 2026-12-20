@@ -554,3 +554,17 @@ Implemented in source:
 - Older save files without navigation data remain supported.
 
 Visual testing is still required for map readability at 1280×720, destination label overlap, and waypoint visibility from the full range of terrain elevations.
+
+## Milestone 053 — The Bell Street Archive
+
+Implemented in source:
+- Added `scripts/chapter_manager.gd` with three linked narrative chapters and twelve ordered interaction objectives.
+- Added Ida Mercer as the archive editor near Bell Street Civic Square.
+- Added printing press display, archive photograph case, and editor's board interactions.
+- Reuses existing George Bell, market noticeboard, Evelyn Ward, civic service board, and reading room catalogue.
+- Chapter completion awards $18, $22, and $30 once each.
+- Added a dedicated story-progress HUD line and deferred chapter dialogue messages.
+- Chapter index, objective index, completion count, and final completion state persist in F5/F9 saves.
+- Older saves without chapter data remain compatible and start the archive story at its first chapter.
+
+Godot headless import/parse and main-scene launch validation is pending for this commit.
