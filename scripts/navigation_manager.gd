@@ -23,6 +23,7 @@ var current_location := "Bell Street"
 var waypoint_id := ""
 var discovered: Array[String] = []
 var update_timer := 0.0
+var last_player_position := Vector3.ZERO
 
 func get_locations() -> Array:
 	return LOCATIONS.duplicate(true)
@@ -32,6 +33,7 @@ func set_waypoint(id: String) -> void:
 		if String(place["id"]) == id:
 			waypoint_id = id
 			waypoint_changed.emit(String(place["name"]))
+			_emit_navigation_summary(last_player_position)
 			return
 
 func clear_waypoint() -> void:
@@ -62,6 +64,7 @@ func get_waypoint_summary(position: Vector3) -> String:
 	]
 
 func update_player_position(position: Vector3, delta: float) -> void:
+	last_player_position = position
 	update_timer -= delta
 	if update_timer > 0.0:
 		return
@@ -69,9 +72,9 @@ func update_player_position(position: Vector3, delta: float) -> void:
 	var next_location := _detect_location(position)
 	if next_location != current_location:
 		current_location = next_location
-		if not discovered.has(current_location):
-			discovered.append(current_location)
 		location_changed.emit(current_location)
+	if not discovered.has(current_location):
+		discovered.append(current_location)
 	if not waypoint_id.is_empty():
 		var destination := get_waypoint_position()
 		var distance := Vector2(position.x - destination.x, position.z - destination.z).length()
@@ -127,3 +130,4 @@ func load_save_data(data: Dictionary) -> void:
 			if entry is String and not discovered.has(entry):
 				discovered.append(entry)
 	waypoint_changed.emit(get_waypoint_name())
+	_emit_navigation_summary(last_player_position)
