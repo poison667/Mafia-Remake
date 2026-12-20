@@ -652,3 +652,7 @@ Completed a shared character presentation upgrade for the player, named resident
 ## M061 — vehicle presentation and handling quality
 
 Completed source changes: player sedan exterior trim and grille; lamp bezels; wheel hubcaps/lug detailing; cabin door cards, armrests, seat backs and dashboard instrumentation; matching detail pass for parked and traffic cars; smoothed steering input; speed-sensitive steering; subtle camera cornering roll. Existing drive controls, collision dimensions, traffic routes, camera handoff and save data are unchanged. Godot 4.8 CI validation is required before marking parser/headless startup status complete. In-editor visual inspection and low-end hardware frame-rate measurement remain outstanding.
+
+## M062 — Bell Street architectural quality pass
+
+Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: ground-floor stringcourses and fascia; brass accent bands; paired entrance pilasters and transom; upper-window mullions and bracketed sills; stepped roof coping; small rooftop service vents. The pass is attached to the existing `_add_building` generation path and does not alter building shell dimensions, collision, street coordinates, portals, interactions or save data. Godot 4.8 CI and in-editor visual inspection remain required before declaring the pass fully validated.
