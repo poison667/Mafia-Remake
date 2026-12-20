@@ -430,3 +430,7 @@ The runtime renderer found two additional kerb-segment expressions in the second
 ## M069 — Runtime character and navigation compilation fixes
 
 Display-backed launch exposed two additional typed-array inference errors in resident appearance setup and a missing navigation-summary helper. Character tone values now have explicit Color types, and the navigation manager now emits its existing waypoint summary through a single helper used by waypoint selection and save restoration.
+
+
+### M070 — Bell Street presentation and HUD refinement
+The default HUD now presents a compact district header and essential player/story status, with optional live world-system telemetry on **F1**. Interaction, dialogue and vehicle readouts use bottom-anchored layouts so they remain aligned at different viewport sizes. Daylight sky colour, ambient energy and fog density have been balanced for clearer street readability without adding realtime lights or post-processing.
