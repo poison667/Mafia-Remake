@@ -605,3 +605,11 @@
 - Added six tailoring details to the shared character visual kit.
 - Added footway courses, staggered paving joints, curbside grates and ringed utility covers.
 - Kept all new street details visual-only and low-cost.
+
+
+## 072 — Bell Street facade identity and public realm
+
+- Added five distinct central-building facade identities to reduce repeated silhouettes.
+- Added masonry floor bands, sash-window rails, downpipes, service boxes, entrance hoods, parapet caps and side-return details.
+- Added foreground footway stone courses, staggered paving joints, shop thresholds, cast-iron bollards, utility covers and curbside street furniture.
+- Kept all new geometry visual-only and compatible with the Compatibility renderer.
