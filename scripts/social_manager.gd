@@ -209,8 +209,10 @@ func load_save_data(data: Dictionary) -> void:
 		if saved is Dictionary:
 			for character_id in CHARACTER_DIRECTORY:
 				if saved.has(character_id):
-					match key:
-						"acquaintance_scores": acquaintance_scores[character_id] = clampi(int(saved[character_id]), 0, 30)
-						"acquaintance_counts": acquaintance_counts[character_id] = maxi(0, int(saved[character_id]))
-						"acquaintance_memories": acquaintance_memories[character_id] = saved[character_id].duplicate() if saved[character_id] is Array else []
+					if key == "acquaintance_scores":
+						acquaintance_scores[character_id] = clampi(int(saved[character_id]), 0, 30)
+					elif key == "acquaintance_counts":
+						acquaintance_counts[character_id] = maxi(0, int(saved[character_id]))
+					elif key == "acquaintance_memories":
+						acquaintance_memories[character_id] = saved[character_id].duplicate() if saved[character_id] is Array else []
 	relationships_changed.emit()
