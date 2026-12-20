@@ -15,6 +15,9 @@ var left_leg: Node3D
 var right_leg: Node3D
 var walk_clock := 0.0
 var torso: Node3D
+var head: MeshInstance3D
+var animation_blend := 0.0
+var stride_strength := 0.0
 
 func _ready() -> void:
 	torso = self
@@ -23,27 +26,35 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var actor := get_parent() as CharacterBody3D
 	var speed := Vector2(actor.velocity.x, actor.velocity.z).length() if actor != null else 0.0
-	var moving := speed > 0.35 and not crouched
+	var moving := speed > 0.22
+	var target_blend := clampf(speed / 5.0, 0.0, 1.0) if moving else 0.0
+	animation_blend = move_toward(animation_blend, target_blend, delta * 5.0)
+	stride_strength = animation_blend * (0.55 if crouched else 1.0)
 	scale.y = move_toward(scale.y, 0.78 if crouched else 1.0, delta * 5.0)
 	if moving:
-		walk_clock += delta * lerpf(6.0, 11.0, clampf(speed / 8.0, 0.0, 1.0))
-		var strength := clampf(speed / 5.0, 0.0, 1.0)
-		var swing := sin(walk_clock) * 0.48 * strength
-		left_arm.rotation.x = swing
-		right_arm.rotation.x = -swing
-		left_leg.rotation.x = -swing
-		right_leg.rotation.x = swing
+		walk_clock += delta * lerpf(5.5, 12.0, clampf(speed / 8.0, 0.0, 1.0))
+		var swing := sin(walk_clock) * (0.46 if not crouched else 0.20) * stride_strength
+		var counter_swing := sin(walk_clock + 0.72) * 0.10 * stride_strength
+		left_arm.rotation.x = lerpf(left_arm.rotation.x, swing + counter_swing, delta * 12.0)
+		right_arm.rotation.x = lerpf(right_arm.rotation.x, -swing + counter_swing, delta * 12.0)
+		left_leg.rotation.x = lerpf(left_leg.rotation.x, -swing * 0.92, delta * 12.0)
+		right_leg.rotation.x = lerpf(right_leg.rotation.x, swing * 0.92, delta * 12.0)
 		if actor != null:
-			torso.rotation.z = -clampf(actor.velocity.x * 0.018, -0.1, 0.1)
-		position.y = absf(sin(walk_clock * 2.0)) * 0.04 * strength
+			torso.rotation.z = lerpf(torso.rotation.z, -clampf(actor.velocity.x * 0.018, -0.10, 0.10), delta * 7.0)
+			torso.rotation.x = lerpf(torso.rotation.x, 0.06 if crouched else -0.025, delta * 5.0)
+		position.y = absf(sin(walk_clock * 2.0)) * 0.035 * stride_strength
 	else:
 		idle_clock += delta
-		left_arm.rotation.x = move_toward(left_arm.rotation.x, 0.0, delta * 3.0)
-		right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 3.0)
-		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 3.0)
-		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 3.0)
-		torso.rotation.z = move_toward(torso.rotation.z, 0.0, delta * 2.0)
+		var idle_sway := sin(idle_clock * 1.1) * 0.018
+		left_arm.rotation.x = move_toward(left_arm.rotation.x, idle_sway, delta * 3.2)
+		right_arm.rotation.x = move_toward(right_arm.rotation.x, -idle_sway, delta * 3.2)
+		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 4.0)
+		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 4.0)
+		torso.rotation.z = move_toward(torso.rotation.z, 0.0, delta * 2.5)
+		torso.rotation.x = move_toward(torso.rotation.x, 0.0, delta * 2.5)
 		position.y = sin(idle_clock * 1.35) * 0.012
+	if head != null:
+		head.rotation.x = lerpf(head.rotation.x, (0.025 if moving else sin(idle_clock * 0.8) * 0.018), delta * 3.0)
 
 func _build() -> void:
 	var jacket := _material(clothing_color)
@@ -66,21 +77,66 @@ func _build() -> void:
 	_add_sphere("RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 1.80, -0.116), dark)
 	_add_box("JacketPocket", Vector3(0.13, 0.10, 0.035), Vector3(0.17, 1.24, -0.19), jacket)
 	_add_box("CoatHem", Vector3(0.50, 0.10, 0.31), Vector3(0, 0.78, 0), jacket)
+	_add_box("LeftCoatTail", Vector3(0.20, 0.32, 0.08), Vector3(-0.15, 0.63, 0.16), jacket)
+	_add_box("RightCoatTail", Vector3(0.20, 0.32, 0.08), Vector3(0.15, 0.63, 0.16), jacket)
+	_add_box("Collar", Vector3(0.30, 0.10, 0.10), Vector3(0, 1.48, -0.12), shirt)
+	_add_box("PocketFlap", Vector3(0.16, 0.045, 0.04), Vector3(0.17, 1.30, -0.215), brass)
 	_add_sphere("UpperButton", Vector3(0.035, 0.035, 0.025), Vector3(0, 1.28, -0.211), brass)
 	_add_sphere("LowerButton", Vector3(0.035, 0.035, 0.025), Vector3(0, 1.05, -0.211), brass)
 	_add_cylinder("Neck", 0.105, 0.18, Vector3(0, 1.52, 0), skin)
-	_add_sphere("Head", Vector3(0.25, 0.32, 0.24), Vector3(0, 1.76, 0), skin)
+	head = _add_sphere("Head", Vector3(0.25, 0.32, 0.24), Vector3(0, 1.76, 0), skin)
+	_add_sphere("LeftEye", Vector3(0.035, 0.035, 0.025), Vector3(-0.075, 1.80, -0.116), dark)
+	_add_sphere("RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 1.80, -0.116), dark)
+	_add_sphere("Nose", Vector3(0.045, 0.065, 0.055), Vector3(0, 1.735, -0.145), skin)
+	_add_box("LeftBrow", Vector3(0.085, 0.022, 0.025), Vector3(-0.075, 1.855, -0.135), hair)
+	_add_box("RightBrow", Vector3(0.085, 0.022, 0.025), Vector3(0.075, 1.855, -0.135), hair)
+	_add_sphere("LeftEar", Vector3(0.055, 0.095, 0.07), Vector3(-0.245, 1.76, 0.0), skin)
+	_add_sphere("RightEar", Vector3(0.055, 0.095, 0.07), Vector3(0.245, 1.76, 0.0), skin)
 	_add_sphere("Hair", Vector3(0.255, 0.14, 0.245), Vector3(0, 1.94, 0.015), hair)
 	_add_box("Hairline", Vector3(0.43, 0.10, 0.12), Vector3(0, 1.84, -0.19), hair)
 	_build_hat()
 	left_arm = _limb("LeftArm", Vector3(-0.34, 1.36, 0), 0.13, 0.68, jacket)
 	right_arm = _limb("RightArm", Vector3(0.34, 1.36, 0), 0.13, 0.68, jacket)
+	_add_box_to(left_arm, "LeftCuff", Vector3(0.24, 0.10, 0.24), Vector3(0, -0.29, -0.005), brass)
+	_add_box_to(right_arm, "RightCuff", Vector3(0.24, 0.10, 0.24), Vector3(0, -0.29, -0.005), brass)
+	_add_sphere_to(left_arm, "LeftShoulderSeam", Vector3(0.16, 0.13, 0.15), Vector3(0, 0.27, 0), jacket)
+	_add_sphere_to(right_arm, "RightShoulderSeam", Vector3(0.16, 0.13, 0.15), Vector3(0, 0.27, 0), jacket)
 	_add_sphere("LeftHand", Vector3(0.12, 0.13, 0.12), Vector3(-0.36, 0.94, 0), skin)
 	_add_sphere("RightHand", Vector3(0.12, 0.13, 0.12), Vector3(0.36, 0.94, 0), skin)
 	left_leg = _limb("LeftLeg", Vector3(-0.14, 0.47, 0), 0.145, 0.76, trousers)
 	right_leg = _limb("RightLeg", Vector3(0.14, 0.47, 0), 0.145, 0.76, trousers)
 	_add_box("LeftShoe", Vector3(0.19, 0.12, 0.34), Vector3(-0.14, 0.08, -0.065), shoes)
 	_add_box("RightShoe", Vector3(0.19, 0.12, 0.34), Vector3(0.14, 0.08, -0.065), shoes)
+	_add_box("LeftSole", Vector3(0.20, 0.045, 0.35), Vector3(-0.14, 0.035, -0.07), dark)
+	_add_box("RightSole", Vector3(0.20, 0.045, 0.35), Vector3(0.14, 0.035, -0.07), dark)
+	_add_box("LeftTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(-0.14, 0.48, -0.147), belt)
+	_add_box("RightTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(0.14, 0.48, -0.147), belt)
+
+func _add_box_to(parent: Node3D, part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	part.mesh = mesh
+	part.position = at
+	part.material_override = material
+	parent.add_child(part)
+	return part
+
+
+func _add_sphere_to(parent: Node3D, part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	part.mesh = mesh
+	part.scale = dimensions
+	part.position = at
+	part.material_override = material
+	parent.add_child(part)
+	return part
+
 
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
