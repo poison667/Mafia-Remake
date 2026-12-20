@@ -130,3 +130,14 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Named NPC attention turns must ease toward the player and stop updating when outside the existing attention radius.
 - Shoulder camera changes must interpolate without altering spring-arm collision or zoom limits.
 - Verify player, named NPC and pedestrian appearance at normal gameplay camera distance and inspect low-end frame pacing.
+
+## Milestone 061 vehicle-quality acceptance checks
+
+- Front/rear orientation is readable through the grille, lamp bezels, trunk and bumper arrangement.
+- Chrome trim, fender accents and wheel hubs remain attached to the body/wheel positions and do not intrude into the road surface.
+- Dashboard, seat backs and door cards remain visible through the glazing without obscuring the driver view.
+- Parked and traffic vehicles use the same period-inspired material/proportion language while remaining visual-only.
+- Steering input eases smoothly and speed-sensitive steering remains controllable at low speed and stable at higher speed.
+- Camera cornering roll stays subtle; mouse look, spring-arm collision, wheel zoom and player camera handoff continue to function.
+- Existing vehicle collision dimensions, traffic route waypoints, save data and world coordinates remain unchanged.
+- Confirm visual alignment in Godot and measure frame pacing on the target low-end Intel HD system before accepting the vehicle art pass.
