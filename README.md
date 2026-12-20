@@ -402,3 +402,7 @@ The player sedan, parked cars and ambient traffic now share a more coherent mid-
 ## Milestone 062 — Bell Street architectural quality pass
 
 The central town building kit now receives a second, coordinated architectural detail layer: limestone stringcourses, brass-toned shop fascia, paired entrance pilasters, glazed transom panels, upper-floor window mullions and bracketed sills, stepped parapet coping, and compact rooftop service vents. The additions are attached to the existing procedural building shells and preserve the established street layout and collision volumes. This is a quality pass over the existing Bell Street block, not a map expansion.
+
+
+### M063 — Bell Street architectural variation
+The original town-centre building row now uses four deterministic roof-crown variants, varied chimney/vent silhouettes, side-elevation window treatments, masonry corner quoins, a continuous side stringcourse, layered shop-display forms behind the existing glazing, and a finished rear service band. The pass is limited to the existing central block; it does not enlarge the map or alter building collision envelopes.
