@@ -771,3 +771,9 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added a separate entrance surround, brass address plaque, paired lantern housings and a continuous fascia line.
 - Existing footprints, collision envelopes, roads and navigation remain unchanged.
 - Runtime validation: pending for this commit.
+
+## M076 — Bell Street civic street composition
+- Added paired stone tree pits and low-cost tree crowns at the outer sidewalk edges.
+- Added a pillar post box, glazed telephone kiosk, public clock, fire hydrant, civic notice case, and paired enamel direction plates.
+- Kept all additions visual-only; existing collision, navigation, door targets, and road geometry are unchanged.
+- Pending automated Godot 4.8 validation and actual runtime capture.
