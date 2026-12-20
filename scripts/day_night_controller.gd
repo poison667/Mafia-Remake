@@ -30,17 +30,17 @@ func set_time_minutes(minutes: float) -> void:
 	var dawn_color := Color(0.78, 0.48, 0.34)
 	var noon_color := Color(0.94, 0.91, 0.82)
 	var sky_top_night := Color(0.018, 0.032, 0.075)
-	var sky_top_day := Color(0.19, 0.34, 0.52)
+	var sky_top_day := Color(0.24, 0.40, 0.59)
 	var horizon_night := Color(0.09, 0.12, 0.18)
-	var horizon_day := Color(0.68, 0.63, 0.55)
+	var horizon_day := Color(0.70, 0.69, 0.65)
 
 	_sun.rotation_degrees.x = lerpf(12.0, -72.0, sun_height)
 	_sun.rotation_degrees.y = -28.0
 	_sun.light_energy = lerpf(0.10, 1.18, day_factor)
 	_sun.light_color = night_color.lerp(noon_color, day_factor).lerp(dawn_color, twilight * 0.38)
-	_environment.ambient_light_energy = lerpf(0.24, 0.72, day_factor)
+	_environment.ambient_light_energy = lerpf(0.28, 0.82, day_factor)
 	_environment.fog_light_color = Color(0.09, 0.12, 0.19).lerp(Color(0.48, 0.44, 0.40), day_factor).lerp(dawn_color, twilight * 0.25)
-	_environment.fog_density = lerpf(0.0032, 0.0018, day_factor)
+	_environment.fog_density = lerpf(0.0028, 0.00145, day_factor)
 	if _sky_material != null:
 		_sky_material.sky_top_color = sky_top_night.lerp(sky_top_day, day_factor)
 		_sky_material.sky_horizon_color = horizon_night.lerp(horizon_day, day_factor).lerp(dawn_color, twilight * 0.32)
