@@ -45,3 +45,13 @@ This is the acceptance gate for the Bell Street vertical slice and every future 
 ## Current vertical-slice target
 
 Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/reading room → residential lane. The larger countryside and Northline districts remain in the project, but new geographic expansion is paused until this slice passes the standard.
+
+## Milestone 051 gameplay usability acceptance checks
+
+- Sprint stamina drains only while sprinting in motion and recovers during rest/normal movement.
+- Crouch changes collision capsule and camera height together; test doorways and interior portals.
+- Camera shoulder swap and zoom preserve SpringArm collision handling.
+- Interaction prompt appears only when a talkable target is under the camera ray and in range.
+- Pause freezes gameplay while keeping pause-menu controls responsive; resume restores mouse capture.
+- Vehicle speed is readable while driving; headlights and horn respond only during driving.
+- Clock and coordinate readouts remain compact and do not obscure the central play view.
