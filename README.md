@@ -422,3 +422,7 @@ Bell Street now has a lightweight time-of-day lighting controller tied to the ex
 ## M067 — Main-scene type inference correction
 
 The display-backed runtime test exposed several inferred Variant expressions in the large procedural world builder that Godot could not type-check when loading the main scene as a script resource. Explicit float annotations and numeric conversions were added to those procedural geometry calculations. This preserves the generated dimensions and positions while making the script's types explicit.
+
+## M068 — Complete kerb segment typing
+
+The runtime renderer found two additional kerb-segment expressions in the second connector loop that needed explicit numeric typing. Both were corrected using the same float conversion as the first street edge loop.
