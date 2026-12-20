@@ -729,3 +729,14 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Anchored the interaction prompt, vehicle status and dialogue panel to viewport edges rather than fixed 1280×720 coordinates.
 - Balanced the procedural sky, daylight ambient energy and fog for improved street-level separation; no extra realtime lights or post-processing were added.
 - Actual M069 main-scene capture was inspected before this pass. M070 requires its own display-backed capture and parser run before visual acceptance.
+
+
+## M071 — Bell Street street-level finish
+
+- Refined the reusable humanoid kit with shoulder tailoring, coat-front piping, chest seams, cuff fasteners, shoe toe caps and a rear coat seam.
+- Added footway stone-course lines and staggered paving joints along Main Avenue.
+- Added shallow curbside drainage grates with individual ribs.
+- Added ringed utility access covers near the civic approach.
+- All additions use lightweight primitive meshes, avoid new collision bodies and do not alter player/NPC navigation, vehicle movement, save data or map dimensions.
+- The changes target the exact shortcomings observed in the M070 runtime capture: blocky clothing silhouette and visually empty foreground paving.
+- M071 parser, headless scene and actual runtime capture are pending its CI run.
