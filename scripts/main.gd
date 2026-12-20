@@ -342,6 +342,11 @@ func _build_bell_street_streetscape() -> void:
 			_add_streetscape_box(Vector3(x_edge, 0.13, segment_mid), Vector3(0.28, 0.26, segment_length), curb)
 			var gutter_x := x_edge + (0.20 if is_equal_approx(x_edge, -44.58) or is_equal_approx(x_edge, 37.42) else -0.20)
 			_add_streetscape_box(Vector3(gutter_x, 0.055, segment_mid), Vector3(0.12, 0.035, segment_length), gutter)
+	# Concrete apron strips close the small gaps between the original sidewalk planes and new kerbs.
+	for z_apron in [-5.55, 7.55, 28.72, 39.28]:
+		_add_flat_surface(Vector3(0, 0.046, z_apron), Vector2(100, 0.9), paving)
+	for x_apron in [-45.1, -34.9, 36.95, 47.05]:
+		_add_flat_surface(Vector3(x_apron, 0.046, 17.5), Vector2(0.9, 33), paving)
 	# Modular sidewalk joints; the restrained dark joints sit just above the existing paving.
 	for x in range(-48, 49, 4):
 		for z_side in [-7.5, 9.5, 27.0, 41.0]:
