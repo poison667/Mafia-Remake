@@ -394,3 +394,7 @@ The Bell Street interior set now has room-specific visual finishing for the groc
 
 ### M060 — Character appearance and animation quality
 The shared procedural character rig now has a fuller face assembly, period clothing details, articulated cuffs/shoulder seams, coat tails, trouser creases and shoe soles. Locomotion blends more smoothly between idle, walking, sprinting and crouched movement; residents receive stable skin/hair variants, and nearby named characters turn toward the player with eased rotation. Player shoulder-camera switching is now eased rather than snapping. The system remains mesh-based and asset-free for the Compatibility renderer.
+
+## Milestone 061 — period sedan presentation and driving refinement
+
+The player sedan, parked cars and ambient traffic now share a more coherent mid-century design language. The driveable car gains a detailed grille, front/rear lamp bezels, fender accents, wheel hubs and lug details, beltline chrome, door cards, armrests, seat backs and a more legible dashboard. Parked and traffic cars receive matching roof, hubcap and side-trim accents. Driving input now eases into steering, steering authority tapers at higher speed, and the chase camera adds a restrained cornering roll. Existing controls, vehicle collision, route movement, enter/exit camera handoff, and world geometry remain intact.
