@@ -90,6 +90,7 @@ func _ready() -> void:
 	_build_district_expansion()
 	_build_bell_street_streetscape()
 	_build_bell_street_foreground_finish()
+	_build_bell_street_public_realm_pass()
 	_build_ambience()
 	_build_hud()
 	_build_pause_menu()
@@ -251,6 +252,145 @@ func _build_city() -> void:
 		_add_building(Vector3(-28, 0, -12 + i * 6), Vector3(8, 10, 5))
 		_add_building(Vector3(28, 0, -12 + i * 6), Vector3(8, 11, 5))
 
+
+func _add_bell_street_identity_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
+	# M072: give each central block a recognisable civic/commercial facade identity.
+	var width := dimensions.x
+	var height := dimensions.y
+	var depth := dimensions.z
+	var variant := posmod(int(abs(at.x * 5.0 + at.z * 3.0)), 5)
+	var brass := _facade_material(Color(0.66, 0.50, 0.28))
+	var dark_metal := _facade_material(Color(0.12, 0.14, 0.15))
+	var warm_brick := _facade_material(Color(0.34, 0.22, 0.17))
+	var pale_stone := _facade_material(Color(0.64, 0.57, 0.46))
+	# 1. Continuous floor-level masonry bands break up uninterrupted wall planes.
+	for band_y in [-height * 0.5 + 2.30, height * 0.5 - 1.35]:
+		_add_facade_box(body, Vector3(width + 0.20, 0.10, 0.16), Vector3(0, band_y, front_z - 0.12), brass if band_y > 0.0 else pale_stone)
+	# 2. Window lintels, central mullions and lower transom rails create readable sash windows.
+	var columns := clampi(int(floor(width / 2.0)), 2, 4)
+	var floors := clampi(int(floor((height - 1.0) / 2.65)), 1, 4)
+	var spacing := width / float(columns + 1)
+	for floor_index in range(floors):
+		var window_y := -height * 0.5 + 2.55 + float(floor_index) * 2.65
+		if window_y > height * 0.5 - 0.65:
+			continue
+		for column in range(columns):
+			var window_x := -width * 0.5 + spacing * float(column + 1)
+			if floor_index == 0 and absf(window_x) < 0.9:
+				continue
+			_add_facade_box(body, Vector3(1.02, 0.10, 0.17), Vector3(window_x, window_y + 0.78, front_z - 0.10), pale_stone)
+			_add_facade_box(body, Vector3(0.055, 1.08, 0.075), Vector3(window_x, window_y, front_z - 0.16), brass)
+			_add_facade_box(body, Vector3(0.84, 0.055, 0.075), Vector3(window_x, window_y - 0.18, front_z - 0.16), brass)
+	# 3. Downpipes and 4. wall-mounted service boxes add believable vertical street detail.
+	for side in [-1.0, 1.0]:
+		var pipe_x := side * (width * 0.5 - 0.34)
+		_add_facade_box(body, Vector3(0.075, height - 0.75, 0.075), Vector3(pipe_x, 0, front_z - 0.18), dark_metal)
+		_add_facade_box(body, Vector3(0.28, 0.42, 0.12), Vector3(pipe_x - side * 0.20, -height * 0.5 + 0.65, front_z - 0.20), dark_metal)
+	# 5. Five distinct upper-storey treatments make neighbouring silhouettes less interchangeable.
+	if variant == 0:
+		var bay_y := minf(height * 0.5 - 2.0, 1.0)
+		_add_facade_box(body, Vector3(width * 0.42, 0.18, 0.62), Vector3(0, bay_y - 0.72, front_z - 0.38), stone)
+		_add_facade_box(body, Vector3(width * 0.42, 0.16, 0.62), Vector3(0, bay_y + 0.70, front_z - 0.38), brass)
+		for pane in [-1.0, 0.0, 1.0]:
+			_add_facade_box(body, Vector3(0.055, 1.20, 0.07), Vector3(pane * width * 0.13, bay_y, front_z - 0.43), brass)
+	elif variant == 1:
+		for side in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.42, height * 0.42, 0.22), Vector3(side * width * 0.27, 0, front_z - 0.20), warm_brick)
+		var medallion := MeshInstance3D.new()
+		var medallion_mesh := SphereMesh.new()
+		medallion_mesh.radius = 0.25
+		medallion_mesh.height = 0.12
+		medallion.mesh = medallion_mesh
+		medallion.position = Vector3(0, height * 0.5 - 1.0, front_z - 0.28)
+		medallion.material_override = brass
+		body.add_child(medallion)
+	elif variant == 2:
+		var balcony_y := minf(height * 0.5 - 1.55, 1.65)
+		_add_facade_box(body, Vector3(width * 0.46, 0.13, 0.62), Vector3(0, balcony_y - 0.72, front_z - 0.36), stone)
+		_add_facade_box(body, Vector3(width * 0.46, 0.10, 0.62), Vector3(0, balcony_y + 0.10, front_z - 0.36), dark_metal)
+		for rail in range(5):
+			var rail_x := -width * 0.20 + float(rail) * width * 0.10
+			_add_facade_box(body, Vector3(0.045, 0.34, 0.055), Vector3(rail_x, balcony_y - 0.10, front_z - 0.36), dark_metal)
+	elif variant == 3:
+		_add_facade_box(body, Vector3(width * 0.58, 0.82, 0.20), Vector3(0, height * 0.5 - 1.15, front_z - 0.24), warm_brick)
+		_add_facade_box(body, Vector3(width * 0.52, 0.10, 0.24), Vector3(0, height * 0.5 - 0.68, front_z - 0.28), brass)
+	else:
+		for side in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.55, 1.85, 0.30), Vector3(side * width * 0.32, height * 0.5 - 1.65, front_z - 0.25), pale_stone)
+		_add_facade_box(body, Vector3(width * 0.50, 0.18, 0.30), Vector3(0, height * 0.5 - 0.48, front_z - 0.26), brass)
+	# 6. Selected buildings receive a projecting entrance hood and 7. paired bracket supports.
+	if variant == 0 or variant == 3:
+		_add_facade_box(body, Vector3(2.05, 0.16, 0.78), Vector3(0, -height * 0.5 + 2.18, front_z - 0.48), dark_metal)
+		for side in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.10, 0.50, 0.12), Vector3(side * 0.82, -height * 0.5 + 1.92, front_z - 0.45), brass)
+	# 8. A contrasting parapet cap, 9. corner blocks and 10. a discreet side return complete the massing.
+	_add_facade_box(body, Vector3(width + 0.28, 0.14, depth + 0.18), Vector3(0, height * 0.5 + 0.18, 0), pale_stone)
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.34, 0.56, 0.20), Vector3(side * (width * 0.5 - 0.22), -height * 0.5 + 0.60, front_z - 0.20), brass)
+	_add_facade_box(body, Vector3(0.10, 0.12, depth * 0.78), Vector3(width * 0.5 + 0.055, height * 0.5 - 1.85, 0), pale_stone)
+
+
+func _build_bell_street_public_realm_pass() -> void:
+	# M072: bring the default camera's foreground footway up to the facade-detail standard.
+	var joint := _facade_material(Color(0.24, 0.24, 0.22))
+	var edge := _facade_material(Color(0.53, 0.49, 0.41))
+	var dark_iron := _facade_material(Color(0.12, 0.14, 0.15))
+	var inset := _facade_material(Color(0.39, 0.36, 0.31))
+	# 1. Broad transverse stone courses and 2. staggered joints cover the south footway.
+	for row in range(8):
+		var z := 8.0 + float(row) * 0.48
+		_add_streetscape_box(Vector3(0, 0.061, z), Vector3(96.0, 0.018, 0.035), edge)
+		for joint_index in range(16):
+			var x := -45.0 + float(joint_index) * 6.0 + (1.5 if row % 2 == 0 else 0.0)
+			_add_streetscape_box(Vector3(x, 0.063, z + 0.23), Vector3(0.025, 0.020, 0.43), joint)
+	# 3. Paired darker entrance thresholds identify the pedestrian approaches to the three shops.
+	for shop_x in [-18.0, 0.0, 18.0]:
+		_add_streetscape_box(Vector3(shop_x, 0.071, 10.25), Vector3(4.2, 0.035, 0.72), dark_iron)
+		for tile in range(7):
+			_add_streetscape_box(Vector3(shop_x - 1.8 + float(tile) * 0.6, 0.092, 10.25), Vector3(0.035, 0.018, 0.62), inset)
+	# 4. Small cast-iron bollards protect the two outer pedestrian corners.
+	for x in [-46.0, -42.0, 42.0, 46.0]:
+		var bollard := MeshInstance3D.new()
+		var bollard_mesh := CylinderMesh.new()
+		bollard_mesh.top_radius = 0.09
+		bollard_mesh.bottom_radius = 0.13
+		bollard_mesh.height = 0.72
+		bollard_mesh.radial_segments = 8
+		bollard.mesh = bollard_mesh
+		bollard.position = Vector3(x, 0.38, 10.2)
+		bollard.material_override = dark_iron
+		add_child(bollard)
+		_add_streetscape_box(Vector3(x, 0.72, 10.2), Vector3(0.19, 0.07, 0.19), brass if false else inset)
+	# 5. Narrow stone edging frames the sidewalk without narrowing its clear walking lane.
+	for x_edge in [-49.0, 49.0]:
+		_add_streetscape_box(Vector3(x_edge, 0.07, 9.55), Vector3(0.16, 0.04, 3.5), edge)
+	# 6. Two flush service covers and 7. paired iron inset rings add utility detail.
+	for cover_x in [-11.0, 11.0]:
+		var cover := MeshInstance3D.new()
+		var cover_mesh := CylinderMesh.new()
+		cover_mesh.top_radius = 0.27
+		cover_mesh.bottom_radius = 0.27
+		cover_mesh.height = 0.025
+		cover_mesh.radial_segments = 16
+		cover.mesh = cover_mesh
+		cover.position = Vector3(cover_x, 0.068, 9.1)
+		cover.material_override = dark_iron
+		add_child(cover)
+		var ring := MeshInstance3D.new()
+		var ring_mesh := TorusMesh.new()
+		ring_mesh.inner_radius = 0.27
+		ring_mesh.outer_radius = 0.31
+		ring.mesh = ring_mesh
+		ring.position = Vector3(cover_x, 0.084, 9.1)
+		ring.material_override = inset
+		add_child(ring)
+	# 8. A compact newspaper kiosk, 9. a public notice case and 10. a low planter pair enliven the curb.
+	_add_newspaper_box(Vector3(-33.0, 0.0, 10.8))
+	_add_period_bin(Vector3(33.0, 0.0, 10.8))
+	_add_period_planter(Vector3(-38.0, 0.0, 11.1))
+	_add_period_planter(Vector3(38.0, 0.0, 11.1))
+
+
 func _add_building(at: Vector3, dimensions: Vector3) -> void:
 	var body := StaticBody3D.new()
 	body.position = at + Vector3(0, dimensions.y * 0.5, 0)
@@ -312,6 +452,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 		_add_bell_street_architectural_detail(body, dimensions, front_z, stone, glass, wood)
 		if absf(at.x) <= 30.0 and absf(at.z) <= 20.0:
 			_add_bell_street_silhouette_pass(body, at, dimensions, front_z, stone, glass, wood)
+			_add_bell_street_identity_pass(body, at, dimensions, front_z, stone, glass, wood)
 	add_child(body)
 
 
