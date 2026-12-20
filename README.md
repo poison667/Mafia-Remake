@@ -446,3 +446,7 @@ Added ten low-cost visual refinements: layered shoulder tailoring, coat-front ed
 - Added floor masonry bands, sash-window rails, downpipes, service boxes, entrance hoods, parapet caps and side-return details.
 - Reworked the default-camera south footway with transverse stone courses, staggered joints, shop thresholds, corner bollards, utility covers and restrained street furniture.
 - The new details are visual-only; building collision, navigation, world coordinates and gameplay interactions are unchanged.
+
+
+### M073 — Character articulation refinement
+The shared character kit now parents hands to animated arm pivots and shoes, soles and trouser creases to animated leg pivots. Coat tails receive a subtle gait response and settle during idle; collar points, a tie knot and sideburn details improve the period silhouette. These are low-cost mesh changes and retain the existing player/NPC collision shapes and movement controllers.
