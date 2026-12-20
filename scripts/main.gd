@@ -431,6 +431,39 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	window_material.metallic = 0.12
 	var trim_material := StandardMaterial3D.new()
 	trim_material.albedo_color = trim_color
+	var brass_material := _facade_material(Color(0.69, 0.52, 0.27))
+	var stone_material := _facade_material(Color(0.49, 0.43, 0.34))
+	var dark_wood := _facade_material(Color(0.18, 0.12, 0.08))
+	# Continuous stone plinth and paired pilasters frame the retail frontage.
+	_add_facade_box(self, Vector3(11.9, 0.34, 0.24), at + Vector3(0, 0.34, -4.12), stone_material)
+	for side in [-1.0, 1.0]:
+		_add_facade_box(self, Vector3(0.24, 5.4, 0.28), at + Vector3(side * 5.55, 2.72, -4.10), stone_material)
+		_add_facade_box(self, Vector3(0.34, 0.22, 0.38), at + Vector3(side * 5.55, 5.35, -4.10), brass_material)
+		_add_facade_box(self, Vector3(0.34, 0.22, 0.38), at + Vector3(side * 5.55, 0.18, -4.10), brass_material)
+	# Display-window surrounds, sills and mullions give the glass a crafted frame.
+	for side in [-1.0, 1.0]:
+		var window_x := side * 3.45
+		for edge in [-1.0, 1.0]:
+			_add_facade_box(self, Vector3(0.13, 2.28, 0.18), at + Vector3(window_x + edge * 1.58, 1.65, -4.17), stone_material)
+		_add_facade_box(self, Vector3(3.25, 0.14, 0.20), at + Vector3(window_x, 2.78, -4.17), stone_material)
+		_add_facade_box(self, Vector3(3.25, 0.14, 0.20), at + Vector3(window_x, 0.52, -4.17), stone_material)
+		_add_facade_box(self, Vector3(0.09, 2.0, 0.10), at + Vector3(window_x, 1.65, -4.22), brass_material)
+		_add_facade_box(self, Vector3(3.0, 0.08, 0.10), at + Vector3(window_x, 2.15, -4.22), brass_material)
+	# A striped canvas valance and small iron brackets finish the projecting awning.
+	for stripe in range(9):
+		var stripe_x := -5.0 + float(stripe) * 1.25
+		var stripe_color := trim_color if stripe % 2 == 0 else trim_color.lightened(0.34)
+		_add_facade_box(self, Vector3(1.20, 0.48, 0.08), at + Vector3(stripe_x, 2.73, -4.49), _facade_material(stripe_color))
+	for side in [-1.0, 1.0]:
+		_add_facade_box(self, Vector3(0.10, 0.10, 0.95), at + Vector3(side * 4.9, 2.90, -4.42), dark_wood)
+		_add_facade_box(self, Vector3(0.55, 0.10, 0.10), at + Vector3(side * 4.9, 2.65, -4.08), dark_wood)
+	# Backed sign panel with a narrow brass perimeter; lettering remains readable at street level.
+	_add_facade_box(self, Vector3(8.8, 0.82, 0.18), at + Vector3(0, 4.22, -4.28), dark_wood)
+	_add_facade_box(self, Vector3(8.95, 0.09, 0.22), at + Vector3(0, 4.68, -4.30), brass_material)
+	_add_facade_box(self, Vector3(8.95, 0.09, 0.22), at + Vector3(0, 3.76, -4.30), brass_material)
+	# Low display planters soften the hard shopfront edge without narrowing the pavement.
+	for side in [-1.0, 1.0]:
+		_add_planter(at + Vector3(side * 5.0, 0, -5.0))
 	# Street-facing awning and broad display windows.
 	var awning := MeshInstance3D.new()
 	var awning_mesh := BoxMesh.new()
@@ -463,7 +496,24 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	activity_sign.rotation.y = PI
 	add_child(activity_sign)
 	storefront_status_labels.append(activity_sign)
+	_add_period_wall_lantern(at + Vector3(-5.15, 3.55, -4.35))
+	_add_period_wall_lantern(at + Vector3(5.15, 3.55, -4.35))
 	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(at.x, 0, at.z - 4.7), "E  BROWSE")
+
+func _add_period_wall_lantern(at: Vector3) -> void:
+	# Small wall-mounted metal lantern; emissive glass avoids adding more real-time lights.
+	var metal := _facade_material(Color(0.12, 0.13, 0.13))
+	var glass := _facade_material(Color(0.78, 0.58, 0.31))
+	glass.emission_enabled = true
+	glass.emission = Color(0.72, 0.34, 0.12)
+	glass.emission_energy_multiplier = 0.55
+	_add_facade_box(self, Vector3(0.12, 0.34, 0.12), at + Vector3(0, -0.20, 0.04), metal)
+	_add_facade_box(self, Vector3(0.42, 0.10, 0.26), at + Vector3(0, -0.38, -0.02), metal)
+	_add_facade_box(self, Vector3(0.24, 0.34, 0.20), at + Vector3(0, -0.72, -0.02), glass)
+	_add_facade_box(self, Vector3(0.34, 0.08, 0.28), at + Vector3(0, -0.91, -0.02), metal)
+	_add_facade_box(self, Vector3(0.34, 0.08, 0.28), at + Vector3(0, -0.52, -0.02), metal)
+
+
 
 func _build_clock_landmark() -> void:
 	var base := MeshInstance3D.new()
@@ -730,6 +780,17 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 func _build_public_square(player_ref: CharacterBody3D) -> void:
 	# A small civic square connects the original avenue to a new public reading room.
 	_add_flat_surface(Vector3(48, 0.045, -22), Vector2(28, 20), Color(0.29, 0.27, 0.23))
+	# Perimeter bands and fine paving joints make the civic square read as laid stone.
+	var paving_joint := Color(0.20, 0.19, 0.17)
+	for x in range(36, 61, 4):
+		_add_flat_surface(Vector3(float(x), 0.058, -22), Vector2(0.07, 18.5), paving_joint)
+	for z in range(-30, -13, 4):
+		_add_flat_surface(Vector3(48, 0.059, float(z)), Vector2(26.5, 0.07), paving_joint)
+	_add_flat_surface(Vector3(48, 0.062, -31.2), Vector2(27.0, 0.22), Color(0.48, 0.42, 0.32))
+	_add_flat_surface(Vector3(48, 0.062, -12.8), Vector2(27.0, 0.22), Color(0.48, 0.42, 0.32))
+	_add_planter(Vector3(35.5, 0, -16.0))
+	_add_planter(Vector3(60.5, 0, -16.0))
+	_add_period_wall_lantern(Vector3(50, 4.0, -45.3))
 	_add_flat_surface(Vector3(48, 0.06, -32), Vector2(18, 2.0), Color(0.38, 0.34, 0.28))
 	_add_bench(Vector3(39, 0, -18))
 	_add_bench(Vector3(57, 0, -18))
@@ -1800,6 +1861,25 @@ func _add_market_stall(stall_name: String, center: Vector3, canopy_color: Color,
 		for offset_z in [-1.8, 1.8]:
 			_add_room_box(Vector3(x + offset_x, 1.45, z + offset_z), Vector3(0.12, 2.9, 0.12), post_color)
 	_add_room_box(Vector3(x, 3.0, z), Vector3(5.8, 0.22, 4.0), canopy_color)
+	# Cloth edge valance and corner caps make each stall read as a fabric market canopy.
+	for stripe in range(7):
+		var stripe_x := -2.5 + float(stripe) * 0.83
+		var stripe_tint := canopy_color.lightened(0.28) if stripe % 2 == 0 else canopy_color.darkened(0.12)
+		_add_room_box(Vector3(x + stripe_x, 2.78, z - 1.96), Vector3(0.78, 0.42, 0.12), stripe_tint)
+	for side in [-1.0, 1.0]:
+		_add_room_box(Vector3(x + side * 2.76, 2.80, z), Vector3(0.12, 0.42, 3.8), canopy_color.darkened(0.12))
+	# Crate stacks, small hanging board and counter trim provide distinct retail silhouettes.
+	for crate_index in range(3):
+		var crate := MeshInstance3D.new()
+		var crate_mesh := BoxMesh.new()
+		crate_mesh.size = Vector3(0.72, 0.52, 0.58)
+		crate.mesh = crate_mesh
+		crate.position = Vector3(x - 1.65 + float(crate_index) * 1.65, 1.72, z + 0.10)
+		var crate_material := _facade_material(Color(0.38, 0.25, 0.14).lerp(canopy_color, 0.18))
+		crate.material_override = crate_material
+		add_child(crate)
+	_add_room_box(Vector3(x, 2.28, z - 2.12), Vector3(3.8, 0.10, 0.12), Color(0.16, 0.12, 0.09))
+	_add_room_box(Vector3(x, 0.18, z - 1.55), Vector3(5.4, 0.12, 0.92), canopy_color.darkened(0.25))
 	_add_room_box(Vector3(x, 0.72, z - 1.55), Vector3(5.2, 1.35, 0.85), Color(0.29, 0.19, 0.12))
 	_add_room_box(Vector3(x - 1.55, 1.55, z - 1.55), Vector3(1.0, 0.42, 0.75), canopy_color.lightened(0.22))
 	_add_room_box(Vector3(x, 1.55, z - 1.55), Vector3(1.0, 0.42, 0.75), canopy_color.lightened(0.22))
