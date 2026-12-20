@@ -398,3 +398,7 @@ The shared procedural character rig now has a fuller face assembly, period cloth
 ## Milestone 061 — period sedan presentation and driving refinement
 
 The player sedan, parked cars and ambient traffic now share a more coherent mid-century design language. The driveable car gains a detailed grille, front/rear lamp bezels, fender accents, wheel hubs and lug details, beltline chrome, door cards, armrests, seat backs and a more legible dashboard. Parked and traffic cars receive matching roof, hubcap and side-trim accents. Driving input now eases into steering, steering authority tapers at higher speed, and the chase camera adds a restrained cornering roll. Existing controls, vehicle collision, route movement, enter/exit camera handoff, and world geometry remain intact.
+
+## Milestone 062 — Bell Street architectural quality pass
+
+The central town building kit now receives a second, coordinated architectural detail layer: limestone stringcourses, brass-toned shop fascia, paired entrance pilasters, glazed transom panels, upper-floor window mullions and bracketed sills, stepped parapet coping, and compact rooftop service vents. The additions are attached to the existing procedural building shells and preserve the established street layout and collision volumes. This is a quality pass over the existing Bell Street block, not a map expansion.
