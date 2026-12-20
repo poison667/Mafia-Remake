@@ -230,3 +230,9 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Collar points, tie knot and sideburn details must remain aligned with the head/torso at normal gameplay camera distance.
 - Existing actor collision capsules, movement speeds, NPC schedules, camera behaviour and save data must remain unchanged.
 - The shared visual must remain lightweight and compatible with the Compatibility renderer; verify with the actual display-backed capture.
+
+### M074 architectural depth checks
+- Central buildings should not share identical roof equipment or shopfront silhouettes.
+- New rooftop and frontage details must remain visual-only, low-poly, and deterministic.
+- Canopies and blade signs must not obstruct entrances or the pedestrian route.
+- No new per-detail physics bodies, dynamic lights, textures, or external assets.
