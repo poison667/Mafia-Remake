@@ -622,3 +622,7 @@
 - Add restrained counter-swing to coat tails with smooth idle settling.
 - Add small sideburn, tie-knot and collar-point details to the shared character kit.
 - Preserve existing movement, collision, camera, NPC scheduling and save behaviour.
+
+## M074 — Bell Street architectural depth pass
+- Added ten lightweight architectural details across the central building variants: roof-access housings, rooftop water tanks and supports, capped vents, roof-edge rails, canvas canopies, brass canopy edges, support brackets, projecting blade signs, and window-box planters.
+- Kept additions visual-only and compatible with the existing procedural building kit.
