@@ -4059,5 +4059,3 @@ func _build_bell_street_archive_story() -> void:
 func _on_chapter_changed(title: String, objective: String) -> void:
 	if chapter_status_label != null:
 		chapter_status_label.text = "STORY  |  " + title + "  |  " + objective.replace("\n", "  ")
-	if objective_label != null and journal_panel.visible:
-		objective_label.text = "MISSION JOURNAL\n" + mission_manager.MISSION_TITLE + "\n\n" + objective_label.text.split("\n\n", true, 1)[-1] + "\n\nSTORY\n" + title + "\n" + objective
