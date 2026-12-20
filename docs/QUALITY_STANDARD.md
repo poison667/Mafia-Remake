@@ -1,0 +1,47 @@
+# MRemake — Visual and Gameplay Quality Standard
+
+This is the acceptance gate for the Bell Street vertical slice and every future district. A district is not considered complete because it has many buildings or interactions; it must pass these checks.
+
+## 1. Period architecture
+
+- Mid-century American visual language: brick, limestone, painted timber, dark metal, brass, enamel signage and restrained art-deco geometry.
+- Street façades need a readable ground floor, upper-floor windows, frames/sills, a cornice or parapet, a legible entrance and consistent facing.
+- Storefronts require distinct signage, display glazing, an awning or canopy, and a pedestrian approach.
+- Avoid contemporary glass curtain walls, modern road furniture and mixed architectural periods in the same block.
+- Reuse shared materials and meshes. Prefer low-cost mesh details over high-resolution textures until performance is measured.
+
+## 2. Characters
+
+- Player and human NPCs must use the same proportion language and compatible ground alignment.
+- Minimum readable silhouette: head, neck, torso, two arms, two legs, hands/feet and clothing separation.
+- Idle pose must settle cleanly. Walk/run gait must respond to horizontal velocity and stop without residual bob or limb pose.
+- Character collision remains separate from the visual mesh.
+- No character should require real-time shadows or expensive skeletal rigs to read clearly at this prototype stage.
+
+## 3. Bell Street playable block
+
+- Streets, curbs, sidewalks, crossings and shop approaches must connect without floating or intersecting geometry.
+- Every public-facing shop needs an obvious entrance and a usable interaction point.
+- The diner, three shops, public square and residential lane form the first quality-controlled vertical slice.
+- The HUD must communicate controls and current status without covering the central view.
+- Interiors need a recognizable function through furniture, shelving, lighting and signage—not just an empty room shell.
+
+## 4. Vehicles and camera
+
+- Player vehicle needs a coherent body silhouette, glazing, wheels, bumpers, lights and readable front/rear orientation.
+- Driving camera must remain behind the vehicle and return control cleanly to the player camera on exit.
+- Third-person camera must avoid clipping through solid geometry and keep the player visible during normal movement.
+- Movement should accelerate and decelerate predictably; controls and exit behavior must remain consistent.
+
+## 5. Technical and performance gate
+
+- Godot 4.8 Compatibility renderer is the baseline.
+- New systems must be source-reviewed and pass the GitHub Actions Godot headless import/parser and main-scene launch checks.
+- Test on the target low-end Intel HD machine at 1280×720. Record average frame rate and any visible stalls before increasing crowd or lighting density.
+- Avoid per-prop physics, excessive OmniLights, real-time shadow proliferation, and unbounded per-frame loops.
+- Save/load, interactions, interiors, pedestrian routines and vehicle enter/exit must be regression-tested after changes.
+- A district may expand only after the previous district passes the visual, navigation, interaction and performance checks.
+
+## Current vertical-slice target
+
+Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/reading room → residential lane. The larger countryside and Northline districts remain in the project, but new geographic expansion is paused until this slice passes the standard.
