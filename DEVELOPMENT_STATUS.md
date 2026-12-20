@@ -526,3 +526,17 @@
 - **Quality standard:** added `docs/QUALITY_STANDARD.md` with acceptance criteria for architecture, characters, Bell Street, vehicles/camera, technical performance and regression checks.
 - **Production policy:** the existing 360 × 360 world and rural/Northline content remain intact, but geographic expansion is paused until Bell Street passes visual/navigation/interaction/performance review.
 - **Validation:** source updates are committed. Godot 4.8 GitHub Actions headless validation must complete successfully before this pass is considered engine-checked; a headless pass does not replace visual testing on the target Intel HD PC.
+
+## Milestone 051 — Gameplay usability and vehicle feedback
+
+Implemented in source:
+- Sprint stamina drains while moving at sprint speed and regenerates when not sprinting.
+- C toggles a lower movement profile and adjusts player capsule/camera height.
+- V swaps the third-person camera shoulder; mouse wheel adjusts camera distance.
+- A short camera ray scan displays an E interaction prompt when a talkable target is under the reticle.
+- Escape opens a pause menu with resume, save, load, and quit actions.
+- HUD clock advances at a controlled in-game rate and shows player X/Z coordinates.
+- Vehicle HUD reports speed and headlight state; L toggles two forward spotlights and H plays a generated horn tone.
+- No map expansion or new external assets/dependencies were added.
+
+Local visual checks remain necessary for pause-menu mouse interaction, crouch clearance in interiors, prompt visibility, and horn/headlight presentation. Source integration is not proof of visual correctness.
