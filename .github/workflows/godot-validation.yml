@@ -1,4 +1,4 @@
-name: Godot headless validation
+name: Godot validation and runtime capture
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out project
         uses: actions/checkout@v4
@@ -30,3 +30,23 @@ jobs:
 
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
+
+      - name: Install virtual display and Mesa runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libegl1
+
+      - name: Capture the actual running game viewport
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          xvfb-run -a -s "-screen 0 1280x720x24" /tmp/godot/Godot_v4.8-stable_linux.x86_64             --path . --rendering-method gl_compatibility --resolution 1280x720             --script res://scripts/ci_capture.gd
+
+      - name: Publish runtime screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mremake-runtime-capture
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
