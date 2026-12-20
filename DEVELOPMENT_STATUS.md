@@ -718,3 +718,14 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Added the missing `_emit_navigation_summary(position)` helper to NavigationManager, forwarding through the existing `get_waypoint_summary` method and signal.
 - Preserved stable character-ID appearance selection, navigation signals, waypoint distances, and save restoration behavior.
 - Latest runtime capture must still be rerun to discover any further load-time issues; no rendered screenshot is claimed yet.
+
+
+## M070 — Bell Street presentation and HUD refinement
+
+- Replaced the oversized always-on status stack with a narrower, lower-opacity district HUD.
+- Added an Empire Bay / Bell Street title and shortened the visible control legend.
+- Kept wallet, stamina, clock, position, route and chapter information visible by default.
+- Moved schedule, neighbourhood activity, transit, traffic, signal, railway and retail telemetry behind an **F1** details toggle.
+- Anchored the interaction prompt, vehicle status and dialogue panel to viewport edges rather than fixed 1280×720 coordinates.
+- Balanced the procedural sky, daylight ambient energy and fog for improved street-level separation; no extra realtime lights or post-processing were added.
+- Actual M069 main-scene capture was inspected before this pass. M070 requires its own display-backed capture and parser run before visual acceptance.
