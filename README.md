@@ -380,3 +380,9 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 - Added period storm-drain grates, manhole covers, enamel street-name signs and a compact Bell Street Loop shelter.
 - Added consistent curbside lighting, benches, bins, a newspaper box, planters and clearer parking/loading bay markings.
 - All additions are non-colliding visual geometry; the 360 × 360 world envelope and gameplay/save systems are unchanged.
+
+## Milestone 058 — Period interior architecture kit
+
+- Added a reusable period-room finish kit with timber skirting, picture rails, lower wall panelling, ceiling beams, framed local prints, radiator detailing and warm emissive pendant fixtures.
+- Applied the kit across Bell Street shops, café, reading room, civic office and diner, plus residential apartments and selected Northline/Westfield public interiors.
+- Kept decorative details non-colliding and used emissive meshes rather than adding realtime lights to every room.
