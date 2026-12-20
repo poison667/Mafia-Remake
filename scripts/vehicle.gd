@@ -13,6 +13,12 @@ var driver: CharacterBody3D
 var driving := false
 var current_speed := 0.0
 var vehicle_camera: Camera3D
+var camera_pivot: Node3D
+var camera_spring_arm: SpringArm3D
+var camera_yaw_offset := 0.0
+var wheel_nodes: Array[MeshInstance3D] = []
+var brake_lamp_material: StandardMaterial3D
+var reverse_lamp_material: StandardMaterial3D
 var headlight_left: SpotLight3D
 var headlight_right: SpotLight3D
 var headlights_on := false
@@ -36,21 +42,28 @@ func _build_vehicle() -> void:
 	paint.albedo_color = Color(0.16, 0.22, 0.28)
 	body_mesh.material_override = paint
 	add_child(body_mesh)
+	var chrome := _vehicle_material(Color(0.58, 0.57, 0.51), 0.72)
 
-	var cabin := MeshInstance3D.new()
-	var cabin_box := BoxMesh.new()
-	cabin_box.size = Vector3(1.55, 0.72, 1.9)
-	cabin.mesh = cabin_box
-	cabin.position = Vector3(0, 1.38, -0.15)
-	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.12, 0.18, 0.2)
-	cabin.material_override = glass
-	add_child(cabin)
+	# Open-frame cabin: roof, pillars and separate dark glazing preserve the sedan silhouette.
+	var glass := _vehicle_material(Color(0.10, 0.16, 0.18), 0.08)
+	for side in [-1.0, 1.0]:
+		_add_vehicle_box("FrontPillar", Vector3(0.12, 0.78, 0.14), Vector3(side * 0.72, 1.43, -0.92), paint)
+		_add_vehicle_box("RearPillar", Vector3(0.12, 0.78, 0.14), Vector3(side * 0.72, 1.43, 0.72), paint)
+		_add_vehicle_box("SideWindow", Vector3(0.045, 0.48, 1.35), Vector3(side * 0.765, 1.45, -0.12), glass)
+	_add_vehicle_box("FrontWindshield", Vector3(1.36, 0.55, 0.045), Vector3(0, 1.48, -0.96), glass)
+	_add_vehicle_box("RearWindow", Vector3(1.34, 0.50, 0.045), Vector3(0, 1.47, 0.77), glass)
+	_add_vehicle_box("Roof", Vector3(1.58, 0.14, 1.78), Vector3(0, 1.86, -0.10), paint)
+	# Interior is deliberately simple, but visible through the separate glazing.
+	var upholstery := _vehicle_material(Color(0.20, 0.12, 0.085))
+	_add_vehicle_box("Dashboard", Vector3(1.42, 0.22, 0.34), Vector3(0, 1.20, -0.72), upholstery)
+	_add_vehicle_box("FrontBenchSeat", Vector3(1.35, 0.22, 0.56), Vector3(0, 0.94, 0.30), upholstery)
+	_add_vehicle_box("RearBenchSeat", Vector3(1.30, 0.22, 0.42), Vector3(0, 1.00, 0.68), upholstery)
+	_add_vehicle_box("SteeringColumn", Vector3(0.10, 0.42, 0.10), Vector3(-0.43, 1.20, -0.52), chrome)
+	var steering_wheel := _add_vehicle_sphere("SteeringWheel", Vector3(0.48, 0.08, 0.48), Vector3(-0.43, 1.42, -0.57), chrome)
+	steering_wheel.rotation_degrees.x = 90
 
 	# Distinct period-sedan silhouette: long hood, separate trunk, chrome bumpers and lamps.
-	var chrome := _vehicle_material(Color(0.58, 0.57, 0.51), 0.72)
 	var headlamp := _vehicle_material(Color(0.92, 0.82, 0.57), 0.15, Color(0.75, 0.58, 0.27))
-	var rear_lamp := _vehicle_material(Color(0.48, 0.075, 0.045), 0.1, Color(0.18, 0.025, 0.012))
 	_add_vehicle_box("LongHood", Vector3(1.82, 0.28, 1.18), Vector3(0, 0.93, -1.32), paint)
 	_add_vehicle_box("Trunk", Vector3(1.82, 0.25, 0.82), Vector3(0, 0.94, 1.48), paint)
 	_add_vehicle_box("FrontBumper", Vector3(2.08, 0.16, 0.16), Vector3(0, 0.47, -2.06), chrome)
@@ -58,11 +71,9 @@ func _build_vehicle() -> void:
 	_add_vehicle_box("FrontGrille", Vector3(0.78, 0.34, 0.06), Vector3(0, 0.76, -2.045), chrome)
 	for side in [-1.0, 1.0]:
 		_add_vehicle_sphere("Headlamp", Vector3(0.28, 0.22, 0.12), Vector3(side * 0.72, 0.86, -2.045), headlamp)
-		_add_vehicle_box("TailLamp", Vector3(0.25, 0.25, 0.08), Vector3(side * 0.76, 0.88, 2.045), rear_lamp)
 		_add_vehicle_box("RunningBoard", Vector3(0.12, 0.18, 1.65), Vector3(side * 1.02, 0.48, 0), chrome)
 		_add_vehicle_box("DoorHandle", Vector3(0.22, 0.06, 0.05), Vector3(side * 0.79, 1.12, 0.18), chrome)
 		_add_vehicle_box("SideMirror", Vector3(0.20, 0.12, 0.16), Vector3(side * 0.91, 1.48, -0.88), chrome)
-	_add_vehicle_box("Roof", Vector3(1.62, 0.12, 1.72), Vector3(0, 1.77, -0.15), paint)
 
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
@@ -85,6 +96,7 @@ func _build_vehicle() -> void:
 			rubber.albedo_color = Color(0.035, 0.035, 0.04)
 			wheel.material_override = rubber
 			add_child(wheel)
+			wheel_nodes.append(wheel)
 
 	headlight_left = SpotLight3D.new()
 	headlight_right = SpotLight3D.new()
@@ -112,11 +124,27 @@ func _build_vehicle() -> void:
 	horn_stream.data = horn_samples
 	horn_player.stream = horn_stream
 	add_child(horn_player)
+	brake_lamp_material = _vehicle_material(Color(0.32, 0.035, 0.02), 0.05)
+	reverse_lamp_material = _vehicle_material(Color(0.72, 0.70, 0.58), 0.05)
+	for side in [-1.0, 1.0]:
+		_add_vehicle_box("BrakeLamp", Vector3(0.30, 0.18, 0.07), Vector3(side * 0.70, 0.83, 2.045), brake_lamp_material)
+		_add_vehicle_box("ReverseLamp", Vector3(0.20, 0.12, 0.07), Vector3(side * 0.42, 0.78, 2.05), reverse_lamp_material)
+	camera_pivot = Node3D.new()
+	camera_pivot.name = "VehicleCameraPivot"
+	camera_pivot.position = Vector3(0, 2.35, 0)
+	add_child(camera_pivot)
+	camera_spring_arm = SpringArm3D.new()
+	camera_spring_arm.name = "VehicleCameraSpringArm"
+	camera_spring_arm.spring_length = 7.2
+	camera_spring_arm.margin = 0.22
+	camera_spring_arm.collision_mask = 1
+	camera_spring_arm.rotation_degrees.x = 12.0
+	camera_pivot.add_child(camera_spring_arm)
 	vehicle_camera = Camera3D.new()
-	vehicle_camera.position = Vector3(0.35, 3.25, 7.8)
-	vehicle_camera.rotation_degrees.x = -14
+	vehicle_camera.name = "VehicleCamera"
+	vehicle_camera.position = Vector3(0.35, 0.08, 0)
 	vehicle_camera.fov = 70
-	add_child(vehicle_camera)
+	camera_spring_arm.add_child(vehicle_camera)
 
 func interact() -> String:
 	if driver == null:
@@ -168,18 +196,39 @@ func _unhandled_input(event: InputEvent) -> void:
 		_exit_vehicle()
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		camera_spring_arm.spring_length = clampf(camera_spring_arm.spring_length - 0.45, 4.0, 9.0)
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		camera_spring_arm.spring_length = clampf(camera_spring_arm.spring_length + 0.45, 4.0, 9.0)
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * 0.0015)
+		camera_yaw_offset = clampf(camera_yaw_offset - event.relative.x * 0.0015, -1.25, 1.25)
+		camera_pivot.rotation.y = camera_yaw_offset
+		camera_pivot.rotation_degrees.x = clampf(camera_pivot.rotation_degrees.x - event.relative.y * 0.08, -2.0, 28.0)
 
 func _physics_process(delta: float) -> void:
 	if not driving:
 		return
 	status_refresh -= delta
+	var braking := Input.is_action_pressed("jump")
+	if brake_lamp_material != null:
+		brake_lamp_material.emission_enabled = braking
+		brake_lamp_material.emission = Color(1.0, 0.035, 0.01) if braking else Color.BLACK
+		brake_lamp_material.emission_energy_multiplier = 1.8
+	if reverse_lamp_material != null:
+		reverse_lamp_material.emission_enabled = current_speed < -0.5
+		reverse_lamp_material.emission = Color(0.65, 0.62, 0.48) if current_speed < -0.5 else Color.BLACK
+		reverse_lamp_material.emission_energy_multiplier = 0.8
+	for wheel in wheel_nodes:
+		wheel.rotate_object_local(Vector3.UP, current_speed * delta / 0.38)
+	if camera_pivot != null:
+		var steering_look := Input.get_axis("move_left", "move_right") * 0.07
+		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, camera_yaw_offset + steering_look, delta * 3.0)
+		vehicle_camera.fov = lerpf(vehicle_camera.fov, 70.0 + clampf(absf(current_speed) / forward_speed, 0.0, 1.0) * 4.0, delta * 2.5)
 	if status_refresh <= 0.0:
 		status_refresh = 0.2
-		vehicle_status_changed.emit("VEHICLE  |  %d km/h  |  %s" % [roundi(absf(current_speed) * 3.6), "LIGHTS ON" if headlights_on else "LIGHTS OFF"])
+		vehicle_status_changed.emit("VEHICLE  |  %d km/h  |  %s  |  MOUSE LOOK / WHEEL ZOOM" % [roundi(absf(current_speed) * 3.6), "LIGHTS ON" if headlights_on else "LIGHTS OFF"])
 	var throttle := Input.get_axis("move_backward", "move_forward")
 	var steering := Input.get_axis("move_left", "move_right")
 	if throttle > 0.0:
