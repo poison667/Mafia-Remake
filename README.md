@@ -390,3 +390,7 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 
 ### M059 — Bell Street bespoke interior pass
 The Bell Street interior set now has room-specific visual finishing for the grocery, bookshop, tailor, diner, café, reading room, civic office and apartments. New details include stocked display tiers, garment rails, diner service pieces, a café pastry case, book spines, civic mail trays, domestic finishing, portal frames and interior window trim. These additions are non-colliding visual meshes; existing room dimensions, portal destinations, interaction IDs and save data are preserved.
+
+
+### M060 — Character appearance and animation quality
+The shared procedural character rig now has a fuller face assembly, period clothing details, articulated cuffs/shoulder seams, coat tails, trouser creases and shoe soles. Locomotion blends more smoothly between idle, walking, sprinting and crouched movement; residents receive stable skin/hair variants, and nearby named characters turn toward the player with eased rotation. Player shoulder-camera switching is now eased rather than snapping. The system remains mesh-based and asset-free for the Compatibility renderer.
