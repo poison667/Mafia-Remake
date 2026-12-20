@@ -53,14 +53,26 @@ var signal_label: Label
 var railway_label: Label
 var traffic_signal_controller: Node
 var storefront_status_labels: Array[Label3D] = []
+var hud_layer: CanvasLayer
+var interaction_prompt_label: Label
+var stamina_label: Label
+var world_clock_label: Label
+var location_label: Label
+var vehicle_status_label: Label
+var pause_panel: PanelContainer
+var world_minutes := 480.0
+var clock_accumulator := 0.0
+var game_paused := false
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_city()
 	_build_street_details()
 	_build_bell_street_finish()
 	_build_district_expansion()
 	_build_ambience()
 	_build_hud()
+	_build_pause_menu()
 	mission_manager = MISSION_MANAGER_SCRIPT.new()
 	mission_manager.mission_changed.connect(_on_mission_changed)
 	mission_manager.mission_finished.connect(_on_mission_finished)
@@ -96,6 +108,8 @@ func _ready() -> void:
 	player = PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
 	player.dialogue_started.connect(_show_dialogue)
+	player.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
+	player.stamina_changed.connect(_on_stamina_changed)
 	player.journal_toggle_requested.connect(_toggle_journal)
 	add_child(player)
 	_build_npcs()
@@ -143,6 +157,12 @@ func _ready() -> void:
 	_on_relationships_changed()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
+	if game_paused:
+		return
 	if event.is_action_pressed("save_game"):
 		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
 		get_viewport().set_input_as_handled()
@@ -520,6 +540,7 @@ func _build_vehicle(player_ref: CharacterBody3D) -> void:
 	add_child(car)
 	car.setup(player_ref)
 	car.vehicle_message.connect(_show_dialogue)
+	car.vehicle_status_changed.connect(_on_vehicle_status_changed)
 
 func _build_interior(player_ref: CharacterBody3D) -> void:
 	_add_room_box(Vector3(45, -0.2, 0), Vector3(12, 0.4, 10), Color(0.22, 0.19, 0.16))
@@ -896,6 +917,7 @@ func _on_relationships_changed() -> void:
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
+	hud_layer = layer
 	var status_panel := PanelContainer.new()
 	status_panel.position = Vector2(16, 14)
 	status_panel.custom_minimum_size = Vector2(370, 0)
@@ -914,7 +936,7 @@ func _build_hud() -> void:
 	status_panel.add_child(status_stack)
 
 	var controls := Label.new()
-	controls.text = "WASD MOVE   SHIFT RUN   E USE   J JOURNAL   I BAG   R PEOPLE   F5/F9 SAVE"
+	controls.text = "WASD MOVE   SHIFT RUN   C CROUCH   V CAMERA   E USE   J JOURNAL   I BAG   R PEOPLE"
 	controls.add_theme_font_size_override("font_size", 11)
 	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
 	status_stack.add_child(controls)
@@ -923,6 +945,18 @@ func _build_hud() -> void:
 	wallet_label.add_theme_font_size_override("font_size", 18)
 	wallet_label.add_theme_color_override("font_color", Color(0.96, 0.84, 0.59))
 	status_stack.add_child(wallet_label)
+	stamina_label = Label.new()
+	stamina_label.text = "STAMINA  100%"
+	stamina_label.add_theme_font_size_override("font_size", 12)
+	status_stack.add_child(stamina_label)
+	world_clock_label = Label.new()
+	world_clock_label.text = "08:00 AM  |  BELL STREET"
+	world_clock_label.add_theme_font_size_override("font_size", 12)
+	status_stack.add_child(world_clock_label)
+	location_label = Label.new()
+	location_label.text = "POSITION  |  X 0   Z 8"
+	location_label.add_theme_font_size_override("font_size", 12)
+	status_stack.add_child(location_label)
 
 	schedule_label = Label.new()
 	schedule_label.add_theme_font_size_override("font_size", 12)
@@ -958,6 +992,21 @@ func _build_hud() -> void:
 	retail_logistics_label.text = "RETAIL  |  Warehouse supply network standing by."
 	status_stack.add_child(retail_logistics_label)
 	layer.add_child(status_panel)
+	interaction_prompt_label = Label.new()
+	interaction_prompt_label.position = Vector2(540, 620)
+	interaction_prompt_label.size = Vector2(200, 36)
+	interaction_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	interaction_prompt_label.add_theme_font_size_override("font_size", 18)
+	interaction_prompt_label.add_theme_color_override("font_color", Color(0.98, 0.85, 0.61))
+	interaction_prompt_label.visible = false
+	layer.add_child(interaction_prompt_label)
+	vehicle_status_label = Label.new()
+	vehicle_status_label.position = Vector2(930, 650)
+	vehicle_status_label.size = Vector2(320, 30)
+	vehicle_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	vehicle_status_label.add_theme_font_size_override("font_size", 16)
+	vehicle_status_label.text = "VEHICLE  |  PARKED"
+	layer.add_child(vehicle_status_label)
 
 	dialogue_panel = PanelContainer.new()
 	dialogue_panel.position = Vector2(24, 550)
@@ -3704,3 +3753,80 @@ func _add_period_planter(at: Vector3) -> void:
 		shrub.material_override = _facade_material(Color(0.17,0.25,0.17))
 		add_child(shrub)
 
+
+func _process(delta: float) -> void:
+	if game_paused:
+		return
+	clock_accumulator += delta
+	if clock_accumulator >= 1.0:
+		clock_accumulator = 0.0
+		world_minutes = fposmod(world_minutes + 0.5, 1440.0)
+		var total_minutes := int(world_minutes)
+		var hour24 := int(total_minutes / 60)
+		var minute := total_minutes % 60
+		var suffix := "AM" if hour24 < 12 else "PM"
+		var hour12 := hour24 % 12
+		if hour12 == 0:
+			hour12 = 12
+		world_clock_label.text = "%02d:%02d %s  |  BELL STREET" % [hour12, minute, suffix]
+		if player != null and location_label != null:
+			var p := player.global_position
+			location_label.text = "POSITION  |  X %d   Z %d" % [roundi(p.x), roundi(p.z)]
+
+func _on_interaction_prompt_changed(message: String) -> void:
+	if interaction_prompt_label != null:
+		interaction_prompt_label.text = message
+		interaction_prompt_label.visible = not message.is_empty()
+
+func _on_stamina_changed(value: float) -> void:
+	if stamina_label != null:
+		stamina_label.text = "STAMINA  %d%%" % roundi(value)
+
+func _on_vehicle_status_changed(message: String) -> void:
+	if vehicle_status_label != null:
+		vehicle_status_label.text = message
+
+func _build_pause_menu() -> void:
+	pause_panel = PanelContainer.new()
+	pause_panel.set_anchors_preset(Control.PRESET_CENTER)
+	pause_panel.position = Vector2(-190, -150)
+	pause_panel.size = Vector2(380, 300)
+	pause_panel.visible = false
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 14)
+	pause_panel.add_child(stack)
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	stack.add_child(heading)
+	var resume_button := Button.new()
+	resume_button.text = "RESUME  |  ESC"
+	resume_button.pressed.connect(_toggle_pause)
+	stack.add_child(resume_button)
+	var save_button := Button.new()
+	save_button.text = "SAVE GAME  |  F5"
+	save_button.pressed.connect(_save_from_pause)
+	stack.add_child(save_button)
+	var load_button := Button.new()
+	load_button.text = "LOAD GAME  |  F9"
+	load_button.pressed.connect(_load_from_pause)
+	stack.add_child(load_button)
+	var quit_button := Button.new()
+	quit_button.text = "QUIT TO DESKTOP"
+	quit_button.pressed.connect(func(): get_tree().quit())
+	stack.add_child(quit_button)
+	pause_panel.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	hud_layer.add_child(pause_panel)
+
+func _toggle_pause() -> void:
+	game_paused = not game_paused
+	get_tree().paused = game_paused
+	pause_panel.visible = game_paused
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if game_paused else Input.MOUSE_MODE_CAPTURED
+
+func _save_from_pause() -> void:
+	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
+
+func _load_from_pause() -> void:
+	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
