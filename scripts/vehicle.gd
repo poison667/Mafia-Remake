@@ -41,6 +41,24 @@ func _build_vehicle() -> void:
 	cabin.material_override = glass
 	add_child(cabin)
 
+	# Distinct period-sedan silhouette: long hood, separate trunk, chrome bumpers and lamps.
+	var chrome := _vehicle_material(Color(0.58, 0.57, 0.51), 0.72)
+	var rubber := _vehicle_material(Color(0.035, 0.035, 0.04))
+	var headlamp := _vehicle_material(Color(0.92, 0.82, 0.57), 0.15, Color(0.75, 0.58, 0.27))
+	var rear_lamp := _vehicle_material(Color(0.48, 0.075, 0.045), 0.1, Color(0.18, 0.025, 0.012))
+	_add_vehicle_box("LongHood", Vector3(1.82, 0.28, 1.18), Vector3(0, 0.93, -1.32), paint)
+	_add_vehicle_box("Trunk", Vector3(1.82, 0.25, 0.82), Vector3(0, 0.94, 1.48), paint)
+	_add_vehicle_box("FrontBumper", Vector3(2.08, 0.16, 0.16), Vector3(0, 0.47, -2.06), chrome)
+	_add_vehicle_box("RearBumper", Vector3(2.08, 0.16, 0.16), Vector3(0, 0.47, 2.06), chrome)
+	_add_vehicle_box("FrontGrille", Vector3(0.78, 0.34, 0.06), Vector3(0, 0.76, -2.045), chrome)
+	for side in [-1.0, 1.0]:
+		_add_vehicle_sphere("Headlamp", Vector3(0.28, 0.22, 0.12), Vector3(side * 0.72, 0.86, -2.045), headlamp)
+		_add_vehicle_box("TailLamp", Vector3(0.25, 0.25, 0.08), Vector3(side * 0.76, 0.88, 2.045), rear_lamp)
+		_add_vehicle_box("RunningBoard", Vector3(0.12, 0.18, 1.65), Vector3(side * 1.02, 0.48, 0), chrome)
+		_add_vehicle_box("DoorHandle", Vector3(0.22, 0.06, 0.05), Vector3(side * 0.79, 1.12, 0.18), chrome)
+		_add_vehicle_box("SideMirror", Vector3(0.20, 0.12, 0.16), Vector3(side * 0.91, 1.48, -0.88), chrome)
+	_add_vehicle_box("Roof", Vector3(1.62, 0.12, 1.72), Vector3(0, 1.77, -0.15), paint)
+
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(2.0, 1.5, 4.0)
@@ -64,8 +82,9 @@ func _build_vehicle() -> void:
 			add_child(wheel)
 
 	vehicle_camera = Camera3D.new()
-	vehicle_camera.position = Vector3(0, 3.4, 7.5)
-	vehicle_camera.rotation_degrees.x = -15
+	vehicle_camera.position = Vector3(0.35, 3.25, 7.8)
+	vehicle_camera.rotation_degrees.x = -14
+	vehicle_camera.fov = 70
 	add_child(vehicle_camera)
 
 func interact() -> String:
@@ -84,7 +103,7 @@ func _enter_vehicle() -> void:
 	driver.set_process_unhandled_input(false)
 	driver.visible = false
 	driver.get_node("CollisionShape3D").set_deferred("disabled", true)
-	var player_camera := driver.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+	var player_camera := driver.find_child("Camera3D", true, false) as Camera3D
 	if player_camera:
 		player_camera.current = false
 	vehicle_camera.current = true
@@ -139,3 +158,38 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+
+func _vehicle_material(color: Color, metallic := 0.0, emission_color := Color.BLACK) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = metallic
+	material.roughness = 0.42
+	if emission_color != Color.BLACK:
+		material.emission_enabled = true
+		material.emission = emission_color
+		material.emission_energy_multiplier = 0.7
+	return material
+
+func _add_vehicle_box(part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	part.mesh = mesh
+	part.position = at
+	part.material_override = material
+	add_child(part)
+	return part
+
+func _add_vehicle_sphere(part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	part.mesh = mesh
+	part.scale = dimensions
+	part.position = at
+	part.material_override = material
+	add_child(part)
+	return part
