@@ -453,7 +453,71 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 		if absf(at.x) <= 30.0 and absf(at.z) <= 20.0:
 			_add_bell_street_silhouette_pass(body, at, dimensions, front_z, stone, glass, wood)
 			_add_bell_street_identity_pass(body, at, dimensions, front_z, stone, glass, wood)
+			_add_bell_street_depth_pass(body, at, dimensions, front_z, stone, wood)
 	add_child(body)
+
+
+func _add_bell_street_depth_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, wood: Material) -> void:
+	# M074: add a second layer of period-correct roof equipment and active shopfront depth.
+	var width: float = dimensions.x
+	var height: float = dimensions.y
+	var depth: float = dimensions.z
+	var variant: int = posmod(int(abs(at.x * 7.0 + at.z * 11.0)), 5)
+	var iron := _facade_material(Color(0.12, 0.14, 0.15))
+	var brass := _facade_material(Color(0.66, 0.50, 0.28))
+	var canvas := _facade_material(Color(0.42, 0.29, 0.18))
+	var pale := _facade_material(Color(0.66, 0.59, 0.48))
+	var roof_y: float = height * 0.5 + 0.52
+
+	# 1. Compact roof-access housings give selected buildings a readable upper silhouette.
+	if variant == 0 or variant == 3:
+		_add_facade_box(body, Vector3(width * 0.30, 1.05, depth * 0.30), Vector3(-width * 0.22, roof_y + 0.48, depth * 0.12), stone)
+		_add_facade_box(body, Vector3(width * 0.34, 0.12, depth * 0.34), Vector3(-width * 0.22, roof_y + 1.06, depth * 0.12), pale)
+	# 2. A small cylindrical rooftop water tank adds a distinct period service feature.
+	if variant == 1 or variant == 4:
+		var tank := MeshInstance3D.new()
+		var tank_mesh := CylinderMesh.new()
+		tank_mesh.top_radius = 0.42
+		tank_mesh.bottom_radius = 0.48
+		tank_mesh.height = 1.18
+		tank_mesh.radial_segments = 10
+		tank.mesh = tank_mesh
+		tank.position = Vector3(width * 0.24, roof_y + 0.72, depth * 0.16)
+		tank.material_override = _facade_material(Color(0.25, 0.23, 0.19))
+		body.add_child(tank)
+		# 3. Four short supports lift the tank above the roof deck.
+		for support_x in [-0.30, 0.30]:
+			for support_z in [-0.30, 0.30]:
+				_add_facade_box(body, Vector3(0.07, 0.48, 0.07), Vector3(width * 0.24 + support_x, roof_y + 0.22, depth * 0.16 + support_z), iron)
+	# 4. Twin capped roof vents break up otherwise empty flat roof planes.
+	for vent_side in [-1.0, 1.0]:
+		var vent_x: float = vent_side * width * 0.30
+		_add_facade_box(body, Vector3(0.24, 0.62, 0.24), Vector3(vent_x, roof_y + 0.30, -depth * 0.18), iron)
+		_add_facade_box(body, Vector3(0.38, 0.09, 0.38), Vector3(vent_x, roof_y + 0.64, -depth * 0.18), brass)
+	# 5. Short roof-corner piers and 6. a restrained iron guard rail create a finished roof edge.
+	for rail_x in [-width * 0.34, 0.0, width * 0.34]:
+		_add_facade_box(body, Vector3(0.09, 0.52, 0.09), Vector3(rail_x, roof_y + 0.26, depth * 0.39), iron)
+	_add_facade_box(body, Vector3(width * 0.76, 0.07, 0.07), Vector3(0, roof_y + 0.50, depth * 0.39), iron)
+	# 7. Selected shopfronts receive a projecting canvas canopy over the public entrance.
+	if variant == 1 or variant == 2 or variant == 4:
+		var canopy_width: float = minf(width * 0.66, 3.25)
+		var canopy_y: float = -height * 0.5 + 2.34
+		_add_facade_box(body, Vector3(canopy_width, 0.13, 0.88), Vector3(0, canopy_y, front_z - 0.48), canvas)
+		# 8. Brass canopy edge and two angled-looking support brackets add a layered frontage.
+		_add_facade_box(body, Vector3(canopy_width, 0.08, 0.10), Vector3(0, canopy_y - 0.10, front_z - 0.91), brass)
+		for bracket_side in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.08, 0.52, 0.08), Vector3(bracket_side * canopy_width * 0.40, canopy_y - 0.24, front_z - 0.42), iron)
+	# 9. A projecting enamel shop blade sign makes the street-facing elevation legible.
+	if variant == 0 or variant == 2:
+		var sign_x: float = width * 0.5 - 0.12
+		_add_facade_box(body, Vector3(0.10, 0.62, 0.10), Vector3(sign_x, -height * 0.5 + 3.15, front_z - 0.22), iron)
+		_add_facade_box(body, Vector3(0.58, 0.42, 0.13), Vector3(sign_x + 0.24, -height * 0.5 + 2.92, front_z - 0.24), brass)
+	# 10. Low window-box planters add a small lived-in detail without blocking doors or glazing.
+	if width >= 4.5:
+		for planter_side in [-1.0, 1.0]:
+			var planter_x: float = planter_side * minf(width * 0.27, 1.15)
+			_add_facade_box(body, Vector3(0.62, 0.12, 0.22), Vector3(planter_x, -height * 0.5 + 3.05, front_z - 0.20), wood)
+			_add_facade_box(body, Vector3(0.48, 0.10, 0.18), Vector3(planter_x, -height * 0.5 + 3.16, front_z - 0.20), _facade_material(Color(0.25, 0.34, 0.22)))
 
 
 func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
