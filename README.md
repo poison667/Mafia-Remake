@@ -454,3 +454,6 @@ The shared character kit now parents hands to animated arm pivots and shoes, sol
 M074 adds a second architectural depth pass to Bell Street: roof-access housings, rooftop water tanks and supports, capped vents, roof-edge rails, canvas shop canopies, projecting enamel blade signs, and window-box planters. These additions are visual-only and remain inside the existing lightweight procedural building system.
 
 M075 adds deterministic masonry colour variation to Bell Street and a deeper facade construction pass: recessed window reveals, stone jambs and sills, lintels, sash transoms, layered shop plinths, a separate entrance surround, brass address plaques, wall lantern housings, and a continuous shop-level fascia. The pass remains procedural and visual-only.
+
+## M076 — Bell Street civic street composition
+The central street now has a paired tree-pit and street-tree treatment, a traditional pillar post box, a glazed telephone kiosk, a public clock, a fire hydrant, a civic notice case, and enamel direction plates. These props are visual-only and preserve existing roads, interactions, and collision.
