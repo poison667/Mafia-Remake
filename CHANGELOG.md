@@ -440,3 +440,14 @@
 - Consolidated the permanent HUD into a compact translucent panel.
 - Reviewed free assembled-map candidates and documented why none is a direct match for the mid-century setting.
 - Added a Godot 4.8 headless CI workflow; its first execution is pending.
+
+
+## Integrated Visual Production Pass
+
+- Expanded the shared period façade kit with varied masonry, stone base trim, framed windows, vertical piers and parapets/cornices.
+- Added Bell Street curb details, zebra crossing, striped shop awnings, street signs, hydrants, bins and planters.
+- Added clothing/face details to the shared character appearance and strengthened lightweight velocity-driven gait motion.
+- Improved player acceleration/friction and added a collision-aware spring-arm third-person camera with speed-responsive FOV.
+- Upgraded the sedan with a distinct hood/trunk, roof, chrome bumpers and grille, head/tail lamps, running boards, door handles and mirrors.
+- Dressed the diner and shop interiors with booths, menu board, shelving and warm practical lighting.
+- Added `docs/QUALITY_STANDARD.md`; future map expansion is gated on the Bell Street vertical slice passing the standard.
