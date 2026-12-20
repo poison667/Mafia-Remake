@@ -740,3 +740,13 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - All additions use lightweight primitive meshes, avoid new collision bodies and do not alter player/NPC navigation, vehicle movement, save data or map dimensions.
 - The changes target the exact shortcomings observed in the M070 runtime capture: blocky clothing silhouette and visually empty foreground paving.
 - M071 parser, headless scene and actual runtime capture are pending its CI run.
+
+
+## Milestone 072 — Bell Street facade identity and foreground public realm
+
+- Added five deterministic architectural identity variants to the central building set: projecting bay window, art-deco medallion and brick piers, shallow balcony rail, upper parapet panel, and paired corner-pier treatment.
+- Added continuous floor-level masonry bands, window lintels, sash mullions and transom rails, paired rainwater downpipes, service boxes, selected entrance hoods with bracket supports, parapet caps and side-return masonry.
+- Added transverse south-footway stone courses and staggered paving joints in the default camera approach.
+- Added three shop entrance threshold pads with tile joints, four cast-iron corner bollards, two inset utility covers with rings, sidewalk edging, and balanced newspaper-bin-planter groupings.
+- All additions are visual-only and low-cost. Existing collision, route, navigation, interaction and save systems remain unchanged.
+- Runtime capture and Godot parser/import gates are required before visual acceptance.
