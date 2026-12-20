@@ -183,3 +183,7 @@ A successful headless scene launch is not sufficient to prove that the main scri
 - Night visibility must retain readable streets and player silhouettes; darkness must not become a navigation barrier.
 - Lighting must remain compatible with the Godot Compatibility renderer and avoid adding real-time shadow or screen-space post-processing costs.
 - Visual acceptance requires inspection of actual runtime captures at morning, midday, dusk, and night; source-level implementation alone is not visual sign-off.
+
+## Main-scene script load gate
+
+The display-backed verification must instantiate the configured main scene and confirm the procedural builder script loads without GDScript parse errors. Expressions derived from untyped nested arrays or loop values must use explicit types/conversions where inference is ambiguous.
