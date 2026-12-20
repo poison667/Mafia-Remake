@@ -1326,10 +1326,9 @@ func _build_bell_street_interior_detail_pass() -> void:
 		_add_interior_detail_box(door + Vector3(0, 3.72, 0.0), Vector3(2.32, 0.14, 0.18), brass)
 		_add_interior_detail_box(door + Vector3(0, 0.035, 0.18), Vector3(2.0, 0.07, 0.55), Color(0.38,0.31,0.23))
 	# 10. Interior window treatment: slim timber mullions and sills for public-room glazing.
-	for window_x in [44.9, 55.1, 77.0, 87.0, 77.0, 87.0]:
-		var window_z := -44.98 if window_x < 60.0 else (-25.98 if window_x < 80.0 else -55.98)
-		_add_interior_detail_box(Vector3(window_x, -16.95, window_z), Vector3(0.08, 2.15, 0.10), timber)
-		_add_interior_detail_box(Vector3(window_x, -17.85, window_z), Vector3(3.6, 0.12, 0.24), brass)
+	for window in [Vector3(44.9, -16.95, -44.98), Vector3(55.1, -16.95, -44.98), Vector3(77.0, -16.95, -25.98), Vector3(87.0, -16.95, -25.98), Vector3(77.0, -16.95, -55.98), Vector3(87.0, -16.95, -55.98)]:
+		_add_interior_detail_box(window, Vector3(0.08, 2.15, 0.10), timber)
+		_add_interior_detail_box(window + Vector3(0, -0.90, -0.02), Vector3(3.6, 0.12, 0.24), brass)
 
 
 func _add_interior_detail_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
