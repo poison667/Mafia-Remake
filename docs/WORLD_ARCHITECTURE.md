@@ -461,3 +461,7 @@ M063 is a controlled variation pass over the original `_build_city()` town-centr
 ## Runtime capture and visual verification
 
 The visual-verification workflow runs the configured main scene rather than rendering a separate mock scene. `scripts/ci_capture.gd` instantiates `res://scenes/main.tscn`, waits for procedural world construction and the player camera, then reads the root viewport texture. The GitHub Actions job supplies an Xvfb display and Mesa runtime while retaining the project's Godot Compatibility renderer. Successful output is written to `artifacts/bell-street-runtime.png` with a provenance manifest and uploaded as the `mremake-runtime-capture` artifact. This is a Linux CI capture of the actual project; it does not establish Windows-specific rendering quality or target-PC frame rate.
+
+## Runtime capture blocker correction
+
+The first actual display-backed execution revealed a duplicate `_add_period_street_sign` declaration in `scripts/main.gd`, which prevented the main scene script from loading. The redundant later declaration was removed while preserving the original helper. CI capture now selects the dummy audio driver because screenshot generation does not require audio output.
