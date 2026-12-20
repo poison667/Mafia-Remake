@@ -8,7 +8,11 @@ const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
 @export var walk_speed := 5.0
 @export var sprint_speed := 8.0
 @export var jump_velocity := 6.0
-@export var mouse_sensitivity := 0.002
+@export var mouse_sensitivity := 0.0018
+@export var ground_acceleration := 24.0
+@export var ground_friction := 28.0
+var spring_arm: SpringArm3D
+var base_fov := 72.0
 var camera_pivot: Node3D
 var camera: Camera3D
 var visual: Node3D
@@ -37,9 +41,16 @@ func _build_body() -> void:
 	camera = Camera3D.new()
 	camera.name = "Camera3D"
 	camera.current = true
-	camera.position = Vector3(0, 0.2, 4.2)
-	camera_pivot.add_child(camera)
-	camera.look_at(Vector3.ZERO)
+	spring_arm = SpringArm3D.new()
+	spring_arm.name = "SpringArm3D"
+	spring_arm.spring_length = 4.6
+	spring_arm.margin = 0.18
+	spring_arm.collision_mask = 1
+	camera_pivot.add_child(spring_arm)
+	camera.position = Vector3(0.58, 0.12, 0)
+	camera.fov = base_fov
+	spring_arm.add_child(camera)
+	camera.look_at(global_position + Vector3(0, 1.45, -4.0))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -54,6 +65,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _process(delta: float) -> void:
+	if camera == null:
+		return
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var target_fov := base_fov + (3.0 if speed > walk_speed + 0.3 else 0.0)
+	camera.fov = lerpf(camera.fov, target_fov, delta * 3.0)
 
 func _try_interact() -> void:
 	var origin := camera.global_position
@@ -76,9 +94,9 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		velocity.x = move_toward(velocity.x, direction.x * speed, ground_acceleration * delta)
+		velocity.z = move_toward(velocity.z, direction.z * speed, ground_acceleration * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed * 5.0 * delta)
-		velocity.z = move_toward(velocity.z, 0, speed * 5.0 * delta)
+		velocity.x = move_toward(velocity.x, 0.0, ground_friction * delta)
+		velocity.z = move_toward(velocity.z, 0.0, ground_friction * delta)
 	move_and_slide()
