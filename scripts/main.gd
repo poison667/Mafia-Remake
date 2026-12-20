@@ -89,6 +89,7 @@ func _ready() -> void:
 	_build_bell_street_finish()
 	_build_district_expansion()
 	_build_bell_street_streetscape()
+	_build_bell_street_foreground_finish()
 	_build_ambience()
 	_build_hud()
 	_build_pause_menu()
@@ -549,6 +550,72 @@ func _add_streetscape_lamp(at: Vector3) -> void:
 	globe.position = at + Vector3(0.28, 3.83, 0)
 	globe.material_override = glass
 	add_child(globe)
+
+
+func _build_bell_street_foreground_finish() -> void:
+	# M071: low-cost, non-colliding pavement details visible from the default street camera.
+	var joint_material := _facade_material(Color(0.25, 0.25, 0.23))
+	var inset_material := _facade_material(Color(0.39, 0.37, 0.33))
+	var drain_material := _facade_material(Color(0.16, 0.17, 0.17))
+	# Main Avenue footway: long stone courses and short staggered joints.
+	for side in [-1.0, 1.0]:
+		var footway_x: float = side * 8.9
+		for row in range(9):
+			var z: float = -36.0 + float(row) * 9.0
+			var course := MeshInstance3D.new()
+			var course_mesh := BoxMesh.new()
+			course_mesh.size = Vector3(4.6, 0.025, 0.035)
+			course.mesh = course_mesh
+			course.position = Vector3(footway_x, 0.035, z)
+			course.material_override = joint_material
+			add_child(course)
+			for joint in range(4):
+				var seam := MeshInstance3D.new()
+				var seam_mesh := BoxMesh.new()
+				seam_mesh.size = Vector3(0.025, 0.026, 1.95)
+				seam.mesh = seam_mesh
+				seam.position = Vector3(footway_x - 1.75 + float(joint) * 1.15, 0.036, z + 4.45)
+				seam.material_override = inset_material
+				add_child(seam)
+	# Drainage grates at regular curb intervals; purely visual and deliberately shallow.
+	for z in [-27.0, -9.0, 9.0, 27.0, 45.0]:
+		for side in [-1.0, 1.0]:
+			var grate := MeshInstance3D.new()
+			var grate_mesh := BoxMesh.new()
+			grate_mesh.size = Vector3(0.62, 0.035, 0.34)
+			grate.mesh = grate_mesh
+			grate.position = Vector3(side * 6.45, 0.055, z)
+			grate.material_override = drain_material
+			add_child(grate)
+			for bar in range(5):
+				var rib := MeshInstance3D.new()
+				var rib_mesh := BoxMesh.new()
+				rib_mesh.size = Vector3(0.045, 0.04, 0.30)
+				rib.mesh = rib_mesh
+				rib.position = Vector3(side * 6.45 - 0.25 + float(bar) * 0.125, 0.078, z)
+				rib.material_override = inset_material
+				add_child(rib)
+	# Recessed utility covers and subtle stone border strips around the civic approach.
+	for cover_z in [-18.0, 18.0]:
+		var cover := MeshInstance3D.new()
+		var cover_mesh := CylinderMesh.new()
+		cover_mesh.top_radius = 0.34
+		cover_mesh.bottom_radius = 0.34
+		cover_mesh.height = 0.035
+		cover_mesh.radial_segments = 16
+		cover.mesh = cover_mesh
+		cover.position = Vector3(9.65, 0.05, cover_z)
+		cover.material_override = drain_material
+		add_child(cover)
+		for ring_index in range(2):
+			var ring := MeshInstance3D.new()
+			var ring_mesh := TorusMesh.new()
+			ring_mesh.inner_radius = 0.29 + float(ring_index) * 0.025
+			ring_mesh.outer_radius = ring_mesh.inner_radius + 0.018
+			ring.mesh = ring_mesh
+			ring.position = Vector3(9.65, 0.073, cover_z)
+			ring.material_override = inset_material
+			add_child(ring)
 
 func _build_street_details() -> void:
 	_add_flat_surface(Vector3(0, 0.015, 1), Vector2(100, 12), Color(0.075, 0.082, 0.09))
