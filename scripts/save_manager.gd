@@ -4,7 +4,7 @@ class_name SaveManager
 const SAVE_PATH := "user://mremake_save.json"
 signal save_message(message: String)
 
-func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null) -> bool:
+func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
 	var payload := {
 		"version": 1,
 		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
@@ -15,7 +15,8 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		"social": social_manager.get_save_data() if social_manager != null else {},
 		"freight": freight_manager.get_save_data() if freight_manager != null else {},
 		"retail_logistics": retail_logistics_manager.get_save_data() if retail_logistics_manager != null else {},
-		"navigation": navigation_manager.get_save_data() if navigation_manager != null else {}
+		"navigation": navigation_manager.get_save_data() if navigation_manager != null else {},
+		"chapters": chapter_manager.get_save_data() if chapter_manager != null else {}
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -26,7 +27,7 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	save_message.emit("Game saved.")
 	return true
 
-func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null) -> bool:
+func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		save_message.emit("No save file exists yet. Press F5 to create one.")
 		return false
@@ -74,5 +75,8 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	var navigation_data: Variant = data.get("navigation", {})
 	if navigation_manager != null and navigation_data is Dictionary:
 		navigation_manager.load_save_data(navigation_data)
+	var chapter_data: Variant = data.get("chapters", {})
+	if chapter_manager != null and chapter_data is Dictionary:
+		chapter_manager.load_save_data(chapter_data)
 	save_message.emit("Game loaded.")
 	return true
