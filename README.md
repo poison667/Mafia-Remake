@@ -406,3 +406,7 @@ The central town building kit now receives a second, coordinated architectural d
 
 ### M063 — Bell Street architectural variation
 The original town-centre building row now uses four deterministic roof-crown variants, varied chimney/vent silhouettes, side-elevation window treatments, masonry corner quoins, a continuous side stringcourse, layered shop-display forms behind the existing glazing, and a finished rear service band. The pass is limited to the existing central block; it does not enlarge the map or alter building collision envelopes.
+
+## Runtime screenshots
+
+GitHub Actions now has a display-backed runtime-capture stage. It launches the actual `scenes/main.tscn` scene with Godot 4.8's Compatibility renderer, waits for the player and camera to initialize, and saves the rendered viewport as `artifacts/bell-street-runtime.png`. The workflow publishes this file as the `mremake-runtime-capture` artifact when a capture is produced. This is a real in-engine viewport capture; it is not concept art. A screenshot is considered verified only when the workflow completes successfully and the artifact is available. The CI capture is a Linux reference image, not a substitute for testing on the target Windows/Intel HD machine.
