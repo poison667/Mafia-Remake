@@ -591,3 +591,10 @@
 
 - Explicitly typed NPC and pedestrian appearance palette values.
 - Restored the navigation summary helper used by waypoint changes and save loading.
+
+
+## M070 — Bell Street presentation and HUD refinement
+
+- Compact district HUD with essential status shown by default and optional F1 telemetry.
+- Responsive bottom anchoring for interaction, dialogue and vehicle readouts.
+- Clearer daylight sky, ambient illumination and atmospheric fog balance without increasing realtime lighting cost.
