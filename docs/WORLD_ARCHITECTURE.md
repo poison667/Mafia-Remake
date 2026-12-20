@@ -392,3 +392,12 @@ The shared procedural character kit remains intentionally low-cost: primitive me
 The character visual node handles locomotion swing for CharacterBody3D actors, a restrained idle breathing offset for stationary actors, and a smoothed crouch scale for the player. Pedestrian movement remains route-based. Static NPCs orient toward the player only within seven world units, with a 0.22-second scan interval. This is a lightweight presentation behavior, not full gaze/face animation.
 
 SocialManager now maintains acquaintance score, encounter count, and short memory notes for 53 named characters. The four residential favor characters retain their existing dedicated favor/relationship system. Other named characters gain first-meeting and repeat-recognition dialogue, and their acquaintance data is stored alongside existing social save data. Old saves default these new dictionaries to empty.
+
+
+## 20. Milestone 055 — vehicle and interior presentation
+
+M055 is a presentation pass over the existing Bell Street vertical slice and player sedan. The sedan remains a single lightweight CharacterBody3D with its existing movement/collision model. Its cabin now uses separate window panels and structural pillars rather than one opaque cabin block; a simple dashboard, bench seating, steering column and wheel are visible through the glazing. Wheel meshes rotate from the current signed vehicle speed. Brake and reverse lamps respond to the existing brake input and reverse velocity.
+
+The driving camera is now a SpringArm3D rig attached to a pivot above the vehicle. It uses the world collision layer to shorten the chase distance near solid geometry. Mouse motion adjusts camera yaw/pitch independently of vehicle steering; the mouse wheel adjusts spring length, and a small steering lead is eased into the camera pivot. The player camera handoff on vehicle entry/exit remains unchanged.
+
+A shared interior finish builder adds non-colliding rug, timber skirting, ceiling cornice and rosette meshes to the diner, original Bell Street shop interiors, public reading room, Corner Cup café and civic office. The existing room collision and portal positions are retained. Portal door visuals gain inset detailing and brass hardware. No world bounds, coordinates, save schemas, or external dependencies change; the map remains 360 × 360 units with X/Z bounds −180..+180.
