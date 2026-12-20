@@ -450,3 +450,5 @@ Added ten low-cost visual refinements: layered shoulder tailoring, coat-front ed
 
 ### M073 — Character articulation refinement
 The shared character kit now parents hands to animated arm pivots and shoes, soles and trouser creases to animated leg pivots. Coat tails receive a subtle gait response and settle during idle; collar points, a tie knot and sideburn details improve the period silhouette. These are low-cost mesh changes and retain the existing player/NPC collision shapes and movement controllers.
+
+M074 adds a second architectural depth pass to Bell Street: roof-access housings, rooftop water tanks and supports, capped vents, roof-edge rails, canvas shop canopies, projecting enamel blade signs, and window-box planters. These additions are visual-only and remain inside the existing lightweight procedural building system.
