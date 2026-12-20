@@ -626,3 +626,8 @@
 ## M074 — Bell Street architectural depth pass
 - Added ten lightweight architectural details across the central building variants: roof-access housings, rooftop water tanks and supports, capped vents, roof-edge rails, canvas canopies, brass canopy edges, support brackets, projecting blade signs, and window-box planters.
 - Kept additions visual-only and compatible with the existing procedural building kit.
+
+## M075 — Bell Street facade depth and material variation
+- Introduced five deterministic central-block masonry tones.
+- Added ten facade-depth treatments covering recessed windows, stone joinery, transoms, shop plinths, entrance surrounds, address plaques, lantern housings and fascia detailing.
+- All details remain attached to existing procedural building bodies.
