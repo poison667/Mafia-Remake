@@ -91,6 +91,7 @@ func _ready() -> void:
 	_build_bell_street_streetscape()
 	_build_bell_street_foreground_finish()
 	_build_bell_street_public_realm_pass()
+	_build_bell_street_civic_street_composition()
 	_build_ambience()
 	_build_hud()
 	_build_pause_menu()
@@ -389,6 +390,119 @@ func _build_bell_street_public_realm_pass() -> void:
 	_add_period_bin(Vector3(33.0, 0.0, 10.8))
 	_add_period_planter(Vector3(-38.0, 0.0, 11.1))
 	_add_period_planter(Vector3(38.0, 0.0, 11.1))
+
+
+
+func _build_bell_street_civic_street_composition() -> void:
+	# M076: a compact period street-furniture pass. All props are visual-only;
+	# the central pedestrian line and existing doorway approaches remain clear.
+	var iron := _facade_material(Color(0.12, 0.14, 0.14))
+	var brass := _facade_material(Color(0.63, 0.48, 0.27))
+	var stone := _facade_material(Color(0.48, 0.43, 0.35))
+	var enamel_red := _facade_material(Color(0.48, 0.13, 0.10))
+	var dark_glass := _facade_material(Color(0.12, 0.19, 0.21))
+	# 1–2. Paired stone tree pits and 3–4. compact street trees frame the block.
+	for side in [-1.0, 1.0]:
+		var tree_x := side * 46.0
+		_add_streetscape_box(Vector3(tree_x, 0.15, 13.2), Vector3(1.85, 0.30, 1.85), stone)
+		_add_streetscape_box(Vector3(tree_x, 0.32, 13.2), Vector3(1.52, 0.08, 1.52), _facade_material(Color(0.20, 0.17, 0.13)))
+		var trunk := MeshInstance3D.new()
+		var trunk_mesh := CylinderMesh.new()
+		trunk_mesh.top_radius = 0.13
+		trunk_mesh.bottom_radius = 0.19
+		trunk_mesh.height = 2.45
+		trunk.mesh = trunk_mesh
+		trunk.position = Vector3(tree_x, 1.55, 13.2)
+		trunk.material_override = _facade_material(Color(0.25, 0.17, 0.11))
+		add_child(trunk)
+		var crown := MeshInstance3D.new()
+		var crown_mesh := SphereMesh.new()
+		crown_mesh.radius = 0.95
+		crown_mesh.height = 1.75
+		crown.mesh = crown_mesh
+		crown.position = Vector3(tree_x, 3.05, 13.2)
+		crown.material_override = _facade_material(Color(0.20, 0.29, 0.19))
+		add_child(crown)
+	# 5. Traditional red pillar post box with a readable enamel face and posting slot.
+	_add_streetscape_box(Vector3(-34.0, 1.12, 13.0), Vector3(0.72, 1.82, 0.66), enamel_red)
+	_add_streetscape_box(Vector3(-34.0, 2.08, 13.0), Vector3(0.82, 0.16, 0.74), enamel_red)
+	_add_streetscape_box(Vector3(-34.0, 1.55, 12.65), Vector3(0.42, 0.055, 0.035), iron)
+	var post_label := Label3D.new()
+	post_label.text = "POST"
+	post_label.position = Vector3(-34.0, 1.78, 12.62)
+	post_label.font_size = 14
+	post_label.modulate = Color(0.96, 0.87, 0.69)
+	post_label.rotation.y = PI
+	add_child(post_label)
+	# 6. Timber-and-iron telephone kiosk with transparent side panels.
+	_add_streetscape_box(Vector3(34.0, 2.18, 13.0), Vector3(1.35, 0.16, 1.25), enamel_red)
+	for x_side in [-0.59, 0.59]:
+		for z_side in [-0.52, 0.52]:
+			_add_streetscape_box(Vector3(34.0 + x_side, 1.12, 13.0 + z_side), Vector3(0.075, 2.05, 0.075), enamel_red)
+	_add_streetscape_box(Vector3(34.0, 0.18, 13.0), Vector3(1.28, 0.16, 1.18), iron)
+	_add_streetscape_glass_box(Vector3(34.0, 1.12, 12.43), Vector3(1.08, 1.82, 0.035))
+	_add_streetscape_glass_box(Vector3(33.36, 1.12, 13.0), Vector3(0.035, 1.82, 0.98))
+	_add_streetscape_box(Vector3(34.0, 1.35, 12.37), Vector3(0.42, 0.65, 0.12), dark_glass)
+	# 7. Public clock on a cast-iron post, with a brass bezel and pale dial.
+	_add_streetscape_box(Vector3(25.0, 1.75, 13.0), Vector3(0.16, 3.5, 0.16), iron)
+	var clock := MeshInstance3D.new()
+	var clock_mesh := CylinderMesh.new()
+	clock_mesh.top_radius = 0.62
+	clock_mesh.bottom_radius = 0.62
+	clock_mesh.height = 0.22
+	clock_mesh.radial_segments = 24
+	clock.mesh = clock_mesh
+	clock.position = Vector3(25.0, 3.72, 12.88)
+	clock.rotation_degrees.x = 90
+	clock.material_override = brass
+	add_child(clock)
+	var dial := MeshInstance3D.new()
+	var dial_mesh := CylinderMesh.new()
+	dial_mesh.top_radius = 0.51
+	dial_mesh.bottom_radius = 0.51
+	dial_mesh.height = 0.035
+	dial_mesh.radial_segments = 24
+	dial.mesh = dial_mesh
+	dial.position = Vector3(25.0, 3.72, 12.73)
+	dial.rotation_degrees.x = 90
+	dial.material_override = _facade_material(Color(0.83, 0.78, 0.65))
+	add_child(dial)
+	# 8. A compact fire hydrant adds a recognizable period streetscape landmark.
+	var hydrant := MeshInstance3D.new()
+	var hydrant_mesh := CylinderMesh.new()
+	hydrant_mesh.top_radius = 0.17
+	hydrant_mesh.bottom_radius = 0.23
+	hydrant_mesh.height = 0.82
+	hydrant.mesh = hydrant_mesh
+	hydrant.position = Vector3(-25.0, 0.48, 13.0)
+	hydrant.material_override = _facade_material(Color(0.55, 0.20, 0.13))
+	add_child(hydrant)
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(-25.0 + side * 0.22, 0.54, 13.0), Vector3(0.25, 0.17, 0.20), enamel_red)
+	# 9. A freestanding civic notice case uses a timber surround and enamel header.
+	_add_streetscape_box(Vector3(-15.0, 1.15, 13.2), Vector3(1.45, 1.95, 0.16), iron)
+	_add_streetscape_box(Vector3(-15.0, 1.84, 13.09), Vector3(1.28, 0.42, 0.06), brass)
+	_add_streetscape_box(Vector3(-15.0, 1.05, 13.09), Vector3(1.22, 1.08, 0.045), dark_glass)
+	var notice_title := Label3D.new()
+	notice_title.text = "TOWN NOTICES"
+	notice_title.position = Vector3(-15.0, 1.83, 13.045)
+	notice_title.font_size = 12
+	notice_title.modulate = Color(0.14, 0.14, 0.12)
+	notice_title.rotation.y = PI
+	add_child(notice_title)
+	# 10. Two short enamel direction plates finish the street corners without
+	# introducing new collision or narrowing the existing walkable approach.
+	for side in [-1.0, 1.0]:
+		var sign_x := side * 48.0
+		_add_streetscape_box(Vector3(sign_x, 1.30, 13.0), Vector3(0.10, 2.6, 0.10), iron)
+		_add_streetscape_box(Vector3(sign_x, 2.32, 13.0), Vector3(0.92, 0.34, 0.12), brass)
+		var direction := Label3D.new()
+		direction.text = "BELL ST" if side < 0.0 else "TOWN"
+		direction.position = Vector3(sign_x, 2.32, 12.92)
+		direction.font_size = 13
+		direction.modulate = Color(0.16, 0.16, 0.14)
+		direction.rotation.y = PI
+		add_child(direction)
 
 
 func _add_building(at: Vector3, dimensions: Vector3) -> void:
