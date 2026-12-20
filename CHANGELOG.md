@@ -578,3 +578,7 @@
 
 - Added clock-driven sun position, daylight intensity, ambient lighting, sky gradient and fog color transitions.
 - Kept updates event-driven from the existing world-clock tick for low-end rendering efficiency.
+
+## 067 — Main scene script typing
+
+- Added explicit numeric types to procedural geometry expressions that failed script loading during display-backed runtime capture.
