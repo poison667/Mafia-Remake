@@ -300,7 +300,76 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 		_add_facade_box(body, Vector3(dimensions.x + 0.42, 0.16, 0.38), Vector3(0, dimensions.y * 0.5 - 0.48, front_z - 0.10), stone)
 		_add_facade_box(body, Vector3(dimensions.x + 0.25, 0.28, dimensions.z + 0.25), Vector3(0, dimensions.y * 0.5 + 0.10, 0), stone)
 		_add_bell_street_architectural_detail(body, dimensions, front_z, stone, glass, wood)
+		if absf(at.x) <= 30.0 and absf(at.z) <= 20.0:
+			_add_bell_street_silhouette_pass(body, at, dimensions, front_z, stone, glass, wood)
 	add_child(body)
+
+
+func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
+	# M063: a restrained set of facade, corner, roof and shop-display variants for the original town-centre block.
+	var brass := _facade_material(Color(0.62, 0.47, 0.25))
+	var dark := _facade_material(Color(0.13, 0.15, 0.16))
+	var display_warm := _facade_material(Color(0.48, 0.31, 0.16))
+	var width := dimensions.x
+	var height := dimensions.y
+	var depth := dimensions.z
+	var variant := posmod(int(abs(at.x * 3.0 + at.z * 5.0)), 4)
+
+	# 1. Deep shop display plinths and 2. layered display forms sit behind the existing glazing.
+	if width >= 4.8:
+		var columns := clampi(int(floor(width / 2.0)), 2, 4)
+		var spacing := width / float(columns + 1)
+		for column in range(columns):
+			var wx := -width * 0.5 + spacing * float(column + 1)
+			if absf(wx) < 0.85:
+				continue
+			_add_facade_box(body, Vector3(0.48, 0.10, 0.42), Vector3(wx, -height * 0.5 + 1.08, front_z + 0.12), wood)
+			_add_facade_box(body, Vector3(0.34, 0.38, 0.20), Vector3(wx, -height * 0.5 + 1.34, front_z + 0.10), display_warm)
+			_add_facade_box(body, Vector3(0.24, 0.16, 0.16), Vector3(wx, -height * 0.5 + 1.61, front_z + 0.09), brass)
+
+	# 3. Side elevations receive recessed-looking windows and 4. continuous masonry corner quoins.
+	for side in [-1.0, 1.0]:
+		var side_x := side * (width * 0.5 + 0.035)
+		for corner_step in range(3):
+			_add_facade_box(body, Vector3(0.13, 0.42, 0.18), Vector3(side * (width * 0.5 - 0.08), -height * 0.5 + 0.55 + float(corner_step) * 0.52, 0), stone)
+		if depth >= 5.5:
+			for row in range(2):
+				var side_y := -height * 0.5 + 2.75 + float(row) * 2.65
+				if side_y < height * 0.5 - 0.5:
+					for pane in [-1.0, 1.0]:
+						var pane_z := pane * depth * 0.22
+						_add_facade_box(body, Vector3(0.075, 1.18, 0.94), Vector3(side_x, side_y, pane_z), stone)
+						_add_facade_box(body, Vector3(0.045, 0.92, 0.68), Vector3(side_x + side * 0.045, side_y, pane_z), glass)
+	# 5. Side stringcourses visually tie the corner elevations to the front facade.
+	_add_facade_box(body, Vector3(0.18, 0.12, depth + 0.18), Vector3(width * 0.5 + 0.04, -height * 0.5 + 2.48, 0), brass)
+
+	# 6. Each building gets a distinct roof crown treatment without changing its collision envelope.
+	var roof_y := height * 0.5 + 0.48
+	if variant == 0:
+		_add_facade_box(body, Vector3(width * 0.42, 0.72, 0.42), Vector3(0, roof_y + 0.28, 0), stone)
+		_add_facade_box(body, Vector3(width * 0.30, 0.10, 0.48), Vector3(0, roof_y + 0.68, 0), brass)
+	elif variant == 1:
+		for step in range(3):
+			var step_width := width * (0.72 - float(step) * 0.18)
+			_add_facade_box(body, Vector3(step_width, 0.18, 0.46), Vector3(0, roof_y + float(step) * 0.18, 0), stone)
+	elif variant == 2:
+		for side in [-1.0, 1.0]:
+			_add_facade_box(body, Vector3(0.54, 0.95, 0.62), Vector3(side * (width * 0.34), roof_y + 0.36, depth * 0.18), stone)
+			_add_facade_box(body, Vector3(0.62, 0.12, 0.70), Vector3(side * (width * 0.34), roof_y + 0.86, depth * 0.18), brass)
+	else:
+		_add_facade_box(body, Vector3(width * 0.62, 0.24, 0.52), Vector3(0, roof_y + 0.12, 0), dark)
+		_add_facade_box(body, Vector3(width * 0.48, 0.16, 0.58), Vector3(0, roof_y + 0.30, 0), stone)
+
+	# 7. A compact chimney stack, 8. cap course and 9. paired roof vents break the repeated skyline.
+	var chimney_x := -width * 0.30 if variant % 2 == 0 else width * 0.30
+	_add_facade_box(body, Vector3(0.48, 1.05, 0.48), Vector3(chimney_x, height * 0.5 + 0.84, depth * 0.22), stone)
+	_add_facade_box(body, Vector3(0.60, 0.12, 0.60), Vector3(chimney_x, height * 0.5 + 1.40, depth * 0.22), dark)
+	for vent_side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.30, 0.24, 0.30), Vector3(vent_side * width * 0.22, height * 0.5 + 0.48, -depth * 0.12), dark)
+
+	# 10. A discreet rear service band gives the buildings a finished secondary elevation.
+	_add_facade_box(body, Vector3(width * 0.72, 0.10, 0.12), Vector3(0, height * 0.5 - 1.05, depth * 0.5 + 0.045), stone)
+
 
 func _facade_material(tint: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
