@@ -438,3 +438,11 @@ The default HUD now presents a compact district header and essential player/stor
 
 ### M071 — Bell Street street-level finish
 Added ten low-cost visual refinements: layered shoulder tailoring, coat-front edging, chest seams, cuff fasteners, shoe toe caps, a rear coat seam, footway stone-course joints, staggered paving seams, curbside drainage grates, and ringed utility covers. These details are visual-only and preserve the existing world footprint and gameplay systems.
+
+
+## Visual Foundation 072 — Bell Street identity pass
+
+- Central buildings now receive five deterministic period-facade identities, including bay-window, art-deco medallion, balcony, parapet-panel and corner-pier treatments.
+- Added floor masonry bands, sash-window rails, downpipes, service boxes, entrance hoods, parapet caps and side-return details.
+- Reworked the default-camera south footway with transverse stone courses, staggered joints, shop thresholds, corner bollards, utility covers and restrained street furniture.
+- The new details are visual-only; building collision, navigation, world coordinates and gameplay interactions are unchanged.
