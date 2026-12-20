@@ -418,3 +418,7 @@ The first display-backed capture exposed a duplicate `_add_period_street_sign` d
 ## M066 — Time-of-day lighting
 
 Bell Street now has a lightweight time-of-day lighting controller tied to the existing in-game clock. Sun angle, direct-light intensity and tint, ambient energy, sky gradient and fog tint update on the clock tick rather than every rendered frame. The Compatibility renderer remains the target; no real-time shadow or post-processing dependency was added.
+
+## M067 — Main-scene type inference correction
+
+The display-backed runtime test exposed several inferred Variant expressions in the large procedural world builder that Godot could not type-check when loading the main scene as a script resource. Explicit float annotations and numeric conversions were added to those procedural geometry calculations. This preserves the generated dimensions and positions while making the script's types explicit.
