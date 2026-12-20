@@ -479,3 +479,10 @@
 - Connected story objectives to existing market, civic office, and reading-room interactions.
 - Added one-time chapter rewards totalling $70.
 - Added story HUD progress and save/load support with backward-compatible defaults.
+
+## 054 — Character Presentation & Social Recognition
+
+- Expanded procedural character clothing with period-inspired hat variants and jacket details.
+- Added crouch-aware visual posing, improved locomotion cadence, and idle breathing.
+- Added close-range NPC player-facing behavior and improved pedestrian route-facing.
+- Added persistent acquaintance records and repeat-recognition dialogue for 53 named characters.
