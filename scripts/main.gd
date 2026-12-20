@@ -360,7 +360,7 @@ func _build_bell_street_public_realm_pass() -> void:
 		bollard.position = Vector3(x, 0.38, 10.2)
 		bollard.material_override = dark_iron
 		add_child(bollard)
-		_add_streetscape_box(Vector3(x, 0.72, 10.2), Vector3(0.19, 0.07, 0.19), brass if false else inset)
+		_add_streetscape_box(Vector3(x, 0.72, 10.2), Vector3(0.19, 0.07, 0.19), inset)
 	# 5. Narrow stone edging frames the sidewalk without narrowing its clear walking lane.
 	for x_edge in [-49.0, 49.0]:
 		_add_streetscape_box(Vector3(x_edge, 0.07, 9.55), Vector3(0.16, 0.04, 3.5), edge)
