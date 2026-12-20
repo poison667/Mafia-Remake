@@ -283,7 +283,7 @@ func _add_bell_street_identity_pass(body: Node3D, at: Vector3, dimensions: Vecto
 			_add_facade_box(body, Vector3(0.84, 0.055, 0.075), Vector3(window_x, window_y - 0.18, front_z - 0.16), brass)
 	# 3. Downpipes and 4. wall-mounted service boxes add believable vertical street detail.
 	for side in [-1.0, 1.0]:
-		var pipe_x := side * (width * 0.5 - 0.34)
+		var pipe_x: float = side * (width * 0.5 - 0.34)
 		_add_facade_box(body, Vector3(0.075, height - 0.75, 0.075), Vector3(pipe_x, 0, front_z - 0.18), dark_metal)
 		_add_facade_box(body, Vector3(0.28, 0.42, 0.12), Vector3(pipe_x - side * 0.20, -height * 0.5 + 0.65, front_z - 0.20), dark_metal)
 	# 5. Five distinct upper-storey treatments make neighbouring silhouettes less interchangeable.
@@ -332,10 +332,10 @@ func _add_bell_street_identity_pass(body: Node3D, at: Vector3, dimensions: Vecto
 
 func _build_bell_street_public_realm_pass() -> void:
 	# M072: bring the default camera's foreground footway up to the facade-detail standard.
-	var joint := _facade_material(Color(0.24, 0.24, 0.22))
-	var edge := _facade_material(Color(0.53, 0.49, 0.41))
-	var dark_iron := _facade_material(Color(0.12, 0.14, 0.15))
-	var inset := _facade_material(Color(0.39, 0.36, 0.31))
+	var joint := Color(0.24, 0.24, 0.22)
+	var edge := Color(0.53, 0.49, 0.41)
+	var dark_iron := Color(0.12, 0.14, 0.15)
+	var inset := Color(0.39, 0.36, 0.31)
 	# 1. Broad transverse stone courses and 2. staggered joints cover the south footway.
 	for row in range(8):
 		var z := 8.0 + float(row) * 0.48
