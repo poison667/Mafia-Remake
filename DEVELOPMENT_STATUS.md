@@ -515,3 +515,14 @@
 - Reviewed free assembled map candidates. None is a direct match for the mid-century setting; the current 360 × 360 world geography remains canonical while its art kit is upgraded.
 - Added a Godot 4.8 headless validation workflow to GitHub Actions so future commits can be checked by an actual engine runner.
 - Source readback completed. The new CI workflow has not yet reported a run, and the current visual changes still require a fresh Godot launch on the user's machine.
+
+
+## Integrated Visual Production Pass — all five tracks
+
+- **Period architecture:** reusable building façades now include varied muted masonry, stone base trim, framed windows, vertical piers and roof parapets/cornices. Bell Street storefronts gain striped awnings, pedestrian approaches, enamel street signs and period street furniture.
+- **Characters:** shared humanoid appearance receives shirt, tie, lapel, eye and pocket detail; existing velocity-driven gait is stronger and remains lightweight. Player movement uses acceleration/friction tuning.
+- **Bell Street:** added curb definition, zebra crossing, hydrants, bins, planters, storefront canopy detail, diner booths/menu/warm lighting, and shop shelving/lighting.
+- **Vehicles/camera:** sedan gains hood/trunk separation, chrome bumpers/grille, headlights, tail lamps, running boards, door handles, mirrors and roof; driving camera is refined. Player third-person camera uses a collision-aware spring arm and dynamic FOV; vehicle camera handoff searches the nested camera correctly.
+- **Quality standard:** added `docs/QUALITY_STANDARD.md` with acceptance criteria for architecture, characters, Bell Street, vehicles/camera, technical performance and regression checks.
+- **Production policy:** the existing 360 × 360 world and rural/Northline content remain intact, but geographic expansion is paused until Bell Street passes visual/navigation/interaction/performance review.
+- **Validation:** source updates are committed. Godot 4.8 GitHub Actions headless validation must complete successfully before this pass is considered engine-checked; a headless pass does not replace visual testing on the target Intel HD PC.
