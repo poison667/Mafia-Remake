@@ -482,3 +482,8 @@ NavigationManager centralizes waypoint-summary signal emission through `_emit_na
 ## M070 — HUD and atmosphere presentation
 
 M070 changes presentation only; the 360 × 360-unit world footprint, road network, building placements, actor schedules, vehicle routes, save schema and interaction identifiers remain unchanged. The main HUD keeps core player and story status visible while optional schedule/activity/transit/traffic/signal/railway/retail telemetry is hidden until the player presses F1. Bottom-edge UI elements use viewport anchors instead of fixed screen coordinates. The day/night controller retains its clock-driven update model; only sky colour, ambient energy and fog-density targets are adjusted for clearer street-level visibility. No additional realtime lights, shadow casters, physics bodies or post-processing effects are introduced.
+
+
+## M071 — street-level visual detailing
+
+M071 is a visual-only pass within the existing Main Avenue/Bell Street footprint. The shared character visual kit gains six small tailoring meshes; the street finish adds footway course lines, staggered stone joints, shallow drainage grates and ringed utility covers. These objects do not change the 360 × 360-unit world bounds, road widths, curb positions, collision layout, actor paths, vehicle routes, interactions or persistence. New pavement details are placed along the Main Avenue footways around X ±8.9, with shallow drainage details near the existing curb lines; utility covers sit on the civic approach.
