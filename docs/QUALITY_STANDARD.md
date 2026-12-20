@@ -172,3 +172,7 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - The screenshot artifact must exist and the corresponding GitHub Actions job must complete successfully before reporting a verified capture.
 - Headless parser/import success is not visual verification. A virtual-display Linux capture is not a substitute for a target-PC test on Windows and Intel HD graphics.
 - Visual defects found in the actual capture should guide the next art pass; do not infer visual quality from procedural source code alone.
+
+## Runtime verification follow-up
+
+A successful headless scene launch is not sufficient to prove that the main script can load in the display-backed renderer. The runtime capture stage must also report a created player and camera and produce a non-empty PNG. Duplicate declarations or other script-load errors discovered at runtime must be fixed before visual work continues.
