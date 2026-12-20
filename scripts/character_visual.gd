@@ -10,6 +10,7 @@ var right_arm: Node3D
 var left_leg: Node3D
 var right_leg: Node3D
 var walk_clock := 0.0
+var torso: Node3D
 
 func _ready() -> void:
 	_build()
@@ -19,11 +20,16 @@ func _process(delta: float) -> void:
 	var moving := actor != null and Vector2(actor.velocity.x, actor.velocity.z).length() > 0.35
 	if moving:
 		walk_clock += delta * 8.0
-		var swing := sin(walk_clock) * 0.42
+		var speed := Vector2(actor.velocity.x, actor.velocity.z).length()
+		var strength := clampf(speed / 5.0, 0.0, 1.0)
+		var swing := sin(walk_clock) * 0.48 * strength
 		left_arm.rotation.x = swing
 		right_arm.rotation.x = -swing
 		left_leg.rotation.x = -swing
 		right_leg.rotation.x = swing
+		if torso != null:
+			torso.rotation.z = -clampf(actor.velocity.x * 0.018, -0.1, 0.1)
+		position.y = absf(sin(walk_clock * 2.0)) * 0.04 * strength
 	else:
 		left_arm.rotation.x = move_toward(left_arm.rotation.x, 0.0, delta * 3.0)
 		right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 3.0)
@@ -32,6 +38,9 @@ func _process(delta: float) -> void:
 
 func _build() -> void:
 	var jacket := _material(clothing_color)
+	var shirt := _material(Color(0.78, 0.72, 0.61))
+	var brass := _material(Color(0.66, 0.49, 0.25))
+	var dark := _material(Color(0.08, 0.065, 0.05))
 	var shirt := _material(Color(0.76, 0.70, 0.57))
 	var skin := _material(skin_color)
 	var hair := _material(hair_color)
@@ -41,6 +50,13 @@ func _build() -> void:
 	_add_box("Torso", Vector3(0.52, 0.66, 0.30), Vector3(0, 1.12, 0), jacket)
 	_add_box("Shirt", Vector3(0.16, 0.58, 0.035), Vector3(0, 1.13, -0.168), shirt)
 	_add_box("Belt", Vector3(0.49, 0.075, 0.31), Vector3(0, 0.79, 0), belt)
+	_add_box("ShirtFront", Vector3(0.17, 0.54, 0.035), Vector3(0, 1.13, -0.17), shirt)
+	_add_box("Tie", Vector3(0.065, 0.32, 0.035), Vector3(0, 1.13, -0.205), brass)
+	_add_box("LeftLapel", Vector3(0.11, 0.34, 0.04), Vector3(-0.11, 1.34, -0.20), jacket)
+	_add_box("RightLapel", Vector3(0.11, 0.34, 0.04), Vector3(0.11, 1.34, -0.20), jacket)
+	_add_sphere("LeftEye", Vector3(0.035, 0.035, 0.025), Vector3(-0.075, 1.80, -0.116), dark)
+	_add_sphere("RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 1.80, -0.116), dark)
+	_add_box("JacketPocket", Vector3(0.13, 0.10, 0.035), Vector3(0.17, 1.24, -0.19), jacket)
 	_add_cylinder("Neck", 0.105, 0.18, Vector3(0, 1.52, 0), skin)
 	_add_sphere("Head", Vector3(0.25, 0.32, 0.24), Vector3(0, 1.76, 0), skin)
 	_add_sphere("Hair", Vector3(0.255, 0.14, 0.245), Vector3(0, 1.94, 0.015), hair)
