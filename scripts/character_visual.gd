@@ -15,7 +15,7 @@ var left_leg: Node3D
 var right_leg: Node3D
 var walk_clock := 0.0
 var torso: Node3D
-var head: MeshInstance3D
+var head_pivot: Node3D
 var animation_blend := 0.0
 var stride_strength := 0.0
 
@@ -53,8 +53,8 @@ func _process(delta: float) -> void:
 		torso.rotation.z = move_toward(torso.rotation.z, 0.0, delta * 2.5)
 		torso.rotation.x = move_toward(torso.rotation.x, 0.0, delta * 2.5)
 		position.y = sin(idle_clock * 1.35) * 0.012
-	if head != null:
-		head.rotation.x = lerpf(head.rotation.x, (0.025 if moving else sin(idle_clock * 0.8) * 0.018), delta * 3.0)
+	if head_pivot != null:
+		head_pivot.rotation.x = lerpf(head_pivot.rotation.x, (0.025 if moving else sin(idle_clock * 0.8) * 0.018), delta * 3.0)
 
 func _build() -> void:
 	var jacket := _material(clothing_color)
@@ -82,16 +82,20 @@ func _build() -> void:
 	_add_sphere("UpperButton", Vector3(0.035, 0.035, 0.025), Vector3(0, 1.28, -0.211), brass)
 	_add_sphere("LowerButton", Vector3(0.035, 0.035, 0.025), Vector3(0, 1.05, -0.211), brass)
 	_add_cylinder("Neck", 0.105, 0.18, Vector3(0, 1.52, 0), skin)
-	head = _add_sphere("Head", Vector3(0.25, 0.32, 0.24), Vector3(0, 1.76, 0), skin)
-	_add_sphere("LeftEye", Vector3(0.035, 0.035, 0.025), Vector3(-0.075, 1.80, -0.116), dark)
-	_add_sphere("RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 1.80, -0.116), dark)
-	_add_sphere("Nose", Vector3(0.045, 0.065, 0.055), Vector3(0, 1.735, -0.145), skin)
-	_add_box("LeftBrow", Vector3(0.085, 0.022, 0.025), Vector3(-0.075, 1.855, -0.135), hair)
-	_add_box("RightBrow", Vector3(0.085, 0.022, 0.025), Vector3(0.075, 1.855, -0.135), hair)
-	_add_sphere("LeftEar", Vector3(0.055, 0.095, 0.07), Vector3(-0.245, 1.76, 0.0), skin)
-	_add_sphere("RightEar", Vector3(0.055, 0.095, 0.07), Vector3(0.245, 1.76, 0.0), skin)
-	_add_sphere("Hair", Vector3(0.255, 0.14, 0.245), Vector3(0, 1.94, 0.015), hair)
-	_add_box("Hairline", Vector3(0.43, 0.10, 0.12), Vector3(0, 1.84, -0.19), hair)
+	head_pivot = Node3D.new()
+	head_pivot.name = "HeadPivot"
+	head_pivot.position = Vector3(0, 1.76, 0)
+	add_child(head_pivot)
+	_add_sphere_to(head_pivot, "Head", Vector3(0.25, 0.32, 0.24), Vector3.ZERO, skin)
+	_add_sphere_to(head_pivot, "LeftEye", Vector3(0.035, 0.035, 0.025), Vector3(-0.075, 0.04, -0.116), dark)
+	_add_sphere_to(head_pivot, "RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 0.04, -0.116), dark)
+	_add_sphere_to(head_pivot, "Nose", Vector3(0.045, 0.065, 0.055), Vector3(0, -0.025, -0.145), skin)
+	_add_box_to(head_pivot, "LeftBrow", Vector3(0.085, 0.022, 0.025), Vector3(-0.075, 0.095, -0.135), hair)
+	_add_box_to(head_pivot, "RightBrow", Vector3(0.085, 0.022, 0.025), Vector3(0.075, 0.095, -0.135), hair)
+	_add_sphere_to(head_pivot, "LeftEar", Vector3(0.055, 0.095, 0.07), Vector3(-0.245, 0, 0.0), skin)
+	_add_sphere_to(head_pivot, "RightEar", Vector3(0.055, 0.095, 0.07), Vector3(0.245, 0, 0.0), skin)
+	_add_sphere_to(head_pivot, "Hair", Vector3(0.255, 0.14, 0.245), Vector3(0, 0.18, 0.015), hair)
+	_add_box_to(head_pivot, "Hairline", Vector3(0.43, 0.10, 0.12), Vector3(0, 0.08, -0.19), hair)
 	_build_hat()
 	left_arm = _limb("LeftArm", Vector3(-0.34, 1.36, 0), 0.13, 0.68, jacket)
 	right_arm = _limb("RightArm", Vector3(0.34, 1.36, 0), 0.13, 0.68, jacket)
