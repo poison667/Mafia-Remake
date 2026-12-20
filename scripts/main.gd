@@ -531,6 +531,28 @@ func _build_interior(player_ref: CharacterBody3D) -> void:
 	_add_room_box(Vector3(47.5, 0.55, 1.0), Vector3(2.0, 1.1, 1.0), Color(0.29, 0.22, 0.16))
 	_add_room_box(Vector3(44.0, 0.5, 2.3), Vector3(1.0, 1.0, 1.0), Color(0.29, 0.22, 0.16))
 	_add_room_box(Vector3(48.0, 0.5, -2.6), Vector3(1.0, 1.0, 1.0), Color(0.29, 0.22, 0.16))
+	# Diner booths, table tops, counter details and warm practical lighting.
+	for booth_x in [41.5, 48.5]:
+		_add_room_box(Vector3(booth_x, 0.62, -1.6), Vector3(2.2, 1.1, 0.42), Color(0.36,0.12,0.09))
+		_add_room_box(Vector3(booth_x, 0.95, -2.65), Vector3(2.2, 0.16, 0.42), Color(0.31,0.18,0.12))
+		_add_room_box(Vector3(booth_x, 0.72, -0.55), Vector3(1.8, 0.12, 0.9), Color(0.34,0.24,0.16))
+	_add_room_box(Vector3(45.0, 1.08, 0.2), Vector3(2.4, 0.14, 1.25), Color(0.42,0.31,0.20))
+	_add_room_box(Vector3(45.0, 0.72, -3.65), Vector3(5.0, 0.22, 0.7), Color(0.20,0.13,0.09))
+	_add_room_box(Vector3(45.0, 1.0, -4.65), Vector3(4.0, 1.0, 0.12), Color(0.12,0.18,0.18))
+	var menu := Label3D.new()
+	menu.text = "COFFEE  |  PIE  |  SOUP  |  DAILY SPECIAL"
+	menu.position = Vector3(45,2.45,-4.55)
+	menu.font_size = 18
+	menu.modulate = Color(0.94,0.83,0.63)
+	menu.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(menu)
+	var diner_light := OmniLight3D.new()
+	diner_light.position = Vector3(45,3.35,0)
+	diner_light.light_color = Color(1.0,0.73,0.48)
+	diner_light.light_energy = 0.65
+	diner_light.omni_range = 10.0
+	diner_light.shadow_enabled = false
+	add_child(diner_light)
 	var entrance := StaticBody3D.new()
 	entrance.set_script(INTERIOR_PORTAL_SCRIPT)
 	entrance.portal_name = "the neighborhood diner"
@@ -578,6 +600,19 @@ func _build_shop_room(shop_name: String, room_center: Vector3, player_ref: Chara
 	_add_room_box(Vector3(x, y + 1.0, z + 1.5), Vector3(7.5, 1.0, 1.2), Color(0.28, 0.19, 0.13))
 	_add_room_box(Vector3(x - 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
 	_add_room_box(Vector3(x + 3.8, y + 0.65, z - 1.0), Vector3(1.2, 1.3, 2.2), Color(0.39, 0.29, 0.19))
+	# Timber shelving, display plinths and warm ceiling fixtures make the rooms read as shops.
+	for shelf_z in [-2.7, 0.0, 2.7]:
+		_add_room_box(Vector3(x - 4.9, y + 1.25, z + shelf_z), Vector3(1.5, 2.5, 0.35), Color(0.22,0.15,0.10))
+		_add_room_box(Vector3(x + 4.9, y + 1.25, z + shelf_z), Vector3(1.5, 2.5, 0.35), Color(0.22,0.15,0.10))
+	for shelf_level in range(3):
+		_add_room_box(Vector3(x - 4.9, y + 0.55 + float(shelf_level) * 0.72, z + 0.0), Vector3(1.65,0.08,5.8), Color(0.38,0.27,0.17))
+	var shop_light := OmniLight3D.new()
+	shop_light.position = Vector3(x,y+3.4,z)
+	shop_light.light_color = Color(1.0,0.79,0.56)
+	shop_light.light_energy = 0.42
+	shop_light.omni_range = 8.0
+	shop_light.shadow_enabled = false
+	add_child(shop_light)
 	var sign := Label3D.new()
 	sign.text = shop_name
 	sign.position = Vector3(x, y + 3.35, z - 4.55)
