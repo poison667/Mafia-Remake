@@ -372,3 +372,9 @@ The main world registers the replenishment interaction points and displays the t
 M051 adds a usability layer without changing the world footprint or district layout. The player gains stamina-limited sprinting, crouching, camera shoulder switching, mouse-wheel zoom, and a short-range camera-ray interaction prompt. The HUD adds a game clock and player X/Z position. Escape opens a pause menu with resume/save/load/quit actions. The player sedan gains forward spotlights, a generated horn tone, and a compact speed/status readout.
 
 The features are implemented in the existing player controller, vehicle controller, and main world scripts. No additional scene assets, plugins, navigation meshes, or physics-heavy systems are introduced. The world remains 360 × 360 units (X/Z bounds -180..+180), one startup-built scene, Compatibility renderer. Local visual checks remain necessary for pause input focus, crouch clearance, and vehicle light/audio presentation.
+
+## 17. Milestone 052 — navigation and regional map
+
+M052 adds a navigation layer over the existing 360 × 360 world (X/Z bounds −180..+180). Twelve coordinate-backed destinations represent Bell Street, Northline, Westfield, Willow Lake, Ridgeview and Pine Hollow. The map view converts world coordinates to a 2D plan view, draws a six-interval reference grid, marks the player, plots the selected destination, and connects them with a route line. The map is a navigation abstraction, not a surveyed road network or turn-by-turn pathfinder.
+
+The navigation manager identifies the current region, records visited regions, and provides straight-line distance and compass bearing to the selected destination. A lightweight non-colliding beacon marks the selected destination in the 3D world. Waypoint and discovery state are persisted in the existing JSON save; missing navigation data in older saves defaults safely to no waypoint and an empty discovery list.
