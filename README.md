@@ -372,3 +372,11 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 - Refined market canopies with cloth valances, corner edging, crate displays and counter trim.
 - Added laid-stone joint lines, perimeter bands, planters and a facade lantern to the civic square.
 - No new map area, physics systems, imported assets or save-format changes.
+
+## Milestone 057 — Bell Street streetscape and street furniture
+
+- Added continuous low-profile kerbs and drainage channels to Main Avenue, Northline Street and both connecting streets.
+- Added modular sidewalk slab joints, crossing landing pads and visual curb-ramp treatments.
+- Added period storm-drain grates, manhole covers, enamel street-name signs and a compact Bell Street Loop shelter.
+- Added consistent curbside lighting, benches, bins, a newspaper box, planters and clearer parking/loading bay markings.
+- All additions are non-colliding visual geometry; the 360 × 360 world envelope and gameplay/save systems are unchanged.
