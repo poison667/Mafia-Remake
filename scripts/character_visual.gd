@@ -18,6 +18,8 @@ var torso: Node3D
 var head_pivot: Node3D
 var animation_blend := 0.0
 var stride_strength := 0.0
+var left_coat_tail: Node3D
+var right_coat_tail: Node3D
 
 func _ready() -> void:
 	torso = self
@@ -43,6 +45,9 @@ func _process(delta: float) -> void:
 			torso.rotation.z = lerpf(torso.rotation.z, -clampf(actor.velocity.x * 0.018, -0.10, 0.10), delta * 7.0)
 			torso.rotation.x = lerpf(torso.rotation.x, 0.06 if crouched else -0.025, delta * 5.0)
 		position.y = absf(sin(walk_clock * 2.0)) * 0.035 * stride_strength
+		if left_coat_tail != null:
+			left_coat_tail.rotation.x = lerpf(left_coat_tail.rotation.x, sin(walk_clock + 0.35) * 0.10 * stride_strength, delta * 8.0)
+			right_coat_tail.rotation.x = lerpf(right_coat_tail.rotation.x, sin(walk_clock + PI + 0.35) * 0.10 * stride_strength, delta * 8.0)
 	else:
 		idle_clock += delta
 		var idle_sway := sin(idle_clock * 1.1) * 0.018
@@ -53,6 +58,9 @@ func _process(delta: float) -> void:
 		torso.rotation.z = move_toward(torso.rotation.z, 0.0, delta * 2.5)
 		torso.rotation.x = move_toward(torso.rotation.x, 0.0, delta * 2.5)
 		position.y = sin(idle_clock * 1.35) * 0.012
+		if left_coat_tail != null:
+			left_coat_tail.rotation.x = move_toward(left_coat_tail.rotation.x, 0.0, delta * 2.8)
+			right_coat_tail.rotation.x = move_toward(right_coat_tail.rotation.x, 0.0, delta * 2.8)
 	if head_pivot != null:
 		head_pivot.rotation.x = lerpf(head_pivot.rotation.x, (0.025 if moving else sin(idle_clock * 0.8) * 0.018), delta * 3.0)
 
@@ -75,8 +83,8 @@ func _build() -> void:
 	_add_box("RightLapel", Vector3(0.11, 0.34, 0.04), Vector3(0.11, 1.34, -0.20), jacket)
 	_add_box("JacketPocket", Vector3(0.13, 0.10, 0.035), Vector3(0.17, 1.24, -0.19), jacket)
 	_add_box("CoatHem", Vector3(0.50, 0.10, 0.31), Vector3(0, 0.78, 0), jacket)
-	_add_box("LeftCoatTail", Vector3(0.20, 0.32, 0.08), Vector3(-0.15, 0.63, 0.16), jacket)
-	_add_box("RightCoatTail", Vector3(0.20, 0.32, 0.08), Vector3(0.15, 0.63, 0.16), jacket)
+	left_coat_tail = _tail_pivot("LeftCoatTailPivot", Vector3(-0.15, 0.63, 0.16), Vector3(0.20, 0.32, 0.08), jacket)
+	right_coat_tail = _tail_pivot("RightCoatTailPivot", Vector3(0.15, 0.63, 0.16), Vector3(0.20, 0.32, 0.08), jacket)
 	_add_box("Collar", Vector3(0.30, 0.10, 0.10), Vector3(0, 1.48, -0.12), shirt)
 	_add_box("PocketFlap", Vector3(0.16, 0.045, 0.04), Vector3(0.17, 1.30, -0.215), brass)
 	_add_sphere("UpperButton", Vector3(0.035, 0.035, 0.025), Vector3(0, 1.28, -0.211), brass)
@@ -103,16 +111,16 @@ func _build() -> void:
 	_add_box_to(right_arm, "RightCuff", Vector3(0.24, 0.10, 0.24), Vector3(0, -0.29, -0.005), brass)
 	_add_sphere_to(left_arm, "LeftShoulderSeam", Vector3(0.16, 0.13, 0.15), Vector3(0, 0.27, 0), jacket)
 	_add_sphere_to(right_arm, "RightShoulderSeam", Vector3(0.16, 0.13, 0.15), Vector3(0, 0.27, 0), jacket)
-	_add_sphere("LeftHand", Vector3(0.12, 0.13, 0.12), Vector3(-0.36, 0.94, 0), skin)
-	_add_sphere("RightHand", Vector3(0.12, 0.13, 0.12), Vector3(0.36, 0.94, 0), skin)
+	_add_sphere_to(left_arm, "LeftHand", Vector3(0.12, 0.13, 0.12), Vector3(0, -0.385, -0.005), skin)
+	_add_sphere_to(right_arm, "RightHand", Vector3(0.12, 0.13, 0.12), Vector3(0, -0.385, -0.005), skin)
 	left_leg = _limb("LeftLeg", Vector3(-0.14, 0.47, 0), 0.145, 0.76, trousers)
 	right_leg = _limb("RightLeg", Vector3(0.14, 0.47, 0), 0.145, 0.76, trousers)
-	_add_box("LeftShoe", Vector3(0.19, 0.12, 0.34), Vector3(-0.14, 0.08, -0.065), shoes)
-	_add_box("RightShoe", Vector3(0.19, 0.12, 0.34), Vector3(0.14, 0.08, -0.065), shoes)
-	_add_box("LeftSole", Vector3(0.20, 0.045, 0.35), Vector3(-0.14, 0.035, -0.07), dark)
-	_add_box("RightSole", Vector3(0.20, 0.045, 0.35), Vector3(0.14, 0.035, -0.07), dark)
-	_add_box("LeftTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(-0.14, 0.48, -0.147), belt)
-	_add_box("RightTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(0.14, 0.48, -0.147), belt)
+	_add_box_to(left_leg, "LeftShoe", Vector3(0.19, 0.12, 0.34), Vector3(0, -0.385, -0.065), shoes)
+	_add_box_to(right_leg, "RightShoe", Vector3(0.19, 0.12, 0.34), Vector3(0, -0.385, -0.065), shoes)
+	_add_box_to(left_leg, "LeftSole", Vector3(0.20, 0.045, 0.35), Vector3(0, -0.43, -0.07), dark)
+	_add_box_to(right_leg, "RightSole", Vector3(0.20, 0.045, 0.35), Vector3(0, -0.43, -0.07), dark)
+	_add_box_to(left_leg, "LeftTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(0, 0.01, -0.147), belt)
+	_add_box_to(right_leg, "RightTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(0, 0.01, -0.147), belt)
 
 	# M071: finer tailoring layers break up the broad, box-like silhouette at street distance.
 	_add_box("LeftShoulderTailoring", Vector3(0.19, 0.12, 0.31), Vector3(-0.20, 1.43, -0.005), jacket)
@@ -126,6 +134,19 @@ func _build() -> void:
 	_add_box("LeftShoeToeCap", Vector3(0.17, 0.045, 0.09), Vector3(-0.14, 0.105, -0.19), shoes)
 	_add_box("RightShoeToeCap", Vector3(0.17, 0.045, 0.09), Vector3(0.14, 0.105, -0.19), shoes)
 	_add_box("BackCoatSeam", Vector3(0.025, 0.54, 0.025), Vector3(0, 1.10, 0.158), belt)
+	_add_box("LeftSideburn", Vector3(0.055, 0.13, 0.09), Vector3(-0.22, 1.78, 0.015), hair)
+	_add_box("RightSideburn", Vector3(0.055, 0.13, 0.09), Vector3(0.22, 1.78, 0.015), hair)
+	_add_box("TieKnot", Vector3(0.085, 0.085, 0.045), Vector3(0, 1.40, -0.205), brass)
+	_add_box("LeftCollarPoint", Vector3(0.095, 0.15, 0.045), Vector3(-0.095, 1.43, -0.19), shirt)
+	_add_box("RightCollarPoint", Vector3(0.095, 0.15, 0.045), Vector3(0.095, 1.43, -0.19), shirt)
+
+func _tail_pivot(part_name: String, at: Vector3, dimensions: Vector3, material: Material) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.name = part_name
+	pivot.position = at
+	add_child(pivot)
+	_add_box_to(pivot, part_name.replace("Pivot", "Mesh"), dimensions, Vector3.ZERO, material)
+	return pivot
 
 func _add_box_to(parent: Node3D, part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
 	var part := MeshInstance3D.new()
