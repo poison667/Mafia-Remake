@@ -704,3 +704,10 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Converted nested segment array values to floats before arithmetic; resulting geometry calculations retain the same numeric values.
 - These errors were not exposed by the prior headless import/scene checks, reinforcing the need to load the main scene script in the actual rendering process.
 - Verification awaits the latest display-backed workflow run and its PNG artifact.
+
+## Milestone 068 — Complete procedural kerb typing
+
+- The next display-backed run identified two remaining untyped segment midpoint/length expressions in the second connector loop.
+- Explicit float annotations and conversions are now applied to both kerb segment loops.
+- No street coordinates, kerb dimensions, or gutter placements were changed.
+- The latest runtime capture run must confirm that the main scene script now loads before visual acceptance.
