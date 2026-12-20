@@ -28,6 +28,7 @@ func _build_vehicle() -> void:
 	hood.position = Vector3(0, 0.91, -1.35)
 	hood.material_override = paint
 	add_child(hood)
+	_add_box("Trunk", Vector3(1.78, 0.18, 0.72), Vector3(0, 0.88, 1.48), paint)
 
 	var cabin := MeshInstance3D.new()
 	var cabin_mesh := BoxMesh.new()
@@ -39,6 +40,13 @@ func _build_vehicle() -> void:
 	glass.metallic = 0.08
 	cabin.material_override = glass
 	add_child(cabin)
+	var roof := MeshInstance3D.new()
+	var roof_mesh := BoxMesh.new()
+	roof_mesh.size = Vector3(1.52, 0.12, 1.45)
+	roof.mesh = roof_mesh
+	roof.position = Vector3(0, 1.66, -0.12)
+	roof.material_override = paint
+	add_child(roof)
 
 	var bumper_material := StandardMaterial3D.new()
 	bumper_material.albedo_color = Color(0.11, 0.12, 0.12)
@@ -65,6 +73,19 @@ func _build_vehicle() -> void:
 			wheel.position = Vector3(side * 0.96, 0.32, axle)
 			wheel.material_override = wheel_material
 			add_child(wheel)
+			var hub := MeshInstance3D.new()
+			var hub_mesh := CylinderMesh.new()
+			hub_mesh.top_radius = 0.15
+			hub_mesh.bottom_radius = 0.15
+			hub_mesh.height = 0.035
+			hub.mesh = hub_mesh
+			hub.rotation_degrees.z = 90
+			hub.position = Vector3(side * 1.055, 0.32, axle)
+			var chrome := StandardMaterial3D.new()
+			chrome.albedo_color = Color(0.62, 0.60, 0.53)
+			chrome.metallic = 0.68
+			hub.material_override = chrome
+			add_child(hub)
 
 	var lamp_material := StandardMaterial3D.new()
 	lamp_material.albedo_color = Color(0.92, 0.82, 0.58)
@@ -85,6 +106,8 @@ func _build_vehicle() -> void:
 		tail_lamp.position = Vector3(side * 0.65, 0.69, 1.98)
 		tail_lamp.material_override = tail_material
 		add_child(tail_lamp)
+		_add_box("SideChrome", Vector3(0.035, 0.045, 2.45), Vector3(side * 0.78, 1.04, 0.0), bumper_material)
+		_add_box("DoorHandle", Vector3(0.12, 0.045, 0.045), Vector3(side * 0.79, 1.04, 0.20), bumper_material)
 
 	if marked_taxi:
 		var roof_sign := MeshInstance3D.new()
@@ -96,3 +119,14 @@ func _build_vehicle() -> void:
 		sign_material.albedo_color = Color(0.88, 0.72, 0.28)
 		roof_sign.material_override = sign_material
 		add_child(roof_sign)
+
+
+func _add_box(part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	part.mesh = mesh
+	part.position = at
+	part.material_override = material
+	add_child(part)
