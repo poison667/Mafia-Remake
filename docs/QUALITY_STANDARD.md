@@ -220,3 +220,13 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Facade services (rainwater pipes and service boxes) must sit on the wall plane and remain visually subordinate.
 - The default camera's near-side footway must have readable paving scale, joints and entrance thresholds without cluttering the clear walking route.
 - Street furniture and bollards must remain outside the primary shop-door approach and must not introduce collision or navigation changes.
+
+
+## M073 character articulation checks
+
+- Hands must remain attached to the animated arm pivots through walk, sprint, crouch and idle transitions.
+- Shoes, soles and trouser creases must follow leg swing without sliding or separating from the lower leg.
+- Coat tails may move subtly with gait but must settle smoothly at rest and avoid exaggerated flapping.
+- Collar points, tie knot and sideburn details must remain aligned with the head/torso at normal gameplay camera distance.
+- Existing actor collision capsules, movement speeds, NPC schedules, camera behaviour and save data must remain unchanged.
+- The shared visual must remain lightweight and compatible with the Compatibility renderer; verify with the actual display-backed capture.
