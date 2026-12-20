@@ -573,3 +573,8 @@
 
 - Removed a duplicate street-sign helper declaration that blocked loading the real main scene during display-backed execution.
 - Configured CI capture to use the dummy audio driver in environments without sound hardware.
+
+## 066 — Dynamic time-of-day lighting
+
+- Added clock-driven sun position, daylight intensity, ambient lighting, sky gradient and fog color transitions.
+- Kept updates event-driven from the existing world-clock tick for low-end rendering efficiency.
