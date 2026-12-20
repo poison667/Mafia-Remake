@@ -475,3 +475,5 @@ The world clock remains owned by `scripts/main.gd`. The new `DayNightController`
 Nested arrays used for kerb segment ranges are explicitly converted to floating-point values before computing midpoints and lengths. Facade side/window offsets are also explicitly typed. This keeps procedural geometry deterministic while avoiding Variant inference failures when Godot loads the main scene script at runtime.
 
 The two connector kerb loops now use the same explicit floating-point arithmetic for segment midpoints and lengths. This is a type-safety correction only; the road layout and measured geometry remain unchanged.
+
+NavigationManager centralizes waypoint-summary signal emission through `_emit_navigation_summary(position)`, which delegates to the established summary formatter. NPC and pedestrian appearance palettes explicitly resolve to Color values before being assigned to the shared character visual component.
