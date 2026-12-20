@@ -332,7 +332,7 @@ func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vec
 
 	# 3. Side elevations receive recessed-looking windows and 4. continuous masonry corner quoins.
 	for side in [-1.0, 1.0]:
-		var side_x := side * (width * 0.5 + 0.035)
+		var side_x: float = side * (width * 0.5 + 0.035)
 		for corner_step in range(3):
 			_add_facade_box(body, Vector3(0.13, 0.42, 0.18), Vector3(side * (width * 0.5 - 0.08), -height * 0.5 + 0.55 + float(corner_step) * 0.52, 0), stone)
 		if depth >= 5.5:
@@ -340,7 +340,7 @@ func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vec
 				var side_y := -height * 0.5 + 2.75 + float(row) * 2.65
 				if side_y < height * 0.5 - 0.5:
 					for pane in [-1.0, 1.0]:
-						var pane_z := pane * depth * 0.22
+						var pane_z: float = pane * depth * 0.22
 						_add_facade_box(body, Vector3(0.075, 1.18, 0.94), Vector3(side_x, side_y, pane_z), stone)
 						_add_facade_box(body, Vector3(0.045, 0.92, 0.68), Vector3(side_x + side * 0.045, side_y, pane_z), glass)
 	# 5. Side stringcourses visually tie the corner elevations to the front facade.
@@ -402,10 +402,10 @@ func _build_bell_street_streetscape() -> void:
 	for z_edge in [-5.08, 7.08, 29.08, 38.92]:
 		var segments := [[-50.0, -43.0], [-37.0, 39.0], [45.0, 50.0]]
 		for segment in segments:
-			var segment_mid := (segment[0] + segment[1]) * 0.5
-			var segment_length := segment[1] - segment[0]
+			var segment_mid: float = (float(segment[0]) + float(segment[1])) * 0.5
+			var segment_length: float = float(segment[1]) - float(segment[0])
 			_add_streetscape_box(Vector3(segment_mid, 0.13, z_edge), Vector3(segment_length, 0.26, 0.28), curb)
-			var gutter_z := z_edge + (0.20 if is_equal_approx(z_edge, -5.08) or is_equal_approx(z_edge, 29.08) else -0.20)
+			var gutter_z: float = z_edge + (0.20 if is_equal_approx(z_edge, -5.08) or is_equal_approx(z_edge, 29.08) else -0.20)
 			_add_streetscape_box(Vector3(segment_mid, 0.055, gutter_z), Vector3(segment_length, 0.035, 0.12), gutter)
 	# West and east connectors: kerbs are interrupted at the north-south crosswalk.
 	for x_edge in [-44.58, -35.42, 37.42, 46.58]:
@@ -414,7 +414,7 @@ func _build_bell_street_streetscape() -> void:
 			var segment_mid := (segment[0] + segment[1]) * 0.5
 			var segment_length := segment[1] - segment[0]
 			_add_streetscape_box(Vector3(x_edge, 0.13, segment_mid), Vector3(0.28, 0.26, segment_length), curb)
-			var gutter_x := x_edge + (0.20 if is_equal_approx(x_edge, -44.58) or is_equal_approx(x_edge, 37.42) else -0.20)
+			var gutter_x: float = x_edge + (0.20 if is_equal_approx(x_edge, -44.58) or is_equal_approx(x_edge, 37.42) else -0.20)
 			_add_streetscape_box(Vector3(gutter_x, 0.055, segment_mid), Vector3(0.12, 0.035, segment_length), gutter)
 	# Concrete apron strips close the small gaps between the original sidewalk planes and new kerbs.
 	for z_apron in [-5.55, 7.55, 28.72, 39.28]:
@@ -672,7 +672,7 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 		_add_facade_box(self, Vector3(0.34, 0.22, 0.38), at + Vector3(side * 5.55, 0.18, -4.10), brass_material)
 	# Display-window surrounds, sills and mullions give the glass a crafted frame.
 	for side in [-1.0, 1.0]:
-		var window_x := side * 3.45
+		var window_x: float = side * 3.45
 		for edge in [-1.0, 1.0]:
 			_add_facade_box(self, Vector3(0.13, 2.28, 0.18), at + Vector3(window_x + edge * 1.58, 1.65, -4.17), stone_material)
 		_add_facade_box(self, Vector3(3.25, 0.14, 0.20), at + Vector3(window_x, 2.78, -4.17), stone_material)
