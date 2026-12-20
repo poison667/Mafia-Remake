@@ -568,3 +568,19 @@ Implemented in source:
 - Older saves without chapter data remain compatible and start the archive story at its first chapter.
 
 Godot headless import/parse and main-scene launch validation is pending for this commit.
+
+## Milestone 054 — Character Presentation & Social Recognition
+
+Implemented in source:
+1. Period-inspired fedora, flat-cap, bowler, and bare-head variants.
+2. More complete jacket construction with lapels, hem, buttons, tie, pocket, and brass details.
+3. Deterministic character-specific wardrobe/accessory assignment.
+4. Visible crouch pose synchronized with the player's crouch state.
+5. Speed-responsive walk/run limb cadence.
+6. Subtle idle breathing and eased return to neutral pose.
+7. Named NPCs turn toward the player at close range with throttled scanning.
+8. Pedestrians receive stable wardrobe variants and face their next route segment at pauses.
+9. Social recognition now covers 53 named characters, not only the four residential favor characters.
+10. First meetings, repeat familiarity, and short shared-memory notes persist through the save system.
+
+Existing resident favor progression and relationship scoring are retained. This milestone changes procedural character presentation and social bookkeeping; it does not claim motion-captured animation or a fully authored facial rig. Godot validation is pending for this commit.
