@@ -1,0 +1,114 @@
+extends Node
+class_name ChapterManager
+
+signal chapter_changed(title: String, objective: String)
+signal chapter_message(message: String)
+
+const CHAPTERS := [
+	{
+		"title": "Chapter I — The Lost Edition",
+		"reward": 18,
+		"steps": [
+			{"target":"ida_mercer","objective":"Meet Ida Mercer beside Bell Street Civic Square."},
+			{"target":"bell_archive_press","objective":"Inspect the old printing press display."},
+			{"target":"bell_archive_photo_case","objective":"Examine the missing edition's photograph case."},
+			{"target":"ida_mercer","objective":"Return to Ida with the archive findings."}
+		]
+	},
+	{
+		"title": "Chapter II — The Market Chronicle",
+		"reward": 22,
+		"steps": [
+			{"target":"market_produce_vendor","objective":"Ask George Bell about the market's early history."},
+			{"target":"market_noticeboard","objective":"Read the Bell Street Market records and notices."},
+			{"target":"bell_archive_editor_board","objective":"Check the editor's notes at Civic Square."},
+			{"target":"ida_mercer","objective":"Bring the market account back to Ida."}
+		]
+	},
+	{
+		"title": "Chapter III — A Town Remembered",
+		"reward": 30,
+		"steps": [
+			{"target":"civic_clerk","objective":"Speak with Evelyn Ward about the town records."},
+			{"target":"civic_service_board","objective":"Review the public service archive notice."},
+			{"target":"reading_room_catalogue","objective":"Cross-check the public reading room catalogue."},
+			{"target":"ida_mercer","objective":"Deliver the completed town history to Ida."}
+		]
+	}
+]
+
+var chapter_index := 0
+var step_index := 0
+var completed_chapters := 0
+var completed := false
+var mission_manager: Node
+
+func setup(manager: Node) -> void:
+	mission_manager = manager
+	_emit_status()
+
+func register_interaction(target_id: String) -> void:
+	if completed:
+		return
+	var chapter: Dictionary = CHAPTERS[chapter_index]
+	var steps: Array = chapter["steps"]
+	var step: Dictionary = steps[step_index]
+	if String(step["target"]) != target_id:
+		return
+	step_index += 1
+	if step_index >= steps.size():
+		_complete_chapter(chapter)
+		return
+	_emit_status()
+	chapter_message.emit("Archive progress updated: " + String(steps[step_index]["objective"]))
+
+func _complete_chapter(chapter: Dictionary) -> void:
+	var reward := int(chapter["reward"])
+	completed_chapters += 1
+	if mission_manager != null:
+		mission_manager.set("cash_balance", int(mission_manager.get("cash_balance")) + reward)
+		mission_manager.cash_changed.emit(int(mission_manager.get("cash_balance")))
+	chapter_message.emit("%s completed. Ida paid you $%d for the research." % [String(chapter["title"]), reward])
+	chapter_index += 1
+	step_index = 0
+	if chapter_index >= CHAPTERS.size():
+		completed = true
+		chapter_message.emit("The Bell Street archive is complete. The town's history has been preserved.")
+	_emit_status()
+
+func get_current_objective() -> String:
+	if completed:
+		return "Complete: The Bell Street Archive. All three chapters finished."
+	var chapter: Dictionary = CHAPTERS[chapter_index]
+	var steps: Array = chapter["steps"]
+	return String(steps[step_index]["objective"])
+
+func get_save_data() -> Dictionary:
+	return {
+		"chapter_index": chapter_index,
+		"step_index": step_index,
+		"completed_chapters": completed_chapters,
+		"completed": completed
+	}
+
+func load_save_data(data: Dictionary) -> void:
+	chapter_index = clampi(int(data.get("chapter_index", 0)), 0, CHAPTERS.size())
+	completed = bool(data.get("completed", chapter_index >= CHAPTERS.size()))
+	if completed:
+		chapter_index = CHAPTERS.size()
+		step_index = 0
+		completed_chapters = CHAPTERS.size()
+	else:
+		var chapter: Dictionary = CHAPTERS[chapter_index]
+		var steps: Array = chapter["steps"]
+		step_index = clampi(int(data.get("step_index", 0)), 0, steps.size() - 1)
+		completed_chapters = clampi(int(data.get("completed_chapters", chapter_index)), 0, CHAPTERS.size())
+	_emit_status()
+
+func _emit_status() -> void:
+	if completed:
+		chapter_changed.emit("THE BELL STREET ARCHIVE", get_current_objective())
+		return
+	var chapter: Dictionary = CHAPTERS[chapter_index]
+	var steps: Array = chapter["steps"]
+	chapter_changed.emit(String(chapter["title"]), get_current_objective() + "\nProgress: %d / %d chapters complete" % [completed_chapters, CHAPTERS.size()])
