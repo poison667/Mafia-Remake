@@ -25,6 +25,8 @@ const PASSENGER_TRAIN_SCRIPT := preload("res://scripts/passenger_train.gd")
 const FREIGHT_MANAGER_SCRIPT := preload("res://scripts/freight_manager.gd")
 const RETAIL_LOGISTICS_SCRIPT := preload("res://scripts/retail_logistics_manager.gd")
 const RETAIL_VAN_SCRIPT := preload("res://scripts/retail_delivery_van.gd")
+const NAVIGATION_SCRIPT := preload("res://scripts/navigation_manager.gd")
+const WORLD_MAP_SCRIPT := preload("res://scripts/world_map_view.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -63,6 +65,16 @@ var pause_panel: PanelContainer
 var world_minutes := 480.0
 var clock_accumulator := 0.0
 var game_paused := false
+var navigation_manager: Node
+var active_vehicle: Node
+var map_panel: PanelContainer
+var map_view: Control
+var map_location_label: Label
+var map_destination_label: Label
+var navigation_status_label: Label
+var waypoint_marker: Node3D
+var map_open := false
+var map_refresh_timer := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -105,11 +117,18 @@ func _ready() -> void:
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
+	navigation_manager = NAVIGATION_SCRIPT.new()
+	navigation_manager.location_changed.connect(_on_location_changed)
+	navigation_manager.navigation_changed.connect(_on_navigation_changed)
+	navigation_manager.waypoint_changed.connect(_on_waypoint_changed)
+	add_child(navigation_manager)
+	_build_navigation_ui()
 	player = PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
 	player.dialogue_started.connect(_show_dialogue)
 	player.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
+	navigation_manager.update_player_position(player.global_position, 1.0)
 	player.journal_toggle_requested.connect(_toggle_journal)
 	add_child(player)
 	_build_npcs()
@@ -158,16 +177,23 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if map_open:
+			_toggle_world_map()
+			get_viewport().set_input_as_handled()
+			return
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
 		return
 	if game_paused:
 		return
-	if event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
+		_toggle_world_map()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("save_game"):
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
 		_toggle_inventory()
@@ -539,6 +565,7 @@ func _build_vehicle(player_ref: CharacterBody3D) -> void:
 	car.position = Vector3(8, 0, 8)
 	add_child(car)
 	car.setup(player_ref)
+	active_vehicle = car
 	car.vehicle_message.connect(_show_dialogue)
 	car.vehicle_status_changed.connect(_on_vehicle_status_changed)
 
@@ -936,7 +963,7 @@ func _build_hud() -> void:
 	status_panel.add_child(status_stack)
 
 	var controls := Label.new()
-	controls.text = "WASD MOVE   SHIFT RUN   C CROUCH   V CAMERA   E USE   J JOURNAL   I BAG   R PEOPLE"
+	controls.text = "WASD MOVE   SHIFT RUN   C CROUCH   V CAMERA   M MAP   E USE   J JOURNAL   I BAG   R PEOPLE"
 	controls.add_theme_font_size_override("font_size", 11)
 	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
 	status_stack.add_child(controls)
@@ -957,6 +984,10 @@ func _build_hud() -> void:
 	location_label.text = "POSITION  |  X 0   Z 8"
 	location_label.add_theme_font_size_override("font_size", 12)
 	status_stack.add_child(location_label)
+	navigation_status_label = Label.new()
+	navigation_status_label.text = "ROUTE  |  No destination selected."
+	navigation_status_label.add_theme_font_size_override("font_size", 12)
+	status_stack.add_child(navigation_status_label)
 
 	schedule_label = Label.new()
 	schedule_label.add_theme_font_size_override("font_size", 12)
@@ -3757,6 +3788,13 @@ func _add_period_planter(at: Vector3) -> void:
 func _process(delta: float) -> void:
 	if game_paused:
 		return
+	if navigation_manager != null and player != null:
+		navigation_manager.update_player_position(player.global_position, delta)
+	if map_open:
+		map_refresh_timer -= delta
+		if map_refresh_timer <= 0.0:
+			map_refresh_timer = 0.25
+			map_view.set_map_data(navigation_manager.get_locations(), player.global_position, String(navigation_manager.get("waypoint_id")))
 	clock_accumulator += delta
 	if clock_accumulator >= 1.0:
 		clock_accumulator = 0.0
@@ -3771,7 +3809,7 @@ func _process(delta: float) -> void:
 		world_clock_label.text = "%02d:%02d %s  |  BELL STREET" % [hour12, minute, suffix]
 		if player != null and location_label != null:
 			var p := player.global_position
-			location_label.text = "POSITION  |  X %d   Z %d" % [roundi(p.x), roundi(p.z)]
+			location_label.text = "%s  |  X %d  Z %d" % [String(navigation_manager.get("current_location")), roundi(p.x), roundi(p.z)]
 
 func _on_interaction_prompt_changed(message: String) -> void:
 	if interaction_prompt_label != null:
@@ -3830,3 +3868,143 @@ func _save_from_pause() -> void:
 
 func _load_from_pause() -> void:
 	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager)
+
+func _build_navigation_ui() -> void:
+	map_panel = PanelContainer.new()
+	map_panel.position = Vector2(190, 65)
+	map_panel.size = Vector2(900, 570)
+	map_panel.visible = false
+	map_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 8)
+	map_panel.add_child(outer)
+	var heading := Label.new()
+	heading.text = "EMPIRE BAY  |  REGIONAL MAP"
+	heading.add_theme_font_size_override("font_size", 24)
+	outer.add_child(heading)
+	var subtitle := Label.new()
+	subtitle.text = "360 × 360 world units  |  Select a destination to set a waypoint"
+	subtitle.add_theme_font_size_override("font_size", 12)
+	outer.add_child(subtitle)
+	var content := HBoxContainer.new()
+	content.add_theme_constant_override("separation", 12)
+	outer.add_child(content)
+	map_view = WORLD_MAP_SCRIPT.new()
+	map_view.custom_minimum_size = Vector2(430, 430)
+	map_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(map_view)
+	var side := VBoxContainer.new()
+	side.custom_minimum_size = Vector2(420, 0)
+	content.add_child(side)
+	map_location_label = Label.new()
+	map_location_label.text = "CURRENT AREA  |  Bell Street"
+	map_location_label.add_theme_font_size_override("font_size", 15)
+	side.add_child(map_location_label)
+	map_destination_label = Label.new()
+	map_destination_label.text = "No destination selected. Choose a location."
+	map_destination_label.custom_minimum_size = Vector2(400, 72)
+	map_destination_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	side.add_child(map_destination_label)
+	var destination_heading := Label.new()
+	destination_heading.text = "KNOWN DESTINATIONS"
+	destination_heading.add_theme_font_size_override("font_size", 14)
+	side.add_child(destination_heading)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(410, 260)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side.add_child(scroll)
+	var destinations := VBoxContainer.new()
+	destinations.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(destinations)
+	for place in navigation_manager.get_locations():
+		var destination_button := Button.new()
+		var point: Vector3 = place["position"]
+		destination_button.text = "%s   (%d, %d)" % [String(place["name"]), roundi(point.x), roundi(point.z)]
+		destination_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		destination_button.pressed.connect(_on_map_destination_selected.bind(String(place["id"])))
+		destinations.add_child(destination_button)
+	var footer := HBoxContainer.new()
+	outer.add_child(footer)
+	var clear_button := Button.new()
+	clear_button.text = "CLEAR WAYPOINT"
+	clear_button.pressed.connect(navigation_manager.clear_waypoint)
+	footer.add_child(clear_button)
+	var close_button := Button.new()
+	close_button.text = "CLOSE  |  M / ESC"
+	close_button.pressed.connect(_toggle_world_map)
+	footer.add_child(close_button)
+	hud_layer.add_child(map_panel)
+	map_view.set_map_data(navigation_manager.get_locations(), player.global_position if player != null else Vector3.ZERO, "")
+
+func _on_map_destination_selected(id: String) -> void:
+	navigation_manager.set_waypoint(id)
+	map_view.set_map_data(navigation_manager.get_locations(), player.global_position, id)
+
+func _toggle_world_map() -> void:
+	map_open = not map_open
+	map_panel.visible = map_open
+	if map_open:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		var is_driving := active_vehicle != null and bool(active_vehicle.get("driving"))
+		if is_driving:
+			active_vehicle.set_physics_process(false)
+			active_vehicle.set_process_unhandled_input(false)
+		elif player != null:
+			player.set_physics_process(false)
+			player.set_process(false)
+			player.set_process_unhandled_input(false)
+		map_location_label.text = "CURRENT AREA  |  " + String(navigation_manager.get("current_location"))
+		map_destination_label.text = navigation_manager.get_waypoint_summary(player.global_position)
+		map_view.set_map_data(navigation_manager.get_locations(), player.global_position, String(navigation_manager.get("waypoint_id")))
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		var is_driving := active_vehicle != null and bool(active_vehicle.get("driving"))
+		if is_driving:
+			active_vehicle.set_physics_process(true)
+			active_vehicle.set_process_unhandled_input(true)
+		elif player != null:
+			player.set_physics_process(true)
+			player.set_process(true)
+			player.set_process_unhandled_input(true)
+
+func _on_location_changed(location_name: String) -> void:
+	if map_location_label != null:
+		map_location_label.text = "CURRENT AREA  |  " + location_name
+	if location_label != null and player != null:
+		location_label.text = "%s  |  X %d  Z %d" % [location_name, roundi(player.global_position.x), roundi(player.global_position.z)]
+
+func _on_navigation_changed(summary: String) -> void:
+	if navigation_status_label != null:
+		navigation_status_label.text = "ROUTE  |  " + summary.replace("\n", "  ")
+	if map_destination_label != null and player != null:
+		map_destination_label.text = summary
+
+func _on_waypoint_changed(destination_name: String) -> void:
+	if waypoint_marker != null:
+		waypoint_marker.queue_free()
+		waypoint_marker = null
+	if navigation_manager == null or String(navigation_manager.get("waypoint_id")).is_empty():
+		return
+	waypoint_marker = Node3D.new()
+	waypoint_marker.name = "ActiveWaypointBeacon"
+	waypoint_marker.position = navigation_manager.get_waypoint_position() + Vector3(0, 1.2, 0)
+	var beacon := MeshInstance3D.new()
+	var beacon_mesh := CylinderMesh.new()
+	beacon_mesh.top_radius = 0.12
+	beacon_mesh.bottom_radius = 0.38
+	beacon_mesh.height = 1.6
+	beacon.mesh = beacon_mesh
+	var beacon_material := StandardMaterial3D.new()
+	beacon_material.albedo_color = Color(0.95, 0.58, 0.20)
+	beacon_material.emission_enabled = true
+	beacon_material.emission = Color(0.95, 0.36, 0.08)
+	beacon_material.emission_energy_multiplier = 1.3
+	beacon.material_override = beacon_material
+	waypoint_marker.add_child(beacon)
+	var beacon_label := Label3D.new()
+	beacon_label.text = destination_name
+	beacon_label.position.y = 1.2
+	beacon_label.font_size = 24
+	beacon_label.modulate = Color(1.0, 0.86, 0.63)
+	waypoint_marker.add_child(beacon_label)
+	add_child(waypoint_marker)
