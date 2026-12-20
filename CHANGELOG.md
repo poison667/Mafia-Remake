@@ -586,3 +586,8 @@
 ## 068 — Complete kerb geometry typing
 
 - Applied explicit floating-point types to the remaining connector kerb segment calculations discovered by runtime verification.
+
+## 069 — Runtime script compilation
+
+- Explicitly typed NPC and pedestrian appearance palette values.
+- Restored the navigation summary helper used by waypoint changes and save loading.
