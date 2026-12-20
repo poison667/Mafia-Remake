@@ -502,3 +502,6 @@ The reusable humanoid visual retains one shared procedural mesh assembly for the
 
 ### M074 — Bell Street roofline and frontage depth
 The central Bell Street building kit now layers small service structures above the parapets and more readable shopfront elements below. Five deterministic variants distribute roof-access housings, water tanks, paired capped vents, roof-edge rails, canvas canopies, blade signs, and window boxes. The pass attaches to existing building bodies and does not alter footprints, collision envelopes, road widths, or navigation.
+
+### M075 — Central commercial facade construction
+Bell Street now uses a five-family deterministic masonry palette to break up the continuous brown block appearance. Window assemblies gain dark recessed reveals, projecting jambs, stone sills and lintels, with transom bars on upper floors. Shopfronts gain layered plinth panels, a separate entrance surround, an address plaque, paired lantern housings and a continuous fascia. These are visual additions only; building footprints, collision and circulation are preserved.
