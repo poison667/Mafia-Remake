@@ -711,3 +711,10 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Explicit float annotations and conversions are now applied to both kerb segment loops.
 - No street coordinates, kerb dimensions, or gutter placements were changed.
 - The latest runtime capture run must confirm that the main scene script now loads before visual acceptance.
+
+## Milestone 069 — Character and navigation script corrections
+
+- Added explicit Color types to resident and pedestrian skin/hair palette selection.
+- Added the missing `_emit_navigation_summary(position)` helper to NavigationManager, forwarding through the existing `get_waypoint_summary` method and signal.
+- Preserved stable character-ID appearance selection, navigation signals, waypoint distances, and save restoration behavior.
+- Latest runtime capture must still be rerun to discover any further load-time issues; no rendered screenshot is claimed yet.
