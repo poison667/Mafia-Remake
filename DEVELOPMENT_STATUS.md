@@ -540,3 +540,17 @@ Implemented in source:
 - No map expansion or new external assets/dependencies were added.
 
 Local visual checks remain necessary for pause-menu mouse interaction, crouch clearance in interiors, prompt visibility, and horn/headlight presentation. Source integration is not proof of visual correctness.
+
+## Milestone 052 — Regional map and navigation
+
+Implemented in source:
+- M opens a regional coordinate map; M or Escape closes it.
+- Map plots twelve destinations using the current -180..+180 X/Z world bounds.
+- Live player marker and selected-destination route line are drawn on the map.
+- Destination buttons set a waypoint; a non-colliding 3D beacon marks the destination in the world.
+- Navigation status reports straight-line distance, compass bearing, and destination coordinates.
+- Current region is detected from player position; visited regions are tracked.
+- Waypoint and discovered-region data are saved and loaded through the existing save manager.
+- Older save files without navigation data remain supported.
+
+Visual testing is still required for map readability at 1280×720, destination label overlap, and waypoint visibility from the full range of terrain elevations.
