@@ -2,6 +2,7 @@ extends Node
 
 func _ready() -> void:
 	var world_environment := WorldEnvironment.new()
+	world_environment.add_to_group("world_environment")
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
