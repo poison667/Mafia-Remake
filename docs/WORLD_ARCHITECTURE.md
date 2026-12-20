@@ -494,3 +494,8 @@ M071 is a visual-only pass within the existing Main Avenue/Bell Street footprint
 The central building set now receives a deterministic architectural identity treatment based on its existing world anchor. The five variants are: a projecting upper bay, an art-deco medallion with brick piers, a shallow metal balcony, an inset upper parapet panel, and paired pale-stone corner piers. Shared additions include floor masonry bands, window sash rails, downpipes, service boxes, selected entrance hoods, parapet caps and side-return masonry.
 
 The default-camera south footway receives transverse stone courses, staggered joints, three shop threshold pads, four corner bollards, two flush utility covers, edge stones and a restrained street-furniture pair. These details do not alter the 360 × 360 world envelope, collision, navigation, road geometry or shop interaction points.
+
+
+## M073 — shared character articulation
+
+The reusable humanoid visual retains one shared procedural mesh assembly for the player, named NPCs and pedestrians. Hands now inherit arm-pivot transforms; shoes, soles and trouser creases inherit leg-pivot transforms. Coat-tail panels use two lightweight pivots and a gait-synchronised, damped rotation, returning to neutral while idle. Facial/tailoring additions are visual-only. Actor collision capsules, waypoint routes, schedules, player movement and camera hierarchy remain unchanged.
