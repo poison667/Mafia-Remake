@@ -598,3 +598,10 @@
 - Compact district HUD with essential status shown by default and optional F1 telemetry.
 - Responsive bottom anchoring for interaction, dialogue and vehicle readouts.
 - Clearer daylight sky, ambient illumination and atmospheric fog balance without increasing realtime lighting cost.
+
+
+## M071 — Bell Street street-level finish
+
+- Added six tailoring details to the shared character visual kit.
+- Added footway courses, staggered paving joints, curbside grates and ringed utility covers.
+- Kept all new street details visual-only and low-cost.
