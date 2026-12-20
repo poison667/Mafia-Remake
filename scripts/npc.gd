@@ -8,13 +8,17 @@ const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
 @export var character_id := "resident"
 @export_multiline var greeting := "Good evening. The neighborhood has been changing lately."
 var conversations := 0
+var _look_scan_remaining := 0.0
 
 func _ready() -> void:
 	add_to_group("talkable")
+	add_to_group("named_character")
 	var appearance := CHARACTER_VISUAL_SCRIPT.new()
 	appearance.name = "CharacterAppearance"
 	var hue := float(abs(character_id.hash()) % 100) / 100.0
-	appearance.set("clothing_color", Color.from_hsv(hue, 0.28, 0.48))
+	appearance.set("clothing_color", Color.from_hsv(hue, 0.30, 0.43 + float(abs(character_id.hash()) % 3) * 0.055))
+	appearance.set("hat_style", abs(character_id.hash()) % 4)
+	appearance.set("accessory_color", Color(0.60, 0.43, 0.22))
 	add_child(appearance)
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
@@ -29,6 +33,22 @@ func _ready() -> void:
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.font_size = 24
 	add_child(tag)
+
+func _process(delta: float) -> void:
+	_look_scan_remaining -= delta
+	if _look_scan_remaining > 0.0:
+		return
+	_look_scan_remaining = 0.22
+	var players := get_tree().get_nodes_in_group("player_character")
+	if players.is_empty():
+		return
+	var player_actor := players[0] as Node3D
+	if player_actor == null:
+		return
+	var target := player_actor.global_position
+	target.y = global_position.y
+	if global_position.distance_squared_to(target) < 49.0 and global_position.distance_squared_to(target) > 0.04:
+		look_at(target, Vector3.UP)
 
 func interact() -> String:
 	conversations += 1
