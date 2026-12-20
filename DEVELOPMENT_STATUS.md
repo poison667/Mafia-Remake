@@ -636,3 +636,7 @@ Implemented a ten-part street-level finish bundle:
 10. Coordinated benches, bins, newspaper box, planters, lamps and parking/loading markings.
 
 The new streetscape meshes are visual-only and do not add collision bodies, lights, navigation meshes or save fields. The map remains 360 × 360 units (X/Z −180..+180). Automated Godot 4.8 import/parser and headless scene launch checks are required; target-machine visual clearance and frame-rate review remain outstanding.
+
+## Milestone 058 — Interior architecture and finish standard
+
+A reusable procedural interior kit is now applied to the established Bell Street public interiors and shops, plus residential apartments and selected Northline/Westfield rooms. The kit adds: (1) timber skirting, (2) upper picture rails, (3) lower wall panelling, (4) shallow ceiling cross-beams, (5) three framed local prints, (6) a low radiator with repeated fins, (7) a warm emissive pendant, (8) a perimeter floor border, (9) consistent material treatment through the shared facade material helper, and (10) non-colliding decorative construction separate from existing room collision shells. Existing door portals, interaction targets, furniture, shop counters and save systems are preserved. Emissive pendants do not add real-time lights. Target-machine visual and performance review remains outstanding.
