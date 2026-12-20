@@ -358,7 +358,7 @@ func _build_bell_street_public_realm_pass() -> void:
 		bollard_mesh.radial_segments = 8
 		bollard.mesh = bollard_mesh
 		bollard.position = Vector3(x, 0.38, 10.2)
-		bollard.material_override = dark_iron
+		bollard.material_override = _facade_material(dark_iron)
 		add_child(bollard)
 		_add_streetscape_box(Vector3(x, 0.72, 10.2), Vector3(0.19, 0.07, 0.19), inset)
 	# 5. Narrow stone edging frames the sidewalk without narrowing its clear walking lane.
@@ -374,7 +374,7 @@ func _build_bell_street_public_realm_pass() -> void:
 		cover_mesh.radial_segments = 16
 		cover.mesh = cover_mesh
 		cover.position = Vector3(cover_x, 0.068, 9.1)
-		cover.material_override = dark_iron
+		cover.material_override = _facade_material(dark_iron)
 		add_child(cover)
 		var ring := MeshInstance3D.new()
 		var ring_mesh := TorusMesh.new()
@@ -382,7 +382,7 @@ func _build_bell_street_public_realm_pass() -> void:
 		ring_mesh.outer_radius = 0.31
 		ring.mesh = ring_mesh
 		ring.position = Vector3(cover_x, 0.084, 9.1)
-		ring.material_override = inset
+		ring.material_override = _facade_material(inset)
 		add_child(ring)
 	# 8. A compact newspaper kiosk, 9. a public notice case and 10. a low planter pair enliven the curb.
 	_add_newspaper_box(Vector3(-33.0, 0.0, 10.8))
