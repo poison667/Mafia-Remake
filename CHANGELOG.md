@@ -496,3 +496,12 @@
 - Improved reusable portal door detailing with brass hardware and inset panels.
 - Added a common period interior finish kit to Bell Street's core enterable locations.
 - Kept world dimensions, existing save data and Compatibility renderer unchanged.
+
+
+## 056 — Bell Street architectural finish
+
+- Added a cohesive period shopfront finish to Bell Street's grocery, bookshop and tailor: stone plinths, pilasters, brass window framing, striped awnings, iron-look brackets and backed signboards.
+- Added low shopfront planters and emissive wall lantern props.
+- Improved market canopy edges and stall display silhouettes with valances, crate stacks and counter trim.
+- Refined the civic square with stone joint lines, perimeter bands, planters and facade lighting details.
+- Kept map bounds, gameplay systems and save data unchanged.
