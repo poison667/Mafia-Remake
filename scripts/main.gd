@@ -786,6 +786,7 @@ func _build_vehicle(player_ref: CharacterBody3D) -> void:
 
 func _build_interior(player_ref: CharacterBody3D) -> void:
 	_add_room_box(Vector3(45, -0.2, 0), Vector3(12, 0.4, 10), Color(0.22, 0.19, 0.16))
+	_add_interior_architecture_kit(Vector3(45, 0, 0), 12.0, 10.0, Color(0.38, 0.13, 0.075))
 	_add_interior_finish(Vector3(45, 0, 0), 12.0, 10.0, Color(0.38, 0.13, 0.075))
 	_add_room_box(Vector3(45, 2.0, -5), Vector3(12, 4, 0.3), Color(0.35, 0.29, 0.23))
 	_add_room_box(Vector3(39, 2.0, 0), Vector3(0.3, 4, 10), Color(0.35, 0.29, 0.23))
@@ -1111,6 +1112,7 @@ func _build_apartment_interior(building_name: String, house_id: String, center: 
 	var y := center.y
 	var z := center.z
 	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 10), Color(0.25, 0.22, 0.19))
+	_add_interior_architecture_kit(center, 12.0, 10.0, wall_color)
 	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(12, 4, 0.25), wall_color.darkened(0.25))
 	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
 	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
@@ -1144,6 +1146,65 @@ func _build_apartment_interior(building_name: String, house_id: String, center: 
 func _build_errand_pickup() -> void:
 	_add_world_interactable("errand_parcel", "Sealed neighborhood parcel", "A small parcel with Rosa’s delivery note attached. It is ready to be collected.", "The parcel has already been collected.", Vector3(7.5, 0, 4.0), "E  COLLECT")
 
+
+func _add_interior_architecture_kit(center: Vector3, room_width: float, room_depth: float, accent: Color) -> void:
+	# M058 shared period-room finish: all trim and fittings are non-colliding meshes.
+	var x := center.x
+	var y := center.y
+	var z := center.z
+	var trim := Color(0.19, 0.14, 0.10)
+	var panel := accent.darkened(0.30)
+	var plaster := accent.lightened(0.18)
+	# Skirting and picture-rail courses on the side and rear walls.
+	for side in [-1.0, 1.0]:
+		_add_room_visual_box(Vector3(x + side * (room_width * 0.5 - 0.16), y + 0.18, z), Vector3(0.12, 0.24, room_depth - 0.38), trim)
+		_add_room_visual_box(Vector3(x + side * (room_width * 0.5 - 0.16), y + 3.55, z), Vector3(0.16, 0.12, room_depth - 0.38), trim)
+		# Repeated lower wall panels add scale without expensive textures.
+		for panel_z in [-room_depth * 0.24, 0.0, room_depth * 0.24]:
+			_add_room_visual_box(Vector3(x + side * (room_width * 0.5 - 0.105), y + 1.05, z + panel_z), Vector3(0.035, 1.25, 1.55), panel)
+	_add_room_visual_box(Vector3(x, y + 0.18, z + room_depth * 0.5 - 0.16), Vector3(room_width - 0.35, 0.24, 0.12), trim)
+	_add_room_visual_box(Vector3(x, y + 3.55, z + room_depth * 0.5 - 0.16), Vector3(room_width - 0.35, 0.12, 0.16), trim)
+	# Ceiling cross-beams, kept shallow so they do not reduce usable headroom.
+	for beam_x in [-room_width * 0.30, room_width * 0.30]:
+		_add_room_visual_box(Vector3(x + beam_x, y + 3.82, z), Vector3(0.14, 0.18, room_depth - 0.30), trim)
+	# Three framed local prints on the rear wall.
+	for frame_x in [-room_width * 0.28, 0.0, room_width * 0.28]:
+		_add_room_visual_box(Vector3(x + frame_x, y + 2.45, z + room_depth * 0.5 - 0.30), Vector3(1.25, 0.92, 0.07), trim)
+		_add_room_visual_box(Vector3(x + frame_x, y + 2.45, z + room_depth * 0.5 - 0.255), Vector3(1.05, 0.72, 0.025), plaster)
+	# Low radiator beneath the wall art, away from the centre circulation line.
+	_add_room_visual_box(Vector3(x, y + 0.58, z + room_depth * 0.5 - 0.32), Vector3(minf(room_width * 0.42, 4.8), 0.72, 0.22), Color(0.43, 0.43, 0.39))
+	for fin in range(9):
+		var fin_x := x - minf(room_width * 0.19, 2.1) + float(fin) * minf(room_width * 0.38, 4.2) / 8.0
+		_add_room_visual_box(Vector3(fin_x, y + 0.58, z + room_depth * 0.5 - 0.18), Vector3(0.055, 0.62, 0.045), Color(0.28, 0.29, 0.27))
+	# Ceiling pendant with warm emissive glass: no additional realtime light.
+	_add_room_visual_box(Vector3(x, y + 3.60, z), Vector3(0.045, 0.34, 0.045), trim)
+	var pendant := MeshInstance3D.new()
+	var pendant_mesh := SphereMesh.new()
+	pendant_mesh.radius = 0.19
+	pendant_mesh.height = 0.38
+	pendant.mesh = pendant_mesh
+	pendant.position = Vector3(x, y + 3.38, z)
+	var pendant_material := StandardMaterial3D.new()
+	pendant_material.albedo_color = Color(1.0, 0.78, 0.48)
+	pendant_material.emission_enabled = true
+	pendant_material.emission = Color(1.0, 0.48, 0.18)
+	pendant_material.emission_energy_multiplier = 0.8
+	pendant.material_override = pendant_material
+	add_child(pendant)
+	# Floor border gives the room a finished perimeter while leaving its central route clear.
+	_add_room_visual_box(Vector3(x, y + 0.035, z - room_depth * 0.5 + 0.38), Vector3(room_width - 0.75, 0.025, 0.07), trim)
+	_add_room_visual_box(Vector3(x, y + 0.035, z + room_depth * 0.5 - 0.38), Vector3(room_width - 0.75, 0.025, 0.07), trim)
+
+func _add_room_visual_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
+	var detail := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	detail.mesh = mesh
+	detail.position = at
+	detail.material_override = _facade_material(tint)
+	add_child(detail)
+
+
 func _add_interior_finish(center: Vector3, room_width: float, room_depth: float, rug_tint: Color) -> void:
 	# Shared non-colliding finish details for the Bell Street interior set.
 	var trim_material := _facade_material(Color(0.20, 0.15, 0.11))
@@ -1155,6 +1216,7 @@ func _add_interior_finish(center: Vector3, room_width: float, room_depth: float,
 	rug.position = center + Vector3(0, 0.025, 0.9)
 	rug.material_override = rug_material
 	add_child(rug)
+	_add_interior_architecture_kit(center, room_width, room_depth, rug_tint)
 	for side in [-1.0, 1.0]:
 		var side_skirt := MeshInstance3D.new()
 		var side_mesh := BoxMesh.new()
@@ -1863,6 +1925,7 @@ func _build_service_station_interior(player_ref: CharacterBody3D) -> void:
 	var z := -31.0
 	var wall := Color(0.32, 0.34, 0.33)
 	_add_room_box(Vector3(x, y - 0.12, z), Vector3(10, 0.24, 12), Color(0.27, 0.25, 0.21))
+	_add_interior_architecture_kit(Vector3(x, y, z), 10.0, 12.0, wall)
 	_add_room_box(Vector3(x, y + 2.0, z + 6.0), Vector3(10, 4, 0.25), wall)
 	_add_room_box(Vector3(x - 5.0, y + 2.0, z), Vector3(0.25, 4, 12), wall)
 	_add_room_box(Vector3(x + 5.0, y + 2.0, z), Vector3(0.25, 4, 12), wall)
@@ -2843,6 +2906,7 @@ func _build_northline_shop_room(shop_name: String, room_center: Vector3, player_
 	var y := room_center.y
 	var z := room_center.z
 	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 10), Color(0.25, 0.22, 0.19))
+	_add_interior_architecture_kit(Vector3(x, y, z), 12.0, 10.0, item_color)
 	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(12, 4, 0.25), Color(0.34, 0.29, 0.24))
 	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
 	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 10), Color(0.34, 0.29, 0.24))
@@ -2912,6 +2976,7 @@ func _build_northline_public_room(room_name: String, exterior: Vector3, player_r
 	var y := interior.y
 	var z := interior.z
 	_add_room_box(Vector3(x, y - 0.12, z), Vector3(12, 0.24, 9), Color(0.25, 0.23, 0.20))
+	_add_interior_architecture_kit(Vector3(x, y, z), 12.0, 9.0, Color(0.32, 0.31, 0.27))
 	_add_room_box(Vector3(x, y + 2.0, z + 4.5), Vector3(12, 4, 0.25), Color(0.32, 0.31, 0.27))
 	_add_room_box(Vector3(x - 6.0, y + 2.0, z), Vector3(0.25, 4, 9), Color(0.32, 0.31, 0.27))
 	_add_room_box(Vector3(x + 6.0, y + 2.0, z), Vector3(0.25, 4, 9), Color(0.32, 0.31, 0.27))
@@ -3852,6 +3917,7 @@ func _build_westfield_public_room(room_name: String, room_id: String, exterior: 
 	var y := interior.y
 	var z := interior.z
 	_add_room_box(Vector3(x, y - 0.12, z), Vector3(13, 0.24, 10), Color(0.25, 0.23, 0.20))
+	_add_interior_architecture_kit(Vector3(x, y, z), 13.0, 10.0, wall_color)
 	_add_room_box(Vector3(x, y + 2.0, z + 5.0), Vector3(13, 4, 0.25), wall_color.darkened(0.25))
 	_add_room_box(Vector3(x - 6.5, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
 	_add_room_box(Vector3(x + 6.5, y + 2.0, z), Vector3(0.25, 4, 10), wall_color.darkened(0.25))
