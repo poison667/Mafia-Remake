@@ -323,3 +323,8 @@ See [docs/WORLD_ARCHITECTURE.md](docs/WORLD_ARCHITECTURE.md) for the current map
 ## Visual production direction
 
 Map expansion is paused while the existing Bell Street vertical slice receives a coherent visual foundation. The player, NPCs, and pedestrians now share a reusable lightweight humanoid appearance with simple walk-cycle motion. See [Visual Foundation and Environment Direction](docs/ART_DIRECTION.md) for the map-asset review and production priorities. This remains a source-level update; launch testing is still required.
+
+
+## Integrated visual production pass
+
+The current production pass addresses architecture, character presentation, Bell Street, vehicles/camera, and a shared quality gate together. The period-style building helper now adds varied masonry, framed windows, vertical piers and parapets; Bell Street gains curb/crossing/street-furniture details and striped shop awnings. The player and human characters receive additional clothing/face detail and velocity-driven gait. The sedan receives period bodywork details, and the player camera now uses a collision-aware spring arm. Diner and shop interiors gain furniture, shelving and warm lighting. See [Visual Direction](docs/ART_DIRECTION.md) and [Quality Standard](docs/QUALITY_STANDARD.md). Geographic expansion remains paused until the Bell Street vertical slice passes review.
