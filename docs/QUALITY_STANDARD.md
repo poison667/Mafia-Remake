@@ -116,3 +116,17 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Portal jambs and threshold strips are visual-only; they must not change portal activation, player clearance or destination transforms.
 - Window trim is aligned to the existing glazing and remains non-colliding.
 - Confirm each room at player eye height in Godot and recheck low-end performance before accepting the full interior art pass.
+
+
+## Milestone 060 character-quality acceptance checks
+
+- The facial features, hair and hat remain visually aligned when the head pivot animates.
+- Clothing additions must not substantially widen the existing player/NPC collision silhouette.
+- Arm and leg cycles should remain phase-opposed and smoothly return to neutral when movement stops.
+- Crouched locomotion must remain visibly slower/shorter than upright walking without disabling animation.
+- Idle sway and torso lean must remain subtle; no continuous large rotations or exaggerated bobbing.
+- Character-ID appearance variants must remain deterministic and use the same shared mesh assembly.
+- Pedestrian gait should respond to their low walking speed without producing a full sprint stride.
+- Named NPC attention turns must ease toward the player and stop updating when outside the existing attention radius.
+- Shoulder camera changes must interpolate without altering spring-arm collision or zoom limits.
+- Verify player, named NPC and pedestrian appearance at normal gameplay camera distance and inspect low-end frame pacing.
