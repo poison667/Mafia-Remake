@@ -410,3 +410,7 @@ The original town-centre building row now uses four deterministic roof-crown var
 ## Runtime screenshots
 
 GitHub Actions now has a display-backed runtime-capture stage. It launches the actual `scenes/main.tscn` scene with Godot 4.8's Compatibility renderer, waits for the player and camera to initialize, and saves the rendered viewport as `artifacts/bell-street-runtime.png`. The workflow publishes this file as the `mremake-runtime-capture` artifact when a capture is produced. This is a real in-engine viewport capture; it is not concept art. A screenshot is considered verified only when the workflow completes successfully and the artifact is available. The CI capture is a Linux reference image, not a substitute for testing on the target Windows/Intel HD machine.
+
+## M065 — Runtime capture blocker fix
+
+The first display-backed capture exposed a duplicate `_add_period_street_sign` declaration in `scripts/main.gd`. The duplicate declaration prevented the real main scene script from loading, even though the earlier headless scene launch did not surface it. The redundant later helper was removed, preserving the original helper used by the world builder. The capture invocation now selects Godot's dummy audio driver so CI does not depend on a physical sound device.
