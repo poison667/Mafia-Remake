@@ -332,3 +332,7 @@ The current production pass addresses architecture, character presentation, Bell
 ## Milestone 051 — Gameplay usability and vehicle feedback
 
 Added stamina-limited sprinting, toggle crouch, camera shoulder switching, mouse-wheel camera distance adjustment, and a contextual E-key interaction prompt. The HUD now displays stamina, a progressing in-game clock, and player X/Z coordinates. Escape opens a pause menu with resume, save, load, and quit actions. The sedan gains a generated horn tone, toggleable headlights, and a speed/status readout. These additions improve the playable loop without increasing map size.
+
+## Milestone 052 — Regional map and navigation
+
+Added a coordinate-based world map overlay, opened with M. The map plots twelve named destinations across the existing 360 × 360 world, marks the player's live position, and draws a route line to the selected destination. Selecting a destination creates a visible in-world beacon and provides distance, compass bearing, and destination coordinates. The HUD identifies the current region, and visited regions are recorded. Active waypoint and discovery data are included in F5/F9 saves; older save files remain compatible.
