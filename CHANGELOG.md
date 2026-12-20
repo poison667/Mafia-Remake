@@ -529,3 +529,11 @@
 - Added domestic finishing to the three Bell Street apartments.
 - Added consistent portal jambs/thresholds and interior window trim.
 - Kept additions visual-only and non-colliding; no gameplay/save schema changes.
+
+
+## M060 — Character presentation
+- Expanded the shared procedural humanoid with facial features and a grouped head pivot.
+- Added coat tails, collar/pocket detailing, cuffs, shoulder seams, trouser creases and shoe soles.
+- Improved idle/walk/run/crouch blending, limb easing, torso lean and head motion.
+- Added deterministic skin and hair variation for named residents and pedestrians.
+- Smoothed resident attention turns and player shoulder-camera transitions.
