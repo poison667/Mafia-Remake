@@ -398,6 +398,17 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 		body.rotation.y = PI
 	var variation := float(posmod(int(abs(at.x * 7.0 + at.z * 3.0)), 5)) / 4.0
 	var wall_color := Color(0.29, 0.25, 0.22).lerp(Color(0.43, 0.35, 0.28), variation)
+	if absf(at.x) <= 30.0 and absf(at.z) <= 20.0:
+		# M075: a deterministic palette separates neighbouring central-city masonry blocks.
+		var central_palette: Array[Color] = [
+			Color(0.34, 0.25, 0.20),
+			Color(0.42, 0.34, 0.27),
+			Color(0.38, 0.32, 0.29),
+			Color(0.48, 0.40, 0.31),
+			Color(0.31, 0.30, 0.28)
+		]
+		var palette_index: int = posmod(int(abs(at.x * 5.0 + at.z * 3.0)), central_palette.size())
+		wall_color = central_palette[palette_index].lerp(Color(0.46, 0.38, 0.30), variation * 0.28)
 	var mesh := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = dimensions
@@ -454,6 +465,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 			_add_bell_street_silhouette_pass(body, at, dimensions, front_z, stone, glass, wood)
 			_add_bell_street_identity_pass(body, at, dimensions, front_z, stone, glass, wood)
 			_add_bell_street_depth_pass(body, at, dimensions, front_z, stone, wood)
+			_add_bell_street_facade_depth_pass(body, dimensions, front_z, wood)
 	add_child(body)
 
 
@@ -518,6 +530,73 @@ func _add_bell_street_depth_pass(body: Node3D, at: Vector3, dimensions: Vector3,
 			var planter_x: float = planter_side * minf(width * 0.27, 1.15)
 			_add_facade_box(body, Vector3(0.62, 0.12, 0.22), Vector3(planter_x, -height * 0.5 + 3.05, front_z - 0.20), wood)
 			_add_facade_box(body, Vector3(0.48, 0.10, 0.18), Vector3(planter_x, -height * 0.5 + 3.16, front_z - 0.20), _facade_material(Color(0.25, 0.34, 0.22)))
+
+
+func _add_bell_street_facade_depth_pass(body: Node3D, dimensions: Vector3, front_z: float, wood: Material) -> void:
+	# M075: strengthen the street-facing elevation with layered masonry and joinery.
+	var width: float = dimensions.x
+	var height: float = dimensions.y
+	var stone := _facade_material(Color(0.58, 0.51, 0.42))
+	var pale_stone := _facade_material(Color(0.70, 0.63, 0.51))
+	var shadow := _facade_material(Color(0.075, 0.085, 0.085))
+	var brass := _facade_material(Color(0.67, 0.51, 0.29))
+	var iron := _facade_material(Color(0.13, 0.15, 0.15))
+
+	# 1. Recessed dark window reveals sit behind the existing glazing.
+	var columns: int = clampi(int(floor(width / 2.0)), 2, 5)
+	var floors: int = clampi(int(floor((height - 1.0) / 2.65)), 1, 4)
+	var spacing: float = width / float(columns + 1)
+	for floor_index in range(floors):
+		var window_y: float = -height * 0.5 + 2.55 + float(floor_index) * 2.65
+		if window_y > height * 0.5 - 0.65:
+			continue
+		for column in range(columns):
+			var window_x: float = -width * 0.5 + spacing * float(column + 1)
+			if floor_index == 0 and absf(window_x) < 0.9:
+				continue
+			_add_facade_box(body, Vector3(0.84, 1.30, 0.075), Vector3(window_x, window_y, front_z + 0.025), shadow)
+			# 2. Full-height stone jambs frame each opening.
+			for jamb_side in [-1.0, 1.0]:
+				_add_facade_box(body, Vector3(0.105, 1.46, 0.20), Vector3(window_x + jamb_side * 0.49, window_y, front_z - 0.12), stone)
+			# 3. Deep projecting stone sills catch daylight beneath the glazing.
+			_add_facade_box(body, Vector3(1.18, 0.13, 0.34), Vector3(window_x, window_y - 0.79, front_z - 0.20), pale_stone)
+			# 4. A heavier lintel caps the window opening.
+			_add_facade_box(body, Vector3(1.16, 0.12, 0.24), Vector3(window_x, window_y + 0.79, front_z - 0.17), stone)
+			# 5. Narrow transom bars divide tall upper panes into period sash proportions.
+			if floor_index > 0:
+				_add_facade_box(body, Vector3(0.78, 0.055, 0.10), Vector3(window_x, window_y + 0.18, front_z - 0.205), brass)
+
+	# 6. Layered stone plinth panels visually ground the shopfronts.
+	for panel_side in [-1.0, 1.0]:
+		var panel_x: float = panel_side * width * 0.27
+		_add_facade_box(body, Vector3(width * 0.34, 0.62, 0.15), Vector3(panel_x, -height * 0.5 + 0.68, front_z - 0.13), stone)
+		_add_facade_box(body, Vector3(width * 0.34, 0.055, 0.22), Vector3(panel_x, -height * 0.5 + 1.02, front_z - 0.19), pale_stone)
+
+	# 7. The entrance receives a separate stone surround, keeping the door readable.
+	var door_y: float = -height * 0.5 + 1.12
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.13, 2.28, 0.24), Vector3(side * 0.68, door_y, front_z - 0.22), pale_stone)
+	_add_facade_box(body, Vector3(1.48, 0.14, 0.28), Vector3(0, door_y + 1.16, front_z - 0.23), pale_stone)
+	# 8. A brass address plaque sits above the entrance surround.
+	_add_facade_box(body, Vector3(0.56, 0.22, 0.09), Vector3(0, door_y + 1.39, front_z - 0.27), brass)
+
+	# 9. Compact wall lantern housings flank the doorway; emissive glass is not a light source.
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.16, 0.42, 0.16), Vector3(side * 1.10, -height * 0.5 + 2.18, front_z - 0.25), iron)
+		var lantern := MeshInstance3D.new()
+		var lantern_mesh := BoxMesh.new()
+		lantern_mesh.size = Vector3(0.22, 0.30, 0.18)
+		lantern.mesh = lantern_mesh
+		lantern.position = Vector3(side * 1.10, -height * 0.5 + 2.23, front_z - 0.34)
+		var lantern_glass := StandardMaterial3D.new()
+		lantern_glass.albedo_color = Color(0.82, 0.62, 0.35)
+		lantern_glass.emission_enabled = true
+		lantern_glass.emission = Color(0.45, 0.25, 0.10)
+		lantern_glass.emission_energy_multiplier = 0.35
+		lantern.material_override = lantern_glass
+		body.add_child(lantern)
+	# 10. A narrow brass fascia line separates the shop level from the upper masonry.
+	_add_facade_box(body, Vector3(width + 0.18, 0.075, 0.22), Vector3(0, -height * 0.5 + 2.42, front_z - 0.16), brass)
 
 
 func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
