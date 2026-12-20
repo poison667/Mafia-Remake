@@ -27,6 +27,7 @@ const RETAIL_LOGISTICS_SCRIPT := preload("res://scripts/retail_logistics_manager
 const RETAIL_VAN_SCRIPT := preload("res://scripts/retail_delivery_van.gd")
 const NAVIGATION_SCRIPT := preload("res://scripts/navigation_manager.gd")
 const WORLD_MAP_SCRIPT := preload("res://scripts/world_map_view.gd")
+const CHAPTER_MANAGER_SCRIPT := preload("res://scripts/chapter_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -74,6 +75,8 @@ var map_destination_label: Label
 var navigation_status_label: Label
 var waypoint_marker: Node3D
 var map_open := false
+var chapter_manager: Node
+var chapter_status_label: Label
 var map_refresh_timer := 0.0
 
 func _ready() -> void:
@@ -123,6 +126,11 @@ func _ready() -> void:
 	navigation_manager.waypoint_changed.connect(_on_waypoint_changed)
 	add_child(navigation_manager)
 	_build_navigation_ui()
+	chapter_manager = CHAPTER_MANAGER_SCRIPT.new()
+	chapter_manager.chapter_changed.connect(_on_chapter_changed)
+	chapter_manager.chapter_message.connect(_queue_errand_message)
+	chapter_manager.setup(mission_manager)
+	add_child(chapter_manager)
 	player = PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
 	player.dialogue_started.connect(_show_dialogue)
@@ -139,6 +147,7 @@ func _ready() -> void:
 	_build_shop_interiors(player)
 	_build_residential_district(player)
 	_build_public_square(player)
+	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
 	_build_market_district()
@@ -988,6 +997,11 @@ func _build_hud() -> void:
 	navigation_status_label.text = "ROUTE  |  No destination selected."
 	navigation_status_label.add_theme_font_size_override("font_size", 12)
 	status_stack.add_child(navigation_status_label)
+	chapter_status_label = Label.new()
+	chapter_status_label.text = "STORY  |  The Bell Street Archive"
+	chapter_status_label.add_theme_font_size_override("font_size", 12)
+	chapter_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_stack.add_child(chapter_status_label)
 
 	schedule_label = Label.new()
 	schedule_label.add_theme_font_size_override("font_size", 12)
@@ -1109,6 +1123,7 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	social_manager.register_interaction(target_id)
 	freight_manager.register_interaction(target_id)
 	retail_logistics_manager.register_interaction(target_id)
+	chapter_manager.register_interaction(target_id)
 
 func _on_mission_changed(title: String, objective: String) -> void:
 	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
@@ -4008,3 +4023,41 @@ func _on_waypoint_changed(destination_name: String) -> void:
 	beacon_label.modulate = Color(1.0, 0.86, 0.63)
 	waypoint_marker.add_child(beacon_label)
 	add_child(waypoint_marker)
+
+func _build_bell_street_archive_story() -> void:
+	_add_npc(
+		"Ida Mercer",
+		"ida_mercer",
+		"I'm assembling a small public history of Bell Street. The old edition of the neighborhood paper is missing, and the archive references don't agree. Would you help me verify the records?",
+		Vector3(57, 0, -17)
+	)
+	_add_world_interactable(
+		"bell_archive_press",
+		"Old printing press display",
+		"The small press once produced notices and a weekly neighborhood sheet. Its brass plate lists the printer and the edition dates.",
+		"The press display records the early neighborhood editions.",
+		Vector3(54, 0, -28),
+		"Inspect press"
+	)
+	_add_world_interactable(
+		"bell_archive_photo_case",
+		"Archive photograph case",
+		"The photograph case contains a dated street photograph. Its caption connects the old market frontage with the first public reading room.",
+		"The archive photograph links the market and reading room.",
+		Vector3(62, 0, -28),
+		"Examine archive"
+	)
+	_add_world_interactable(
+		"bell_archive_editor_board",
+		"Archive editor's board",
+		"Ida's notes compare the market's early trading days with the civic office opening. The dates now form a consistent timeline.",
+		"The editor's board holds the verified town-history timeline.",
+		Vector3(57, 0, -35),
+		"Read editor notes"
+	)
+
+func _on_chapter_changed(title: String, objective: String) -> void:
+	if chapter_status_label != null:
+		chapter_status_label.text = "STORY  |  " + title + "  |  " + objective.replace("\n", "  ")
+	if objective_label != null and journal_panel.visible:
+		objective_label.text = "MISSION JOURNAL\n" + mission_manager.MISSION_TITLE + "\n\n" + objective_label.text.split("\n\n", true, 1)[-1] + "\n\nSTORY\n" + title + "\n" + objective
