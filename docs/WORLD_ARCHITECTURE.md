@@ -469,3 +469,7 @@ The first actual display-backed execution revealed a duplicate `_add_period_stre
 ## Time-of-day presentation
 
 The world clock remains owned by `scripts/main.gd`. The new `DayNightController` reads each clock update and adjusts the directional sun, WorldEnvironment ambient energy, procedural sky gradient, and fog tint. The sun and WorldEnvironment are registered in groups so the controller can bind without changing the procedural world builder's ownership. Updates happen on clock ticks (currently one game-minute half-step per real second), avoiding continuous per-frame environment work.
+
+## Procedural geometry type safety
+
+Nested arrays used for kerb segment ranges are explicitly converted to floating-point values before computing midpoints and lengths. Facade side/window offsets are also explicitly typed. This keeps procedural geometry deterministic while avoiding Variant inference failures when Godot loads the main scene script at runtime.
