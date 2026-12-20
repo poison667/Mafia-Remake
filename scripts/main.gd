@@ -57,6 +57,8 @@ var railway_label: Label
 var traffic_signal_controller: Node
 var storefront_status_labels: Array[Label3D] = []
 var hud_layer: CanvasLayer
+var hud_detail_labels: Array[Control] = []
+var hud_details_visible := false
 var interaction_prompt_label: Label
 var stamina_label: Label
 var world_clock_label: Label
@@ -188,6 +190,10 @@ func _ready() -> void:
 	_on_relationships_changed()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
+		_toggle_hud_details()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if map_open:
 			_toggle_world_map()
@@ -1450,10 +1456,10 @@ func _build_hud() -> void:
 	hud_layer = layer
 	var status_panel := PanelContainer.new()
 	status_panel.position = Vector2(16, 14)
-	status_panel.custom_minimum_size = Vector2(370, 0)
+	status_panel.custom_minimum_size = Vector2(320, 0)
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.035, 0.045, 0.055, 0.82)
-	panel_style.border_color = Color(0.48, 0.38, 0.25, 0.78)
+	panel_style.bg_color = Color(0.025, 0.032, 0.040, 0.78)
+	panel_style.border_color = Color(0.58, 0.47, 0.31, 0.72)
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(5)
 	panel_style.content_margin_left = 12
@@ -1462,11 +1468,17 @@ func _build_hud() -> void:
 	panel_style.content_margin_bottom = 9
 	status_panel.add_theme_stylebox_override("panel", panel_style)
 	var status_stack := VBoxContainer.new()
-	status_stack.add_theme_constant_override("separation", 3)
+	status_stack.add_theme_constant_override("separation", 2)
 	status_panel.add_child(status_stack)
 
+	var district_title := Label.new()
+	district_title.text = "EMPIRE BAY  /  BELL STREET"
+	district_title.add_theme_font_size_override("font_size", 12)
+	district_title.add_theme_color_override("font_color", Color(0.91, 0.77, 0.53))
+	status_stack.add_child(district_title)
+
 	var controls := Label.new()
-	controls.text = "WASD MOVE   SHIFT RUN   C CROUCH   V CAMERA   M MAP   E USE   J JOURNAL   I BAG   R PEOPLE"
+	controls.text = "WASD MOVE  SHIFT RUN  C CROUCH  E USE  M MAP  F1 INFO"
 	controls.add_theme_font_size_override("font_size", 11)
 	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
 	status_stack.add_child(controls)
@@ -1530,26 +1542,38 @@ func _build_hud() -> void:
 	retail_logistics_label.add_theme_font_size_override("font_size", 12)
 	retail_logistics_label.text = "RETAIL  |  Warehouse supply network standing by."
 	status_stack.add_child(retail_logistics_label)
+	hud_detail_labels = [schedule_label, activity_label, transit_label, traffic_label, signal_label, railway_label, retail_logistics_label]
+	for detail_label in hud_detail_labels:
+		detail_label.visible = false
 	layer.add_child(status_panel)
 	interaction_prompt_label = Label.new()
-	interaction_prompt_label.position = Vector2(540, 620)
-	interaction_prompt_label.size = Vector2(200, 36)
+	interaction_prompt_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	interaction_prompt_label.offset_left = -140
+	interaction_prompt_label.offset_top = -82
+	interaction_prompt_label.offset_right = 140
+	interaction_prompt_label.offset_bottom = -46
 	interaction_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	interaction_prompt_label.add_theme_font_size_override("font_size", 18)
 	interaction_prompt_label.add_theme_color_override("font_color", Color(0.98, 0.85, 0.61))
 	interaction_prompt_label.visible = false
 	layer.add_child(interaction_prompt_label)
 	vehicle_status_label = Label.new()
-	vehicle_status_label.position = Vector2(930, 650)
-	vehicle_status_label.size = Vector2(320, 30)
+	vehicle_status_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	vehicle_status_label.offset_left = -340
+	vehicle_status_label.offset_top = -58
+	vehicle_status_label.offset_right = -24
+	vehicle_status_label.offset_bottom = -24
 	vehicle_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vehicle_status_label.add_theme_font_size_override("font_size", 16)
 	vehicle_status_label.text = "VEHICLE  |  PARKED"
 	layer.add_child(vehicle_status_label)
 
 	dialogue_panel = PanelContainer.new()
-	dialogue_panel.position = Vector2(24, 550)
-	dialogue_panel.size = Vector2(900, 130)
+	dialogue_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	dialogue_panel.offset_left = 24
+	dialogue_panel.offset_top = -166
+	dialogue_panel.offset_right = -24
+	dialogue_panel.offset_bottom = -22
 	dialogue_panel.visible = false
 	var dialogue_margin := MarginContainer.new()
 	_set_margins(dialogue_margin, 16)
@@ -1599,6 +1623,12 @@ func _build_hud() -> void:
 	social_margin.add_child(social_label)
 	layer.add_child(social_panel)
 	add_child(layer)
+
+
+func _toggle_hud_details() -> void:
+	hud_details_visible = not hud_details_visible
+	for detail_label in hud_detail_labels:
+		detail_label.visible = hud_details_visible
 
 func _set_margins(container: MarginContainer, amount: int) -> void:
 	for side in ["left", "right", "top", "bottom"]:
