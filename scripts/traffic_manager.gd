@@ -79,6 +79,13 @@ func _build_car(root: Node3D, paint_color: Color) -> void:
 	glass.albedo_color = Color(0.12, 0.19, 0.21)
 	cabin.material_override = glass
 	root.add_child(cabin)
+	var roof := MeshInstance3D.new()
+	var roof_mesh := BoxMesh.new()
+	roof_mesh.size = Vector3(1.42, 0.12, 1.45)
+	roof.mesh = roof_mesh
+	roof.position = Vector3(0, 1.68, -0.15)
+	roof.material_override = paint
+	root.add_child(roof)
 
 	var bumper_material := StandardMaterial3D.new()
 	bumper_material.albedo_color = Color(0.12, 0.12, 0.12)
@@ -90,6 +97,17 @@ func _build_car(root: Node3D, paint_color: Color) -> void:
 		bumper.position = Vector3(0, 0.48, z)
 		bumper.material_override = bumper_material
 		root.add_child(bumper)
+	for side in [-1.0, 1.0]:
+		var side_trim := MeshInstance3D.new()
+		var trim_mesh := BoxMesh.new()
+		trim_mesh.size = Vector3(0.035, 0.045, 2.35)
+		side_trim.mesh = trim_mesh
+		side_trim.position = Vector3(side * 0.75, 1.04, 0.0)
+		var trim_material := StandardMaterial3D.new()
+		trim_material.albedo_color = Color(0.62, 0.60, 0.53)
+		trim_material.metallic = 0.65
+		side_trim.material_override = trim_material
+		root.add_child(side_trim)
 
 	var wheel_material := StandardMaterial3D.new()
 	wheel_material.albedo_color = Color(0.035, 0.035, 0.04)
@@ -105,3 +123,17 @@ func _build_car(root: Node3D, paint_color: Color) -> void:
 			wheel.position = Vector3(side * 0.91, 0.34, axle)
 			wheel.material_override = wheel_material
 			root.add_child(wheel)
+			var hub := MeshInstance3D.new()
+			var hub_mesh := CylinderMesh.new()
+			hub_mesh.top_radius = 0.14
+			hub_mesh.bottom_radius = 0.14
+			hub_mesh.height = 0.03
+			hub.mesh = hub_mesh
+			hub.rotation_degrees.z = 90
+			hub.position = Vector3(side * 1.01, 0.34, axle)
+			var chrome := StandardMaterial3D.new()
+			chrome.albedo_color = Color(0.58, 0.56, 0.49)
+			chrome.metallic = 0.65
+			hub.material_override = chrome
+			root.add_child(hub)
+
