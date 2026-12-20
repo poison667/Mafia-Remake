@@ -340,3 +340,15 @@ Added a coordinate-based world map overlay, opened with M. The map plots twelve 
 ## Milestone 053 — The Bell Street Archive
 
 Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street's local history. The chain uses existing public locations and residents alongside a new archive corner in the civic square. Each chapter has ordered objectives, explicit report-back stages, a one-time cash reward, HUD progress, and save/load persistence. The story is focused on community history, public records, and the people who shaped the district.
+
+## Milestone 054 — Character Presentation & Social Recognition
+
+- Added four deterministic period-inspired hat silhouettes (fedora, flat cap, bowler, and no hat) to the shared procedural character kit.
+- Added coat hem, lapels, buttons, tie, pocket, and accessory-metal detail.
+- Player and named residents receive stable character-specific clothing/hat combinations from their IDs.
+- Player crouch state now visually compresses the character model to match the lower collision capsule.
+- Improved walk/run animation cadence, eased idle limb return, and added subtle idle breathing for stationary actors.
+- Named residents turn toward the nearby player; the scan is throttled to 0.22-second intervals.
+- Pedestrians receive stable accessory variants and orient toward their next route segment while pausing.
+- Expanded social recognition to 53 named characters, with first-meeting records, repeat familiarity, remembered conversations, and save/load persistence.
+- Existing four residential favor chains and relationship scores remain intact.
