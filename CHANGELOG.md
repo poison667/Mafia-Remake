@@ -561,3 +561,10 @@
 - Added chimneys, rooftop vents, side windows, masonry corner quoins and side stringcourses.
 - Added layered storefront display silhouettes and finished rear service elevations.
 - Kept all details non-colliding and confined to the existing central town-centre buildings.
+
+## 064 — Real in-game screenshot pipeline
+
+- Added a Godot SceneTree capture runner that launches the actual main scene and saves its rendered player-camera viewport.
+- Added a display-backed GitHub Actions stage using Xvfb and Mesa with the Compatibility renderer.
+- Published successful captures and a provenance manifest as the `mremake-runtime-capture` workflow artifact.
+- Kept runtime screenshot verification separate from headless parsing and scene-launch validation.
