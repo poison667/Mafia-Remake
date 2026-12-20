@@ -52,7 +52,9 @@ func _process(delta: float) -> void:
 	var target := player_actor.global_position
 	target.y = global_position.y
 	if global_position.distance_squared_to(target) < 49.0 and global_position.distance_squared_to(target) > 0.04:
-		look_at(target, Vector3.UP)
+		var direction := target - global_position
+		var target_yaw := atan2(direction.x, direction.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 5.5)
 
 func interact() -> String:
 	conversations += 1
