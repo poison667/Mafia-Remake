@@ -568,3 +568,8 @@
 - Added a display-backed GitHub Actions stage using Xvfb and Mesa with the Compatibility renderer.
 - Published successful captures and a provenance manifest as the `mremake-runtime-capture` workflow artifact.
 - Kept runtime screenshot verification separate from headless parsing and scene-launch validation.
+
+## 065 — Runtime scene-load correction
+
+- Removed a duplicate street-sign helper declaration that blocked loading the real main scene during display-backed execution.
+- Configured CI capture to use the dummy audio driver in environments without sound hardware.
