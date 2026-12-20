@@ -362,3 +362,13 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 - Refined reusable interior portals with inset door panels, brass handles and kick plates.
 - Added a shared interior finish pass to the diner, Bell Street shops, reading room, café and civic office: rugs, timber skirting, cornices and ceiling rosettes.
 - Kept the existing 360 × 360 world bounds and paused geographic expansion while Bell Street quality is reviewed.
+
+
+## Milestone 056 — Bell Street architectural finish
+
+- Upgraded the three Bell Street retail fronts with a consistent period shopfront kit: stone plinths, pilasters, brass trim, framed display glazing, mullions, striped canvas valances, iron awning brackets and backed timber signboards.
+- Added paired wall lanterns using emissive materials rather than additional real-time lights.
+- Added low display planters to the shopfronts while keeping the entrance approach clear.
+- Refined market canopies with cloth valances, corner edging, crate displays and counter trim.
+- Added laid-stone joint lines, perimeter bands, planters and a facade lantern to the civic square.
+- No new map area, physics systems, imported assets or save-format changes.
