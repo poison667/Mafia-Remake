@@ -12,6 +12,7 @@ const RESIDENTS := {
 	"resident_helen": "Helen Brooks",
 	"residential_caretaker": "Walter Price"
 }
+const CHARACTER_DIRECTORY := {"nico":"Nico Bellini","rosa":"Rosa Moretti","eddie":"Eddie Walsh","cafe_clara":"Clara Bennett","cafe_samuel":"Samuel Price","cafe_miriam":"Miriam Cole","civic_courier":"Thomas Gray","town_news_vendor":"Ada Finch","civic_clerk":"Evelyn Ward","market_produce_vendor":"George Bell","market_flower_vendor":"Lydia Hart","market_goods_vendor":"Frank Doyle","service_mechanic":"Leon Mercer","northline_resident_mabel":"Mabel Carter","northline_resident_elias":"Elias Ford","northline_farmer_graham":"Graham Pike","northline_orchard_iris":"Iris Bell","willow_lake_caleb":"Caleb Turner","willow_lake_nora":"Nora Whitaker","willow_lake_recreation_olivia":"Olivia Marsh","willow_lake_walker_george":"George Ellis","northline_ranger_martin":"Martin Hale","northline_woodland_sylvia":"Sylvia Reed","ridgeview_host_eleanor":"Eleanor Finch","ridgeview_walker_daniel":"Daniel Cross","ridgeview_reserve_volunteer":"Elise Porter","ridgeview_reserve_naturalist":"Ben Carter","pine_hollow_caretaker":"Mara Ellis","pine_hollow_camper":"Simon Reed","northline_town_clerk":"Agnes Whitaker","northline_bakery_owner":"Miriam Bell","northline_cafe_owner":"Samuel Reed","northline_hardware_clerk":"Jonah Price","northline_square_resident":"Evelyn Shaw","northline_supermarket_manager":"Helen Morris","northline_pharmacy_clerk":"David Mercer","northline_home_store_owner":"Grace Nolan","northline_warehouse_manager":"Victor Hayes","northline_yard_coordinator":"Patrick Cole","bell_street_station_harold":"Harold Bennett","bell_street_commuter_lily":"Lily Morgan","northline_station_ruth":"Ruth Calder","northline_yard_owen":"Owen Price","northline_depot_clerk":"Martha Cole","northline_depot_henry":"Henry Vale","northline_produce_beatrice":"Beatrice Lane","northline_hamlet_arthur":"Arthur Webb","northline_visitor_coordinator":"Grace Holloway","northline_visitor_traveller":"Peter Lang","westfield_schoolteacher":"Edith Palmer","westfield_hallkeeper":"Robert Hayes","westfield_post_clerk":"Nell Carter","ida_mercer":"Ida Mercer"}
 const FAVOR_OBJECTIVES := {
 	"resident_arthur": {"target": "social_arthur_mail", "task": "Check the note beside Miller House's mailbox.", "memory": "You checked the note by Miller House together."},
 	"resident_june": {"target": "social_june_board", "task": "Read June's updated apartment notice.", "memory": "You helped June check the apartment noticeboard."},
@@ -23,6 +24,9 @@ var relationship_scores: Dictionary = {}
 var met_residents: Array[String] = []
 var memories: Dictionary = {}
 var favor_states: Dictionary = {}
+var acquaintance_scores: Dictionary = {}
+var acquaintance_counts: Dictionary = {}
+var acquaintance_memories: Dictionary = {}
 
 func _ready() -> void:
 	add_to_group("social_manager")
@@ -30,6 +34,11 @@ func _ready() -> void:
 		relationship_scores[character_id] = 0
 		memories[character_id] = []
 		favor_states[character_id] = FavorState.NOT_OFFERED
+	for character_id in CHARACTER_DIRECTORY:
+		if not RESIDENTS.has(character_id):
+			acquaintance_scores[character_id] = 0
+			acquaintance_counts[character_id] = 0
+			acquaintance_memories[character_id] = []
 
 func register_interaction(target_id: String) -> void:
 	if RESIDENTS.has(target_id):
@@ -40,6 +49,20 @@ func register_interaction(target_id: String) -> void:
 			social_message.emit("%s remembers your first conversation. Relationship +5." % RESIDENTS[target_id])
 			relationships_changed.emit()
 		_update_resident_favor(target_id)
+		return
+
+	if CHARACTER_DIRECTORY.has(target_id) and not RESIDENTS.has(target_id):
+		var count := int(acquaintance_counts.get(target_id, 0)) + 1
+		acquaintance_counts[target_id] = count
+		acquaintance_scores[target_id] = mini(30, int(acquaintance_scores.get(target_id, 0)) + (3 if count == 1 else 1))
+		if count == 1:
+			acquaintance_memories[target_id] = ["You met %s around the neighborhood." % CHARACTER_DIRECTORY[target_id]]
+			social_message.emit("You have met %s. They will recognize you next time." % CHARACTER_DIRECTORY[target_id])
+		elif count == 3:
+			var notes: Array = acquaintance_memories.get(target_id, [])
+			notes.append("You have stopped to talk several times.")
+			acquaintance_memories[target_id] = notes
+		relationships_changed.emit()
 		return
 
 	for character_id in FAVOR_OBJECTIVES:
@@ -75,7 +98,15 @@ func _favor_request(character_id: String) -> String:
 
 func get_character_response(character_id: String, default_greeting: String, conversations: int) -> String:
 	if not RESIDENTS.has(character_id):
-		return ""
+		if not CHARACTER_DIRECTORY.has(character_id):
+			return ""
+		var count := int(acquaintance_counts.get(character_id, 0))
+		var score := int(acquaintance_scores.get(character_id, 0))
+		if score >= 12:
+			return "%s: Good to see you. You're becoming a familiar face around here." % CHARACTER_DIRECTORY[character_id]
+		if count > 1:
+			return "%s: Hello again. I remember our earlier conversation." % CHARACTER_DIRECTORY[character_id]
+		return "%s: %s" % [CHARACTER_DIRECTORY[character_id], default_greeting]
 	var state := int(favor_states.get(character_id, FavorState.NOT_OFFERED))
 	if state == FavorState.TASK_DONE:
 		return "%s: Thanks for checking that for me. I would be glad to hear what you found." % RESIDENTS[character_id]
@@ -122,6 +153,17 @@ func get_relationship_summary() -> String:
 		elif state == FavorState.COMPLETED:
 			result += "  Favor: Completed\n"
 		result += "\n"
+	var known_ids: Array = []
+	for character_id in CHARACTER_DIRECTORY:
+		if int(acquaintance_counts.get(character_id, 0)) > 0:
+			known_ids.append(character_id)
+	if not known_ids.is_empty():
+		result += "OTHER NEIGHBORS\\n"
+		for character_id in known_ids:
+			result += "%s  |  Familiarity %d / 30\\n" % [CHARACTER_DIRECTORY[character_id], int(acquaintance_scores.get(character_id, 0))]
+			var notes: Array = acquaintance_memories.get(character_id, [])
+			if not notes.is_empty():
+				result += "  Remembered: %s\\n" % str(notes[notes.size() - 1])
 	return result
 
 func get_save_data() -> Dictionary:
@@ -129,7 +171,10 @@ func get_save_data() -> Dictionary:
 		"relationship_scores": relationship_scores.duplicate(true),
 		"met_residents": met_residents.duplicate(),
 		"memories": memories.duplicate(true),
-		"favor_states": favor_states.duplicate(true)
+		"favor_states": favor_states.duplicate(true),
+		"acquaintance_scores": acquaintance_scores.duplicate(true),
+		"acquaintance_counts": acquaintance_counts.duplicate(true),
+		"acquaintance_memories": acquaintance_memories.duplicate(true)
 	}
 
 func load_save_data(data: Dictionary) -> void:
@@ -155,4 +200,13 @@ func load_save_data(data: Dictionary) -> void:
 	else:
 		var old_walter_state := int(data.get("favor_state", FavorState.NOT_OFFERED))
 		favor_states["residential_caretaker"] = clampi(old_walter_state, FavorState.NOT_OFFERED, FavorState.COMPLETED)
+	for key in ["acquaintance_scores", "acquaintance_counts", "acquaintance_memories"]:
+		var saved: Variant = data.get(key, {})
+		if saved is Dictionary:
+			for character_id in CHARACTER_DIRECTORY:
+				if saved.has(character_id):
+					match key:
+						"acquaintance_scores": acquaintance_scores[character_id] = clampi(int(saved[character_id]), 0, 30)
+						"acquaintance_counts": acquaintance_counts[character_id] = maxi(0, int(saved[character_id]))
+						"acquaintance_memories": acquaintance_memories[character_id] = saved[character_id].duplicate() if saved[character_id] is Array else []
 	relationships_changed.emit()
