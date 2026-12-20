@@ -64,6 +64,7 @@ var location_label: Label
 var vehicle_status_label: Label
 var pause_panel: PanelContainer
 var world_minutes := 480.0
+var day_night_controller: Node
 var clock_accumulator := 0.0
 var game_paused := false
 var navigation_manager: Node
@@ -231,6 +232,8 @@ func _build_city() -> void:
 	floor_body.add_child(floor_collision)
 	add_child(floor_body)
 	var sun := DirectionalLight3D.new()
+	sun.name = "WorldSun"
+	sun.add_to_group("world_sun")
 	sun.rotation_degrees = Vector3(-48, -28, 0)
 	sun.light_energy = 1.1
 	add_child(sun)
@@ -797,6 +800,11 @@ func _add_world_interactable(target_id: String, display_name: String, first_text
 func _build_ambience() -> void:
 	var ambience := AMBIENCE_SCRIPT.new()
 	add_child(ambience)
+	var day_night := preload("res://scripts/day_night_controller.gd").new()
+	day_night.name = "DayNightController"
+	add_child(day_night)
+	day_night.set_time_minutes(world_minutes)
+	day_night_controller = day_night
 
 func _build_npcs() -> void:
 	_add_npc("Nico Bellini", "nico", "The neighborhood board has a notice about a community clean-up. Take a look and come tell me what it says.", Vector3(0, 0, 4))
@@ -4302,6 +4310,8 @@ func _process(delta: float) -> void:
 	if clock_accumulator >= 1.0:
 		clock_accumulator = 0.0
 		world_minutes = fposmod(world_minutes + 0.5, 1440.0)
+		if day_night_controller != null:
+			day_night_controller.set_time_minutes(world_minutes)
 		var total_minutes := int(world_minutes)
 		var hour24 := int(total_minutes / 60)
 		var minute := total_minutes % 60
