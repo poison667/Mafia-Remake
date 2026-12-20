@@ -620,3 +620,19 @@ Implemented as a focused visual-quality bundle:
 11. Civic square paving joints, perimeter bands, additional planters and a reading-room wall lantern.
 
 The Bell Street Main Avenue, three-shop frontage, market and civic square are still within the existing map footprint. No new geographic expansion or save migration was introduced. The source uses the existing procedural MeshInstance3D/BoxMesh facade helpers and Compatibility renderer.
+
+## Milestone 057 — Bell Street streetscape quality pass
+
+Implemented a ten-part street-level finish bundle:
+1. Continuous kerb runs on Main Avenue and Northline Street.
+2. Matching kerbs on the west and east connectors.
+3. Narrow drainage channels along the carriageway edges.
+4. Modular sidewalk paving-joint grid.
+5. Crossing landing pads and low-profile curb-ramp visual treatments.
+6. Storm-drain grates with visible slots.
+7. Three circular manhole covers placed outside the main wheel paths.
+8. Enamel street-name panels on period-style posts.
+9. A compact Bell Street Loop bus shelter with bench and route board.
+10. Coordinated benches, bins, newspaper box, planters, lamps and parking/loading markings.
+
+The new streetscape meshes are visual-only and do not add collision bodies, lights, navigation meshes or save fields. The map remains 360 × 360 units (X/Z −180..+180). Automated Godot 4.8 import/parser and headless scene launch checks are required; target-machine visual clearance and frame-rate review remain outstanding.
