@@ -631,3 +631,8 @@
 - Introduced five deterministic central-block masonry tones.
 - Added ten facade-depth treatments covering recessed windows, stone joinery, transoms, shop plinths, entrance surrounds, address plaques, lantern housings and fascia detailing.
 - All details remain attached to existing procedural building bodies.
+
+## M076 — Bell Street civic street composition
+- Added paired street trees in stone-edged pits.
+- Added period public fixtures: pillar post box, telephone kiosk, clock, hydrant, civic notice case, and corner direction plates.
+- No gameplay IDs, collision geometry, roads, or navigation routes changed.
