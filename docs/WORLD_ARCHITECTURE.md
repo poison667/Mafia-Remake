@@ -505,3 +505,8 @@ The central Bell Street building kit now layers small service structures above t
 
 ### M075 — Central commercial facade construction
 Bell Street now uses a five-family deterministic masonry palette to break up the continuous brown block appearance. Window assemblies gain dark recessed reveals, projecting jambs, stone sills and lintels, with transom bars on upper floors. Shopfronts gain layered plinth panels, a separate entrance surround, an address plaque, paired lantern housings and a continuous fascia. These are visual additions only; building footprints, collision and circulation are preserved.
+
+## Milestone 076 — Bell Street civic street composition
+M076 adds a compact public-realm furnishing layer along the outer edge of the Bell Street footway. The pair of tree pits is centred near X = -46 and +46 at Z = 13.2. Public fixtures are distributed along the same outer frontage: pillar post box (-34, 13), telephone kiosk (34, 13), public clock (25, 13), fire hydrant (-25, 13), civic notice case (-15, 13.2), and enamel direction plates near X = ±48. Coordinates are X/Z centres; Y is omitted.
+
+The pass uses existing lightweight box, cylinder, sphere, and Label3D primitives. It adds no collision shapes, real-time lights, navigation nodes, or new interaction IDs. Existing road surfaces, kerbs, pedestrian crossings, and building footprints are unchanged.
