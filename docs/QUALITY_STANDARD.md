@@ -141,3 +141,14 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Camera cornering roll stays subtle; mouse look, spring-arm collision, wheel zoom and player camera handoff continue to function.
 - Existing vehicle collision dimensions, traffic route waypoints, save data and world coordinates remain unchanged.
 - Confirm visual alignment in Godot and measure frame pacing on the target low-end Intel HD system before accepting the vehicle art pass.
+
+## Milestone 062 architectural acceptance checks
+
+- Ground-floor fascia and limestone stringcourses align with the existing building front and do not cover storefront signage or door interaction points.
+- Entrance pilasters and transom details frame the existing door without narrowing the walking approach.
+- Upper-floor mullions and bracketed sills remain centred on their corresponding window panes.
+- Stepped parapet coping follows the roof footprint and does not float beyond the building silhouette excessively.
+- Rooftop service vents remain low-profile and do not imply inaccessible playable interiors.
+- Both Bell Street building rows retain their intended facade-facing direction.
+- New details remain visual-only, with no collision shapes, realtime lights, changed building footprints or new save fields.
+- Inspect the block at street level and from the player chase camera in Godot before approving final art alignment.
