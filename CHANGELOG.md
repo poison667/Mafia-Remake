@@ -582,3 +582,7 @@
 ## 067 — Main scene script typing
 
 - Added explicit numeric types to procedural geometry expressions that failed script loading during display-backed runtime capture.
+
+## 068 — Complete kerb geometry typing
+
+- Applied explicit floating-point types to the remaining connector kerb segment calculations discovered by runtime verification.
