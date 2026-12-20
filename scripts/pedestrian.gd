@@ -32,7 +32,7 @@ func _ready() -> void:
 	add_child(collision)
 	var name_tag := Label3D.new()
 	name_tag.text = character_name
-	name_tag.position.y = 2.12
+	name_tag.position.y = 2.42
 	name_tag.font_size = 20
 	name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(name_tag)
