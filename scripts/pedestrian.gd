@@ -20,8 +20,8 @@ func _ready() -> void:
 	var appearance := CHARACTER_VISUAL_SCRIPT.new()
 	appearance.name = "CharacterAppearance"
 	appearance.set("clothing_color", body_color)
-	var skin_tone := [Color(0.73,0.56,0.43), Color(0.61,0.43,0.32), Color(0.82,0.68,0.54), Color(0.48,0.34,0.27)][abs(character_id.hash() / 7) % 4]
-	var hair_tone := [Color(0.10,0.075,0.055), Color(0.28,0.19,0.12), Color(0.48,0.39,0.25), Color(0.20,0.20,0.19)][abs(character_id.hash() / 11) % 4]
+	var skin_tone := [Color(0.73,0.56,0.43), Color(0.61,0.43,0.32), Color(0.82,0.68,0.54), Color(0.48,0.34,0.27)][posmod(character_id.hash() >> 3, 4)]
+	var hair_tone := [Color(0.10,0.075,0.055), Color(0.28,0.19,0.12), Color(0.48,0.39,0.25), Color(0.20,0.20,0.19)][posmod(character_id.hash() >> 5, 4)]
 	appearance.set("skin_color", skin_tone)
 	appearance.set("hair_color", hair_tone)
 	appearance.set("hat_style", abs(character_id.hash()) % 4)
