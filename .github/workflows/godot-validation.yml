@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          xvfb-run -a -s "-screen 0 1280x720x24" /tmp/godot/Godot_v4.8-stable_linux.x86_64             --path . --rendering-method gl_compatibility --resolution 1280x720             --script res://scripts/ci_capture.gd
+          xvfb-run -a -s "-screen 0 1280x720x24" /tmp/godot/Godot_v4.8-stable_linux.x86_64             --path . --rendering-method gl_compatibility --resolution 1280x720             --audio-driver Dummy --script res://scripts/ci_capture.gd
 
       - name: Publish runtime screenshot
         if: always()
