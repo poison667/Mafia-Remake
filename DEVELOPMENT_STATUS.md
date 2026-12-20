@@ -686,3 +686,13 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Added `--audio-driver Dummy` to the virtual-display capture command to avoid dependence on an audio device in CI.
 - The original headless import and scene launch had passed, demonstrating why the real rendering stage is necessary.
 - Verification remains pending until a new workflow completes and produces an inspectable PNG artifact.
+
+## Milestone 066 — Dynamic day/night presentation
+
+- Added `scripts/day_night_controller.gd` and connected it to the existing 24-hour world clock.
+- Sun angle and energy now follow the clock, with subdued night lighting and brighter daytime illumination.
+- Added dawn/dusk color blending to direct light, sky horizon, and fog.
+- Ambient illumination and fog density shift with daylight to preserve visibility without expensive post-processing.
+- The controller updates only when the world clock advances, not every frame.
+- Existing clock speed, player controls, map, save data, and world geometry remain unchanged.
+- Runtime visual verification is still being established through the M064 capture pipeline; lighting code is committed but not yet visually signed off.
