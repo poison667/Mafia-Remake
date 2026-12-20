@@ -211,3 +211,12 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Drainage grates and utility covers remain shallow visual meshes with no new collision or navigation obstacles.
 - The actual main-scene capture must be checked for street-level readability and for accidental overlap with crosswalks, curbs or interaction prompts.
 - Parser/import, headless scene launch and display-backed capture must all pass before M071 is marked visually verified.
+
+
+## M072 acceptance additions
+
+- Adjacent central buildings must not rely on roof height alone for variation; each receives a deterministic facade identity.
+- Upper-storey windows should read as framed sash assemblies, with lintels and mullions rather than plain dark rectangles.
+- Facade services (rainwater pipes and service boxes) must sit on the wall plane and remain visually subordinate.
+- The default camera's near-side footway must have readable paving scale, joints and entrance thresholds without cluttering the clear walking route.
+- Street furniture and bollards must remain outside the primary shop-door approach and must not introduce collision or navigation changes.
