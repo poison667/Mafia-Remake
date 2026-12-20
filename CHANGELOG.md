@@ -554,3 +554,10 @@
 - Added upper-floor window mullions and bracketed stone sills.
 - Added stepped parapet coping and compact rooftop service vents.
 - Preserved building footprints, collision, streets, portals, interactions, save data and map bounds.
+
+
+## M063 — Bell Street architectural variation
+- Varied the central block's roof crowns and skyline with four deterministic architectural profiles.
+- Added chimneys, rooftop vents, side windows, masonry corner quoins and side stringcourses.
+- Added layered storefront display silhouettes and finished rear service elevations.
+- Kept all details non-colliding and confined to the existing central town-centre buildings.
