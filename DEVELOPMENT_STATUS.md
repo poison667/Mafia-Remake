@@ -763,3 +763,11 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added projecting enamel blade signs and small window-box planters.
 - Geometry is attached to existing central buildings; no new collision bodies, navigation changes, or external assets.
 - Runtime validation: pending for this commit.
+
+### M075 — Bell Street facade depth and material variation
+- Added five deterministic masonry colour families to the central commercial block.
+- Added recessed window reveals, projecting stone jambs, deep sills and lintels.
+- Added upper-window sash transom bars and layered shopfront plinth panels.
+- Added a separate entrance surround, brass address plaque, paired lantern housings and a continuous fascia line.
+- Existing footprints, collision envelopes, roads and navigation remain unchanged.
+- Runtime validation: pending for this commit.
