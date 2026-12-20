@@ -668,3 +668,12 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Scope is restricted to the original central town block; no new district or map expansion.
 - All additions are visual-only MeshInstance3D children; existing collision, portals, interaction IDs and save data are unchanged.
 - Automated Godot 4.8 validation pending for this commit.
+
+## Milestone 064 — Runtime screenshot verification pipeline
+
+- Added `scripts/ci_capture.gd`, a SceneTree runner that instantiates the project's real `scenes/main.tscn` entry scene.
+- Waits 180 rendered frames for procedural world construction, player creation, and camera initialization before reading the actual root viewport texture.
+- Captures the player's in-game camera at the project's configured 1280 × 720 resolution and writes `artifacts/bell-street-runtime.png` plus a capture manifest.
+- Updated GitHub Actions to install Xvfb/Mesa, launch Godot 4.8 using the Compatibility renderer with a virtual display, and publish the capture directory as the `mremake-runtime-capture` workflow artifact.
+- Retained the headless import/parser and headless main-scene checks as separate gates; a headless pass does not count as a screenshot.
+- Verification status: source and workflow committed; the new workflow run must complete and its artifact must be inspected before claiming a successful visual capture. The Linux CI image is not a measured performance result for the target Windows/Intel HD PC.
