@@ -164,3 +164,11 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Rear service bands must remain attached to the rear elevation.
 - The pass must affect only the original central block, not rural or industrial building families.
 - Confirm visual alignment from street level and the player camera; automated import/parser checks do not replace in-editor visual inspection.
+
+## 6. Evidence required for visual claims
+
+- A screenshot described as in-game evidence must be captured from the running project viewport; generated concept art and mockups are not acceptable substitutes.
+- The automated capture must instantiate the configured main scene and use the real player camera.
+- The screenshot artifact must exist and the corresponding GitHub Actions job must complete successfully before reporting a verified capture.
+- Headless parser/import success is not visual verification. A virtual-display Linux capture is not a substitute for a target-PC test on Windows and Intel HD graphics.
+- Visual defects found in the actual capture should guide the next art pass; do not infer visual quality from procedural source code alone.
