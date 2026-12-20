@@ -85,6 +85,7 @@ func _ready() -> void:
 	_build_street_details()
 	_build_bell_street_finish()
 	_build_district_expansion()
+	_build_bell_street_streetscape()
 	_build_ambience()
 	_build_hud()
 	_build_pause_menu()
@@ -313,6 +314,141 @@ func _add_facade_box(parent: Node3D, dimensions: Vector3, at: Vector3, material:
 	detail.position = at
 	detail.material_override = material
 	parent.add_child(detail)
+
+
+func _build_bell_street_streetscape() -> void:
+	# M057: street-level public realm kit. All additions are visual-only and non-colliding.
+	var curb := Color(0.43, 0.42, 0.38)
+	var gutter := Color(0.20, 0.21, 0.20)
+	var paving := Color(0.37, 0.36, 0.32)
+	var joint := Color(0.24, 0.25, 0.24)
+	var paint := Color(0.76, 0.72, 0.59)
+	# Main Avenue continuous kerbs and narrow drainage channels.
+	for z_edge in [-5.08, 7.08]:
+		_add_streetscape_box(Vector3(0, 0.13, z_edge), Vector3(100, 0.26, 0.28), curb)
+		_add_streetscape_box(Vector3(0, 0.055, z_edge + (0.20 if z_edge < 0.0 else -0.20)), Vector3(100, 0.035, 0.12), gutter)
+	# Northline Street kerbs and drainage.
+	for z_edge in [29.08, 38.92]:
+		_add_streetscape_box(Vector3(0, 0.13, z_edge), Vector3(100, 0.26, 0.28), curb)
+		_add_streetscape_box(Vector3(0, 0.055, z_edge + (0.20 if z_edge < 34.0 else -0.20)), Vector3(100, 0.035, 0.12), gutter)
+	# West and east connectors: matching kerbs, gutters and corner returns.
+	for x_edge in [-44.58, -35.42, 37.42, 46.58]:
+		_add_streetscape_box(Vector3(x_edge, 0.13, 17.5), Vector3(0.28, 0.26, 33), curb)
+		_add_streetscape_box(Vector3(x_edge + (0.20 if x_edge < 0.0 else -0.20), 0.055, 17.5), Vector3(0.12, 0.035, 33), gutter)
+	# Modular sidewalk joints; the restrained dark joints sit just above the existing paving.
+	for x in range(-48, 49, 4):
+		for z_side in [-7.5, 9.5, 27.0, 41.0]:
+			_add_streetscape_box(Vector3(float(x), 0.052, z_side), Vector3(0.035, 0.018, 2.75), joint)
+	for z in range(-14, 32, 4):
+		for x_side in [-33.5, -46.5, 35.5, 48.5]:
+			_add_streetscape_box(Vector3(x_side, 0.052, float(z)), Vector3(1.8, 0.018, 0.035), joint)
+	# Crosswalk landing pads and low-profile curb ramps at the two main junctions.
+	for crossing_x in [-40.0, 42.0]:
+		for z_side in [-5.45, 7.45]:
+			_add_streetscape_box(Vector3(crossing_x, 0.075, z_side), Vector3(5.8, 0.035, 0.75), paving)
+			_add_streetscape_box(Vector3(crossing_x, 0.096, z_side), Vector3(2.0, 0.018, 0.28), paint)
+	for crossing_z in [17.5]:
+		for x_side in [-44.9, -35.1, 37.1, 46.9]:
+			_add_streetscape_box(Vector3(x_side, 0.075, crossing_z), Vector3(0.75, 0.035, 5.8), paving)
+	# Period-style storm drains and manhole covers, placed outside the wheel paths.
+	for at in [Vector3(-26, 0.085, -5.65), Vector3(26, 0.085, 7.65), Vector3(-12, 0.085, 28.65), Vector3(22, 0.085, 39.35)]:
+		_add_streetscape_box(at, Vector3(0.72, 0.045, 0.36), Color(0.12, 0.14, 0.14))
+		for slot in range(5):
+			_add_streetscape_box(at + Vector3(-0.28 + float(slot) * 0.14, 0.027, 0), Vector3(0.035, 0.012, 0.27), Color(0.48, 0.49, 0.45))
+	for at in [Vector3(-15, 0.09, 2.0), Vector3(15, 0.09, 0.0), Vector3(30, 0.09, 34.0)]:
+		var cover := MeshInstance3D.new()
+		var cover_mesh := CylinderMesh.new()
+		cover_mesh.top_radius = 0.42
+		cover_mesh.bottom_radius = 0.42
+		cover_mesh.height = 0.055
+		cover.mesh = cover_mesh
+		cover.position = at
+		cover.material_override = _facade_material(Color(0.24, 0.26, 0.25))
+		add_child(cover)
+	# Roadside parking and loading markings on the existing off-street apron.
+	for bay_x in [71.0, 77.0, 83.0]:
+		_add_streetscape_box(Vector3(bay_x, 0.06, 43.0), Vector3(0.12, 0.025, 5.2), paint)
+	_add_streetscape_box(Vector3(77.0, 0.06, 40.45), Vector3(12.0, 0.025, 0.12), paint)
+	# Low street signs with enamel panels; mounted outside the clear pedestrian line.
+	_add_period_street_sign(Vector3(-48.0, 0.0, 24.6), "BELL ST")
+	_add_period_street_sign(Vector3(49.0, 0.0, 24.6), "NORTHLINE")
+	_add_period_street_sign(Vector3(-49.0, 0.0, -10.0), "MAIN AVE")
+	# Small street furniture groupings are spaced away from shop doors and route nodes.
+	_add_bench(Vector3(-29.0, 0.0, 9.0))
+	_add_bench(Vector3(29.0, 0.0, 9.0))
+	_add_street_bin(Vector3(-34.0, 0.0, 9.0))
+	_add_street_bin(Vector3(34.0, 0.0, 9.0))
+	_add_newspaper_box(Vector3(-29.0, 0.0, 26.0))
+	_add_planter(Vector3(32.0, 0.0, 26.0))
+	# Compact shelter at the Northline Street stop, set behind the sidewalk centreline.
+	_add_bus_shelter(Vector3(7.0, 0.0, 41.0))
+	# Consistent curbside lamp positions on the secondary street; emissive heads avoid new lights.
+	for x in [-42.0, -14.0, 14.0, 42.0]:
+		_add_streetscape_lamp(Vector3(x, 0.0, 25.0))
+	# Tidy parking edge and loading-zone labels.
+	_add_streetscape_box(Vector3(77.0, 0.065, 48.0), Vector3(15.0, 0.025, 0.12), paint)
+	_add_streetscape_box(Vector3(69.5, 0.065, 50.0), Vector3(0.12, 0.025, 4.0), paint)
+	_add_streetscape_box(Vector3(84.5, 0.065, 50.0), Vector3(0.12, 0.025, 4.0), paint)
+
+func _add_streetscape_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
+	var detail := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	detail.mesh = mesh
+	detail.position = at
+	detail.material_override = _facade_material(tint)
+	add_child(detail)
+
+func _add_period_street_sign(at: Vector3, wording: String) -> void:
+	var iron := _facade_material(Color(0.12, 0.14, 0.15))
+	_add_streetscape_box(at + Vector3(0, 1.55, 0), Vector3(0.10, 3.1, 0.10), Color(0.12, 0.14, 0.15))
+	_add_streetscape_box(at + Vector3(0, 2.75, 0), Vector3(1.35, 0.42, 0.12), Color(0.13, 0.27, 0.25))
+	var label := Label3D.new()
+	label.text = wording
+	label.position = at + Vector3(0, 2.75, -0.075)
+	label.font_size = 18
+	label.modulate = Color(0.93, 0.87, 0.69)
+	label.pixel_size = 0.008
+	label.rotation.y = PI
+	add_child(label)
+
+func _add_bus_shelter(at: Vector3) -> void:
+	var iron := _facade_material(Color(0.12, 0.15, 0.16))
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.34, 0.43, 0.44, 0.42)
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.roughness = 0.28
+	_add_streetscape_box(at + Vector3(0, 1.35, 0), Vector3(2.8, 0.12, 1.25), Color(0.15, 0.17, 0.17))
+	for x_side in [-1.3, 1.3]:
+		_add_streetscape_box(at + Vector3(x_side, 1.25, 0.58), Vector3(0.08, 2.5, 0.08), Color(0.12, 0.15, 0.16))
+		_add_streetscape_box(at + Vector3(x_side, 1.25, -0.58), Vector3(0.08, 2.5, 0.08), Color(0.12, 0.15, 0.16))
+	_add_streetscape_box(at + Vector3(0, 1.25, 0.58), Vector3(2.55, 2.25, 0.045), Color(0.34, 0.43, 0.44))
+	_add_streetscape_box(at + Vector3(0, 0.62, -0.10), Vector3(2.2, 0.14, 0.48), Color(0.25, 0.17, 0.11))
+	_add_streetscape_box(at + Vector3(0, 2.62, 0), Vector3(2.95, 0.10, 1.35), Color(0.12, 0.15, 0.16))
+	var route := Label3D.new()
+	route.text = "BELL STREET LOOP"
+	route.position = at + Vector3(0, 2.76, -0.68)
+	route.font_size = 15
+	route.modulate = Color(0.93, 0.86, 0.66)
+	route.rotation.y = PI
+	add_child(route)
+
+func _add_streetscape_lamp(at: Vector3) -> void:
+	_add_streetscape_box(at + Vector3(0, 2.0, 0), Vector3(0.12, 4.0, 0.12), Color(0.12, 0.14, 0.15))
+	_add_streetscape_box(at + Vector3(0, 3.92, 0), Vector3(0.55, 0.10, 0.18), Color(0.12, 0.14, 0.15))
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(1.0, 0.77, 0.48)
+	glass.emission_enabled = true
+	glass.emission = Color(1.0, 0.55, 0.25)
+	glass.emission_energy_multiplier = 1.2
+	var globe := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.13
+	sphere.height = 0.26
+	globe.mesh = sphere
+	globe.position = at + Vector3(0.28, 3.83, 0)
+	globe.material_override = glass
+	add_child(globe)
 
 func _build_street_details() -> void:
 	_add_flat_surface(Vector3(0, 0.015, 1), Vector2(100, 12), Color(0.075, 0.082, 0.09))
