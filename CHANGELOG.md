@@ -546,3 +546,11 @@
 - Matched parked and traffic vehicle roof/side trim to the updated sedan visual language.
 - Smoothed steering input, reduced steering authority progressively at higher speed, and added subtle chase-camera cornering roll.
 - Preserved existing collision dimensions, driving controls, camera handoff, traffic routes, world coordinates and save data.
+
+## M062 — Bell Street architectural quality pass
+
+- Added a coordinated facade detail layer to the existing procedural building kit.
+- Added limestone stringcourses, brass fascia accents, entrance pilasters and transom glazing.
+- Added upper-floor window mullions and bracketed stone sills.
+- Added stepped parapet coping and compact rooftop service vents.
+- Preserved building footprints, collision, streets, portals, interactions, save data and map bounds.
