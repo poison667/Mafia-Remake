@@ -414,3 +414,7 @@ GitHub Actions now has a display-backed runtime-capture stage. It launches the a
 ## M065 — Runtime capture blocker fix
 
 The first display-backed capture exposed a duplicate `_add_period_street_sign` declaration in `scripts/main.gd`. The duplicate declaration prevented the real main scene script from loading, even though the earlier headless scene launch did not surface it. The redundant later helper was removed, preserving the original helper used by the world builder. The capture invocation now selects Godot's dummy audio driver so CI does not depend on a physical sound device.
+
+## M066 — Time-of-day lighting
+
+Bell Street now has a lightweight time-of-day lighting controller tied to the existing in-game clock. Sun angle, direct-light intensity and tint, ambient energy, sky gradient and fog tint update on the clock tick rather than every rendered frame. The Compatibility renderer remains the target; no real-time shadow or post-processing dependency was added.
