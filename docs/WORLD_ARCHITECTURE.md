@@ -499,3 +499,6 @@ The default-camera south footway receives transverse stone courses, staggered jo
 ## M073 — shared character articulation
 
 The reusable humanoid visual retains one shared procedural mesh assembly for the player, named NPCs and pedestrians. Hands now inherit arm-pivot transforms; shoes, soles and trouser creases inherit leg-pivot transforms. Coat-tail panels use two lightweight pivots and a gait-synchronised, damped rotation, returning to neutral while idle. Facial/tailoring additions are visual-only. Actor collision capsules, waypoint routes, schedules, player movement and camera hierarchy remain unchanged.
+
+### M074 — Bell Street roofline and frontage depth
+The central Bell Street building kit now layers small service structures above the parapets and more readable shopfront elements below. Five deterministic variants distribute roof-access housings, water tanks, paired capped vents, roof-edge rails, canvas canopies, blade signs, and window boxes. The pass attaches to existing building bodies and does not alter footprints, collision envelopes, road widths, or navigation.
