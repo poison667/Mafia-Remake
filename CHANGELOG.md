@@ -520,3 +520,12 @@
 - Added warm emissive pendant fixtures without multiplying realtime light sources.
 - Applied the kit to Bell Street commercial/public interiors, residential apartments and selected Northline/Westfield rooms.
 - Kept decorative geometry non-colliding and preserved portals, interaction IDs and save data.
+
+
+## M059 — Bell Street bespoke interiors
+- Added distinct grocery, bookshop and tailor display detailing.
+- Added diner service stools/table pieces and café pastry/coffee counter details.
+- Added reading-room shelf stock and table lamps; civic-office mail sorting details.
+- Added domestic finishing to the three Bell Street apartments.
+- Added consistent portal jambs/thresholds and interior window trim.
+- Kept additions visual-only and non-colliding; no gameplay/save schema changes.
