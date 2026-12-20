@@ -39,3 +39,16 @@ No reviewed free assembled map is a direct match for a mid-century Empire Bay. T
 3. Improve camera framing and movement feel, then validate the player and interaction loop in Godot.
 4. Build a representative, polished block before applying the kit across the rest of the map.
 5. Only after the core block meets the target quality should the map expand again.
+
+
+## Integrated production pass
+
+The latest implementation now covers all five production tracks in one pass:
+
+1. Shared period façade language: muted masonry variation, stone base and window frames, vertical piers, cornices/parapets, striped shop awnings, enamel street signs and period street furniture.
+2. Character presentation: additional shirt/tie/lapel/eye details and velocity-scaled limb motion with a small gait bob.
+3. Bell Street: curb edges, a marked crossing, shop approaches, hydrants, bins, planters and improved diner/shop furnishing and lighting.
+4. Vehicle and camera: a more complete period sedan silhouette with hood/trunk separation, bumpers, grille, lamps, running boards and mirrors; third-person spring-arm camera and smoother acceleration/deceleration.
+5. Quality gate: see [QUALITY_STANDARD.md](QUALITY_STANDARD.md). The next map expansion is blocked until this vertical slice is reviewed against it.
+
+These are procedural blockout-quality improvements, not final production assets. The target low-end PC still needs an in-editor visual/performance pass.
