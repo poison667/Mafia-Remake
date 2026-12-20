@@ -411,8 +411,8 @@ func _build_bell_street_streetscape() -> void:
 	for x_edge in [-44.58, -35.42, 37.42, 46.58]:
 		var connector_segments := [[1.0, 14.5], [20.5, 34.0]]
 		for segment in connector_segments:
-			var segment_mid := (segment[0] + segment[1]) * 0.5
-			var segment_length := segment[1] - segment[0]
+			var segment_mid: float = (float(segment[0]) + float(segment[1])) * 0.5
+			var segment_length: float = float(segment[1]) - float(segment[0])
 			_add_streetscape_box(Vector3(x_edge, 0.13, segment_mid), Vector3(0.28, 0.26, segment_length), curb)
 			var gutter_x: float = x_edge + (0.20 if is_equal_approx(x_edge, -44.58) or is_equal_approx(x_edge, 37.42) else -0.20)
 			_add_streetscape_box(Vector3(gutter_x, 0.055, segment_mid), Vector3(0.12, 0.035, segment_length), gutter)
