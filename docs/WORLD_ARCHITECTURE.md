@@ -440,3 +440,9 @@ M060 refines the existing reusable `scripts/character_visual.gd` assembly used b
 The visual controller derives movement intensity from the parent CharacterBody3D velocity. Arm and leg cycles blend according to speed, crouched movement uses a shorter gait, and torso lean and vertical movement remain subtle. Idle sway and return-to-rest easing reduce abrupt pose changes. Static named NPCs retain idle presentation while their body orientation eases toward a nearby player. The player's existing shoulder-side toggle now interpolates camera offset rather than snapping.
 
 No collision dimensions, interaction logic, save fields, resident schedules, world coordinates or map bounds are changed. The renderer remains Godot Compatibility and the additions use low-cost primitive geometry.
+
+## 26. Milestone 061 — vehicle presentation and driving refinement
+
+M061 is a presentation/handling quality pass over the existing vehicle family, not a new vehicle-physics subsystem. The player sedan retains its 2 × 4-unit body envelope and existing CharacterBody3D collision. Its exterior receives a more legible front grille with vertical bars, fender accents, chrome beltline and lamp bezels. The cabin gains visible seat backs, door cards, armrests and dashboard gauge forms. Wheel hubs and lug details improve the wheel read at normal camera distance. Parked and traffic cars receive matching roof, hubcap and side-trim details while remaining non-colliding visual actors.
+
+Driving input is eased to avoid abrupt steering transitions; steering authority tapers as speed rises. A small camera roll follows cornering input without changing the existing SpringArm collision handling, mouse look, zoom range or player camera handoff. Vehicle routes, collision dimensions, interaction logic, save fields, map bounds and district coordinates remain unchanged. No imported assets or additional realtime lights are introduced.
