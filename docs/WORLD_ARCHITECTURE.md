@@ -465,3 +465,7 @@ The visual-verification workflow runs the configured main scene rather than rend
 ## Runtime capture blocker correction
 
 The first actual display-backed execution revealed a duplicate `_add_period_street_sign` declaration in `scripts/main.gd`, which prevented the main scene script from loading. The redundant later declaration was removed while preserving the original helper. CI capture now selects the dummy audio driver because screenshot generation does not require audio output.
+
+## Time-of-day presentation
+
+The world clock remains owned by `scripts/main.gd`. The new `DayNightController` reads each clock update and adjusts the directional sun, WorldEnvironment ambient energy, procedural sky gradient, and fog tint. The sun and WorldEnvironment are registered in groups so the controller can bind without changing the procedural world builder's ownership. Updates happen on clock ticks (currently one game-minute half-step per real second), avoiding continuous per-frame environment work.
