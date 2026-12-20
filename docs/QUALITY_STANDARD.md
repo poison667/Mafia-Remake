@@ -101,3 +101,18 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Emissive fixtures must not create additional realtime light/shadow cost.
 - Existing portal positions, shop counters, NPCs and save/interaction IDs must remain unchanged.
 - Review each interior in Godot at player height for clipping, material consistency and readability before marking the interior art pass complete.
+
+
+## Milestone 059 interior-detail acceptance checks
+
+- Grocery produce crates and parcels remain within the side-display footprint and do not obstruct the shop counter or doorway.
+- Bookshop shelf stock remains visually attached to existing shelving and does not protrude into the centre aisle.
+- Tailor garment rail and hanging forms remain against the rear/side display zone, clear of the proprietor and item counter.
+- Diner stools and table service pieces remain outside the portal approach and do not intersect the player route between booths and counter.
+- Café pastry case and coffee equipment sit on the existing counter surfaces and leave the menu/calendar interaction points accessible.
+- Reading-room shelf stock and table lamps remain on the existing furniture/wall footprint, preserving the book-exchange and catalogue targets.
+- Civic-office pigeonhole details remain aligned with the existing sorting unit; public waiting and clerk access remain clear.
+- Apartment details remain within each 12 × 10-unit room footprint and do not block the exit portal or central inspection point.
+- Portal jambs and threshold strips are visual-only; they must not change portal activation, player clearance or destination transforms.
+- Window trim is aligned to the existing glazing and remains non-colliding.
+- Confirm each room at player eye height in Godot and recheck low-end performance before accepting the full interior art pass.
