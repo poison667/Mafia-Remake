@@ -83,6 +83,9 @@ func update_player_position(position: Vector3, delta: float) -> void:
 		else:
 			navigation_changed.emit(get_waypoint_summary(position))
 
+func _emit_navigation_summary(position: Vector3) -> void:
+	navigation_changed.emit(get_waypoint_summary(position))
+
 func _detect_location(position: Vector3) -> String:
 	var closest_region := ""
 	var closest_distance := 999999.0
