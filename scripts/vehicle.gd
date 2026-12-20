@@ -43,7 +43,6 @@ func _build_vehicle() -> void:
 
 	# Distinct period-sedan silhouette: long hood, separate trunk, chrome bumpers and lamps.
 	var chrome := _vehicle_material(Color(0.58, 0.57, 0.51), 0.72)
-	var rubber := _vehicle_material(Color(0.035, 0.035, 0.04))
 	var headlamp := _vehicle_material(Color(0.92, 0.82, 0.57), 0.15, Color(0.75, 0.58, 0.27))
 	var rear_lamp := _vehicle_material(Color(0.48, 0.075, 0.045), 0.1, Color(0.18, 0.025, 0.012))
 	_add_vehicle_box("LongHood", Vector3(1.82, 0.28, 1.18), Vector3(0, 0.93, -1.32), paint)
@@ -118,7 +117,7 @@ func _exit_vehicle() -> void:
 	driver.set_physics_process(true)
 	driver.set_process_unhandled_input(true)
 	vehicle_camera.current = false
-	var player_camera := driver.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+	var player_camera := driver.find_child("Camera3D", true, false) as Camera3D
 	if player_camera:
 		player_camera.current = true
 
