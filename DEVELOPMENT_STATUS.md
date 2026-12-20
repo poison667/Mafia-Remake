@@ -696,3 +696,11 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - The controller updates only when the world clock advances, not every frame.
 - Existing clock speed, player controls, map, save data, and world geometry remain unchanged.
 - Runtime visual verification is still being established through the M064 capture pipeline; lighting code is committed but not yet visually signed off.
+
+## Milestone 067 — Runtime parser corrections
+
+- Fixed all type-inference parse errors reported by the M065 display-backed capture logs in `scripts/main.gd`.
+- Added explicit float types for side-window offsets, window-pane offsets, kerb segment midpoints/lengths, gutter offsets, and Bell Street window positions.
+- Converted nested segment array values to floats before arithmetic; resulting geometry calculations retain the same numeric values.
+- These errors were not exposed by the prior headless import/scene checks, reinforcing the need to load the main scene script in the actual rendering process.
+- Verification awaits the latest display-backed workflow run and its PNG artifact.
