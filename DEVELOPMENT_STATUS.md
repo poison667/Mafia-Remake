@@ -755,3 +755,11 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 ## M073 — character articulation refinement
 
 The shared humanoid visual now keeps hands and lower-leg details attached to their animated limb pivots, eliminating the detached-hand/foot appearance during gait. Coat-tail panels respond subtly to walking and return to neutral at rest. Small period tailoring details add collar points, a tie knot and sideburns. No new physics bodies, animation system dependencies, collision changes, input changes, save fields or route changes are introduced. Display-backed capture and Godot 4.8 validation are pending.
+
+### M074 — Bell Street architectural depth pass
+- Added varied roof-access housings and rooftop water tanks with supports.
+- Added capped roof vents and short roof-edge guard rails.
+- Added selected canvas shop canopies with brass edges and supports.
+- Added projecting enamel blade signs and small window-box planters.
+- Geometry is attached to existing central buildings; no new collision bodies, navigation changes, or external assets.
+- Runtime validation: pending for this commit.
