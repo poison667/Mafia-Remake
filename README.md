@@ -426,3 +426,7 @@ The display-backed runtime test exposed several inferred Variant expressions in 
 ## M068 — Complete kerb segment typing
 
 The runtime renderer found two additional kerb-segment expressions in the second connector loop that needed explicit numeric typing. Both were corrected using the same float conversion as the first street edge loop.
+
+## M069 — Runtime character and navigation compilation fixes
+
+Display-backed launch exposed two additional typed-array inference errors in resident appearance setup and a missing navigation-summary helper. Character tone values now have explicit Color types, and the navigation manager now emits its existing waypoint summary through a single helper used by waypoint selection and save restoration.
