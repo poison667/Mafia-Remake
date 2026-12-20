@@ -613,3 +613,12 @@
 - Added masonry floor bands, sash-window rails, downpipes, service boxes, entrance hoods, parapet caps and side-return details.
 - Added foreground footway stone courses, staggered paving joints, shop thresholds, cast-iron bollards, utility covers and curbside street furniture.
 - Kept all new geometry visual-only and compatible with the Compatibility renderer.
+
+
+## M073 — Character articulation refinement
+
+- Parent hand meshes to the animated arm pivots so they follow arm swing.
+- Parent shoes, soles and trouser creases to the corresponding leg pivots.
+- Add restrained counter-swing to coat tails with smooth idle settling.
+- Add small sideburn, tie-knot and collar-point details to the shared character kit.
+- Preserve existing movement, collision, camera, NPC scheduling and save behaviour.
