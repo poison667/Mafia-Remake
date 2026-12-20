@@ -20,6 +20,8 @@ func _ready() -> void:
 	var appearance := CHARACTER_VISUAL_SCRIPT.new()
 	appearance.name = "CharacterAppearance"
 	appearance.set("clothing_color", body_color)
+	appearance.set("hat_style", abs(character_id.hash()) % 4)
+	appearance.set("accessory_color", Color(0.58, 0.43, 0.25))
 	add_child(appearance)
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
@@ -52,6 +54,10 @@ func _physics_process(delta: float) -> void:
 	if offset.length() <= 0.28:
 		waypoint_index = (waypoint_index + 1) % route.size()
 		pause_remaining = pause_duration
+		var next_target := route[waypoint_index]
+		var next_direction := Vector3(next_target.x - global_position.x, 0, next_target.z - global_position.z)
+		if next_direction.length_squared() > 0.01:
+			look_at(global_position + next_direction, Vector3.UP)
 		velocity = Vector3.ZERO
 		return
 	var direction := offset.normalized()
