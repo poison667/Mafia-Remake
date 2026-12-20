@@ -477,3 +477,8 @@ Nested arrays used for kerb segment ranges are explicitly converted to floating-
 The two connector kerb loops now use the same explicit floating-point arithmetic for segment midpoints and lengths. This is a type-safety correction only; the road layout and measured geometry remain unchanged.
 
 NavigationManager centralizes waypoint-summary signal emission through `_emit_navigation_summary(position)`, which delegates to the established summary formatter. NPC and pedestrian appearance palettes explicitly resolve to Color values before being assigned to the shared character visual component.
+
+
+## M070 — HUD and atmosphere presentation
+
+M070 changes presentation only; the 360 × 360-unit world footprint, road network, building placements, actor schedules, vehicle routes, save schema and interaction identifiers remain unchanged. The main HUD keeps core player and story status visible while optional schedule/activity/transit/traffic/signal/railway/retail telemetry is hidden until the player presses F1. Bottom-edge UI elements use viewport anchors instead of fixed screen coordinates. The day/night controller retains its clock-driven update model; only sky colour, ambient energy and fog-density targets are adjusted for clearer street-level visibility. No additional realtime lights, shadow casters, physics bodies or post-processing effects are introduced.
