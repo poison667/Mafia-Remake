@@ -202,3 +202,12 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Daylight sky and fog must preserve building/character separation without washing out facade materials.
 - The day/night controller remains clock-driven; no new per-frame environment updates, realtime lights or post-processing are permitted.
 - Capture the actual main scene after the change and inspect the HUD at both default and F1-expanded states before visual sign-off.
+
+
+## Milestone 071 visual acceptance checks
+
+- Character tailoring details must remain attached to the shared visual kit and follow existing animation pivots without introducing extra physics.
+- Paving joints must sit close to the pavement surface and avoid visible z-fighting at the runtime camera angle.
+- Drainage grates and utility covers remain shallow visual meshes with no new collision or navigation obstacles.
+- The actual main-scene capture must be checked for street-level readability and for accidental overlap with crosswalks, curbs or interaction prompts.
+- Parser/import, headless scene launch and display-backed capture must all pass before M071 is marked visually verified.
