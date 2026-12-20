@@ -366,3 +366,9 @@ The low-poly delivery van follows these X/Z waypoints: (96,160) → (96,145) →
 ### Runtime and persistence
 
 The main world registers the replenishment interaction points and displays the three store stock percentages in the HUD. F5/F9 saves include delivery progress, stock levels, and the last logistics message. Older save files remain compatible because missing retail data defaults to the initial stock ledger and an unstarted workflow. The implementation reuses the shop manager, cash balance, interaction dispatcher, and save manager. Godot parser/runtime validation remains pending.
+
+## 16. Milestone 051 — gameplay usability layer
+
+M051 adds a usability layer without changing the world footprint or district layout. The player gains stamina-limited sprinting, crouching, camera shoulder switching, mouse-wheel zoom, and a short-range camera-ray interaction prompt. The HUD adds a game clock and player X/Z position. Escape opens a pause menu with resume/save/load/quit actions. The player sedan gains forward spotlights, a generated horn tone, and a compact speed/status readout.
+
+The features are implemented in the existing player controller, vehicle controller, and main world scripts. No additional scene assets, plugins, navigation meshes, or physics-heavy systems are introduced. The world remains 360 × 360 units (X/Z bounds -180..+180), one startup-built scene, Compatibility renderer. Local visual checks remain necessary for pause input focus, crouch clearance, and vehicle light/audio presentation.
