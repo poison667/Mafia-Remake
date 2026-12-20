@@ -73,8 +73,6 @@ func _build() -> void:
 	_add_box("Tie", Vector3(0.065, 0.32, 0.035), Vector3(0, 1.13, -0.205), brass)
 	_add_box("LeftLapel", Vector3(0.11, 0.34, 0.04), Vector3(-0.11, 1.34, -0.20), jacket)
 	_add_box("RightLapel", Vector3(0.11, 0.34, 0.04), Vector3(0.11, 1.34, -0.20), jacket)
-	_add_sphere("LeftEye", Vector3(0.035, 0.035, 0.025), Vector3(-0.075, 1.80, -0.116), dark)
-	_add_sphere("RightEye", Vector3(0.035, 0.035, 0.025), Vector3(0.075, 1.80, -0.116), dark)
 	_add_box("JacketPocket", Vector3(0.13, 0.10, 0.035), Vector3(0.17, 1.24, -0.19), jacket)
 	_add_box("CoatHem", Vector3(0.50, 0.10, 0.31), Vector3(0, 0.78, 0), jacket)
 	_add_box("LeftCoatTail", Vector3(0.20, 0.32, 0.08), Vector3(-0.15, 0.63, 0.16), jacket)
