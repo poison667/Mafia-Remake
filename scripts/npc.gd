@@ -17,8 +17,8 @@ func _ready() -> void:
 	appearance.name = "CharacterAppearance"
 	var hue := float(abs(character_id.hash()) % 100) / 100.0
 	appearance.set("clothing_color", Color.from_hsv(hue, 0.30, 0.43 + float(abs(character_id.hash()) % 3) * 0.055))
-	var skin_tone := [Color(0.73,0.56,0.43), Color(0.61,0.43,0.32), Color(0.82,0.68,0.54), Color(0.48,0.34,0.27)][posmod(character_id.hash() >> 3, 4)]
-	var hair_tone := [Color(0.10,0.075,0.055), Color(0.28,0.19,0.12), Color(0.48,0.39,0.25), Color(0.20,0.20,0.19)][posmod(character_id.hash() >> 5, 4)]
+	var skin_tone: Color = [Color(0.73,0.56,0.43), Color(0.61,0.43,0.32), Color(0.82,0.68,0.54), Color(0.48,0.34,0.27)][posmod(character_id.hash() >> 3, 4)]
+	var hair_tone: Color = [Color(0.10,0.075,0.055), Color(0.28,0.19,0.12), Color(0.48,0.39,0.25), Color(0.20,0.20,0.19)][posmod(character_id.hash() >> 5, 4)]
 	appearance.set("skin_color", skin_tone)
 	appearance.set("hair_color", hair_tone)
 	appearance.set("hat_style", abs(character_id.hash()) % 4)
