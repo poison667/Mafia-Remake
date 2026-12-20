@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal vehicle_message(text: String)
+signal vehicle_status_changed(text: String)
 
 @export var acceleration := 11.0
 @export var reverse_speed := 7.0
@@ -12,6 +13,11 @@ var driver: CharacterBody3D
 var driving := false
 var current_speed := 0.0
 var vehicle_camera: Camera3D
+var headlight_left: SpotLight3D
+var headlight_right: SpotLight3D
+var headlights_on := false
+var horn_player: AudioStreamPlayer3D
+var status_refresh := 0.0
 
 func _ready() -> void:
 	_build_vehicle()
@@ -80,6 +86,32 @@ func _build_vehicle() -> void:
 			wheel.material_override = rubber
 			add_child(wheel)
 
+	headlight_left = SpotLight3D.new()
+	headlight_right = SpotLight3D.new()
+	for lamp in [headlight_left, headlight_right]:
+		lamp.light_color = Color(1.0, 0.88, 0.66)
+		lamp.light_energy = 1.5
+		lamp.spot_range = 24.0
+		lamp.spot_angle = 32.0
+		lamp.position = Vector3(0.0, 0.9, -2.0)
+		lamp.visible = false
+		add_child(lamp)
+	headlight_left.position.x = -0.65
+	headlight_right.position.x = 0.65
+	horn_player = AudioStreamPlayer3D.new()
+	horn_player.name = "HornAudio"
+	var horn_stream := AudioStreamWAV.new()
+	horn_stream.format = AudioStreamWAV.FORMAT_16_BITS
+	horn_stream.mix_rate = 22050
+	horn_stream.stereo = false
+	var horn_samples := PackedByteArray()
+	for sample_index in range(4410):
+		var sample_value := int(sin(TAU * 440.0 * float(sample_index) / 22050.0) * 9000.0)
+		horn_samples.append(sample_value & 0xff)
+		horn_samples.append((sample_value >> 8) & 0xff)
+	horn_stream.data = horn_samples
+	horn_player.stream = horn_stream
+	add_child(horn_player)
 	vehicle_camera = Camera3D.new()
 	vehicle_camera.position = Vector3(0.35, 3.25, 7.8)
 	vehicle_camera.rotation_degrees.x = -14
@@ -124,7 +156,15 @@ func _exit_vehicle() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not driving:
 		return
-	if event.is_action_pressed("interact"):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
+		if horn_player != null and not horn_player.playing:
+			horn_player.play()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_L:
+		headlights_on = not headlights_on
+		headlight_left.visible = headlights_on
+		headlight_right.visible = headlights_on
+		vehicle_message.emit("Headlights " + ("on." if headlights_on else "off."))
+	elif event.is_action_pressed("interact"):
 		_exit_vehicle()
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -136,6 +176,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not driving:
 		return
+	status_refresh -= delta
+	if status_refresh <= 0.0:
+		status_refresh = 0.2
+		vehicle_status_changed.emit("VEHICLE  |  %d km/h  |  %s" % [roundi(absf(current_speed) * 3.6), "LIGHTS ON" if headlights_on else "LIGHTS OFF"])
 	var throttle := Input.get_axis("move_backward", "move_forward")
 	var steering := Input.get_axis("move_left", "move_right")
 	if throttle > 0.0:
