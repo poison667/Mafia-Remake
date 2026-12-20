@@ -4255,29 +4255,6 @@ func _add_street_hydrant(at: Vector3) -> void:
 	cap.material_override = red
 	add_child(cap)
 
-func _add_period_street_sign(at: Vector3, wording: String) -> void:
-	var post := MeshInstance3D.new()
-	var post_mesh := BoxMesh.new()
-	post_mesh.size = Vector3(0.09,2.8,0.09)
-	post.mesh = post_mesh
-	post.position = at + Vector3(0,1.4,0)
-	post.material_override = _facade_material(Color(0.13,0.14,0.14))
-	add_child(post)
-	var plate := MeshInstance3D.new()
-	var plate_mesh := BoxMesh.new()
-	plate_mesh.size = Vector3(1.25,0.42,0.08)
-	plate.mesh = plate_mesh
-	plate.position = at + Vector3(0,2.45,-0.04)
-	plate.material_override = _facade_material(Color(0.12,0.25,0.22))
-	add_child(plate)
-	var label := Label3D.new()
-	label.text = wording
-	label.position = at + Vector3(0,2.45,-0.09)
-	label.font_size = 18
-	label.modulate = Color(0.9,0.84,0.66)
-	label.rotation.y = PI
-	add_child(label)
-
 func _add_period_bin(at: Vector3) -> void:
 	var bin := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
