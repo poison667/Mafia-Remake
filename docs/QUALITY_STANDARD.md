@@ -236,3 +236,10 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - New rooftop and frontage details must remain visual-only, low-poly, and deterministic.
 - Canopies and blade signs must not obstruct entrances or the pedestrian route.
 - No new per-detail physics bodies, dynamic lights, textures, or external assets.
+
+### M075 facade-depth checks
+- Central block buildings must read as distinct masonry properties rather than one continuous wall colour.
+- Window glazing should sit within a visibly layered reveal with coherent jambs, sills and lintels.
+- Entrance surrounds and shop fascia details must not obscure doorways or storefront glazing.
+- Emissive lantern housings are decorative only; do not add per-window real-time lights.
+- Keep the facade pass deterministic, low-poly and free of additional collision bodies.
