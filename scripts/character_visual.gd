@@ -114,6 +114,19 @@ func _build() -> void:
 	_add_box("LeftTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(-0.14, 0.48, -0.147), belt)
 	_add_box("RightTrouserCrease", Vector3(0.025, 0.48, 0.025), Vector3(0.14, 0.48, -0.147), belt)
 
+	# M071: finer tailoring layers break up the broad, box-like silhouette at street distance.
+	_add_box("LeftShoulderTailoring", Vector3(0.19, 0.12, 0.31), Vector3(-0.20, 1.43, -0.005), jacket)
+	_add_box("RightShoulderTailoring", Vector3(0.19, 0.12, 0.31), Vector3(0.20, 1.43, -0.005), jacket)
+	_add_box("LeftFrontCoatEdge", Vector3(0.035, 0.56, 0.035), Vector3(-0.245, 1.12, -0.17), brass)
+	_add_box("RightFrontCoatEdge", Vector3(0.035, 0.56, 0.035), Vector3(0.245, 1.12, -0.17), brass)
+	_add_box("LeftChestSeam", Vector3(0.018, 0.31, 0.025), Vector3(-0.18, 1.28, -0.19), belt)
+	_add_box("RightChestSeam", Vector3(0.018, 0.31, 0.025), Vector3(0.18, 1.28, -0.19), belt)
+	_add_box("LeftCuffButton", Vector3(0.045, 0.045, 0.035), Vector3(-0.34, 1.06, -0.13), brass)
+	_add_box("RightCuffButton", Vector3(0.045, 0.045, 0.035), Vector3(0.34, 1.06, -0.13), brass)
+	_add_box("LeftShoeToeCap", Vector3(0.17, 0.045, 0.09), Vector3(-0.14, 0.105, -0.19), shoes)
+	_add_box("RightShoeToeCap", Vector3(0.17, 0.045, 0.09), Vector3(0.14, 0.105, -0.19), shoes)
+	_add_box("BackCoatSeam", Vector3(0.025, 0.54, 0.025), Vector3(0, 1.10, 0.158), belt)
+
 func _add_box_to(parent: Node3D, part_name: String, dimensions: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
 	var part := MeshInstance3D.new()
 	part.name = part_name
