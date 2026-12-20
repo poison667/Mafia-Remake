@@ -513,3 +513,10 @@
 - Added period street-name signs, a Bell Street Loop bus shelter and coordinated street furniture.
 - Refined parking/loading markings and secondary-street lamp placement without adding real-time lights.
 - Preserved map bounds, save data, gameplay interactions and the Compatibility renderer.
+
+## 058 — Period interior architecture kit
+
+- Added reusable timber skirting, picture rails, wall panelling, ceiling beams, framed prints and radiator details.
+- Added warm emissive pendant fixtures without multiplying realtime light sources.
+- Applied the kit to Bell Street commercial/public interiors, residential apartments and selected Northline/Westfield rooms.
+- Kept decorative geometry non-colliding and preserved portals, interaction IDs and save data.
