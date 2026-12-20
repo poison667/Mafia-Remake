@@ -91,3 +91,13 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - New lamp heads use emissive materials only; no new real-time light or shadow cost is introduced.
 - Parking/loading markings remain inside the existing apron footprint.
 - Confirm visual spacing, bus stop clearance, and low-end frame rate in the target PC editor/runtime before calling the vertical slice visually complete.
+
+## Milestone 058 interior acceptance checks
+
+- Shared skirting, picture rails and wall panels must sit flush to the existing room shells without protruding into door openings.
+- Ceiling beams and pendants must remain above the player capsule and avoid the camera's normal eye line.
+- Framed prints and radiators must remain against the rear wall and not obstruct interaction targets or circulation routes.
+- Decorative meshes must remain non-colliding; existing room shell collision is unchanged.
+- Emissive fixtures must not create additional realtime light/shadow cost.
+- Existing portal positions, shop counters, NPCs and save/interaction IDs must remain unchanged.
+- Review each interior in Godot at player height for clipping, material consistency and readability before marking the interior art pass complete.
