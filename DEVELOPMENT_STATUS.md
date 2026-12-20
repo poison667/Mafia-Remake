@@ -602,3 +602,21 @@ Implemented in source:
 11. Portal doors gain inset panels, brass handles and kick plates.
 
 The map remains 360 × 360 units (X/Z −180..+180). This milestone changes presentation only; it does not expand geography or alter save data. GitHub Actions Godot 4.8 headless import/parser and main-scene launch checks are the automated validation gate; in-editor visual and low-end performance review remains required.
+
+
+## Milestone 056 — Bell Street architectural finish
+
+Implemented as a focused visual-quality bundle:
+1. Continuous stone base course on the three original Bell Street shopfronts.
+2. Paired vertical pilasters with brass cap details.
+3. Recessed-looking display-window surrounds and sill/header courses.
+4. Brass vertical and horizontal window mullions.
+5. Alternating fabric awning valance panels matched to each shop's trim palette.
+6. Simple iron-look awning support brackets.
+7. Timber-backed storefront sign panels with brass upper/lower rails.
+8. Paired wall lantern props using emissive glass (no extra OmniLights).
+9. Low planters framing shopfronts without blocking the entrance line.
+10. Market stall cloth valances, canopy corner edging, crate displays and counter skirting.
+11. Civic square paving joints, perimeter bands, additional planters and a reading-room wall lantern.
+
+The Bell Street Main Avenue, three-shop frontage, market and civic square are still within the existing map footprint. No new geographic expansion or save migration was introduced. The source uses the existing procedural MeshInstance3D/BoxMesh facade helpers and Compatibility renderer.
