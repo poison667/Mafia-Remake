@@ -243,3 +243,11 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Entrance surrounds and shop fascia details must not obscure doorways or storefront glazing.
 - Emissive lantern housings are decorative only; do not add per-window real-time lights.
 - Keep the facade pass deterministic, low-poly and free of additional collision bodies.
+
+## M076 acceptance checks
+- Tree pits and crowns remain at the outer sidewalk edges and do not block the central walking line.
+- The post box, telephone kiosk, clock, hydrant, and notice case remain readable from normal third-person camera distance.
+- Transparent kiosk panels use the existing low-cost visual glass helper; no new realtime lighting is introduced.
+- Direction plates remain outside crossing landings and existing shop entrance approaches.
+- All new props are visual-only; collision, navigation, mission IDs, portals, and road geometry remain unchanged.
+- Godot 4.8 import/parser, headless scene launch, and display-backed runtime capture must pass before acceptance.
