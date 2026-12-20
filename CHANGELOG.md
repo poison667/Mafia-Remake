@@ -451,3 +451,14 @@
 - Upgraded the sedan with a distinct hood/trunk, roof, chrome bumpers and grille, head/tail lamps, running boards, door handles and mirrors.
 - Dressed the diner and shop interiors with booths, menu board, shelving and warm practical lighting.
 - Added `docs/QUALITY_STANDARD.md`; future map expansion is gated on the Bell Street vertical slice passing the standard.
+
+## 051 — Gameplay usability and vehicle feedback
+
+- Added stamina-limited sprinting with automatic recovery.
+- Added toggle crouching with adjusted capsule and camera height.
+- Added third-person shoulder switching and mouse-wheel camera zoom.
+- Added contextual E-key interaction prompts from a short camera ray scan.
+- Added an Escape pause menu with resume, save, load, and quit controls.
+- Added a progressing in-game clock and player world-coordinate HUD readout.
+- Added vehicle speed/headlight status, toggleable forward headlights, and a generated horn sound.
+- Kept changes compatible with the procedural world and low-cost Compatibility renderer.
