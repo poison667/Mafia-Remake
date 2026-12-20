@@ -55,3 +55,15 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Pause freezes gameplay while keeping pause-menu controls responsive; resume restores mouse capture.
 - Vehicle speed is readable while driving; headlights and horn respond only during driving.
 - Clock and coordinate readouts remain compact and do not obscure the central play view.
+
+
+## Milestone 055 acceptance checks
+
+- Vehicle chase camera shortens when the SpringArm intersects solid geometry and remains behind the vehicle.
+- Mouse look changes the camera only; WASD remains responsible for vehicle movement and steering.
+- Mouse-wheel zoom remains within the configured chase-distance range.
+- Wheels rotate in the correct direction for forward and reverse travel.
+- Brake lamps respond only while braking; reverse lamps respond only while moving backward.
+- Cabin glazing remains visually distinct from bodywork and the dashboard/seats remain visible from normal exterior camera angles.
+- Existing enter/exit handoff returns control to the player's SpringArm camera without leaving the player hidden or collision-disabled.
+- Interior finish meshes do not obstruct doorway clearance or interactable targets.
