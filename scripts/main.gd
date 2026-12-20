@@ -180,6 +180,7 @@ func _ready() -> void:
 	_build_delivery_network(player)
 	_build_countryside_visitor_centre(player)
 	_build_residential_residents()
+	_build_bell_street_interior_detail_pass()
 	_build_errand_pickup()
 	_on_cash_changed(mission_manager.cash_balance)
 	_on_inventory_changed(shop_manager.get_inventory_summary())
@@ -1251,6 +1252,94 @@ func _add_interior_finish(center: Vector3, room_width: float, room_depth: float,
 	add_child(ceiling_rosette)
 
 
+
+
+func _build_bell_street_interior_detail_pass() -> void:
+	# M059: room-specific finishing props. All are visual-only and leave existing collision,
+	# portals, counter targets, NPC positions and the central circulation lanes untouched.
+	var timber := Color(0.19, 0.12, 0.08)
+	var brass := Color(0.62, 0.47, 0.24)
+	var cream := Color(0.78, 0.68, 0.50)
+	var glass := Color(0.22, 0.34, 0.34)
+	# 1. Grocery: distinct produce crates and stacked dry-goods parcels on the side displays.
+	for x in [-22.85, -13.15]:
+		for z in [44.9, 47.0, 49.1]:
+			_add_interior_detail_box(Vector3(x, -17.12, z), Vector3(0.72, 0.42, 0.72), Color(0.43, 0.27, 0.13))
+			_add_interior_detail_box(Vector3(x, -16.88, z), Vector3(0.58, 0.035, 0.58), Color(0.59, 0.43, 0.22))
+	_add_interior_detail_box(Vector3(-18, -16.92, 49.65), Vector3(1.0, 0.28, 0.42), Color(0.49, 0.34, 0.17))
+	# 2. Bookshop: readable book spines on three shelf tiers, with a small catalogue lectern.
+	for tier in range(3):
+		for book in range(7):
+			var book_x := -2.9 + float(book) * 0.88
+			var book_h := 0.34 + float((book + tier) % 3) * 0.07
+			_add_interior_detail_box(Vector3(book_x, -17.38 + float(tier) * 0.72, 49.72), Vector3(0.46, book_h, 0.16), [Color(0.35,0.18,0.12), Color(0.18,0.27,0.34), Color(0.43,0.34,0.18)][(book + tier) % 3])
+	_add_interior_detail_box(Vector3(1.8, -17.35, 44.4), Vector3(0.72, 0.82, 0.62), timber)
+	_add_interior_detail_box(Vector3(1.8, -16.92, 44.4), Vector3(0.92, 0.08, 0.78), brass)
+	# 3. Tailor: garment rail, hanging coats and a cloth-cutting work surface.
+	_add_interior_detail_box(Vector3(18, -16.55, 44.25), Vector3(4.1, 0.10, 0.12), brass)
+	for garment in range(4):
+		var gx := 16.55 + float(garment) * 0.96
+		_add_interior_detail_box(Vector3(gx, -17.15, 44.25), Vector3(0.58, 1.05, 0.18), [Color(0.18,0.22,0.27), Color(0.35,0.24,0.18), Color(0.28,0.18,0.22), Color(0.42,0.37,0.29)][garment])
+		_add_interior_detail_box(Vector3(gx, -16.55, 44.25), Vector3(0.36, 0.08, 0.10), brass)
+	_add_interior_detail_box(Vector3(21.8, -17.25, 49.0), Vector3(2.0, 0.10, 1.4), Color(0.43,0.34,0.24))
+	# 4. Diner: counter stools and compact tabletop service pieces, away from the entry aisle.
+	for stool_x in [42.8, 45.0, 47.2]:
+		_add_interior_detail_box(Vector3(stool_x, 0.36, -3.65), Vector3(0.62, 0.12, 0.62), timber)
+		_add_interior_detail_box(Vector3(stool_x, 0.66, -3.65), Vector3(0.12, 0.52, 0.12), brass)
+	for table_x in [41.5, 48.5]:
+		_add_interior_detail_box(Vector3(table_x, 1.20, -0.55), Vector3(0.28, 0.12, 0.22), Color(0.78,0.72,0.58))
+		_add_interior_detail_box(Vector3(table_x + 0.42, 1.20, -0.55), Vector3(0.18, 0.12, 0.18), brass)
+	# 5. Café: glazed pastry case, coffee urn and cup stack on the existing service counter.
+	_add_interior_detail_box(Vector3(78.0, -16.72, -16.8), Vector3(2.2, 0.62, 0.72), glass)
+	_add_interior_detail_box(Vector3(78.0, -16.38, -16.8), Vector3(2.0, 0.06, 0.64), cream)
+	_add_interior_detail_box(Vector3(85.2, -16.82, -16.8), Vector3(0.48, 0.76, 0.48), Color(0.23,0.24,0.23))
+	for cup in range(3):
+		_add_interior_detail_box(Vector3(86.1 + float(cup) * 0.28, -17.10, -16.8), Vector3(0.20, 0.28, 0.20), cream)
+	# 6. Reading room: labelled shelf bays and brass-shaded table lamps.
+	for side in [-1.0, 1.0]:
+		for bay in range(5):
+			var book_z := -42.0 + float(bay) * 1.25
+			_add_interior_detail_box(Vector3(50 + side * 6.88, -17.55, book_z), Vector3(0.12, 0.52, 0.72), [Color(0.30,0.18,0.12), Color(0.19,0.27,0.30), Color(0.39,0.31,0.19)][bay % 3])
+	for lamp_x in [45.5, 54.5]:
+		_add_interior_detail_box(Vector3(lamp_x, -16.72, -38.0), Vector3(0.12, 0.50, 0.12), timber)
+		_add_interior_detail_box(Vector3(lamp_x, -16.43, -38.0), Vector3(0.42, 0.18, 0.42), brass)
+	# 7. Civic office: pigeonhole labels, parcel trays and a public writing ledge.
+	for row in range(3):
+		for col in range(5):
+			_add_interior_detail_box(Vector3(86.4 + float(col) * 0.30, -17.20 + float(row) * 0.66, -51.5), Vector3(0.22, 0.10, 0.08), [cream, brass, Color(0.35,0.43,0.40)][row])
+	_add_interior_detail_box(Vector3(77.5, -17.12, -51.3), Vector3(1.45, 0.12, 0.58), Color(0.42,0.33,0.22))
+	_add_interior_detail_box(Vector3(77.5, -16.92, -51.3), Vector3(0.88, 0.08, 0.40), cream)
+	# 8. Apartments: quilt, bedside drawer and small kitchen worktop in each existing home.
+	for center_x in [85.5, 109.5, 133.5]:
+		_add_interior_detail_box(Vector3(center_x + 2.6, -17.48, 82.3), Vector3(2.48, 0.10, 3.05), Color(0.48,0.39,0.30))
+		_add_interior_detail_box(Vector3(center_x + 4.15, -17.45, 79.2), Vector3(0.62, 0.58, 0.62), timber)
+		_add_interior_detail_box(Vector3(center_x - 4.5, -17.28, 79.0), Vector3(1.35, 0.12, 1.15), Color(0.43,0.38,0.30))
+	# 9. Consistent portal thresholds and timber jambs clarify entry/exit transitions in core rooms.
+	var door_centers := [
+		Vector3(-18,-18,42), Vector3(0,-18,42), Vector3(18,-18,42),
+		Vector3(45,0,-5), Vector3(50,-18,-45), Vector3(82,-18,-25),
+		Vector3(82,-18,-55)
+	]
+	for door in door_centers:
+		_add_interior_detail_box(door + Vector3(-1.10, 1.85, 0.0), Vector3(0.12, 3.7, 0.16), timber)
+		_add_interior_detail_box(door + Vector3(1.10, 1.85, 0.0), Vector3(0.12, 3.7, 0.16), timber)
+		_add_interior_detail_box(door + Vector3(0, 3.72, 0.0), Vector3(2.32, 0.14, 0.18), brass)
+		_add_interior_detail_box(door + Vector3(0, 0.035, 0.18), Vector3(2.0, 0.07, 0.55), Color(0.38,0.31,0.23))
+	# 10. Interior window treatment: slim timber mullions and sills for public-room glazing.
+	for window_x in [44.9, 55.1, 77.0, 87.0, 77.0, 87.0]:
+		var window_z := -44.98 if window_x < 60.0 else (-25.98 if window_x < 80.0 else -55.98)
+		_add_interior_detail_box(Vector3(window_x, -16.95, window_z), Vector3(0.08, 2.15, 0.10), timber)
+		_add_interior_detail_box(Vector3(window_x, -17.85, window_z), Vector3(3.6, 0.12, 0.24), brass)
+
+
+func _add_interior_detail_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
+	var detail := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	detail.mesh = mesh
+	detail.position = at
+	detail.material_override = _facade_material(tint)
+	add_child(detail)
 
 func _add_room_box(at: Vector3, dimensions: Vector3, tint: Color) -> void:
 	var body := StaticBody3D.new()
