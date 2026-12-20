@@ -324,17 +324,24 @@ func _build_bell_street_streetscape() -> void:
 	var joint := Color(0.24, 0.25, 0.24)
 	var paint := Color(0.76, 0.72, 0.59)
 	# Main Avenue continuous kerbs and narrow drainage channels.
-	for z_edge in [-5.08, 7.08]:
-		_add_streetscape_box(Vector3(0, 0.13, z_edge), Vector3(100, 0.26, 0.28), curb)
-		_add_streetscape_box(Vector3(0, 0.055, z_edge + (0.20 if z_edge < 0.0 else -0.20)), Vector3(100, 0.035, 0.12), gutter)
-	# Northline Street kerbs and drainage.
-	for z_edge in [29.08, 38.92]:
-		_add_streetscape_box(Vector3(0, 0.13, z_edge), Vector3(100, 0.26, 0.28), curb)
-		_add_streetscape_box(Vector3(0, 0.055, z_edge + (0.20 if z_edge < 34.0 else -0.20)), Vector3(100, 0.035, 0.12), gutter)
-	# West and east connectors: matching kerbs, gutters and corner returns.
+	# Split kerbs around the existing zebra crossings so the crossing approaches are genuinely open.
+	for z_edge in [-5.08, 7.08, 29.08, 38.92]:
+		var segments := [[-50.0, -43.0], [-37.0, 39.0], [45.0, 50.0]]
+		for segment in segments:
+			var segment_mid := (segment[0] + segment[1]) * 0.5
+			var segment_length := segment[1] - segment[0]
+			_add_streetscape_box(Vector3(segment_mid, 0.13, z_edge), Vector3(segment_length, 0.26, 0.28), curb)
+			var gutter_z := z_edge + (0.20 if z_edge < 0.0 or z_edge < 34.0 else -0.20)
+			_add_streetscape_box(Vector3(segment_mid, 0.055, gutter_z), Vector3(segment_length, 0.035, 0.12), gutter)
+	# West and east connectors: kerbs are interrupted at the north-south crosswalk.
 	for x_edge in [-44.58, -35.42, 37.42, 46.58]:
-		_add_streetscape_box(Vector3(x_edge, 0.13, 17.5), Vector3(0.28, 0.26, 33), curb)
-		_add_streetscape_box(Vector3(x_edge + (0.20 if x_edge < 0.0 else -0.20), 0.055, 17.5), Vector3(0.12, 0.035, 33), gutter)
+		var connector_segments := [[1.0, 14.5], [20.5, 34.0]]
+		for segment in connector_segments:
+			var segment_mid := (segment[0] + segment[1]) * 0.5
+			var segment_length := segment[1] - segment[0]
+			_add_streetscape_box(Vector3(x_edge, 0.13, segment_mid), Vector3(0.28, 0.26, segment_length), curb)
+			var gutter_x := x_edge + (0.20 if x_edge < 0.0 else -0.20)
+			_add_streetscape_box(Vector3(gutter_x, 0.055, segment_mid), Vector3(0.12, 0.035, segment_length), gutter)
 	# Modular sidewalk joints; the restrained dark joints sit just above the existing paving.
 	for x in range(-48, 49, 4):
 		for z_side in [-7.5, 9.5, 27.0, 41.0]:
@@ -344,7 +351,7 @@ func _build_bell_street_streetscape() -> void:
 			_add_streetscape_box(Vector3(x_side, 0.052, float(z)), Vector3(1.8, 0.018, 0.035), joint)
 	# Crosswalk landing pads and low-profile curb ramps at the two main junctions.
 	for crossing_x in [-40.0, 42.0]:
-		for z_side in [-5.45, 7.45]:
+		for z_side in [-5.45, 7.45, 28.55, 39.45]:
 			_add_streetscape_box(Vector3(crossing_x, 0.075, z_side), Vector3(5.8, 0.035, 0.75), paving)
 			_add_streetscape_box(Vector3(crossing_x, 0.096, z_side), Vector3(2.0, 0.018, 0.28), paint)
 	for crossing_z in [17.5]:
@@ -400,7 +407,6 @@ func _add_streetscape_box(at: Vector3, dimensions: Vector3, tint: Color) -> void
 	add_child(detail)
 
 func _add_period_street_sign(at: Vector3, wording: String) -> void:
-	var iron := _facade_material(Color(0.12, 0.14, 0.15))
 	_add_streetscape_box(at + Vector3(0, 1.55, 0), Vector3(0.10, 3.1, 0.10), Color(0.12, 0.14, 0.15))
 	_add_streetscape_box(at + Vector3(0, 2.75, 0), Vector3(1.35, 0.42, 0.12), Color(0.13, 0.27, 0.25))
 	var label := Label3D.new()
@@ -412,17 +418,26 @@ func _add_period_street_sign(at: Vector3, wording: String) -> void:
 	label.rotation.y = PI
 	add_child(label)
 
-func _add_bus_shelter(at: Vector3) -> void:
-	var iron := _facade_material(Color(0.12, 0.15, 0.16))
+func _add_streetscape_glass_box(at: Vector3, dimensions: Vector3) -> void:
+	var panel := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	panel.mesh = mesh
+	panel.position = at
 	var glass := StandardMaterial3D.new()
 	glass.albedo_color = Color(0.34, 0.43, 0.44, 0.42)
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass.roughness = 0.28
+	panel.material_override = glass
+	add_child(panel)
+
+func _add_bus_shelter(at: Vector3) -> void:
+	var iron := _facade_material(Color(0.12, 0.15, 0.16))
 	_add_streetscape_box(at + Vector3(0, 1.35, 0), Vector3(2.8, 0.12, 1.25), Color(0.15, 0.17, 0.17))
 	for x_side in [-1.3, 1.3]:
 		_add_streetscape_box(at + Vector3(x_side, 1.25, 0.58), Vector3(0.08, 2.5, 0.08), Color(0.12, 0.15, 0.16))
 		_add_streetscape_box(at + Vector3(x_side, 1.25, -0.58), Vector3(0.08, 2.5, 0.08), Color(0.12, 0.15, 0.16))
-	_add_streetscape_box(at + Vector3(0, 1.25, 0.58), Vector3(2.55, 2.25, 0.045), Color(0.34, 0.43, 0.44))
+	_add_streetscape_glass_box(at + Vector3(0, 1.25, 0.58), Vector3(2.55, 2.25, 0.045))
 	_add_streetscape_box(at + Vector3(0, 0.62, -0.10), Vector3(2.2, 0.14, 0.48), Color(0.25, 0.17, 0.11))
 	_add_streetscape_box(at + Vector3(0, 2.62, 0), Vector3(2.95, 0.10, 1.35), Color(0.12, 0.15, 0.16))
 	var route := Label3D.new()
