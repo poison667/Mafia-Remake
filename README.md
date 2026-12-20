@@ -352,3 +352,13 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 - Pedestrians receive stable accessory variants and orient toward their next route segment while pausing.
 - Expanded social recognition to 53 named characters, with first-meeting records, repeat familiarity, remembered conversations, and save/load persistence.
 - Existing four residential favor chains and relationship scores remain intact.
+
+
+## Milestone 055 — Vehicle and interior presentation pass
+
+- Rebuilt the sedan cabin as a framed period body with separate windshield/side/rear glazing, visible dashboard, bench seats, steering column and steering wheel.
+- Added a collision-aware vehicle SpringArm camera, independent mouse look, adjustable chase distance and subtle steering-aware camera lead.
+- Added rolling wheel visuals, brake-lamp response and reverse-lamp response while preserving the existing drive/exit controls.
+- Refined reusable interior portals with inset door panels, brass handles and kick plates.
+- Added a shared interior finish pass to the diner, Bell Street shops, reading room, café and civic office: rugs, timber skirting, cornices and ceiling rosettes.
+- Kept the existing 360 × 360 world bounds and paused geographic expansion while Bell Street quality is reviewed.
