@@ -471,3 +471,11 @@
 - Added automatic region identification and a visited-region discovery log.
 - Persisted the selected waypoint and discovered regions in F5/F9 saves.
 - Preserved compatibility with earlier save files.
+
+## 053 — The Bell Street Archive
+
+- Added a three-chapter story campaign with twelve ordered objectives.
+- Added Ida Mercer and a small civic-square archive display.
+- Connected story objectives to existing market, civic office, and reading-room interactions.
+- Added one-time chapter rewards totalling $70.
+- Added story HUD progress and save/load support with backward-compatible defaults.
