@@ -67,3 +67,14 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Cabin glazing remains visually distinct from bodywork and the dashboard/seats remain visible from normal exterior camera angles.
 - Existing enter/exit handoff returns control to the player's SpringArm camera without leaving the player hidden or collision-disabled.
 - Interior finish meshes do not obstruct doorway clearance or interactable targets.
+
+
+## Milestone 056 acceptance checks
+
+- Bell Street's three retail fronts share a consistent period material and proportion language while retaining distinct shop trim colours.
+- Awning valances, supports and signboards remain above the walking clearance and do not obscure the door interaction points.
+- Display window frames align with their glass panes and stay attached to the street-facing facade.
+- Wall lanterns use emissive meshes rather than adding expensive real-time light sources.
+- Planters stay at frontage edges and do not obstruct pedestrian routes.
+- Market stall valances and display crates remain inside each stall footprint and preserve the central public walkway.
+- Civic square paving joints remain flush with the plaza surface and do not create collision obstacles.
