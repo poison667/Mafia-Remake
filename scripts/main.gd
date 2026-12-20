@@ -299,6 +299,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 			_add_facade_box(body, Vector3(0.22, dimensions.y - 0.55, 0.22), Vector3(edge * (dimensions.x * 0.5 - 0.18), 0, front_z - 0.07), stone)
 		_add_facade_box(body, Vector3(dimensions.x + 0.42, 0.16, 0.38), Vector3(0, dimensions.y * 0.5 - 0.48, front_z - 0.10), stone)
 		_add_facade_box(body, Vector3(dimensions.x + 0.25, 0.28, dimensions.z + 0.25), Vector3(0, dimensions.y * 0.5 + 0.10, 0), stone)
+		_add_bell_street_architectural_detail(body, dimensions, front_z, stone, glass, wood)
 	add_child(body)
 
 func _facade_material(tint: Color) -> StandardMaterial3D:
@@ -4500,3 +4501,40 @@ func _build_bell_street_archive_story() -> void:
 func _on_chapter_changed(title: String, objective: String) -> void:
 	if chapter_status_label != null:
 		chapter_status_label.text = "STORY  |  " + title + "  |  " + objective.replace("\n", "  ")
+
+func _add_bell_street_architectural_detail(body: Node3D, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
+	# M062: layered masonry, upper-floor window framing and a restrained Art Deco roof profile.
+	var brass := _facade_material(Color(0.57, 0.43, 0.23))
+	var dark_metal := _facade_material(Color(0.12, 0.14, 0.15))
+	var wall_width := dimensions.x
+	var wall_height := dimensions.y
+	# Ground-floor shop/civic fascia and a second limestone stringcourse.
+	_add_facade_box(body, Vector3(wall_width + 0.18, 0.20, 0.22), Vector3(0, -wall_height * 0.5 + 2.42, front_z - 0.10), stone)
+	_add_facade_box(body, Vector3(wall_width + 0.28, 0.10, 0.24), Vector3(0, -wall_height * 0.5 + 2.55, front_z - 0.15), brass)
+	# Each upper window receives a clear stone surround, central mullion and shallow sill brackets.
+	var columns := clampi(int(floor(wall_width / 2.0)), 2, 5)
+	var floors := clampi(int(floor((wall_height - 1.0) / 2.65)), 1, 4)
+	var spacing := wall_width / float(columns + 1)
+	for floor_index in range(floors):
+		var window_y := -wall_height * 0.5 + 2.55 + float(floor_index) * 2.65
+		if window_y > wall_height * 0.5 - 0.65:
+			continue
+		for column in range(columns):
+			var window_x := -wall_width * 0.5 + spacing * float(column + 1)
+			if floor_index == 0 and absf(window_x) < 0.9:
+				continue
+			_add_facade_box(body, Vector3(0.055, 1.12, 0.075), Vector3(window_x, window_y, front_z - 0.155), brass)
+			_add_facade_box(body, Vector3(0.84, 0.07, 0.17), Vector3(window_x, window_y - 0.80, front_z - 0.17), stone)
+			_add_facade_box(body, Vector3(0.12, 0.16, 0.20), Vector3(window_x - 0.34, window_y - 0.88, front_z - 0.18), stone)
+			_add_facade_box(body, Vector3(0.12, 0.16, 0.20), Vector3(window_x + 0.34, window_y - 0.88, front_z - 0.18), stone)
+	# Paired entrance pilasters and transom make the ground floor read as a real frontage.
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.16, 2.28, 0.22), Vector3(side * 0.72, -wall_height * 0.5 + 1.18, front_z - 0.19), stone)
+	_add_facade_box(body, Vector3(1.20, 0.16, 0.18), Vector3(0, -wall_height * 0.5 + 2.28, front_z - 0.20), brass)
+	_add_facade_box(body, Vector3(1.02, 0.24, 0.07), Vector3(0, -wall_height * 0.5 + 2.02, front_z - 0.22), glass)
+	# Roofline gets a stepped crown, coping strip and a few small service vents.
+	_add_facade_box(body, Vector3(wall_width + 0.52, 0.12, 0.42), Vector3(0, wall_height * 0.5 + 0.24, 0), brass)
+	_add_facade_box(body, Vector3(wall_width + 0.30, 0.18, 0.30), Vector3(0, wall_height * 0.5 + 0.38, 0), stone)
+	for vent_x in [-wall_width * 0.28, wall_width * 0.28]:
+		_add_facade_box(body, Vector3(0.42, 0.22, 0.36), Vector3(vent_x, wall_height * 0.5 + 0.30, dimensions.z * 0.18), dark_metal)
+
