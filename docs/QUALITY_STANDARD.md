@@ -191,3 +191,14 @@ The display-backed verification must instantiate the configured main scene and c
 Runtime script-load checks must cover every repeated procedural geometry loop. Fixing one occurrence is not sufficient when the same inferred expression appears in a second road segment loop; the full script must load without parse errors.
 
 Display-backed validation must compile dependent scripts as well as the main world builder. Typed values selected from literal arrays should declare their intended Godot type, and every invoked helper must exist on the script that calls it.
+
+
+## Milestone 070 presentation acceptance checks
+
+- The default status panel must remain compact and leave the central character/building view unobstructed at 1280×720.
+- Wallet, stamina, time, position, route and chapter remain visible without opening the detail view.
+- F1 reveals and hides schedule, neighbourhood, transit, traffic, signal, railway and retail telemetry without changing gameplay state.
+- Interaction prompt, dialogue panel and vehicle status remain aligned to viewport edges when resolution or aspect ratio changes.
+- Daylight sky and fog must preserve building/character separation without washing out facade materials.
+- The day/night controller remains clock-driven; no new per-frame environment updates, realtime lights or post-processing are permitted.
+- Capture the actual main scene after the change and inspect the HUD at both default and F1-expanded states before visual sign-off.
