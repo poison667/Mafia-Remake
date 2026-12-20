@@ -584,3 +584,21 @@ Implemented in source:
 10. First meetings, repeat familiarity, and short shared-memory notes persist through the save system.
 
 Existing resident favor progression and relationship scoring are retained. This milestone changes procedural character presentation and social bookkeeping; it does not claim motion-captured animation or a fully authored facial rig. Godot validation is pending for this commit.
+
+
+## Milestone 055 — Vehicle and interior presentation pass
+
+Implemented in source:
+1. Open-frame sedan cabin with separate dark glazing and period roof/pillar structure.
+2. Visible dashboard, front/rear bench seats, steering column and steering wheel.
+3. Collision-aware chase camera using a SpringArm3D rig.
+4. Independent mouse look while driving; the mouse no longer directly steers the car.
+5. Mouse-wheel chase-distance adjustment while driving.
+6. Subtle camera lead toward the steering direction.
+7. Rolling wheel meshes driven by vehicle speed.
+8. Brake lamps illuminate while the service brake is held.
+9. Reverse lamps illuminate while reversing.
+10. Reusable period interior finish details: floor rugs, timber skirting, ceiling cornices and rosettes in the diner, three original shops, reading room, café and civic office.
+11. Portal doors gain inset panels, brass handles and kick plates.
+
+The map remains 360 × 360 units (X/Z −180..+180). This milestone changes presentation only; it does not expand geography or alter save data. GitHub Actions Godot 4.8 headless import/parser and main-scene launch checks are the automated validation gate; in-editor visual and low-end performance review remains required.
