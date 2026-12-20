@@ -72,7 +72,7 @@ func _build() -> void:
 	_add_sphere("Head", Vector3(0.25, 0.32, 0.24), Vector3(0, 1.76, 0), skin)
 	_add_sphere("Hair", Vector3(0.255, 0.14, 0.245), Vector3(0, 1.94, 0.015), hair)
 	_add_box("Hairline", Vector3(0.43, 0.10, 0.12), Vector3(0, 1.84, -0.19), hair)
-	_build_hat(brass)
+	_build_hat()
 	left_arm = _limb("LeftArm", Vector3(-0.34, 1.36, 0), 0.13, 0.68, jacket)
 	right_arm = _limb("RightArm", Vector3(0.34, 1.36, 0), 0.13, 0.68, jacket)
 	_add_sphere("LeftHand", Vector3(0.12, 0.13, 0.12), Vector3(-0.36, 0.94, 0), skin)
@@ -140,7 +140,7 @@ func _limb(part_name: String, at: Vector3, radius: float, height: float, materia
 	pivot.add_child(mesh_instance)
 	return pivot
 
-func _build_hat(brass: Material) -> void:
+func _build_hat() -> void:
 	if hat_style == 0:
 		return
 	var brim := _material(accessory_color)
