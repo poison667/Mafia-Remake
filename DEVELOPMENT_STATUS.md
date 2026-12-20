@@ -750,3 +750,8 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Added three shop entrance threshold pads with tile joints, four cast-iron corner bollards, two inset utility covers with rings, sidewalk edging, and balanced newspaper-bin-planter groupings.
 - All additions are visual-only and low-cost. Existing collision, route, navigation, interaction and save systems remain unchanged.
 - Runtime capture and Godot parser/import gates are required before visual acceptance.
+
+
+## M073 — character articulation refinement
+
+The shared humanoid visual now keeps hands and lower-leg details attached to their animated limb pivots, eliminating the detached-hand/foot appearance during gait. Coat-tail panels respond subtly to walking and return to neutral at rest. Small period tailoring details add collar points, a tie knot and sideburns. No new physics bodies, animation system dependencies, collision changes, input changes, save fields or route changes are introduced. Display-backed capture and Godot 4.8 validation are pending.
