@@ -386,3 +386,7 @@ Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street
 - Added a reusable period-room finish kit with timber skirting, picture rails, lower wall panelling, ceiling beams, framed local prints, radiator detailing and warm emissive pendant fixtures.
 - Applied the kit across Bell Street shops, café, reading room, civic office and diner, plus residential apartments and selected Northline/Westfield public interiors.
 - Kept decorative details non-colliding and used emissive meshes rather than adding realtime lights to every room.
+
+
+### M059 — Bell Street bespoke interior pass
+The Bell Street interior set now has room-specific visual finishing for the grocery, bookshop, tailor, diner, café, reading room, civic office and apartments. New details include stocked display tiers, garment rails, diner service pieces, a café pastry case, book spines, civic mail trays, domestic finishing, portal frames and interior window trim. These additions are non-colliding visual meshes; existing room dimensions, portal destinations, interaction IDs and save data are preserved.
