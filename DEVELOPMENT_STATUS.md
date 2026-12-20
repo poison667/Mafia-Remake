@@ -677,3 +677,12 @@ Implemented a reusable second-stage facade detail layer in `scripts/main.gd`: gr
 - Updated GitHub Actions to install Xvfb/Mesa, launch Godot 4.8 using the Compatibility renderer with a virtual display, and publish the capture directory as the `mremake-runtime-capture` workflow artifact.
 - Retained the headless import/parser and headless main-scene checks as separate gates; a headless pass does not count as a screenshot.
 - Verification status: source and workflow committed; the new workflow run must complete and its artifact must be inspected before claiming a successful visual capture. The Linux CI image is not a measured performance result for the target Windows/Intel HD PC.
+
+## Milestone 065 — Fix discovered by real scene capture
+
+- Inspected the failed M064 runtime-capture job logs rather than treating the missing screenshot as a display-driver issue.
+- Found a GDScript parse error: duplicate `_add_period_street_sign(at, wording)` declarations in `scripts/main.gd` (original near line 485 and redundant duplicate near line 4258).
+- Removed only the later duplicate helper; retained the earlier implementation already used by the world builder.
+- Added `--audio-driver Dummy` to the virtual-display capture command to avoid dependence on an audio device in CI.
+- The original headless import and scene launch had passed, demonstrating why the real rendering stage is necessary.
+- Verification remains pending until a new workflow completes and produces an inspectable PNG artifact.
