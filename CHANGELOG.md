@@ -486,3 +486,13 @@
 - Added crouch-aware visual posing, improved locomotion cadence, and idle breathing.
 - Added close-range NPC player-facing behavior and improved pedestrian route-facing.
 - Added persistent acquaintance records and repeat-recognition dialogue for 53 named characters.
+
+
+## 055 — Vehicle and interior presentation pass
+
+- Reworked the sedan cabin with separate glazing, structural pillars, roof, dashboard, seats and steering wheel.
+- Added a collision-aware chase camera with independent mouse look, wheel zoom and subtle steering lead.
+- Added speed-driven wheel rotation and responsive brake/reverse lamps.
+- Improved reusable portal door detailing with brass hardware and inset panels.
+- Added a common period interior finish kit to Bell Street's core enterable locations.
+- Kept world dimensions, existing save data and Compatibility renderer unchanged.
