@@ -95,6 +95,7 @@ func _process(delta: float) -> void:
 		_update_interaction_prompt()
 	var target_fov := base_fov + (3.0 if speed > walk_speed + 0.3 else 0.0)
 	camera.fov = lerpf(camera.fov, target_fov, delta * 3.0)
+	camera.position.x = lerpf(camera.position.x, shoulder_offset, delta * 8.0)
 
 func _try_interact() -> void:
 	var origin := camera.global_position
