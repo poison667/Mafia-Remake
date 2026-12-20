@@ -462,3 +462,12 @@
 - Added a progressing in-game clock and player world-coordinate HUD readout.
 - Added vehicle speed/headlight status, toggleable forward headlights, and a generated horn sound.
 - Kept changes compatible with the procedural world and low-cost Compatibility renderer.
+
+## 052 — Regional map and navigation
+
+- Added a coordinate-based regional map overlay with twelve named destinations.
+- Added live player-position plotting and a route line to the selected destination.
+- Added destination selection, a 3D waypoint beacon, distance and compass-bearing readouts.
+- Added automatic region identification and a visited-region discovery log.
+- Persisted the selected waypoint and discovered regions in F5/F9 saves.
+- Preserved compatibility with earlier save files.
