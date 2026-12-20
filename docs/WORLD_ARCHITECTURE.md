@@ -431,3 +431,12 @@ M059 is a focused interior-art pass over the existing Bell Street vertical slice
 The pass differentiates each room by function rather than repeating a single furniture kit: grocery produce crates and parcels; bookshop stocked shelf tiers and catalogue lectern; tailor garment rail and worktop; diner counter stools and tabletop service pieces; café pastry case, coffee urn and cup stack; reading-room book spines and table lamps; civic pigeonhole labels and parcel trays; and additional bed/side-drawer/worktop details in the three apartments. Core entry transitions receive matching timber jambs, brass lintels and low threshold strips. Public-room glazing receives interior mullion and sill accents aligned to the existing window elevations.
 
 All new props use simple BoxMesh-based MeshInstance3D visuals with no collision shapes. Existing room collision, portal spawn/destination transforms, NPC placement, interaction target IDs, shop counters, save data and district geometry are unchanged. The map remains 360 × 360 units (X/Z −180..+180). No new realtime lights, imported assets, navigation data or world expansion are introduced.
+
+
+## 25. Milestone 060 — shared character presentation system
+
+M060 refines the existing reusable `scripts/character_visual.gd` assembly used by the player, named NPCs and pedestrians. The model remains a lightweight procedural collection of primitive meshes, with no imported textures, skeletal asset dependency or animation clips. The head is now grouped under a pivot so the complete facial assembly can make subtle idle/movement motions. The silhouette gains a more defined collar, lapel and pocket flap, split coat-tail accents, shoulder seams, cuff details, trouser creases and shoe soles. Stable skin and hair palettes are selected from each character ID so appearance variation is deterministic.
+
+The visual controller derives movement intensity from the parent CharacterBody3D velocity. Arm and leg cycles blend according to speed, crouched movement uses a shorter gait, and torso lean and vertical movement remain subtle. Idle sway and return-to-rest easing reduce abrupt pose changes. Static named NPCs retain idle presentation while their body orientation eases toward a nearby player. The player's existing shoulder-side toggle now interpolates camera offset rather than snapping.
+
+No collision dimensions, interaction logic, save fields, resident schedules, world coordinates or map bounds are changed. The renderer remains Godot Compatibility and the additions use low-cost primitive geometry.
