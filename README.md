@@ -336,3 +336,7 @@ Added stamina-limited sprinting, toggle crouch, camera shoulder switching, mouse
 ## Milestone 052 — Regional map and navigation
 
 Added a coordinate-based world map overlay, opened with M. The map plots twelve named destinations across the existing 360 × 360 world, marks the player's live position, and draws a route line to the selected destination. Selecting a destination creates a visible in-world beacon and provides distance, compass bearing, and destination coordinates. The HUD identifies the current region, and visited regions are recorded. Active waypoint and discovery data are included in F5/F9 saves; older save files remain compatible.
+
+## Milestone 053 — The Bell Street Archive
+
+Added a three-chapter narrative quest line centred on Ida Mercer and Bell Street's local history. The chain uses existing public locations and residents alongside a new archive corner in the civic square. Each chapter has ordered objectives, explicit report-back stages, a one-time cash reward, HUD progress, and save/load persistence. The story is focused on community history, public records, and the people who shaped the district.
