@@ -505,3 +505,11 @@
 - Improved market canopy edges and stall display silhouettes with valances, crate stacks and counter trim.
 - Refined the civic square with stone joint lines, perimeter bands, planters and facade lighting details.
 - Kept map bounds, gameplay systems and save data unchanged.
+
+## 057 — Bell Street streetscape quality pass
+
+- Added continuous kerbs, drainage channels and modular sidewalk joints across the Bell Street street network.
+- Added crosswalk landing treatments, curb ramps, storm drains and manhole covers.
+- Added period street-name signs, a Bell Street Loop bus shelter and coordinated street furniture.
+- Refined parking/loading markings and secondary-street lamp placement without adding real-time lights.
+- Preserved map bounds, save data, gameplay interactions and the Compatibility renderer.
