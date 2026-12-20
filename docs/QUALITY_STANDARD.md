@@ -78,3 +78,16 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Planters stay at frontage edges and do not obstruct pedestrian routes.
 - Market stall valances and display crates remain inside each stall footprint and preserve the central public walkway.
 - Civic square paving joints remain flush with the plaza surface and do not create collision obstacles.
+
+## Milestone 057 acceptance checks
+
+- Kerbs follow the existing road edges continuously and do not intrude into the carriageway or sidewalk walking width.
+- Drainage strips and street furniture remain outside the vehicle's main travel line.
+- Sidewalk joints are flush visual details and introduce no collision seams.
+- Crossing landing pads align with the existing zebra crossing locations and do not block pedestrian approaches.
+- Storm drains/manholes remain low-profile and outside the central vehicle path.
+- Street-name signs are readable from the sidewalk without intersecting building facades.
+- The Northline Street shelter preserves a clear through-route and does not obstruct the stop interaction.
+- New lamp heads use emissive materials only; no new real-time light or shadow cost is introduced.
+- Parking/loading markings remain inside the existing apron footprint.
+- Confirm visual spacing, bus stop clearance, and low-end frame rate in the target PC editor/runtime before calling the vertical slice visually complete.
