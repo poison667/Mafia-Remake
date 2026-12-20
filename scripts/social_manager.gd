@@ -158,12 +158,12 @@ func get_relationship_summary() -> String:
 		if int(acquaintance_counts.get(character_id, 0)) > 0:
 			known_ids.append(character_id)
 	if not known_ids.is_empty():
-		result += "OTHER NEIGHBORS\\n"
+		result += "OTHER NEIGHBORS\n"
 		for character_id in known_ids:
-			result += "%s  |  Familiarity %d / 30\\n" % [CHARACTER_DIRECTORY[character_id], int(acquaintance_scores.get(character_id, 0))]
+			result += "%s  |  Familiarity %d / 30\n" % [CHARACTER_DIRECTORY[character_id], int(acquaintance_scores.get(character_id, 0))]
 			var notes: Array = acquaintance_memories.get(character_id, [])
 			if not notes.is_empty():
-				result += "  Remembered: %s\\n" % str(notes[notes.size() - 1])
+				result += "  Remembered: %s\n" % str(notes[notes.size() - 1])
 	return result
 
 func get_save_data() -> Dictionary:
@@ -200,6 +200,10 @@ func load_save_data(data: Dictionary) -> void:
 	else:
 		var old_walter_state := int(data.get("favor_state", FavorState.NOT_OFFERED))
 		favor_states["residential_caretaker"] = clampi(old_walter_state, FavorState.NOT_OFFERED, FavorState.COMPLETED)
+	for character_id in CHARACTER_DIRECTORY:
+		acquaintance_scores[character_id] = 0
+		acquaintance_counts[character_id] = 0
+		acquaintance_memories[character_id] = []
 	for key in ["acquaintance_scores", "acquaintance_counts", "acquaintance_memories"]:
 		var saved: Variant = data.get(key, {})
 		if saved is Dictionary:
