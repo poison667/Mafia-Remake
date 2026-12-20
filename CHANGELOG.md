@@ -537,3 +537,12 @@
 - Improved idle/walk/run/crouch blending, limb easing, torso lean and head motion.
 - Added deterministic skin and hair variation for named residents and pedestrians.
 - Smoothed resident attention turns and player shoulder-camera transitions.
+
+## M061 — Vehicle presentation and driving refinement
+
+- Added period-inspired grille bars, front/rear lamp bezels, fender accents and beltline chrome to the driveable sedan.
+- Added hubcaps and lug details to the player, parked and traffic cars.
+- Improved visible cabin depth with door cards, armrests, seat backs and dashboard gauge details.
+- Matched parked and traffic vehicle roof/side trim to the updated sedan visual language.
+- Smoothed steering input, reduced steering authority progressively at higher speed, and added subtle chase-camera cornering roll.
+- Preserved existing collision dimensions, driving controls, camera handoff, traffic routes, world coordinates and save data.
