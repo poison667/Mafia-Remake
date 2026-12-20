@@ -24,6 +24,8 @@ var headlight_right: SpotLight3D
 var headlights_on := false
 var horn_player: AudioStreamPlayer3D
 var status_refresh := 0.0
+var steering_input_current := 0.0
+var camera_roll_current := 0.0
 
 func _ready() -> void:
 	_build_vehicle()
@@ -58,6 +60,14 @@ func _build_vehicle() -> void:
 	_add_vehicle_box("Dashboard", Vector3(1.42, 0.22, 0.34), Vector3(0, 1.20, -0.72), upholstery)
 	_add_vehicle_box("FrontBenchSeat", Vector3(1.35, 0.22, 0.56), Vector3(0, 0.94, 0.30), upholstery)
 	_add_vehicle_box("RearBenchSeat", Vector3(1.30, 0.22, 0.42), Vector3(0, 1.00, 0.68), upholstery)
+	_add_vehicle_box("FrontSeatBack", Vector3(1.28, 0.52, 0.16), Vector3(0, 1.24, 0.52), upholstery)
+	_add_vehicle_box("RearSeatBack", Vector3(1.28, 0.42, 0.15), Vector3(0, 1.25, 0.91), upholstery)
+	for side in [-1.0, 1.0]:
+		_add_vehicle_box("DoorCard", Vector3(0.08, 0.48, 1.32), Vector3(side * 0.70, 1.04, -0.08), upholstery)
+		_add_vehicle_box("DoorArmrest", Vector3(0.12, 0.07, 0.65), Vector3(side * 0.72, 1.22, 0.05), chrome)
+	_add_vehicle_box("DashboardFacia", Vector3(1.32, 0.12, 0.10), Vector3(0, 1.34, -0.86), chrome)
+	for gauge_x in [-0.30, -0.08, 0.14, 0.36]:
+		_add_vehicle_sphere("DashboardGauge", Vector3(0.13, 0.13, 0.035), Vector3(gauge_x, 1.34, -0.925), chrome)
 	_add_vehicle_box("SteeringColumn", Vector3(0.10, 0.42, 0.10), Vector3(-0.43, 1.20, -0.52), chrome)
 	var steering_wheel := _add_vehicle_sphere("SteeringWheel", Vector3(0.48, 0.08, 0.48), Vector3(-0.43, 1.42, -0.57), chrome)
 	steering_wheel.rotation_degrees.x = 90
@@ -69,11 +79,18 @@ func _build_vehicle() -> void:
 	_add_vehicle_box("FrontBumper", Vector3(2.08, 0.16, 0.16), Vector3(0, 0.47, -2.06), chrome)
 	_add_vehicle_box("RearBumper", Vector3(2.08, 0.16, 0.16), Vector3(0, 0.47, 2.06), chrome)
 	_add_vehicle_box("FrontGrille", Vector3(0.78, 0.34, 0.06), Vector3(0, 0.76, -2.045), chrome)
+	for grille_x in [-0.27, -0.09, 0.09, 0.27]:
+		_add_vehicle_box("GrilleSlat", Vector3(0.035, 0.29, 0.035), Vector3(grille_x, 0.76, -2.085), paint)
+	_add_vehicle_box("GrilleDivider", Vector3(0.055, 0.34, 0.035), Vector3(0, 0.76, -2.09), chrome)
+	_add_vehicle_box("FrontFenderLip", Vector3(0.12, 0.12, 1.05), Vector3(0, 0.91, -1.25), chrome)
+	_add_vehicle_box("RearFenderLip", Vector3(0.12, 0.12, 1.05), Vector3(0, 0.91, 1.25), chrome)
 	for side in [-1.0, 1.0]:
 		_add_vehicle_sphere("Headlamp", Vector3(0.28, 0.22, 0.12), Vector3(side * 0.72, 0.86, -2.045), headlamp)
 		_add_vehicle_box("RunningBoard", Vector3(0.12, 0.18, 1.65), Vector3(side * 1.02, 0.48, 0), chrome)
 		_add_vehicle_box("DoorHandle", Vector3(0.22, 0.06, 0.05), Vector3(side * 0.79, 1.12, 0.18), chrome)
 		_add_vehicle_box("SideMirror", Vector3(0.20, 0.12, 0.16), Vector3(side * 0.91, 1.48, -0.88), chrome)
+		_add_vehicle_box("BeltlineTrim", Vector3(0.035, 0.055, 2.45), Vector3(side * 0.79, 1.18, 0.02), chrome)
+		_add_vehicle_box("RearQuarterTrim", Vector3(0.035, 0.06, 0.58), Vector3(side * 0.79, 1.17, 1.27), chrome)
 
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
@@ -97,6 +114,19 @@ func _build_vehicle() -> void:
 			wheel.material_override = rubber
 			add_child(wheel)
 			wheel_nodes.append(wheel)
+			var hub := MeshInstance3D.new()
+			var hub_mesh := CylinderMesh.new()
+			hub_mesh.top_radius = 0.19
+			hub_mesh.bottom_radius = 0.19
+			hub_mesh.height = 0.035
+			hub.mesh = hub_mesh
+			hub.rotation_degrees.z = 90
+			hub.position = Vector3(side * 1.145, 0.38, axle)
+			hub.material_override = chrome
+			add_child(hub)
+			for lug_index in range(5):
+				var lug_angle := TAU * float(lug_index) / 5.0
+				var lug := _add_vehicle_sphere("WheelLug", Vector3(0.045, 0.045, 0.045), Vector3(side * 1.17, 0.38 + cos(lug_angle) * 0.115, axle + sin(lug_angle) * 0.115), chrome)
 
 	headlight_left = SpotLight3D.new()
 	headlight_right = SpotLight3D.new()
@@ -129,6 +159,8 @@ func _build_vehicle() -> void:
 	for side in [-1.0, 1.0]:
 		_add_vehicle_box("BrakeLamp", Vector3(0.30, 0.18, 0.07), Vector3(side * 0.70, 0.83, 2.045), brake_lamp_material)
 		_add_vehicle_box("ReverseLamp", Vector3(0.20, 0.12, 0.07), Vector3(side * 0.42, 0.78, 2.05), reverse_lamp_material)
+		_add_vehicle_box("TailLampBezel", Vector3(0.36, 0.23, 0.045), Vector3(side * 0.70, 0.83, 2.075), chrome)
+		_add_vehicle_box("FrontLampBezel", Vector3(0.34, 0.27, 0.045), Vector3(side * 0.72, 0.86, -2.075), chrome)
 	camera_pivot = Node3D.new()
 	camera_pivot.name = "VehicleCameraPivot"
 	camera_pivot.position = Vector3(0, 2.35, 0)
@@ -230,7 +262,9 @@ func _physics_process(delta: float) -> void:
 		status_refresh = 0.2
 		vehicle_status_changed.emit("VEHICLE  |  %d km/h  |  %s  |  MOUSE LOOK / WHEEL ZOOM" % [roundi(absf(current_speed) * 3.6), "LIGHTS ON" if headlights_on else "LIGHTS OFF"])
 	var throttle := Input.get_axis("move_backward", "move_forward")
-	var steering := Input.get_axis("move_left", "move_right")
+	var steering_target := Input.get_axis("move_left", "move_right")
+	steering_input_current = move_toward(steering_input_current, steering_target, delta * 4.5)
+	var steering := steering_input_current
 	if throttle > 0.0:
 		current_speed = move_toward(current_speed, forward_speed, acceleration * delta)
 	elif throttle < 0.0:
@@ -241,7 +275,12 @@ func _physics_process(delta: float) -> void:
 		current_speed = move_toward(current_speed, 0.0, 18.0 * delta)
 	if absf(current_speed) > 0.25:
 		var direction_sign := 1.0 if current_speed >= 0.0 else -1.0
-		rotate_y(-steering * steering_rate * delta * direction_sign)
+		var speed_ratio := clampf(absf(current_speed) / forward_speed, 0.0, 1.0)
+		var steering_scale := lerpf(1.0, 0.62, speed_ratio)
+		rotate_y(-steering * steering_rate * steering_scale * delta * direction_sign)
+	camera_roll_current = lerpf(camera_roll_current, -steering * clampf(absf(current_speed) / forward_speed, 0.0, 1.0) * 0.035, delta * 3.0)
+	if camera_pivot != null:
+		camera_pivot.rotation.z = camera_roll_current
 	var forward := -global_transform.basis.z
 	velocity.x = forward.x * current_speed
 	velocity.z = forward.z * current_speed
