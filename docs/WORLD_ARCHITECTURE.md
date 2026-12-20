@@ -487,3 +487,10 @@ M070 changes presentation only; the 360 × 360-unit world footprint, road networ
 ## M071 — street-level visual detailing
 
 M071 is a visual-only pass within the existing Main Avenue/Bell Street footprint. The shared character visual kit gains six small tailoring meshes; the street finish adds footway course lines, staggered stone joints, shallow drainage grates and ringed utility covers. These objects do not change the 360 × 360-unit world bounds, road widths, curb positions, collision layout, actor paths, vehicle routes, interactions or persistence. New pavement details are placed along the Main Avenue footways around X ±8.9, with shallow drainage details near the existing curb lines; utility covers sit on the civic approach.
+
+
+## M072 — Bell Street facade identity and foreground public realm
+
+The central building set now receives a deterministic architectural identity treatment based on its existing world anchor. The five variants are: a projecting upper bay, an art-deco medallion with brick piers, a shallow metal balcony, an inset upper parapet panel, and paired pale-stone corner piers. Shared additions include floor masonry bands, window sash rails, downpipes, service boxes, selected entrance hoods, parapet caps and side-return masonry.
+
+The default-camera south footway receives transverse stone courses, staggered joints, three shop threshold pads, four corner bollards, two flush utility covers, edge stones and a restrained street-furniture pair. These details do not alter the 360 × 360 world envelope, collision, navigation, road geometry or shop interaction points.
