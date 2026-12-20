@@ -176,3 +176,10 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 ## Runtime verification follow-up
 
 A successful headless scene launch is not sufficient to prove that the main script can load in the display-backed renderer. The runtime capture stage must also report a created player and camera and produce a non-empty PNG. Duplicate declarations or other script-load errors discovered at runtime must be fixed before visual work continues.
+
+## Dynamic lighting quality gate
+
+- Day/night transitions must follow the authoritative world clock and remain deterministic for a given clock value.
+- Night visibility must retain readable streets and player silhouettes; darkness must not become a navigation barrier.
+- Lighting must remain compatible with the Godot Compatibility renderer and avoid adding real-time shadow or screen-space post-processing costs.
+- Visual acceptance requires inspection of actual runtime captures at morning, midday, dusk, and night; source-level implementation alone is not visual sign-off.
