@@ -152,3 +152,15 @@ Bell Street Main Avenue → diner → grocery/bookshop/tailor → public square/
 - Both Bell Street building rows retain their intended facade-facing direction.
 - New details remain visual-only, with no collision shapes, realtime lights, changed building footprints or new save fields.
 - Inspect the block at street level and from the player chase camera in Godot before approving final art alignment.
+
+
+## Milestone 063 acceptance checks
+
+- Roof crown variants must remain within the existing building silhouette footprint and must not intersect neighbouring roof details.
+- Chimneys, cap courses and paired vents are visual-only and must not create implied access routes or collision ledges.
+- Side windows must be attached to the correct left/right elevations and remain aligned when the building is rotated.
+- Corner quoins and side stringcourses must not intrude into the street or pedestrian clearance.
+- Store display silhouettes must remain behind the existing glazing and not obscure the door approach.
+- Rear service bands must remain attached to the rear elevation.
+- The pass must affect only the original central block, not rural or industrial building families.
+- Confirm visual alignment from street level and the player camera; automated import/parser checks do not replace in-editor visual inspection.
