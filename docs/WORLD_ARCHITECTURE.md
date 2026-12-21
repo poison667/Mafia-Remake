@@ -515,3 +515,8 @@ The pass uses existing lightweight box, cylinder, sphere, and Label3D primitives
 The three original Bell Street shops are located at X = -18, 0, and 18, with their street-facing glazing along the south elevation near Z = 42.9. M077 places each exhibit behind the existing display glazing: produce crates and a small sign in the grocery; three book shelves with varied book spines and a reading lamp in the bookshop; and a display form, garment rail, coat silhouettes, and folded fabric bolts in the tailor. A narrow brass rail provides a consistent visual datum across the shop windows.
 
 The pass reuses `_add_facade_box`, `MeshInstance3D`, and low-poly primitive meshes. It does not add collision, new interaction IDs, or changes to shop interiors, doors, road layout, or pedestrian routing.
+
+
+## M078 — Bell Street shop roofline kit
+
+The grocery, bookshop, and tailor share a reusable low-poly roofline detail pass while retaining three distinct parapet profiles. The kit adds coping and cornice courses, paired chimney stacks and caps, small ventilators, a roof access hatch with brass pull plate, corner piers, and a central finial. The additions are visual-only and sit above the existing 12 × 9 × 8 shop building envelope; they do not add collision or alter the shop portal/interactable coordinates.
