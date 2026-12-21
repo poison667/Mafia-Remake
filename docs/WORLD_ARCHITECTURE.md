@@ -538,3 +538,8 @@ The Bell Street facade kit now gives neighbouring commercial properties explicit
 ## M082 — Bell Street retail entrance identity
 
 The three original Bell Street retail fronts now share a coherent entrance assembly while retaining business-specific enamel colours. The pass adds paired limestone jambs and cap blocks, a projecting lintel, recessed transom glazing with brass muntins, a brass pull, a dark kick plate, an entrance number plaque, opening-hours plate, trade crest and a low display-caption rail. All additions are placed in world coordinates against the existing shop frontage, are visual-only, and leave interaction targets, portals, building footprints and navigation unchanged.
+
+
+## M083 — Timber retail door assemblies
+
+The three Bell Street retail entrances now have distinct door leaves within the M082 limestone entrance surrounds. Each assembly uses a stained-oak slab, recessed glazed upper lite with oak stiles and cross rail, two moulded lower panels, brass push plate, key escutcheon and three hinge leaves. A brass threshold strip closes the base, while a small trade-name label sits inside the upper glazing. The assemblies are shallow world-space meshes aligned to the existing frontage and do not introduce collision, new interaction targets or portal changes.
