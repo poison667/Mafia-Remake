@@ -613,3 +613,4 @@ The rear service side now meets the square through a small stone court with modu
 - Added silent autosaves every four minutes during active gameplay.
 - Added automatic checkpoints after mission and chapter completion.
 - Added a final save before quitting from the pause menu.
+- Automated regression coverage includes silent autosave mode.
