@@ -915,3 +915,11 @@ The square now has two cast-iron litter bins with enamel civic marks, four low s
 
 ## M090 — Reading room side elevation
 Added a coherent side-elevation treatment to the exposed east wall: stone base, belt course, cornice, three framed glazed windows, brass muntins/transoms, and a detailed rainwater downpipe assembly. No collision, navigation, or interaction changes. CI validation and capture pending.
+
+
+## M091 — Bell Square reading-room entrance frontage
+- Added paired limestone entrance piers, stepped lintel and brass crown detail.
+- Added paired oak door leaves with recessed upper glazing, moulded lower panels, brass pull plates and handles.
+- Added a dressed stone threshold, shallow approach steps, paired lantern housings, and an enamel civic plaque.
+- Added fine threshold joints and sill trim while preserving the existing reading-room portal, collision, navigation and interaction IDs.
+- All additions are static, visual-only geometry; Godot CI validation and runtime capture are tracked by the M091 workflow.
