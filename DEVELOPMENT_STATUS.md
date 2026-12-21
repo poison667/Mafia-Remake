@@ -799,3 +799,12 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - All additions are visual-only low-poly geometry; no collision, shop interaction, entrance, or pedestrian route changes.
 - Corrected M077's two streetscape material typing errors before this milestone's validation run.
 - GitHub Actions Godot 4.8 parser, headless scene, and actual viewport capture are the acceptance checks; screenshot status is recorded from the resulting run.
+
+
+## Milestone 079 — Upper-storey window craftsmanship
+
+- Added a dedicated upper-storey sash-window detail pass to the central Bell Street building kit.
+- Added ten detail groups: pale stone architraves, recessed shadow reveals, vertical mullions, horizontal meeting rails, projecting sills, sill brackets, keystones, apron panels, selected iron window guards, and brass corner bosses.
+- The pass skips the ground-floor retail openings, preserving shop windows, doors, and interaction positions.
+- Geometry remains low-poly and visual-only; building collision and pedestrian navigation are unchanged.
+- Validation is pending the M079 GitHub Actions Godot parser, headless scene, and runtime capture workflow.
