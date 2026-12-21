@@ -821,3 +821,9 @@
 - Added paired side-street kerb and coping runs with dressed-stone transitions.
 - Added linear drainage details, approach landings, end blocks and flush datum plates.
 - Preserved the square's pedestrian openings and existing interactions.
+
+
+## 105 — Bell Square building-to-street transitions
+- Added front, side and rear dressed-stone apron panels around the public reading room.
+- Added aligned perimeter bands, expansion joints, paving modules, corner stones and a brass entrance threshold detail.
+- Kept all new geometry static and non-colliding; existing portals and pedestrian circulation are unchanged.
