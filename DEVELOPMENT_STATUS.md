@@ -886,3 +886,12 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added eight radial paving inlays and a Bell Square dedication tablet facing the reading-room approach.
 - All elements are deterministic, low-poly and visual-only. No collision, lighting, interaction, portal, navigation, or save systems were changed.
 - Validation: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture.
+
+
+## M087 — Bell Square public-realm finish
+
+- Added a flush octagonal paving apron and two concentric perimeter details around the M086 fountain.
+- Added four approach stones aligned to the square axes, paired low-backed stone seats, brass seat end caps, four iron drain grilles with inset bars, two low lantern plinths and brass approach studs.
+- Kept additions low-poly, deterministic and visual-only. No collision, interaction, navigation, portal or save systems were modified.
+- Adjusted `scripts/ci_capture.gd` to temporarily frame Bell Square during the actual runtime screenshot. This is CI-only camera positioning and does not affect the player's normal camera or saved state.
+- Validation gates: Godot 4.8 import/parser, headless main-scene launch, display-backed runtime capture and artifact publication.
