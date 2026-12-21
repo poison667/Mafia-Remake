@@ -848,3 +848,10 @@
 - Added validation before mutating live game state and recovery from a damaged primary save.
 - Preserved the recovery backup during restoration and retained compatibility with version-one saves.
 - Added automated regression tests for backup rotation, checksum tampering, recovery and legacy loading; wired them into CI.
+
+
+## M109 — Autosave and story checkpoints
+- Added silent autosaves every four minutes during active gameplay.
+- Added checkpoint saves after mission and story-chapter completion.
+- Added a final checkpoint before quitting from the pause menu.
+- Kept autosaves unobtrusive while retaining the existing manual save feedback.
