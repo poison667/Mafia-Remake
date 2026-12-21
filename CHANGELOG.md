@@ -771,3 +771,9 @@
 - Refined both oak door leaves with layered mouldings, inset panels, kick plates, glazing divisions and period hardware.
 - Added a divided glazed transom and dressed threshold transition.
 - Kept the existing portal and gameplay wiring unchanged; geometry remains static and non-colliding.
+
+
+## M097 — East elevation finish
+- Improved side-window reveals, lintels and sill support details.
+- Completed the plinth transition, corner quoins and rainwater pipe fittings.
+- Added upper corner drip blocks and a low stone apron; no gameplay access or collision changes.
