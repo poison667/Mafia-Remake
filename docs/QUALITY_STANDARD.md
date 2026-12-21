@@ -285,3 +285,14 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Corner lantern plaques and vertical facade joints must remain visually subordinate and must not resemble new interaction targets.
 - The pass remains central-city only, deterministic, low-poly and visual-only; no new collision bodies, navigation obstacles, lights, save fields or interaction IDs.
 - Confirm both building-row orientations in the display-backed runtime capture; headless parser success alone is not visual sign-off.
+
+## M081 masonry-transition acceptance checks
+
+- Adjacent property boundaries must read as narrow joints, not wide gaps or duplicated wall strips.
+- Returned plinth blocks and capstones must sit at the two front corners and remain clear of door openings.
+- Cornice and belt-course end treatments must terminate cleanly without protruding into neighbouring building footprints.
+- Threshold stones must remain below the doorway and not create collision or trip geometry.
+- Address tablets and service grilles are selective visual details and must not be interpreted as new interaction targets.
+- Parapet seam caps must remain within the existing roof silhouette.
+- The pass is central-city only, deterministic, low-poly and non-colliding; no navigation, interaction IDs, save fields or building dimensions change.
+- Verify the result in both rotated and unrotated Bell Street rows using the display-backed main-scene capture.
