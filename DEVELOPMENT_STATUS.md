@@ -923,3 +923,11 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added a dressed stone threshold, shallow approach steps, paired lantern housings, and an enamel civic plaque.
 - Added fine threshold joints and sill trim while preserving the existing reading-room portal, collision, navigation and interaction IDs.
 - All additions are static, visual-only geometry; Godot CI validation and runtime capture are tracked by the M091 workflow.
+
+
+## M092 — Reading-room ground-floor facade
+- Added a continuous dressed-stone plinth with projecting cap course and an upper masonry stringcourse.
+- Added paired end pilasters and capitals to terminate the public elevation.
+- Framed both existing display windows with stone jambs and lintels; added projecting sills and support brackets.
+- Added brass transoms, vertical iron mullions, and a restrained civic nameplate.
+- Kept the existing glazing, M091 entrance, portal transform, interaction IDs, and square circulation unchanged. All new pieces are static and non-colliding.
