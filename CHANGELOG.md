@@ -654,3 +654,9 @@
 
 - Added layered upper-floor window frames, shadow reveals, brass sash joinery, stone sills and brackets, keystones, apron panels, selective iron guards, and brass corner accents across Bell Street's central building kit.
 - Kept the retail ground floor, collision, and navigation unchanged.
+
+## M080
+
+- Completed the Bell Street side-elevation and corner-detail pass with wrapped quoins, corner piers, returned stringcourses and parapet coping.
+- Added recessed side sash assemblies, stone sills/brackets, rear rainwater stacks, selected service-door/ventilator variants, and corner lantern plaques.
+- Kept the additions deterministic, low-poly and visual-only; no collision or gameplay geometry changed.
