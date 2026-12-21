@@ -760,3 +760,8 @@
 - Closed the reading-room front/east roof junction with aligned curbs, coping and a continuous side cornice fascia.
 - Added low roof deck, hatch, vent louvers and rainwater hopper/termination details.
 - Preserved static, non-colliding construction.
+
+## M095 — Material readability
+- Improved reading-room upper and ground-floor glazing depth and material separation.
+- Added keystones, sill end-caps, corner quoins and cornice shadow course.
+- Kept the pass static and lightweight.
