@@ -659,3 +659,7 @@ The public reading room's facade base now meets its surrounding civic paving thr
 
 ## M106 — Facade base and glazing material transitions
 The public reading room's ground-floor facade now has a more legible material hierarchy: a recessed shadow line separates the plinth from the wall, fine vertical joints establish a masonry module, and pale cap details connect the base to the dressed window surrounds. Beneath each display window, recessed spandrels and sill rails provide a layered transition. Dark glazing gaskets and restrained highlights add depth without additional real-time lighting or transparency. Small brass sill pins and a continuous datum accent tie the window bays to the entrance. All pieces remain static and non-colliding.
+
+
+## The Town Chronicle campaign
+The narrative campaign is structured as eight chapters and 32 interaction objectives. Ida Mercer's local-history project connects Bell Street's printing press, archive, market and civic records with Westfield postal history, Northline visitor routes, the regional goods depot, the railway stations and the countryside wildlife reserves. Objectives reuse existing named world-interaction targets, so the campaign adds narrative structure without requiring additional map geometry or heavyweight simulation. The HUD reports both chapter and objective completion. Campaign saves are versioned and migrate completed version-one three-chapter progress into the expanded campaign at Chapter IV.
