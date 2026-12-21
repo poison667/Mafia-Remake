@@ -2,11 +2,19 @@ extends Node
 class_name SaveManager
 
 const SAVE_PATH := "user://mremake_save.json"
+const BACKUP_PATH := "user://mremake_save.backup.json"
+const TEMP_PATH := "user://mremake_save.tmp"
+const SAVE_VERSION := 2
+
 signal save_message(message: String)
 
 func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
+	if player == null or mission_manager == null:
+		save_message.emit("Save failed: required game state is unavailable.")
+		return false
 	var payload := {
-		"version": 1,
+		"version": SAVE_VERSION,
+		"saved_at": Time.get_datetime_string_from_system(),
 		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
 		"player_rotation_y": player.rotation.y,
 		"mission": mission_manager.get_save_data(),
@@ -18,30 +26,26 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		"navigation": navigation_manager.get_save_data() if navigation_manager != null else {},
 		"chapters": chapter_manager.get_save_data() if chapter_manager != null else {}
 	}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if file == null:
-		save_message.emit("Save failed: could not open the save file.")
+	payload["checksum"] = _calculate_checksum(payload)
+	if not _write_payload_atomically(payload):
+		save_message.emit("Save failed: the previous save was preserved.")
 		return false
-	file.store_string(JSON.stringify(payload, "\t"))
-	file.close()
-	save_message.emit("Game saved.")
+	save_message.emit("Game saved safely. A recovery backup is maintained.")
 	return true
 
 func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
-		save_message.emit("No save file exists yet. Press F5 to create one.")
+	if player == null or mission_manager == null:
+		save_message.emit("Load failed: required game systems are unavailable.")
 		return false
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file == null:
-		save_message.emit("Load failed: save file could not be opened.")
+	var payload: Dictionary = _read_valid_payload(SAVE_PATH)
+	var recovered_from_backup := false
+	if payload.is_empty():
+		payload = _read_valid_payload(BACKUP_PATH)
+		recovered_from_backup = not payload.is_empty()
+	if payload.is_empty():
+		save_message.emit("Load failed: no valid save or recovery backup was found.")
 		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	file.close()
-	if not parsed is Dictionary:
-		save_message.emit("Load failed: save data is invalid.")
-		return false
-	var data: Dictionary = parsed
-	var position_data: Variant = data.get("player_position", [])
+	var position_data: Variant = payload.get("player_position", [])
 	if not position_data is Array or position_data.size() != 3:
 		save_message.emit("Load failed: player position is invalid.")
 		return false
@@ -49,34 +53,104 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		if not (coordinate is int or coordinate is float):
 			save_message.emit("Load failed: player position is invalid.")
 			return false
-	var mission_data: Variant = data.get("mission", {})
+		if absf(float(coordinate)) > 100000.0:
+			save_message.emit("Load failed: player position is outside valid world bounds.")
+			return false
+	var mission_data: Variant = payload.get("mission", {})
 	if not mission_data is Dictionary:
 		save_message.emit("Load failed: mission data is invalid.")
 		return false
+	# Validate the entire payload before mutating any live game systems.
+	var optional_sections := ["shops", "errands", "social", "freight", "retail_logistics", "navigation", "chapters"]
+	for section in optional_sections:
+		var section_data: Variant = payload.get(section, {})
+		if not section_data is Dictionary:
+			save_message.emit("Load failed: %s data is invalid." % section)
+			return false
 	player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
-	player.rotation.y = float(data.get("player_rotation_y", 0.0))
+	player.rotation.y = float(payload.get("player_rotation_y", 0.0))
 	player.velocity = Vector3.ZERO
 	mission_manager.load_save_data(mission_data)
-	var shop_data: Variant = data.get("shops", {})
-	if shop_manager != null and shop_data is Dictionary:
-		shop_manager.load_save_data(shop_data)
-	var errand_data: Variant = data.get("errands", {})
-	if errand_manager != null and errand_data is Dictionary:
-		errand_manager.load_save_data(errand_data)
-	var social_data: Variant = data.get("social", {})
-	if social_manager != null and social_data is Dictionary:
-		social_manager.load_save_data(social_data)
-	var freight_data: Variant = data.get("freight", {})
-	if freight_manager != null and freight_data is Dictionary:
-		freight_manager.load_save_data(freight_data)
-	var retail_data: Variant = data.get("retail_logistics", {})
-	if retail_logistics_manager != null and retail_data is Dictionary:
-		retail_logistics_manager.load_save_data(retail_data)
-	var navigation_data: Variant = data.get("navigation", {})
-	if navigation_manager != null and navigation_data is Dictionary:
-		navigation_manager.load_save_data(navigation_data)
-	var chapter_data: Variant = data.get("chapters", {})
-	if chapter_manager != null and chapter_data is Dictionary:
-		chapter_manager.load_save_data(chapter_data)
-	save_message.emit("Game loaded.")
+	_apply_optional_section(payload, "shops", shop_manager)
+	_apply_optional_section(payload, "errands", errand_manager)
+	_apply_optional_section(payload, "social", social_manager)
+	_apply_optional_section(payload, "freight", freight_manager)
+	_apply_optional_section(payload, "retail_logistics", retail_logistics_manager)
+	_apply_optional_section(payload, "navigation", navigation_manager)
+	_apply_optional_section(payload, "chapters", chapter_manager)
+	if recovered_from_backup:
+		_write_payload_atomically(payload)
+		save_message.emit("The main save was damaged. Your recovery backup was loaded and restored.")
+	else:
+		save_message.emit("Game loaded successfully.")
+	return true
+
+func _apply_optional_section(payload: Dictionary, key: String, manager: Node) -> void:
+	if manager == null:
+		return
+	var section: Variant = payload.get(key, {})
+	if section is Dictionary:
+		manager.load_save_data(section)
+
+func _read_valid_payload(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		return {}
+	var payload: Dictionary = parsed
+	var version := int(payload.get("version", 0))
+	if version < 1 or version > SAVE_VERSION:
+		return {}
+	var checksum: Variant = payload.get("checksum", "")
+	# Version-one saves predate checksums and remain loadable for migration.
+	if version >= 2:
+		if not checksum is String or String(checksum).is_empty():
+			return {}
+		var unsigned_payload := payload.duplicate(true)
+		unsigned_payload.erase("checksum")
+		if String(checksum) != _calculate_checksum(unsigned_payload):
+			return {}
+	if not payload.get("mission", {}) is Dictionary:
+		return {}
+	return payload
+
+func _calculate_checksum(payload: Dictionary) -> String:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(JSON.stringify(payload).to_utf8_buffer())
+	return context.finish().hex_encode()
+
+func _write_payload_atomically(payload: Dictionary) -> bool:
+	var temp_file := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
+	if temp_file == null:
+		return false
+	temp_file.store_string(JSON.stringify(payload, "\t"))
+	temp_file.flush()
+	var write_ok := temp_file.get_error() == OK
+	temp_file.close()
+	if not write_ok:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMP_PATH))
+		return false
+	# Keep the last known-good file as a recovery point before replacing it.
+	var save_absolute := ProjectSettings.globalize_path(SAVE_PATH)
+	var backup_absolute := ProjectSettings.globalize_path(BACKUP_PATH)
+	var temp_absolute := ProjectSettings.globalize_path(TEMP_PATH)
+	if FileAccess.file_exists(SAVE_PATH):
+		if FileAccess.file_exists(BACKUP_PATH):
+			DirAccess.remove_absolute(backup_absolute)
+		var backup_error := DirAccess.rename_absolute(save_absolute, backup_absolute)
+		if backup_error != OK:
+			DirAccess.remove_absolute(temp_absolute)
+			return false
+	var replace_error := DirAccess.rename_absolute(temp_absolute, save_absolute)
+	if replace_error != OK:
+		if FileAccess.file_exists(BACKUP_PATH) and not FileAccess.file_exists(SAVE_PATH):
+			DirAccess.rename_absolute(backup_absolute, save_absolute)
+		DirAccess.remove_absolute(temp_absolute)
+		return false
 	return true
