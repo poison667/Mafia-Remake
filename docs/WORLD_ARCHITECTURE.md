@@ -627,3 +627,7 @@ The reading room's exposed east wall retains its three original side windows and
 
 ## M098 — Rear elevation integration
 The public reading room now has a designed rear elevation: three regularly spaced sash windows, a service entrance, dressed-stone base, continuous horizontal courses, corner quoins and a cornice return. The rear treatment uses the same material vocabulary and vertical datums as the front and east side, closing the building envelope without changing its 18 × 12-unit footprint.
+
+
+## M099 — Rear service court integration
+A compact paved court now bridges the Bell Square paving to the reading room's rear elevation. Large-format setts, alternating pale stones, edge kerbs, a shallow service-door landing, drainage channel and corner splash pad give the staff-side frontage a complete ground-level transition. The service plaque is decorative only; no new interaction target, portal or collision is introduced.
