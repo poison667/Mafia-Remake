@@ -558,3 +558,8 @@ The pedestrian forecourt occupies the existing shop-facing footway at approximat
 ## M086 — Bell Square civic fountain
 
 The existing public square is centred at approximately X = 48, Z = -22. M086 adds a compact octagonal fountain centred at X = 48, Z = -24, with a low stone plinth, pale cap course, recessed basin, flat still-water surface, brass inner rim, stepped central pedestal, upper bowl and finial. Eight shallow radial inlays extend from the fountain into the existing paving field. A small enamel dedication tablet faces the reading-room approach. The assembly is composed from low-poly Godot primitives and adds no collision, particles, realtime lights, interaction IDs or save fields. Existing benches, planters, notice case and portal routes remain in place.
+
+
+## M087 — Bell Square public-realm finish
+
+M087 extends the M086 fountain treatment at X = 48, Z = -24. A flush octagonal apron (approximately 10.1 units across) is edged by a pale stone perimeter ring and a fine brass inner ring. Four pale approach stones align with the square axes. Two low-backed stone seats sit east and west of the apron, with brass end caps. Four compact cast-iron drain grilles with inset bars occupy the apron corners, and two low square plinths mark the north approach. All geometry is visual-only and remains within the public-square footprint. The CI capture script temporarily moves the player's camera to (63, 8.5, -8) and looks toward the fountain to produce a focused runtime verification image; this transform is applied only in the disposable CI scene instance.
