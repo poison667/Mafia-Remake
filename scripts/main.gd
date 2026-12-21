@@ -81,6 +81,8 @@ var map_open := false
 var chapter_manager: Node
 var chapter_status_label: Label
 var map_refresh_timer := 0.0
+var autosave_elapsed := 0.0
+const AUTOSAVE_INTERVAL := 240.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -139,7 +141,7 @@ func _ready() -> void:
 	_build_navigation_ui()
 	chapter_manager = CHAPTER_MANAGER_SCRIPT.new()
 	chapter_manager.chapter_changed.connect(_on_chapter_changed)
-	chapter_manager.chapter_message.connect(_queue_errand_message)
+	chapter_manager.chapter_message.connect(_on_chapter_message)
 	chapter_manager.setup(mission_manager)
 	add_child(chapter_manager)
 	player = PLAYER_SCENE.instantiate()
@@ -3098,6 +3100,21 @@ func _on_mission_changed(title: String, objective: String) -> void:
 
 func _on_mission_finished(message: String) -> void:
 	_show_dialogue(message)
+	_save_checkpoint(false)
+
+func _on_chapter_message(message: String) -> void:
+	_queue_errand_message(message)
+	if (message.begins_with("Chapter ") and message.contains(" completed.")) or message.begins_with("The Town Chronicle is complete."):
+		_save_checkpoint(false)
+
+func _save_checkpoint(notify: bool = false) -> void:
+	if save_manager == null or player == null or mission_manager == null:
+		return
+	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, notify)
+
+func _quit_game() -> void:
+	_save_checkpoint(false)
+	get_tree().quit()
 
 func _toggle_journal() -> void:
 	journal_panel.visible = not journal_panel.visible
@@ -5780,6 +5797,10 @@ func _process(delta: float) -> void:
 		if map_refresh_timer <= 0.0:
 			map_refresh_timer = 0.25
 			map_view.call("set_map_data", navigation_manager.get_locations(), player.global_position, String(navigation_manager.get("waypoint_id")))
+	autosave_elapsed += delta
+	if autosave_elapsed >= AUTOSAVE_INTERVAL:
+		autosave_elapsed = 0.0
+		_save_checkpoint(false)
 	clock_accumulator += delta
 	if clock_accumulator >= 1.0:
 		clock_accumulator = 0.0
@@ -5839,7 +5860,7 @@ func _build_pause_menu() -> void:
 	stack.add_child(load_button)
 	var quit_button := Button.new()
 	quit_button.text = "QUIT TO DESKTOP"
-	quit_button.pressed.connect(func(): get_tree().quit())
+	quit_button.pressed.connect(_quit_game)
 	stack.add_child(quit_button)
 	pause_panel.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	hud_layer.add_child(pause_panel)
