@@ -362,3 +362,6 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - New props remain visual-only, with no collision bodies, interaction IDs, navigation routes, portal changes or save fields.
 - The CI camera override is confined to `scripts/ci_capture.gd` and does not write to player settings or persistent state.
 - The runtime artifact must show the actual Godot scene with the fountain visible; inspect the image before claiming visual success.
+
+
+M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, while `MeshInstance3D.material_override` retains `Material` resources. Seat coordinate arithmetic is explicitly typed. Radial inlays must sit above the apron top surface rather than being occluded. Do not mark M087 visually accepted until the corrected revision's Godot parser, headless launch and runtime screenshot all pass.
