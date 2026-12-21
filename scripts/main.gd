@@ -159,6 +159,7 @@ func _ready() -> void:
 	_build_residential_district(player)
 	_build_public_square(player)
 	_build_bell_street_civic_square_fountain_pass()
+	_build_bell_square_fountain_surround_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -2271,6 +2272,75 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 	inscription.modulate = Color(0.91, 0.82, 0.63)
 	inscription.rotation.y = PI
 	add_child(inscription)
+
+
+func _build_bell_square_fountain_surround_pass() -> void:
+	# M087: complete the civic focal point with a restrained stone surround and seating.
+	var center := Vector3(48.0, 0.0, -24.0)
+	var pale_stone := _facade_material(Color(0.62, 0.57, 0.48))
+	var warm_stone := _facade_material(Color(0.43, 0.40, 0.34))
+	var dark_iron := _facade_material(Color(0.13, 0.15, 0.15))
+	var brass := _facade_material(Color(0.58, 0.43, 0.23))
+	# 1. Broad octagonal paving apron; its low profile remains flush with the square.
+	var apron := MeshInstance3D.new()
+	var apron_mesh := CylinderMesh.new()
+	apron_mesh.top_radius = 5.05
+	apron_mesh.bottom_radius = 5.05
+	apron_mesh.height = 0.055
+	apron_mesh.radial_segments = 8
+	apron.mesh = apron_mesh
+	apron.position = center + Vector3(0, 0.075, 0)
+	apron.material_override = warm_stone
+	add_child(apron)
+	# 2. Pale perimeter torus, rotated into the horizontal ground plane.
+	var outer_ring := MeshInstance3D.new()
+	var outer_mesh := TorusMesh.new()
+	outer_mesh.inner_radius = 4.88
+	outer_mesh.outer_radius = 4.98
+	outer_ring.mesh = outer_mesh
+	outer_ring.position = center + Vector3(0, 0.11, 0)
+	outer_ring.rotation.x = PI * 0.5
+	outer_ring.material_override = pale_stone
+	add_child(outer_ring)
+	# 3. Fine brass inner ring separates the fountain basin from the apron.
+	var inner_ring := MeshInstance3D.new()
+	var inner_mesh := TorusMesh.new()
+	inner_mesh.inner_radius = 2.45
+	inner_mesh.outer_radius = 2.51
+	inner_ring.mesh = inner_mesh
+	inner_ring.position = center + Vector3(0, 0.115, 0)
+	inner_ring.rotation.x = PI * 0.5
+	inner_ring.material_override = brass
+	add_child(inner_ring)
+	# 4. Four broad approach stones align the apron with the square's main axes.
+	for axis in [-1.0, 1.0]:
+		_add_streetscape_box(center + Vector3(axis * 6.0, 0.095, 0), Vector3(1.65, 0.035, 2.2), pale_stone)
+		_add_streetscape_box(center + Vector3(0, 0.095, axis * 6.0), Vector3(2.2, 0.035, 1.65), pale_stone)
+	# 5. Two low-backed stone seats on the east and west sides of the apron.
+	for side in [-1.0, 1.0]:
+		var seat_x := center.x + side * 7.2
+		_add_streetscape_box(Vector3(seat_x, 0.24, center.z), Vector3(2.1, 0.34, 0.72), warm_stone)
+		_add_streetscape_box(Vector3(seat_x, 0.48, center.z - 0.27), Vector3(2.1, 0.18, 0.16), pale_stone)
+		# 6. Brass end caps make the seat edges read as finished civic furniture.
+		for end_sign in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(seat_x + end_sign * 0.96, 0.49, center.z), Vector3(0.08, 0.055, 0.78), brass)
+	# 7. Four compact iron drain grilles sit just outside the apron.
+	for side_x in [-1.0, 1.0]:
+		for side_z in [-1.0, 1.0]:
+			var grate_at := center + Vector3(side_x * 5.8, 0.105, side_z * 5.8)
+			_add_streetscape_box(grate_at, Vector3(0.72, 0.025, 0.48), dark_iron)
+			# 8. Three inset bars give each grille a readable cast-iron pattern.
+			for bar_index in range(3):
+				_add_streetscape_box(grate_at + Vector3(-0.22 + float(bar_index) * 0.22, 0.018, 0), Vector3(0.035, 0.018, 0.40), brass)
+	# 9. A pair of low square lantern plinths marks the north approach without adding lights.
+	for side in [-1.0, 1.0]:
+		var plinth := center + Vector3(side * 8.5, 0.0, -7.0)
+		_add_streetscape_box(plinth + Vector3(0, 0.16, 0), Vector3(0.72, 0.32, 0.72), warm_stone)
+		_add_streetscape_box(plinth + Vector3(0, 0.34, 0), Vector3(0.82, 0.08, 0.82), pale_stone)
+	# 10. Small brass centre studs finish the approach stones.
+	for axis in [-1.0, 1.0]:
+		_add_streetscape_box(center + Vector3(axis * 6.0, 0.12, 0), Vector3(0.10, 0.025, 0.10), brass)
+		_add_streetscape_box(center + Vector3(0, 0.12, axis * 6.0), Vector3(0.10, 0.025, 0.10), brass)
 
 
 func _build_reading_room(player_ref: CharacterBody3D) -> void:
