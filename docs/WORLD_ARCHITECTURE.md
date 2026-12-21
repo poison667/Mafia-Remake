@@ -615,3 +615,7 @@ The public reading room at (50, 0, -39) receives a shallow roof deck at approxim
 
 ## M095 — Reading-room material treatment
 The M095 pass refines the reading-room front elevation at x≈41–59 and z≈−45.5. Upper sash bays receive dark recessed reveals, paired inset glass panes and narrow reflected strips; lintels receive centred keystones and sills receive brass end-caps. Upper corner quoins articulate the facade ends. Ground-floor display windows receive inset dark glazing and narrow reflected panes, while a continuous shadow course ties the upper pilasters into the cornice. The pass uses dedicated StandardMaterial3D resources and simple BoxMesh details, without extra lighting or collision.
+
+
+### M096 — Reading-room entrance assembly
+The main entrance retains its original portal position and opening. The visible joinery is layered over the existing double-leaf arrangement: oak panel mouldings, inset lower panels, brass kick plates and pulls, iron hinge leaves, divided upper glazing and a framed transom. The threshold uses a brass nosing and stone end blocks. The details are decorative only and do not alter access or collision.
