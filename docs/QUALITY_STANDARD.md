@@ -434,3 +434,11 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Preserve the rainwater pipe position and ensure decorative clips do not obscure it.
 - Maintain a continuous plinth datum and readable corner transitions without blocking pedestrian circulation.
 - Keep additions static, low-poly and non-colliding.
+
+
+## M098 rear-elevation quality gate
+- Rear plinth, belt course and cornice must align with the established side-elevation datums.
+- Three rear sash bays must retain consistent reveals, glazing, lintels, sills and brass divisions.
+- The service door must remain clear of the east-corner downpipe and must not create a new portal or interaction target.
+- Rear quoins and cornice returns must stay within the existing 18 × 12-unit building envelope.
+- All additions remain static, low-poly and non-colliding; preserve the Compatibility-renderer budget and existing navigation.
