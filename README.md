@@ -457,3 +457,6 @@ M075 adds deterministic masonry colour variation to Bell Street and a deeper fac
 
 ## M076 — Bell Street civic street composition
 The central street now has a paired tree-pit and street-tree treatment, a traditional pillar post box, a glazed telephone kiosk, a public clock, a fire hydrant, a civic notice case, and enamel direction plates. These props are visual-only and preserve existing roads, interactions, and collision.
+
+## M077 — Bell Street shop-window merchandising
+The grocery, bookshop, and tailor now have distinct street-facing window exhibits: produce crates and a fresh-daily board; tiered book shelves and a reading lamp; and a tailor's display form, garment rail, and folded fabric. The displays use lightweight procedural meshes and preserve the existing shop entry interactions.
