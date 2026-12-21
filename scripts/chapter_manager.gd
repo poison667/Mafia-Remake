@@ -163,17 +163,29 @@ func get_save_data() -> Dictionary:
 	}
 
 func load_save_data(data: Dictionary) -> void:
-	chapter_index = clampi(int(data.get("chapter_index", 0)), 0, CHAPTERS.size())
-	completed = bool(data.get("completed", chapter_index >= CHAPTERS.size()))
-	if completed:
+	var save_version := int(data.get("schema_version", 1))
+	var saved_index := int(data.get("chapter_index", 0))
+	var saved_completed := bool(data.get("completed", false))
+	var saved_completed_chapters := maxi(0, int(data.get("completed_chapters", saved_index)))
+	# Version-one saves ended after the original three chapters. Preserve that progress
+	# while allowing the expanded campaign to continue at Chapter IV.
+	if save_version < 2 and saved_completed and saved_index >= 3:
+		chapter_index = 3
+		step_index = 0
+		completed_chapters = 3
+		completed = false
+	elif saved_completed:
 		chapter_index = CHAPTERS.size()
 		step_index = 0
 		completed_chapters = CHAPTERS.size()
+		completed = true
 	else:
+		chapter_index = clampi(saved_index, 0, CHAPTERS.size() - 1)
 		var chapter: Dictionary = CHAPTERS[chapter_index]
 		var steps: Array = chapter["steps"]
 		step_index = clampi(int(data.get("step_index", 0)), 0, steps.size() - 1)
-		completed_chapters = clampi(int(data.get("completed_chapters", chapter_index)), 0, CHAPTERS.size())
+		completed_chapters = clampi(saved_completed_chapters, 0, chapter_index)
+		completed = false
 	_emit_status()
 
 func _emit_status() -> void:
