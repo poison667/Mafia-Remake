@@ -580,3 +580,10 @@ The rear service side now meets the square through a small stone court with modu
 - Connected the public reading-room entrance to Bell Square with a broad stone apron and a lighter central approach axis.
 - Added framed paving joints, edge bands, a brass threshold inlay, a linear drainage channel with grate bars, flush corner markers and a small civic medallion.
 - Kept the entrance portal, fountain route and traversal clear; all additions are static presentation geometry.
+
+
+### M102 — Bell Square public-realm finish
+- Added coordinated stone lamp feet and brass collars, flush bench pads, planter coping and restrained metal inlays.
+- Defined the lateral square entries with low granite threshold blocks and iron inset plates.
+- Finished the north paving edge with a pale boundary course and a recessed drainage line with brass grate bars.
+- All additions are static presentation meshes and preserve the existing square layout and pedestrian routes.
