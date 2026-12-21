@@ -750,3 +750,8 @@
 - Added paired end pilasters, stone window surrounds, lintels, sills, and sill brackets.
 - Added brass transom rails, iron mullions, and a small civic nameplate.
 - Preserved the existing window glazing, M091 entrance and portal, and pedestrian circulation.
+
+## M093 — Reading-room upper facade and roofline
+- Completed the upper civic elevation with three sash-window bays, stone reveals, brass/iron glazing divisions and recessed wall panels.
+- Added paired pilasters, layered cornice, dentils, raised parapet coping and roof ventilators.
+- Kept the pass visual-only and non-colliding.
