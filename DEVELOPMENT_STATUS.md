@@ -818,3 +818,14 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added deterministic variants for recessed service doors, ventilator panels, vertical facade joints and corner lantern plaques.
 - All additions are non-colliding visual meshes; building footprints, doors, navigation, interactions and save data are unchanged.
 - Automated parser, headless scene and display-backed capture validation are pending for this commit.
+
+## M081 — Masonry and neighbouring-facade transitions
+
+- Added a dedicated facade-transition pass to the central Bell Street building pipeline.
+- Added recessed party-wall seams and dressed vertical seam beads to distinguish adjacent properties.
+- Returned the shop-level plinth at both front corners and capped it with projecting stone courses.
+- Added stepped cornice end blocks and belt-course end stops to avoid abrupt facade-band terminations.
+- Added entrance threshold end stones, deterministic enamel address tablets and selected low-profile service grilles.
+- Finished the parapet transition with a centre seam and paired cap bosses.
+- All details are attached to the existing building body and remain non-colliding; no footprint, doorway, navigation, interaction or save changes.
+- Automated validation and actual runtime capture are pending.
