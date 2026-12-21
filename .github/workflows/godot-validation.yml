@@ -34,6 +34,9 @@ jobs:
       - name: Run field-journal regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/field_journal_test.gd
 
+      - name: Run community-profile regression tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_profile_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
