@@ -643,3 +643,7 @@ The space between the public reading room and Bell Square now reads as a deliber
 
 ## M102 — Bell Square public-realm finish
 The square's small architectural elements now share a consistent stone-and-metal language. Existing lamps receive octagonal stone feet and brass collars; benches sit on flush paving pads; planters gain pale coping with a restrained brass inset. Low granite threshold blocks mark the two lateral entries without closing them. Along the north edge, a pale boundary course and recessed linear drain establish a clean transition to the adjacent forecourt. All details are static and placed outside the fountain's central approach.
+
+
+## M103 — Bell Square street-corner transitions
+Each of the four civic-square corners now has a shallow sett apron with a pale dressed-stone edge and a restrained joint line. Capped granite blocks articulate the outer corners without extending into the clear pedestrian openings. The two southern corners receive compact iron drain mouths with brass ribs; flush brass studs mark the paving datums. Short pale transition bands align the aprons with the square's existing southern perimeter course. All additions are presentation-only and deliberately remain low to the ground.
