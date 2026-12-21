@@ -992,3 +992,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** paired octagonal lamp feet and brass collars; two flush bench pads with perimeter joints; pale planter coping with brass inset; paired low granite lateral-entry thresholds with iron inset plates and corner shoes; north-edge pale stone course; recessed drainage line with brass grate bars.
 
 **Scope:** visual-only civic-space finishing. Existing fountain, benches, planters, lamps, portals, collision and navigation remain in place. Godot 4.8 CI import/parser, headless scene launch and runtime viewport capture are the validation gates.
+
+
+## M103 — Bell Square street-corner transitions
+**Implemented:** four shallow corner aprons; pale edge bars; dark sett joints; four capped granite corner transition blocks; two south-corner drain mouths with brass ribs; four flush brass datum studs; paired southern transition bands and separation joints.
+
+**Scope:** low-profile, visual-only public-realm details. No new collision, barriers, or route closures. Existing square access, fountain approach and building portals remain unchanged. Runtime capture remains a separate CI gate.
