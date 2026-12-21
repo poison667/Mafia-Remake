@@ -406,7 +406,7 @@ func _build_bell_street_civic_street_composition() -> void:
 		var side_value: float = float(side)
 		var tree_x: float = side_value * 46.0
 		_add_streetscape_box(Vector3(tree_x, 0.15, 13.2), Vector3(1.85, 0.30, 1.85), stone)
-		_add_streetscape_box(Vector3(tree_x, 0.32, 13.2), Vector3(1.52, 0.08, 1.52), _facade_material(Color(0.20, 0.17, 0.13)))
+		_add_streetscape_box(Vector3(tree_x, 0.32, 13.2), Vector3(1.52, 0.08, 1.52), Color(0.20, 0.17, 0.13))
 		var trunk := MeshInstance3D.new()
 		var trunk_mesh := CylinderMesh.new()
 		trunk_mesh.top_radius = 0.13
@@ -455,7 +455,7 @@ func _build_bell_street_civic_street_composition() -> void:
 	clock.mesh = clock_mesh
 	clock.position = Vector3(25.0, 3.72, 12.88)
 	clock.rotation_degrees.x = 90
-	clock.material_override = brass
+	clock.material_override = _facade_material(brass)
 	add_child(clock)
 	var dial := MeshInstance3D.new()
 	var dial_mesh := CylinderMesh.new()
