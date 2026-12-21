@@ -275,3 +275,13 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Iron guards are selective accents, not a repeated continuous barrier.
 - Ground-floor retail displays and door clearance must remain unobstructed.
 - Added detail remains visual-only and low-cost for the Compatibility renderer.
+
+## M080 side-elevation acceptance checks
+
+- Corner piers, alternating quoins and horizontal stringcourses must meet cleanly at the front and rear wall junctions.
+- Side sash windows must remain on the side wall plane, with visible recess, frame, meeting rail, sill and brackets; they must not intersect the building collision shell.
+- Parapet coping must return along both side elevations without extending beyond the building footprint excessively.
+- Rear rainwater stacks and service-door variants must remain attached to the correct side plane for both building-row orientations.
+- Corner lantern plaques and vertical facade joints must remain visually subordinate and must not resemble new interaction targets.
+- The pass remains central-city only, deterministic, low-poly and visual-only; no new collision bodies, navigation obstacles, lights, save fields or interaction IDs.
+- Confirm both building-row orientations in the display-backed runtime capture; headless parser success alone is not visual sign-off.
