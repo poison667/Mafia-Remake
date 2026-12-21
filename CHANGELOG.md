@@ -815,3 +815,9 @@
 - Added coordinated stone aprons and dressed corner blocks at all four square corners.
 - Added south-corner drainage details, flush brass datum studs and southern paving transitions.
 - Preserved open pedestrian access and existing world interactions.
+
+
+## M104 — Bell Square side-street frontage
+- Added paired side-street kerb and coping runs with dressed-stone transitions.
+- Added linear drainage details, approach landings, end blocks and flush datum plates.
+- Preserved the square's pedestrian openings and existing interactions.
