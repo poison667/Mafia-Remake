@@ -460,3 +460,12 @@ The central street now has a paired tree-pit and street-tree treatment, a tradit
 
 ## M077 — Bell Street shop-window merchandising
 The grocery, bookshop, and tailor now have distinct street-facing window exhibits: produce crates and a fresh-daily board; tiered book shelves and a reading lamp; and a tailor's display form, garment rail, and folded fabric. The displays use lightweight procedural meshes and preserve the existing shop entry interactions.
+
+
+## Latest visual work — M077–M078
+
+- M077 adds business-specific grocery produce, bookshop stock, and tailor window merchandising.
+- M077 follow-up corrects two material-type mistakes found by the automated Godot parser.
+- M078 adds a ten-part roofline kit to the three Bell Street shops: coping, cornices, varied parapets, chimney stacks and caps, ventilators, roof access hatch, brass pull plate, corner piers, and finial details.
+- These additions are lightweight visual geometry; shop entrances, interaction points, collision, and pedestrian routes are unchanged.
+- Runtime screenshot publication is accepted only when the GitHub Actions capture step succeeds.
