@@ -970,3 +970,7 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 
 ## M098 — Completed reading-room envelope
 M098 closes the rear elevation with three sash bays, a discreet service door, continuous masonry datums, corner quoins and a returned cornice. This completes the architectural detailing pass around the reading room's four elevations.
+
+
+## M099 — Rear service court
+M099 connects the newly detailed rear elevation to the public square with a coherent paved service court, defined edge kerbs, a shallow service-door landing, drainage detailing and a restrained staff-side plaque. No new interaction or traversal system was introduced.
