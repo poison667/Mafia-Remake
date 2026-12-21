@@ -612,3 +612,6 @@ The public reading room at approximately (50, 0, -39) receives a second-stage fr
 
 ## M094 — Reading-room roof envelope
 The public reading room at (50, 0, -39) receives a shallow roof deck at approximately y=9.04. The front roof curb follows the 18-unit frontage behind the M093 cornice; the east curb and coping turn the corner and meet the existing side elevation near x=59. The front cornice receives a corner return and a matching east fascia. A compact roof hatch, louver accents on the two existing ventilators, and a rainwater hopper above the east downpipe complete the roof envelope. All pieces are static visual geometry and do not add collision or alter the interior portal.
+
+## M095 — Reading-room material treatment
+The M095 pass refines the reading-room front elevation at x≈41–59 and z≈−45.5. Upper sash bays receive dark recessed reveals, paired inset glass panes and narrow reflected strips; lintels receive centred keystones and sills receive brass end-caps. Upper corner quoins articulate the facade ends. Ground-floor display windows receive inset dark glazing and narrow reflected panes, while a continuous shadow course ties the upper pilasters into the cornice. The pass uses dedicated StandardMaterial3D resources and simple BoxMesh details, without extra lighting or collision.
