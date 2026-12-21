@@ -663,3 +663,7 @@ The public reading room's ground-floor facade now has a more legible material hi
 
 ## The Town Chronicle campaign
 The narrative campaign is structured as eight chapters and 32 interaction objectives. Ida Mercer's local-history project connects Bell Street's printing press, archive, market and civic records with Westfield postal history, Northline visitor routes, the regional goods depot, the railway stations and the countryside wildlife reserves. Objectives reuse existing named world-interaction targets, so the campaign adds narrative structure without requiring additional map geometry or heavyweight simulation. The HUD reports both chapter and objective completion. Campaign saves are versioned and migrate completed version-one three-chapter progress into the expanded campaign at Chapter IV.
+
+
+## Persistent state and recovery
+Persistent player and world-manager state is serialized through `SaveManager`. Version-two files include a system timestamp and SHA-256 checksum. Writes are staged in a temporary file before the primary is replaced, while the previous primary is retained as a recovery backup. Loads validate the save structure and checksum before applying any state. If the primary is invalid, the manager attempts the last known-good backup and restores it without discarding that backup. Version-one saves remain readable so earlier campaign progress can migrate forward.
