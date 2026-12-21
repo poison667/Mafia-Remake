@@ -8,9 +8,9 @@ const SAVE_VERSION := 2
 
 signal save_message(message: String)
 
-func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
+func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null, notify: bool = true) -> bool:
 	if player == null or mission_manager == null:
-		save_message.emit("Save failed: required game state is unavailable.")
+		_report_save_message("Save failed: required game state is unavailable.", notify)
 		return false
 	var payload := {
 		"version": SAVE_VERSION,
@@ -28,9 +28,10 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	}
 	payload["checksum"] = _calculate_checksum(payload)
 	if not _write_payload_atomically(payload):
-		save_message.emit("Save failed: the previous save was preserved.")
+		_report_save_message("Save failed: the previous save was preserved.", notify)
 		return false
-	save_message.emit("Game saved safely. A recovery backup is maintained.")
+	if notify:
+		save_message.emit("Game saved safely. A recovery backup is maintained.")
 	return true
 
 func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null) -> bool:
@@ -84,6 +85,12 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	else:
 		save_message.emit("Game loaded successfully.")
 	return true
+
+func _report_save_message(message: String, notify: bool) -> void:
+	if notify:
+		save_message.emit(message)
+	else:
+		push_warning(message)
 
 func _apply_optional_section(payload: Dictionary, key: String, manager: Node) -> void:
 	if manager == null:
