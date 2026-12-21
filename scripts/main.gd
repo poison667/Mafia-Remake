@@ -6074,7 +6074,7 @@ func _build_bell_square_reading_room_frontage_pass() -> void:
 	_add_streetscape_box(Vector3(50.0, 3.62, front_z + 0.015), Vector3(2.58, 0.075, 0.34), brass)
 	# 4. Paired oak door leaves give the existing portal a visible physical entrance.
 	for side in [-1.0, 1.0]:
-		var door_x := 50.0 + side * 0.48
+		var door_x: float = 50.0 + side * 0.48
 		_add_streetscape_box(Vector3(door_x, 1.36, front_z - 0.10), Vector3(0.91, 2.66, 0.10), dark_wood)
 		# 5. Recessed upper glazing and 6. moulded lower door panels.
 		_add_streetscape_box(Vector3(door_x, 1.93, front_z - 0.165), Vector3(0.67, 0.92, 0.035), glass)
