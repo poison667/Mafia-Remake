@@ -786,3 +786,16 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Existing shop entrances, interaction IDs, interior rooms, and collision remain unchanged.
 - M076 follow-up: corrected typed street-composition values and helper colour arguments after runtime capture exposed those issues. The original M076 workflow's parser and headless stages passed, but its display-backed capture failed; revalidation is required.
 - M077 validation and runtime capture pending.
+
+
+## Milestone 078 — Bell Street shop roofline differentiation
+
+- Added a reusable roofline detail pass to the three Bell Street shopfronts.
+- Added a continuous limestone coping course and projecting cornice.
+- Added three distinct parapet profiles selected by shop variant.
+- Added paired brick chimney stacks with separate stone rain caps.
+- Added low-profile roof ventilators, a roof access hatch, and brass pull plate.
+- Added corner roof piers and a small central finial.
+- All additions are visual-only low-poly geometry; no collision, shop interaction, entrance, or pedestrian route changes.
+- Corrected M077's two streetscape material typing errors before this milestone's validation run.
+- GitHub Actions Godot 4.8 parser, headless scene, and actual viewport capture are the acceptance checks; screenshot status is recorded from the resulting run.
