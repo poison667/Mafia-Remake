@@ -872,3 +872,11 @@
 - Added rank-up notifications and a Community Standing section to the Field Journal.
 - Upgraded save schema to version 3 with profile persistence while retaining legacy save support.
 - Added automated rank, deduplication and save/load regression tests.
+
+
+
+## M112 — Branching story decisions
+- Added three player-authored narrative decisions with two validated options each.
+- Added delayed branch-specific callbacks in later Town Chronicle locations.
+- Persisted decisions and callback delivery history; the Field Journal tracks pending consequences.
+- Added regression coverage and a dedicated Godot CI test gate.
