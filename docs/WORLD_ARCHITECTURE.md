@@ -533,3 +533,8 @@ The central Bell Street building kit now treats the side elevations as finished 
 ## M081 — Property boundaries and masonry transitions
 
 The Bell Street facade kit now gives neighbouring commercial properties explicit termination details. Each central building receives a shallow recessed party-wall seam with a dressed stone bead, returned ground-floor plinth blocks, capstones, stepped cornice end blocks and belt-course end stops. Threshold stones tie the doorway zone into the plinth. A deterministic subset receives a small enamel address tablet or service grille. A parapet centre seam and paired cap bosses complete the upper transition. All geometry is authored in the building body's local coordinates, so the existing rotated row retains the same alignment without a separate orientation branch.
+
+
+## M082 — Bell Street retail entrance identity
+
+The three original Bell Street retail fronts now share a coherent entrance assembly while retaining business-specific enamel colours. The pass adds paired limestone jambs and cap blocks, a projecting lintel, recessed transom glazing with brass muntins, a brass pull, a dark kick plate, an entrance number plaque, opening-hours plate, trade crest and a low display-caption rail. All additions are placed in world coordinates against the existing shop frontage, are visual-only, and leave interaction targets, portals, building footprints and navigation unchanged.
