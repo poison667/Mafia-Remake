@@ -911,3 +911,7 @@ The civic square now includes a detailed public notice case and a separate book-
 
 ## M089 — Bell Square streetscape finish
 The square now has two cast-iron litter bins with enamel civic marks, four low stone bollards, a three-loop bicycle stand, and a compact reading-room direction marker. The additions are static presentation geometry; no new collision or navigation systems were introduced. CI validation and runtime capture are pending.
+
+
+## M090 — Reading room side elevation
+Added a coherent side-elevation treatment to the exposed east wall: stone base, belt course, cornice, three framed glazed windows, brass muntins/transoms, and a detailed rainwater downpipe assembly. No collision, navigation, or interaction changes. CI validation and capture pending.
