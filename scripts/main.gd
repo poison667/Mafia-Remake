@@ -259,7 +259,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, true, community_profile_manager, story_consequence_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager, story_consequence_manager)
 		_refresh_journal()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
