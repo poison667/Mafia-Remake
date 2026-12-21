@@ -520,3 +520,8 @@ The pass reuses `_add_facade_box`, `MeshInstance3D`, and low-poly primitive mesh
 ## M078 — Bell Street shop roofline kit
 
 The grocery, bookshop, and tailor share a reusable low-poly roofline detail pass while retaining three distinct parapet profiles. The kit adds coping and cornice courses, paired chimney stacks and caps, small ventilators, a roof access hatch with brass pull plate, corner piers, and a central finial. The additions are visual-only and sit above the existing 12 × 9 × 8 shop building envelope; they do not add collision or alter the shop portal/interactable coordinates.
+
+
+## M079 — Upper-storey window detail pass
+
+The central Bell Street building kit now receives an upper-floor-only joinery pass. Each eligible sash opening gains a layered stone architrave, recessed reveal, brass mullion and meeting rail, projecting sill with brackets, keystone, and apron panel. A deterministic subset receives low iron guards. The pass intentionally excludes ground-floor retail glazing and doors, and adds no collision or navigation geometry.
