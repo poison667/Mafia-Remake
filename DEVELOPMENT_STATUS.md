@@ -1004,3 +1004,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** paired segmented side-street kerb runs; pale coping strips; kerb shadow joints; two recessed linear drainage channels; brass grate ribs; two shallow dressed-stone approach landings; four kerb end blocks; two flush brass datum plates.
 
 **Scope:** visual-only streetscape finishing. No collision geometry or access restrictions added. Existing square routes, fountain approach, seating, planting and reading-room portals are unchanged. CI runtime capture is the visual validation gate.
+
+
+## M105 — Bell Square building-to-street transitions
+**Implemented:** front, west-side, east-side and rear dressed-stone apron panels; matching pale perimeter bands; dark expansion joints; transverse paving joints; four shallow corner stones; brass entrance threshold bar; paired iron end shoes.
+
+**Scope:** static, non-colliding ground-plane integration around the public reading room. Existing door portals, collision, pedestrian routes, square furniture, fountain and save data are unchanged. Godot 4.8 CI import/parser, headless scene launch and runtime viewport capture remain the acceptance gates.
