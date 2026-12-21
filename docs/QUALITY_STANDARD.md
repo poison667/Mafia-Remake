@@ -251,3 +251,10 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Direction plates remain outside crossing landings and existing shop entrance approaches.
 - All new props are visual-only; collision, navigation, mission IDs, portals, and road geometry remain unchanged.
 - Godot 4.8 import/parser, headless scene launch, and display-backed runtime capture must pass before acceptance.
+
+## M077 acceptance checks
+- Grocery, bookshop, and tailor windows must be visually distinguishable from the normal third-person camera.
+- Window merchandise must remain behind the glazing and not protrude into the public footway.
+- Existing storefront lettering, awnings, lanterns, browse prompts, and interior transitions must remain intact.
+- Props remain low-poly and use no additional real-time lights or collision bodies.
+- Godot 4.8 parser, headless main-scene launch, and display-backed capture must pass before visual acceptance.
