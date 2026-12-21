@@ -172,6 +172,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_side_elevation_finish_pass()
 	_build_bell_square_reading_room_rear_elevation_pass()
 	_build_bell_square_reading_room_rear_service_court_pass()
+	_build_bell_square_reading_room_corner_integration_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6519,3 +6520,64 @@ func _build_bell_square_reading_room_side_elevation_finish_pass() -> void:
 		_add_reading_room_material_box(Vector3(59.36, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone)
 	# 10. A continuous low stone apron visually bridges the facade plinth to the square paving.
 	_add_reading_room_material_box(Vector3(59.43, 0.12, -39.0), Vector3(0.34, 0.16, 11.30), pale_stone)
+
+
+func _build_bell_square_reading_room_corner_integration_pass() -> void:
+	# M100: tie all four reading-room corners, roof returns and horizontal masonry datums together.
+	# Static presentation meshes only; footprint, portals, collision and navigation are unchanged.
+	var limestone := StandardMaterial3D.new()
+	limestone.albedo_color = Color(0.66, 0.60, 0.49)
+	limestone.roughness = 0.94
+	var pale_stone := StandardMaterial3D.new()
+	pale_stone.albedo_color = Color(0.81, 0.74, 0.61)
+	pale_stone.roughness = 0.9
+	var shadow := StandardMaterial3D.new()
+	shadow.albedo_color = Color(0.23, 0.23, 0.21)
+	shadow.roughness = 0.98
+	var lead := StandardMaterial3D.new()
+	lead.albedo_color = Color(0.29, 0.31, 0.29)
+	lead.roughness = 0.82
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.59, 0.44, 0.24)
+	brass.metallic = 0.48
+	brass.roughness = 0.44
+	# 1. West elevation corner quoins balance the previously detailed east corners.
+	for corner_z in [-44.55, -33.45]:
+		for course_y in [1.10, 2.05, 3.00, 4.00, 7.35]:
+			_add_reading_room_material_box(Vector3(40.66, course_y, corner_z), Vector3(0.28, 0.22, 0.42), pale_stone)
+	# 2. Front-west dressed return closes the front facade's exposed masonry edge.
+	for course_y in [0.72, 1.10, 2.05, 3.00, 4.00, 7.35]:
+		_add_reading_room_material_box(Vector3(41.08, course_y, -45.34), Vector3(0.42, 0.22, 0.20), limestone)
+	# 3. Rear-west dressed return mirrors the rear-east corner treatment.
+	for course_y in [0.72, 1.10, 2.05, 3.00, 4.00, 7.35]:
+		_add_reading_room_material_box(Vector3(41.08, course_y, -32.82), Vector3(0.42, 0.22, 0.20), limestone)
+	# 4. A west plinth cap turns continuously around the building's rear corner.
+	_add_reading_room_material_box(Vector3(40.66, 0.70, -39.0), Vector3(0.30, 0.10, 11.72), pale_stone)
+	# 5. The rear plinth cap receives short east and west end returns.
+	for corner_x in [41.10, 58.90]:
+		_add_reading_room_material_box(Vector3(corner_x, 0.70, -32.68), Vector3(0.46, 0.10, 0.28), pale_stone)
+	# 6. A west-side shadow joint aligns the plinth datum with the east elevation.
+	_add_reading_room_material_box(Vector3(40.675, 0.76, -39.0), Vector3(0.045, 0.045, 11.50), shadow)
+	# 7. The west roof curb closes the roof deck perimeter.
+	_add_streetscape_box(Vector3(41.22, 9.13, -39.0), Vector3(0.22, 0.16, 10.95), lead)
+	# 8. Matching coping caps the west roof curb.
+	_add_streetscape_box(Vector3(41.22, 9.24, -39.0), Vector3(0.34, 0.07, 11.05), pale_stone)
+	# 9. Rear roof curb returns between the two side elevations.
+	_add_streetscape_box(Vector3(50.0, 9.13, -33.22), Vector3(17.25, 0.16, 0.22), lead)
+	# 10. Rear coping aligns with the front and side roof edge thickness.
+	_add_streetscape_box(Vector3(50.0, 9.24, -33.22), Vector3(17.55, 0.07, 0.34), pale_stone)
+	# 11. Four compact corner caps make the roof perimeter read as one continuous assembly.
+	for corner_x in [41.22, 58.78]:
+		for corner_z in [-44.58, -33.22]:
+			_add_streetscape_box(Vector3(corner_x, 9.30, corner_z), Vector3(0.48, 0.10, 0.48), limestone)
+	# 12. The front cornice receives a west-end return to match its east-end block.
+	_add_streetscape_box(Vector3(40.98, 8.72, -45.20), Vector3(0.42, 0.24, 0.42), limestone)
+	# 13. Rear cornice shadow line continues into both side elevations.
+	_add_reading_room_material_box(Vector3(50.0, 8.49, -32.69), Vector3(17.82, 0.055, 0.10), shadow)
+	# 14. Short brass datum markers emphasize the four aligned corner courses.
+	for corner_x in [40.66, 59.34]:
+		for corner_z in [-44.55, -33.45]:
+			_add_reading_room_material_box(Vector3(corner_x, 4.12, corner_z), Vector3(0.055, 0.045, 0.30), brass)
+	# 15. Small stone drip blocks finish the west roof/elevation junctions.
+	for corner_z in [-44.82, -33.18]:
+		_add_reading_room_material_box(Vector3(40.70, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone)
