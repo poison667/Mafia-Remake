@@ -2,6 +2,7 @@ extends Node
 class_name ErrandManager
 
 signal errand_message(message: String)
+signal progression_event(event_id: String, points: int, reason: String)
 
 enum ErrandState { NOT_OFFERED, OFFERED, PARCEL_COLLECTED, COMPLETED }
 
@@ -24,6 +25,7 @@ func register_interaction(target_id: String) -> void:
 		state = ErrandState.COMPLETED
 		mission_manager.cash_balance += REWARD
 		mission_manager._emit_status()
+		progression_event.emit("rosa_parcel_errand", 8, "Completed Rosa's parcel delivery.")
 		errand_message.emit("Eddie: That’s the parcel Rosa mentioned. Thanks for bringing it over. You earned $12.".replace("", ""))
 	elif state == ErrandState.COMPLETED and target_id == "rosa":
 		errand_message.emit("Rosa: Thanks again for helping with the delivery.".replace("", ""))
