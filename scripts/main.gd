@@ -169,6 +169,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_roof_continuity_pass()
 	_build_bell_square_reading_room_material_readability_pass()
 	_build_bell_square_reading_room_entrance_detail_pass()
+	_build_bell_square_reading_room_side_elevation_finish_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6351,3 +6352,53 @@ func _build_bell_square_reading_room_entrance_detail_pass() -> void:
 	# 10. Discreet stone corner blocks tie the entrance piers into the existing plinth.
 	for side in [-1.0, 1.0]:
 		_add_reading_room_material_box(Vector3(50.0 + side * 1.28, 0.73, -45.49), Vector3(0.38, 0.18, 0.12), stone)
+
+
+func _build_bell_square_reading_room_side_elevation_finish_pass() -> void:
+	# M097: articulate the east elevation's window bays, base and corner transitions.
+	# Static decorative geometry only; existing side windows and rainwater pipe remain intact.
+	var pale_stone := StandardMaterial3D.new()
+	pale_stone.albedo_color = Color(0.80, 0.73, 0.61)
+	pale_stone.roughness = 0.9
+	var limestone := StandardMaterial3D.new()
+	limestone.albedo_color = Color(0.65, 0.59, 0.48)
+	limestone.roughness = 0.94
+	var shadow := StandardMaterial3D.new()
+	shadow.albedo_color = Color(0.28, 0.27, 0.24)
+	shadow.roughness = 0.98
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.61, 0.46, 0.25)
+	brass.metallic = 0.55
+	brass.roughness = 0.4
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.12, 0.15, 0.15)
+	iron.roughness = 0.78
+	# 1. Recessed dark reveal strips sharpen the three existing east-side window openings.
+	for window_z in [-43.0, -39.0, -35.0]:
+		_add_reading_room_material_box(Vector3(59.405, 5.18, window_z - 0.70), Vector3(0.035, 1.60, 0.045), shadow)
+		_add_reading_room_material_box(Vector3(59.405, 5.18, window_z + 0.70), Vector3(0.035, 1.60, 0.045), shadow)
+	# 2. Pale lintel caps give each sash a consistent upper stone edge.
+	for window_z in [-43.0, -39.0, -35.0]:
+		_add_reading_room_material_box(Vector3(59.43, 6.22, window_z), Vector3(0.24, 0.13, 1.58), pale_stone)
+	# 3. Lower sill support brackets carry the projecting stone sills visually.
+	for window_z in [-43.0, -39.0, -35.0]:
+		for side in [-1.0, 1.0]:
+			_add_reading_room_material_box(Vector3(59.39, 3.98, window_z + side * 0.53), Vector3(0.18, 0.22, 0.16), limestone)
+	# 4. A continuous shadow joint separates the plinth from the upper masonry.
+	_add_reading_room_material_box(Vector3(59.325, 0.72, -39.0), Vector3(0.10, 0.045, 11.55), shadow)
+	# 5. A projecting pale cap finishes the side plinth above the paving line.
+	_add_reading_room_material_box(Vector3(59.34, 0.68, -39.0), Vector3(0.26, 0.09, 11.62), pale_stone)
+	# 6. Alternating corner quoins mark the north and south ends of the east wall.
+	for corner_z in [-44.55, -33.45]:
+		for course_y in [1.10, 2.05, 3.00, 4.00, 7.35]:
+			_add_reading_room_material_box(Vector3(59.34, course_y, corner_z), Vector3(0.28, 0.22, 0.42), pale_stone)
+	# 7. Narrow brass rainwater clips visually secure the existing downpipe.
+	for clip_y in [1.55, 3.45, 5.35, 7.25]:
+		_add_reading_room_material_box(Vector3(59.48, clip_y, -33.35), Vector3(0.12, 0.07, 0.18), brass)
+	# 8. A dark iron cleanout cover gives the downpipe base a believable service detail.
+	_add_reading_room_material_box(Vector3(59.48, 0.48, -33.35), Vector3(0.055, 0.34, 0.24), iron)
+	# 9. Small stone drip blocks resolve the upper east/north and east/south corners.
+	for corner_z in [-44.82, -33.18]:
+		_add_reading_room_material_box(Vector3(59.36, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone)
+	# 10. A continuous low stone apron visually bridges the facade plinth to the square paving.
+	_add_reading_room_material_box(Vector3(59.43, 0.12, -39.0), Vector3(0.34, 0.16, 11.30), pale_stone)
