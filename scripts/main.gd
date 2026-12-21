@@ -170,6 +170,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_material_readability_pass()
 	_build_bell_square_reading_room_entrance_detail_pass()
 	_build_bell_square_reading_room_side_elevation_finish_pass()
+	_build_bell_square_reading_room_rear_elevation_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6352,6 +6353,63 @@ func _build_bell_square_reading_room_entrance_detail_pass() -> void:
 	# 10. Discreet stone corner blocks tie the entrance piers into the existing plinth.
 	for side in [-1.0, 1.0]:
 		_add_reading_room_material_box(Vector3(50.0 + side * 1.28, 0.73, -45.49), Vector3(0.38, 0.18, 0.12), stone)
+
+
+func _build_bell_square_reading_room_rear_elevation_pass() -> void:
+	# M098: complete the reading room's rear elevation and close the four-sided civic envelope.
+	# The north-facing rear wall sits at z=-33; all added pieces are static and non-colliding.
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.62, 0.56, 0.46)
+	stone.roughness = 0.93
+	var pale_stone := StandardMaterial3D.new()
+	pale_stone.albedo_color = Color(0.79, 0.72, 0.60)
+	pale_stone.roughness = 0.9
+	var shadow := StandardMaterial3D.new()
+	shadow.albedo_color = Color(0.23, 0.23, 0.21)
+	shadow.roughness = 0.98
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.11, 0.18, 0.20)
+	glass.roughness = 0.3
+	var oak := StandardMaterial3D.new()
+	oak.albedo_color = Color(0.24, 0.15, 0.09)
+	oak.roughness = 0.86
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.11, 0.13, 0.13)
+	iron.roughness = 0.78
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.61, 0.46, 0.25)
+	brass.metallic = 0.52
+	brass.roughness = 0.42
+	# 1. Rear dressed-stone plinth and 2. projecting cap establish the same base datum as the east wall.
+	_add_reading_room_material_box(Vector3(50.0, 0.39, -32.82), Vector3(17.72, 0.54, 0.22), stone)
+	_add_reading_room_material_box(Vector3(50.0, 0.70, -32.78), Vector3(18.02, 0.10, 0.30), pale_stone)
+	# 3. A recessed shadow joint and 4. upper belt course continue the side-elevation horizontal lines.
+	_add_reading_room_material_box(Vector3(50.0, 0.76, -32.84), Vector3(17.82, 0.045, 0.045), shadow)
+	_add_reading_room_material_box(Vector3(50.0, 3.42, -32.82), Vector3(17.86, 0.16, 0.20), pale_stone)
+	# 5. Three restrained rear sash windows establish a balanced service-side rhythm.
+	for window_x in [44.5, 50.0, 55.5]:
+		_add_reading_room_material_box(Vector3(window_x, 5.18, -32.84), Vector3(1.62, 2.02, 0.12), stone)
+		_add_reading_room_material_box(Vector3(window_x, 5.18, -32.925), Vector3(1.30, 1.68, 0.035), glass)
+		# 6. Pale lintel and 7. dressed sill finish each opening.
+		_add_reading_room_material_box(Vector3(window_x, 6.25, -32.91), Vector3(1.78, 0.14, 0.20), pale_stone)
+		_add_reading_room_material_box(Vector3(window_x, 4.10, -32.91), Vector3(1.86, 0.16, 0.24), pale_stone)
+		# 8. Brass meeting rail and central mullion provide a consistent sash module.
+		_add_reading_room_material_box(Vector3(window_x, 5.18, -32.96), Vector3(1.24, 0.045, 0.025), brass)
+		_add_reading_room_material_box(Vector3(window_x, 5.18, -32.96), Vector3(0.045, 1.62, 0.025), brass)
+	# 9. A compact oak service door and iron kick plate occupy the east rear bay, clear of the corner pipe.
+	_add_reading_room_material_box(Vector3(57.25, 1.42, -32.91), Vector3(1.32, 2.58, 0.13), iron)
+	_add_reading_room_material_box(Vector3(57.25, 1.42, -32.995), Vector3(1.12, 2.36, 0.055), oak)
+	_add_reading_room_material_box(Vector3(57.25, 0.48, -33.035), Vector3(0.92, 0.16, 0.025), brass)
+	_add_reading_room_material_box(Vector3(57.72, 1.42, -33.045), Vector3(0.045, 0.32, 0.025), brass)
+	# 10. Rear corner quoins and a returned cornice close the architectural envelope.
+	for side in [-1.0, 1.0]:
+		var corner_x: float = 50.0 + side * 8.72
+		for course_y in [1.10, 2.05, 3.00, 4.00, 7.35]:
+			_add_reading_room_material_box(Vector3(corner_x, course_y, -32.88), Vector3(0.34, 0.22, 0.20), pale_stone)
+	_add_reading_room_material_box(Vector3(50.0, 8.72, -32.84), Vector3(18.18, 0.24, 0.34), pale_stone)
+	_add_reading_room_material_box(Vector3(50.0, 8.49, -32.91), Vector3(17.96, 0.055, 0.10), shadow)
+	# A shallow rear apron completes the wall-to-paving transition without changing collision.
+	_add_reading_room_material_box(Vector3(50.0, 0.12, -32.63), Vector3(17.60, 0.16, 0.42), stone)
 
 
 func _build_bell_square_reading_room_side_elevation_finish_pass() -> void:
