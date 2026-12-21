@@ -582,6 +582,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 			_add_bell_street_identity_pass(body, at, dimensions, front_z, stone, glass, wood)
 			_add_bell_street_depth_pass(body, at, dimensions, front_z, stone, wood)
 			_add_bell_street_facade_depth_pass(body, dimensions, front_z, wood)
+			_add_bell_street_upper_window_pass(body, dimensions, front_z)
 	add_child(body)
 
 
@@ -713,6 +714,51 @@ func _add_bell_street_facade_depth_pass(body: Node3D, dimensions: Vector3, front
 		body.add_child(lantern)
 	# 10. A narrow brass fascia line separates the shop level from the upper masonry.
 	_add_facade_box(body, Vector3(width + 0.18, 0.075, 0.22), Vector3(0, -height * 0.5 + 2.42, front_z - 0.16), brass)
+
+
+func _add_bell_street_upper_window_pass(body: Node3D, dimensions: Vector3, front_z: float) -> void:
+	# M079: a restrained upper-storey joinery pass; every element is visual-only.
+	var width: float = dimensions.x
+	var height: float = dimensions.y
+	var pale := _facade_material(Color(0.72, 0.65, 0.53))
+	var limestone := _facade_material(Color(0.57, 0.49, 0.39))
+	var brass := _facade_material(Color(0.62, 0.46, 0.25))
+	var shadow := _facade_material(Color(0.09, 0.10, 0.10))
+	var iron := _facade_material(Color(0.14, 0.15, 0.15))
+	var columns: int = clampi(int(floor(width / 2.0)), 2, 5)
+	var floors: int = clampi(int(floor((height - 1.0) / 2.65)), 1, 4)
+	var spacing: float = width / float(columns + 1)
+	# Upper floors only: the shop-level door and display glazing remain untouched.
+	for floor_index in range(1, floors):
+		var window_y: float = -height * 0.5 + 2.55 + float(floor_index) * 2.65
+		if window_y > height * 0.5 - 0.82:
+			continue
+		for column in range(columns):
+			var window_x: float = -width * 0.5 + spacing * float(column + 1)
+			# 1. A pale outer architrave gives the sash opening a stronger stone frame.
+			_add_facade_box(body, Vector3(1.16, 0.10, 0.16), Vector3(window_x, window_y + 0.82, front_z - 0.22), pale)
+			# 2. A narrow inner reveal adds a second shadow line.
+			_add_facade_box(body, Vector3(0.90, 1.22, 0.045), Vector3(window_x, window_y, front_z - 0.245), shadow)
+			# 3. Central vertical sash mullion and 4. horizontal meeting rail.
+			_add_facade_box(body, Vector3(0.055, 1.12, 0.075), Vector3(window_x, window_y, front_z - 0.30), brass)
+			_add_facade_box(body, Vector3(0.82, 0.055, 0.075), Vector3(window_x, window_y + 0.08, front_z - 0.30), brass)
+			# 5. Projecting sill and 6. two small stone sill brackets.
+			_add_facade_box(body, Vector3(1.22, 0.12, 0.30), Vector3(window_x, window_y - 0.82, front_z - 0.23), pale)
+			for bracket_side in [-1.0, 1.0]:
+				_add_facade_box(body, Vector3(0.12, 0.20, 0.18), Vector3(window_x + bracket_side * 0.39, window_y - 0.98, front_z - 0.20), limestone)
+			# 7. A small keystone marks the head of each upper sash.
+			_add_facade_box(body, Vector3(0.20, 0.20, 0.18), Vector3(window_x, window_y + 0.94, front_z - 0.25), limestone)
+			# 8. A shallow apron panel grounds the window above the floor band.
+			_add_facade_box(body, Vector3(0.78, 0.22, 0.10), Vector3(window_x, window_y - 1.12, front_z - 0.16), limestone)
+			# 9. Selected windows receive a compact dark iron guard rail.
+			if posmod(column + floor_index, 3) == 0:
+				_add_facade_box(body, Vector3(0.92, 0.055, 0.10), Vector3(window_x, window_y - 0.55, front_z - 0.42), iron)
+				for rail_post in range(5):
+					var rail_x: float = window_x - 0.40 + float(rail_post) * 0.20
+					_add_facade_box(body, Vector3(0.035, 0.34, 0.055), Vector3(rail_x, window_y - 0.38, front_z - 0.42), iron)
+			# 10. Small brass corner bosses provide a final crafted joinery accent.
+			for boss_side in [-1.0, 1.0]:
+				_add_facade_box(body, Vector3(0.09, 0.09, 0.08), Vector3(window_x + boss_side * 0.48, window_y + 0.70, front_z - 0.31), brass)
 
 
 func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
