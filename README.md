@@ -527,3 +527,7 @@ M087 validation correction: the first display-backed run exposed a material-type
 
 ### Bell Square civic furniture (M088)
 The square's existing public notice point now has a period cast-iron and enamel notice case with three paper notices. A separate oak book-exchange cabinet adds a small community-use landmark near the eastern edge of the square. Both are static, visual-only props.
+
+
+### Bell Square streetscape finish (M089)
+Added two cast-iron litter bins, four low stone bollards, a three-loop bicycle stand, and a small enamel-and-brass wayfinding slab pointing toward the public reading room. All details are visual-only and preserve the existing square interactions and circulation.
