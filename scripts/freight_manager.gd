@@ -2,6 +2,7 @@ extends Node
 class_name FreightManager
 
 signal freight_message(message: String)
+signal progression_event(event_id: String, points: int, reason: String)
 
 enum JobState { AVAILABLE, MANIFEST_CHECKED, PALLETS_CHECKED, WAGON_CHECKED, COMPLETED }
 
@@ -43,6 +44,7 @@ func register_interaction(target_id: String) -> void:
 		JobState.WAGON_CHECKED:
 			if target_id == "northline_yard_owen":
 				state = JobState.COMPLETED
+				progression_event.emit("northline_rail_freight", 10, "Completed the Northline rail freight check.")
 				mission_manager.cash_balance += REWARD
 				mission_manager._emit_status()
 				freight_message.emit("Owen: That's the loading check signed off. The produce consignment is cleared for dispatch. You earned $20.")
@@ -70,6 +72,7 @@ func _register_depot_interaction(target_id: String) -> void:
 		3:
 			if target_id == "northline_depot_clerk":
 				depot_state = 4
+				progression_event.emit("northline_goods_depot_audit", 8, "Completed the Northline goods depot audit.")
 				mission_manager.cash_balance += 15
 				mission_manager._emit_status()
 				freight_message.emit("Martha: The depot records are balanced. Thanks for checking the incoming stock. You earned $15.")
@@ -100,6 +103,7 @@ func _register_route_interaction(target_id: String) -> void:
 		# The final depot sign-off is only available after both delivery stops.
 	if route_state == 3 and target_id == "northline_depot_henry":
 		route_state = 4
+		progression_event.emit("northline_rural_delivery", 10, "Completed the Northline rural delivery loop.")
 		mission_manager.cash_balance += 18
 		mission_manager._emit_status()
 		freight_message.emit("Henry: Both delivery stops are confirmed. The rural loop is complete. You earned $18.")
