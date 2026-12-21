@@ -549,3 +549,6 @@ The Bell Street Public Reading Room now has a coordinated upper-floor facade: th
 
 ### M094 — Reading-room roof continuity
 The reading room now has a low matte roof deck, aligned front and east roof curbs, a capped east return, a continuous side cornice fascia, a raised roof hatch, louver details on the roof ventilators, and a finished rainwater hopper and downpipe shoe. The work closes the visible front/east roof junction while remaining static and non-colliding.
+
+### M095 — Reading-room material and glazing pass
+The public reading room now has stronger material separation across the upper and ground-floor windows: recessed reveals, individually inset panes, restrained reflected highlights, lintel keystones, sill end-caps, upper corner quoins and a shadow course below the cornice. Dedicated low-cost materials distinguish glass, limestone, shadow stone and brass without adding real-time lights or collision.
