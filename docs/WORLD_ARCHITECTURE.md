@@ -588,3 +588,12 @@ M087 follow-up correction: streetscape helper calls now receive `Color` values w
 - Three window bays centred at z=-43, -39, and -35, with recessed dark glazing and brass sash details.
 - Rear-corner rainwater stack near z=-33.35 with five stand-offs and a stone shoe.
 - Static visual geometry; existing reading-room portal and public-square interactions remain unchanged.
+
+
+## Reading room principal frontage — M091
+- Front elevation plane: z≈-45.28, centred on x=50; the existing public reading-room portal remains centred at x=50.
+- Entrance piers: x≈48.72 and 51.28, from y≈0 to 3.44; dressed lintel centred at (50, 3.43).
+- Door leaves: x≈49.52 and 50.48, y≈1.36; upper glazed panels and lower moulded panels are visual-only.
+- Threshold landing: centred near (50, -45.92), with shallow approach course extending to z≈-46.55.
+- Paired lantern fittings flank the portal; an enamel civic plaque sits on the east side of the entrance composition.
+- All M091 elements are non-colliding. The entrance portal, destination transform, square routes and existing sign remain unchanged.
