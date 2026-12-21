@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**M085 — Bell Street shop approach and footway.** The three shop entrances now sit within a finished pedestrian forecourt with modular paving, individual stone landings, period A-frame shop boards, and small retail street furniture. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. GitHub Actions validates imports, script parsing, main-scene launch, and captures the actual player-camera runtime.
+**M091 — Bell Square reading-room entrance frontage.** The public reading room now has a defined limestone entrance surround, paired oak door leaves, glazed upper panels, brass hardware, a dressed threshold and shallow approach steps, paired lantern fittings, and an enamel civic plaque. The M090 east elevation and M091 principal frontage now form a coordinated exterior treatment. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. GitHub Actions validates imports, script parsing, main-scene launch, and captures the actual player-camera runtime.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -535,3 +535,7 @@ Added two cast-iron litter bins, four low stone bollards, a three-loop bicycle s
 
 ### Reading room side elevation (M090)
 Finished the exposed east wall with a continuous dressed-stone plinth, upper belt course, projecting cornice, three framed windows with recessed glazing and brass sash details, and a cast-iron rainwater stack with stand-offs and stone shoe. Static presentation geometry only.
+
+
+### Reading room entrance frontage (M091)
+Added paired limestone entrance piers and lintel, oak double doors with recessed glazing and lower panels, brass pulls, a dressed threshold and shallow steps, matching lantern fittings, an enamel civic plaque, and fine threshold/stone-joint details. The existing portal and square circulation remain unchanged; all new geometry is non-colliding.
