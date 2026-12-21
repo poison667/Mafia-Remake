@@ -512,3 +512,13 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Version-one saves completing the original three chapters must migrate to Chapter IV in the expanded campaign.
 - Invalid chapter indices must be clamped before indexing the chapter array.
 - Verify all eight chapters, 32 objectives, save/load migration and HUD updates in Godot 4.8 runtime testing.
+
+
+## Save integrity acceptance
+- A failed temporary write must not replace the current primary save.
+- A successful subsequent save must preserve the previous primary as the recovery backup.
+- Version-two payloads must fail validation if any checksummed field changes.
+- Loading must validate all sections before mutating player or manager state.
+- A damaged primary must recover from the backup without overwriting that valid backup.
+- Version-one saves without checksums must remain loadable for migration.
+- Run `tests/save_manager_test.gd` with Godot 4.8 in headless mode on every CI push.
