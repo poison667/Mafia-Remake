@@ -539,3 +539,7 @@ Finished the exposed east wall with a continuous dressed-stone plinth, upper bel
 
 ### Reading room entrance frontage (M091)
 Added paired limestone entrance piers and lintel, oak double doors with recessed glazing and lower panels, brass pulls, a dressed threshold and shallow steps, matching lantern fittings, an enamel civic plaque, and fine threshold/stone-joint details. The existing portal and square circulation remain unchanged; all new geometry is non-colliding.
+
+
+### Reading room ground-floor facade (M092)
+The principal elevation now has a continuous dressed-stone plinth and cap, upper stringcourse, paired end pilasters, framed display-window jambs and lintels, projecting sills with support brackets, brass transoms, vertical iron mullions, and a small civic nameplate. Existing glazing and the entrance portal are retained; additions are static and non-colliding.
