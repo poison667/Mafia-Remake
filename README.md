@@ -627,3 +627,8 @@ The rear service side now meets the square through a small stone court with modu
 - Prevents duplicate awards with a persistent unique-event ledger.
 - Displays rank progress in the Field Journal and announces rank advancement.
 - Saves reputation and event history using save schema version 3 with legacy migration support.
+
+
+
+## M112 — Branching story decisions and delayed consequences
+**Implemented:** added a two-option narrative decision interface to three Town Chronicle moments: the missing-edition archive, the market history and the reading-room catalogue. Each decision is recorded once, validated against its authored options and saved with the player's campaign. The selected branch changes a later callback in a subsequent chapter; callback delivery is also recorded so it cannot replay after revisiting a location or loading a save. The Field Journal now lists each decision, the selected outcome and whether its later callback remains pending. Decisions use existing interaction points and pause safely while the choice panel is open. Added regression tests for invalid choices, one-time selection, branch-specific callbacks, callback replay prevention and full SaveManager persistence. Existing saves remain compatible because the new save section is optional.
