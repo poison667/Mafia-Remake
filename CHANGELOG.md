@@ -666,3 +666,10 @@
 - Refined central Bell Street property boundaries with recessed party-wall seams, dressed seam beads and returned plinths.
 - Added cornice/belt-course end treatments, threshold stones, address tablets, selected service grilles and parapet seam caps.
 - Kept the pass deterministic, low-poly and visual-only.
+
+
+## M082
+
+- Finished the three Bell Street shop entrances with limestone jambs, lintels, transom glazing and brass muntins.
+- Added door pulls, kick plates, enamel number and opening-hours plaques, trade crests and display caption rails.
+- Preserved existing shop interactions, portals, collision and save data.
