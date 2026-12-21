@@ -510,3 +510,8 @@ Bell Street now uses a five-family deterministic masonry palette to break up the
 M076 adds a compact public-realm furnishing layer along the outer edge of the Bell Street footway. The pair of tree pits is centred near X = -46 and +46 at Z = 13.2. Public fixtures are distributed along the same outer frontage: pillar post box (-34, 13), telephone kiosk (34, 13), public clock (25, 13), fire hydrant (-25, 13), civic notice case (-15, 13.2), and enamel direction plates near X = ±48. Coordinates are X/Z centres; Y is omitted.
 
 The pass uses existing lightweight box, cylinder, sphere, and Label3D primitives. It adds no collision shapes, real-time lights, navigation nodes, or new interaction IDs. Existing road surfaces, kerbs, pedestrian crossings, and building footprints are unchanged.
+
+## Milestone 077 — Bell Street shop-window merchandising
+The three original Bell Street shops are located at X = -18, 0, and 18, with their street-facing glazing along the south elevation near Z = 42.9. M077 places each exhibit behind the existing display glazing: produce crates and a small sign in the grocery; three book shelves with varied book spines and a reading lamp in the bookshop; and a display form, garment rail, coat silhouettes, and folded fabric bolts in the tailor. A narrow brass rail provides a consistent visual datum across the shop windows.
+
+The pass reuses `_add_facade_box`, `MeshInstance3D`, and low-poly primitive meshes. It does not add collision, new interaction IDs, or changes to shop interiors, doors, road layout, or pedestrian routing.
