@@ -809,3 +809,9 @@
 - Finished streetlamp bases, bench paving pads and planter coping with coordinated civic stonework.
 - Defined the lateral square thresholds and completed the north-edge paving/drainage transition.
 - Kept the existing public-space layout and traversal unchanged.
+
+
+## M103 — Bell Square street-corner transitions
+- Added coordinated stone aprons and dressed corner blocks at all four square corners.
+- Added south-corner drainage details, flush brass datum studs and southern paving transitions.
+- Preserved open pedestrian access and existing world interactions.
