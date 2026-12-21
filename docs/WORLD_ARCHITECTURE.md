@@ -572,3 +572,11 @@ M087 follow-up correction: streetscape helper calls now receive `Color` values w
 - Public notice case centred at (42, -18.5), with a stone foot, cast-iron uprights, enamel header, three paper notice panels, brass lower rail, and shallow timber canopy.
 - Book-exchange cabinet centred at (58, -29.1), with oak housing, dark inset face, brass pull, enamel identifier, and return-by plaque.
 - Geometry is visual-only and does not alter collision, pedestrian routes, or existing interaction IDs.
+
+
+## Bell Square streetscape finish — M089
+- Litter bins: x=44 and 52, z=-30.1; static cast-iron bodies with raised lids, brass trim, and enamel marks.
+- North approach bollards: x=37, 41, 55, 59 at z=-31; low stone cylinders with brass caps.
+- Bicycle stand: three iron hoops near x=53–54.6, z=-13.7.
+- Reading-room wayfinding slab: centred at (59, -14), with stone base, enamel direction panel, and brass title strip.
+- All props are non-colliding; existing interaction IDs and routes remain unchanged.
