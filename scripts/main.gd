@@ -1183,6 +1183,73 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 		window.position = at + Vector3(side * 3.45, 1.65, -4.08)
 		window.material_override = window_material
 		add_child(window)
+
+	# M077: bespoke window merchandising makes the three Bell Street businesses
+	# visually distinct before the player enters their interiors.
+	var display_brass := _facade_material(Color(0.68, 0.52, 0.29))
+	var dark_oak := _facade_material(Color(0.17, 0.11, 0.075))
+	var warm_wood := _facade_material(Color(0.34, 0.22, 0.13))
+	var cream := _facade_material(Color(0.78, 0.70, 0.54))
+	if target_id == "shop_grocery":
+		# 1. Produce display crates in the left-hand window.
+		for crate_index in range(3):
+			var crate_x: float = -4.18 + float(crate_index) * 0.72
+			_add_facade_box(self, Vector3(0.62, 0.32, 0.42), at + Vector3(crate_x, 0.82, -4.35), warm_wood)
+			# 2. Small produce mounds in three muted market colours.
+			var produce := MeshInstance3D.new()
+			var produce_mesh := SphereMesh.new()
+			produce_mesh.radius = 0.17
+			produce_mesh.height = 0.22
+			produce.mesh = produce_mesh
+			produce.position = at + Vector3(crate_x, 1.08, -4.39)
+			var produce_mat := _facade_material([Color(0.54, 0.25, 0.13), Color(0.55, 0.43, 0.19), Color(0.35, 0.43, 0.22)][crate_index])
+			produce.material_override = produce_mat
+			add_child(produce)
+		# 3. A small hanging produce board identifies the grocery window.
+		_add_facade_box(self, Vector3(1.12, 0.58, 0.10), at + Vector3(-3.45, 1.92, -4.40), dark_oak)
+		var grocery_board := Label3D.new()
+		grocery_board.text = "FRESH DAILY"
+		grocery_board.position = at + Vector3(-3.45, 1.92, -4.47)
+		grocery_board.font_size = 13
+		grocery_board.modulate = Color(0.91, 0.82, 0.62)
+		grocery_board.rotation.y = PI
+		add_child(grocery_board)
+	elif target_id == "shop_books":
+		# 4. Three horizontal bookshop shelves fill the centre display window.
+		for shelf_index in range(3):
+			var shelf_y: float = 0.95 + float(shelf_index) * 0.52
+			_add_facade_box(self, Vector3(2.62, 0.075, 0.32), at + Vector3(-3.45, shelf_y, -4.38), dark_oak)
+			# 5. Individually coloured upright spines create a recognisable book display.
+			for book_index in range(7):
+				var book_x: float = -4.62 + float(book_index) * 0.39
+				var book_height: float = 0.28 + float((book_index + shelf_index) % 3) * 0.07
+				var book_color: Color = [Color(0.32, 0.20, 0.15), Color(0.20, 0.29, 0.31), Color(0.43, 0.31, 0.17), Color(0.34, 0.27, 0.24)][posmod(book_index + shelf_index, 4)]
+				_add_facade_box(self, Vector3(0.25, book_height, 0.19), at + Vector3(book_x, shelf_y + 0.04 + book_height * 0.5, -4.40), _facade_material(book_color))
+		# 6. A small brass reading lamp gives the display a warm focal point.
+		_add_facade_box(self, Vector3(0.08, 0.50, 0.08), at + Vector3(-2.35, 1.60, -4.42), display_brass)
+		_add_facade_box(self, Vector3(0.42, 0.12, 0.30), at + Vector3(-2.35, 1.88, -4.42), cream)
+	elif target_id == "shop_tailor":
+		# 7. A simple tailor's display form stands behind the right-hand glazing.
+		var mannequin := MeshInstance3D.new()
+		var mannequin_mesh := CylinderMesh.new()
+		mannequin_mesh.top_radius = 0.22
+		mannequin_mesh.bottom_radius = 0.38
+		mannequin_mesh.height = 1.12
+		mannequin.mesh = mannequin_mesh
+		mannequin.position = at + Vector3(3.45, 1.45, -4.40)
+		mannequin.material_override = _facade_material(Color(0.55, 0.49, 0.39))
+		add_child(mannequin)
+		# 8. A dark garment rail and three hanging coat silhouettes.
+		_add_facade_box(self, Vector3(2.30, 0.08, 0.08), at + Vector3(3.45, 2.32, -4.42), dark_oak)
+		for hanger_index in range(3):
+			var hanger_x: float = 2.70 + float(hanger_index) * 0.70
+			_add_facade_box(self, Vector3(0.48, 0.78, 0.10), at + Vector3(hanger_x, 1.62, -4.43), _facade_material([Color(0.20, 0.25, 0.27), Color(0.37, 0.27, 0.20), Color(0.31, 0.30, 0.27)][hanger_index]))
+		# 9. Folded fabric bolts form a low counter display.
+		for bolt_index in range(3):
+			_add_facade_box(self, Vector3(0.62, 0.18, 0.34), at + Vector3(2.75 + float(bolt_index) * 0.72, 0.90, -4.40), _facade_material([Color(0.38, 0.22, 0.20), Color(0.27, 0.31, 0.32), Color(0.58, 0.48, 0.34)][bolt_index]))
+	# 10. A shared brass display rail visually ties the individual window exhibits together.
+	_add_facade_box(self, Vector3(0.08, 1.88, 0.08), at + Vector3(0, 1.62, -4.50), display_brass)
+
 	var sign := Label3D.new()
 	sign.text = sign_text
 	sign.position = at + Vector3(0, 4.15, -4.12)
