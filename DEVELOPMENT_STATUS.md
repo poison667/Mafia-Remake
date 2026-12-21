@@ -1016,3 +1016,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** recessed plinth shadow line; lower cap highlight; modular plinth joints; recessed display-window spandrels; pale sill rails; dark glazing gaskets; controlled glass highlights; brass sill end-pins; front-corner plinth returns; side-base shadow joints; connecting brass datum line; and low corner end shoes.
 
 All additions are static, non-colliding visual geometry. Existing windows, entrance portal, building collision and public-square circulation remain unchanged. Godot 4.8 CI gates determine parser, scene-launch and runtime-capture status.
+
+
+## Campaign expansion — The Town Chronicle
+**Implemented:** expanded the story from three to eight chapters and from 12 to 32 authored objectives. New chapters cover town postal history, the Northline countryside almanac, the goods depot ledger, railway timetables, and the wildlife landscape record. The existing Ida Mercer story thread links each chapter. All 32 objective target IDs were cross-checked against the current world interaction IDs; no missing targets were found.
+
+Campaign HUD now reports completed chapters and objectives. Save schema version 2 records campaign progress, and version-one saves that had completed the original three chapters migrate forward to Chapter IV instead of being marked as the expanded campaign's completion. Chapter rewards total $282 across all eight chapters.
