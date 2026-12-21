@@ -833,3 +833,10 @@
 - Added layered plinth shadow and cap lines, modular masonry joints and corner returns.
 - Improved ground-floor display-window spandrels, glazing reveals, highlights and sill hardware.
 - Added restrained brass datum details tying the display bays into the civic entrance.
+
+
+## Campaign expansion — The Town Chronicle
+- Expanded the narrative campaign from 3 to 8 chapters and from 12 to 32 objectives.
+- Added postal-history, countryside-almanac, goods-ledger, railway-timetable and wildlife-landscape chapters using existing world interactions.
+- Added overall chapter/objective progress reporting and versioned campaign save data.
+- Migrated completed legacy three-chapter saves forward to Chapter IV, preserving player progress.
