@@ -791,3 +791,9 @@
 - Added low edge kerbs, a service-door landing, shallow risers and brass nosing.
 - Added a wall-side drainage channel, brass grate accents, east-corner splash pad and an outward-facing enamel service plaque.
 - All pieces remain static and non-colliding; existing portals, routes, interaction IDs and save data are unchanged.
+
+
+## M100 — Reading-room corner and roof integration
+- Completed the four-corner masonry transition pass, including west elevation quoins and front/rear returns.
+- Connected the west and rear roof curb/coping runs and finished the perimeter corner caps.
+- Aligned plinth caps, shadow joints and cornice returns across adjacent elevations.
