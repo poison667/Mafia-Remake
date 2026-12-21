@@ -974,3 +974,9 @@ M098 closes the rear elevation with three sash bays, a discreet service door, co
 
 ## M099 — Rear service court
 M099 connects the newly detailed rear elevation to the public square with a coherent paved service court, defined edge kerbs, a shallow service-door landing, drainage detailing and a restrained staff-side plaque. No new interaction or traversal system was introduced.
+
+
+## M100 — Reading-room corner and roof integration
+**Implemented:** balanced west-corner quoins; front-west and rear-west masonry returns; continuous west plinth cap and shadow joint; rear plinth end returns; west and rear roof curbs with matching coping; four roof corner caps; west front cornice return; rear cornice shadow continuation; corner datum markers and drip blocks.
+
+**Scope:** visual architecture only. No changes to footprint, interaction portals, collision, navigation, mission logic or save data. Godot 4.8 import/parser, headless scene launch and runtime viewport capture are checked by the repository workflow for this commit.
