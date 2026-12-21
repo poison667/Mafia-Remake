@@ -539,3 +539,13 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Journal refreshes after world interactions, story changes, relationship changes and save loading.
 - Journal content must remain scrollable on the 1280×720 validation viewport.
 - Run `tests/field_journal_test.gd` with Godot 4.8 headless on every CI push.
+
+
+## Community profile acceptance
+- Reputation points are awarded only for explicitly completed activities, never for repeated inspection or ordinary conversation.
+- Each activity event ID can award points at most once, including after save/load.
+- Rank is derived from the stored point total and must remain consistent after loading.
+- Rank advancement emits one notification per newly crossed rank.
+- The Field Journal reports rank, points, next-rank distance and unique activity count.
+- Save schema version 3 stores profile points and the unique event ledger; legacy version 1 and 2 saves remain loadable.
+- Run `tests/community_profile_test.gd` with Godot 4.8 headless on every CI push.
