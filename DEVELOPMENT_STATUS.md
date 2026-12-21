@@ -986,3 +986,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** broad dressed-stone apron; pale central approach axis; paired dark border strips; six transverse paving joints; brass entrance-transition inlay; paired edge bands; linear drainage slot and grate bars; four flush corner markers; flush brass civic medallion.
 
 **Scope:** street-level visual integration only. No changes to portal placement, fountain, collision, navigation, mission logic or save data. The repository's Godot 4.8 workflow validates parsing, headless launch and runtime capture for the resulting commit.
+
+
+## M102 — Bell Square public-realm finish
+**Implemented:** paired octagonal lamp feet and brass collars; two flush bench pads with perimeter joints; pale planter coping with brass inset; paired low granite lateral-entry thresholds with iron inset plates and corner shoes; north-edge pale stone course; recessed drainage line with brass grate bars.
+
+**Scope:** visual-only civic-space finishing. Existing fountain, benches, planters, lamps, portals, collision and navigation remain in place. Godot 4.8 CI import/parser, headless scene launch and runtime viewport capture are the validation gates.
