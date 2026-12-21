@@ -784,3 +784,10 @@
 - Added three rear sash bays with stone lintels/sills and restrained brass joinery.
 - Added a compact service door, rear corner quoins, cornice return and shallow paving apron.
 - All additions are static, low-poly and non-colliding; no portal, footprint, route or save-state changes.
+
+
+## M099 — Rear service court
+- Extended the civic square paving language to the reading-room rear elevation with modular stone setts and alternating pale units.
+- Added low edge kerbs, a service-door landing, shallow risers and brass nosing.
+- Added a wall-side drainage channel, brass grate accents, east-corner splash pad and an outward-facing enamel service plaque.
+- All pieces remain static and non-colliding; existing portals, routes, interaction IDs and save data are unchanged.
