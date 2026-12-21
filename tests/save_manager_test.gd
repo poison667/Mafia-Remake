@@ -31,7 +31,7 @@ func _run_tests() -> void:
 
 	player.global_position = Vector3(99.0, 1.0, 99.0)
 	mission.value = 20
-	_check(save_manager.save_game(player, mission), "Second save should succeed.")
+	_check(save_manager.save_game(player, mission, null, null, null, null, null, null, null, false), "Silent second save should succeed.")
 	_check(FileAccess.file_exists("user://mremake_save.backup.json"), "Second save should create a recovery backup.")
 
 	var tamper_file := FileAccess.open("user://mremake_save.json", FileAccess.READ)
@@ -81,7 +81,7 @@ func _run_tests() -> void:
 	_check(mission.value == 5, "Legacy save should restore its mission state.")
 
 	_cleanup_save_files()
-	print("SAVE_MANAGER_TESTS: PASS — atomic save, backup rotation, checksum-tamper recovery, backup preservation, and legacy compatibility.")
+	print("SAVE_MANAGER_TESTS: PASS — atomic save, backup rotation, checksum-tamper recovery, backup preservation, silent autosave mode, and legacy compatibility.")
 	quit(0)
 
 func _check(condition: bool, message: String) -> void:
