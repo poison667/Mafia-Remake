@@ -162,6 +162,7 @@ func _ready() -> void:
 	_build_bell_square_fountain_surround_pass()
 	_build_bell_square_community_civic_furniture_pass()
 	_build_bell_square_streetscape_finish_pass()
+	_build_bell_square_reading_room_side_elevation_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -2276,6 +2277,41 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 	add_child(inscription)
 
 
+
+
+
+func _build_bell_square_reading_room_side_elevation_pass() -> void:
+	# M090: finish the exposed east elevation of the public reading room.
+	# The side wall is visible from the square; details remain static and non-colliding.
+	var stone := Color(0.61, 0.55, 0.45)
+	var pale_stone := Color(0.72, 0.66, 0.54)
+	var dark_glass := Color(0.10, 0.17, 0.20)
+	var brass := Color(0.58, 0.43, 0.23)
+	var iron := Color(0.13, 0.15, 0.15)
+	var wall_x := 59.18
+	# 1. Continuous dressed-stone plinth along the exposed side elevation.
+	_add_streetscape_box(Vector3(wall_x, 0.38, -39.0), Vector3(0.22, 0.52, 11.7), stone)
+	# 2. Upper belt course breaks up the otherwise blank masonry plane.
+	_add_streetscape_box(Vector3(wall_x, 3.42, -39.0), Vector3(0.18, 0.16, 11.8), pale_stone)
+	# 3. Projecting cornice cap gives the side elevation a clear roof termination.
+	_add_streetscape_box(Vector3(wall_x, 8.72, -39.0), Vector3(0.34, 0.24, 12.1), pale_stone)
+	# 4. Three framed side windows establish a regular civic rhythm.
+	for window_z in [-43.0, -39.0, -35.0]:
+		_add_streetscape_box(Vector3(wall_x + 0.035, 5.15, window_z), Vector3(0.18, 2.02, 1.42), stone)
+		# 5. Recessed dark glazing.
+		_add_streetscape_box(Vector3(wall_x + 0.145, 5.18, window_z), Vector3(0.055, 1.62, 1.02), dark_glass)
+		# 6. Pale projecting sill.
+		_add_streetscape_box(Vector3(wall_x + 0.16, 4.12, window_z), Vector3(0.30, 0.14, 1.58), pale_stone)
+		# 7. Brass vertical sash divider.
+		_add_streetscape_box(Vector3(wall_x + 0.18, 5.18, window_z), Vector3(0.07, 1.58, 0.055), brass)
+		# 8. Brass transom rail.
+		_add_streetscape_box(Vector3(wall_x + 0.18, 5.42, window_z), Vector3(0.07, 0.055, 1.02), brass)
+	# 9. Cast-iron rainwater downpipe at the rear corner.
+	_add_streetscape_box(Vector3(wall_x + 0.13, 4.35, -33.35), Vector3(0.10, 8.1, 0.10), iron)
+	# 10. Pipe stand-offs and a stone rain shoe complete the drainage detail.
+	for bracket_y in [0.75, 2.7, 4.7, 6.8, 8.1]:
+		_add_streetscape_box(Vector3(wall_x + 0.22, bracket_y, -33.35), Vector3(0.18, 0.075, 0.16), brass)
+	_add_streetscape_box(Vector3(wall_x + 0.15, 0.22, -33.35), Vector3(0.28, 0.34, 0.26), stone)
 
 
 func _build_bell_square_streetscape_finish_pass() -> void:
