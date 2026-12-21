@@ -895,3 +895,11 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Kept additions low-poly, deterministic and visual-only. No collision, interaction, navigation, portal or save systems were modified.
 - Adjusted `scripts/ci_capture.gd` to temporarily frame Bell Square during the actual runtime screenshot. This is CI-only camera positioning and does not affect the player's normal camera or saved state.
 - Validation gates: Godot 4.8 import/parser, headless main-scene launch, display-backed runtime capture and artifact publication.
+
+
+### M087 validation correction
+
+- Corrected the `_add_streetscape_box` arguments to pass `Color` values while retaining `StandardMaterial3D` resources for mesh overrides.
+- Explicitly typed the seat X coordinate as `float` for Godot 4.8 static analysis.
+- Raised the eight M086 radial inlays above the M087 apron surface so the paving detail is not buried.
+- The initial M087 display-backed run failed at script parsing; the corrected source is committed and requires a fresh CI validation before runtime approval.
