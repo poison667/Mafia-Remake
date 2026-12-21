@@ -442,3 +442,12 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - The service door must remain clear of the east-corner downpipe and must not create a new portal or interaction target.
 - Rear quoins and cornice returns must stay within the existing 18 × 12-unit building envelope.
 - All additions remain static, low-poly and non-colliding; preserve the Compatibility-renderer budget and existing navigation.
+
+
+## M099 rear-court quality gate
+- Rear-court setts must align with the existing square paving grid and remain below the building's decorative plinth datum.
+- Edge kerbs must define the court without narrowing the clear pedestrian route.
+- The service-door landing and shallow risers remain visual-only and must not alter the existing doorway trigger or movement collision.
+- Drainage channel, grate accents and splash pad must align with the east rear corner and avoid z-fighting.
+- The enamel service plaque faces the court and remains decorative, with no new interaction ID.
+- Preserve the Compatibility-renderer budget; require Godot import/parser, headless launch and display-backed capture before visual acceptance.
