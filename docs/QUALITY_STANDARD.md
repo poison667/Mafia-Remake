@@ -414,3 +414,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Roof fixtures must remain low-profile and within the building footprint; avoid blocking the existing parapet and ventilators.
 - Rainwater hopper and shoe must align with the east downpipe.
 - All roof additions remain static and non-colliding for Compatibility-renderer performance.
+
+## M095 — Facade material readability gate
+- Glazing must sit visibly behind stone reveals and retain a distinct material response.
+- Reflections are restrained static accents, not bright emissive panels or fake light sources.
+- Stone, shadow joints, glass and brass must remain visually distinguishable at the default camera distance.
+- Added details must not cover existing mullions, signs, door hardware or usable entrances.
+- Prefer simple box meshes and shared local materials; do not add collision or dynamic lights for decorative trim.
