@@ -840,3 +840,14 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added trade-colour crest medallions and a brass display caption rail.
 - Kept all additions deterministic and visual-only; shop interaction IDs, portal transforms, collision, navigation and save data are unchanged.
 - Automated import/parser, headless launch and display-backed capture are pending.
+
+
+## M083 — Period timber retail doors
+
+- Added stained-oak door leaves to the grocery, bookshop and tailor entrances.
+- Added recessed upper glazed lites with oak stiles and cross rails.
+- Added paired moulded lower panels and narrow perimeter mouldings.
+- Added brass push plates, key escutcheons and three hinge leaves per door.
+- Added brass threshold strips and small trade-name glazing labels.
+- Kept the pass deterministic and visual-only; existing entrance hardware, shop browse targets, portal transforms, collision and save data are unchanged.
+- Godot import/parser, headless scene launch and display-backed runtime capture are pending.
