@@ -765,3 +765,9 @@
 - Improved reading-room upper and ground-floor glazing depth and material separation.
 - Added keystones, sill end-caps, corner quoins and cornice shadow course.
 - Kept the pass static and lightweight.
+
+
+## M096 — Reading-room entrance joinery
+- Refined both oak door leaves with layered mouldings, inset panels, kick plates, glazing divisions and period hardware.
+- Added a divided glazed transom and dressed threshold transition.
+- Kept the existing portal and gameplay wiring unchanged; geometry remains static and non-colliding.
