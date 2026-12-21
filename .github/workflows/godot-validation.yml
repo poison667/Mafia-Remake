@@ -31,6 +31,9 @@ jobs:
       - name: Run save-system regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/save_manager_test.gd
 
+      - name: Run field-journal regression tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/field_journal_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
