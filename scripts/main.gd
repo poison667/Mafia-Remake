@@ -1629,7 +1629,7 @@ func _build_bell_street_door_leaf_pass() -> void:
 		# 1. Solid stained-oak door leaf sits behind the existing brass pull and kick plate.
 		_add_streetscape_box(Vector3(shop_x, 1.12, door_z), Vector3(1.62, 1.92, 0.075), oak)
 		# 2. Recessed upper glazed lite, 3. oak perimeter stiles and 4. cross rail.
-		_add_streetscape_box(Vector3(shop_x, 1.55, door_z - 0.043), Vector3(0.78, 0.64, 0.025), shadow)
+		_add_streetscape_box(Vector3(shop_x, 1.55, door_z - 0.043), Vector3(0.78, 0.64, 0.025), glass)
 		for side in [-1.0, 1.0]:
 			_add_streetscape_box(Vector3(shop_x + side * 0.46, 1.55, door_z - 0.065), Vector3(0.075, 0.78, 0.045), oak_light)
 		_add_streetscape_box(Vector3(shop_x, 1.55, door_z - 0.065), Vector3(0.88, 0.075, 0.045), oak_light)
