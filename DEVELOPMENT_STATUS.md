@@ -945,3 +945,10 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added a small roof hatch and louver slats to the existing ventilators.
 - Finished the east rainwater hopper, lower shoe and pipe strap.
 - All additions are visual-only and non-colliding; existing routes, portal and building interactions are unchanged.
+
+## M095 — Reading-room material readability
+- Added recessed upper-window reveals and two inset glazing panes per bay.
+- Added restrained glass reflection strips, lintel keystones and brass sill end-caps.
+- Added upper corner quoins and a continuous shadow course below the cornice.
+- Refined ground-floor display glazing with darker inset panels and reflected panes.
+- Uses dedicated static materials and simple box meshes; no new lights, collision or gameplay dependencies.
