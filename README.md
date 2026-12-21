@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**M091 — Bell Square reading-room entrance frontage.** The public reading room now has a defined limestone entrance surround, paired oak door leaves, glazed upper panels, brass hardware, a dressed threshold and shallow approach steps, paired lantern fittings, and an enamel civic plaque. The M090 east elevation and M091 principal frontage now form a coordinated exterior treatment. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. GitHub Actions validates imports, script parsing, main-scene launch, and captures the actual player-camera runtime.
+**M105 — Bell Square building-to-street transitions.** The reading room now has coordinated front, side and rear paving aprons, perimeter stone bands, expansion joints, corner transitions and a brass entrance threshold detail. The public reading room now has a defined limestone entrance surround, paired oak door leaves, glazed upper panels, brass hardware, a dressed threshold and shallow approach steps, paired lantern fittings, and an enamel civic plaque. The M090 east elevation and M091 principal frontage now form a coordinated exterior treatment. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. GitHub Actions validates imports, script parsing, main-scene launch, and captures the actual player-camera runtime.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
