@@ -396,14 +396,15 @@ func _build_bell_street_public_realm_pass() -> void:
 func _build_bell_street_civic_street_composition() -> void:
 	# M076: a compact period street-furniture pass. All props are visual-only;
 	# the central pedestrian line and existing doorway approaches remain clear.
-	var iron := _facade_material(Color(0.12, 0.14, 0.14))
-	var brass := _facade_material(Color(0.63, 0.48, 0.27))
-	var stone := _facade_material(Color(0.48, 0.43, 0.35))
-	var enamel_red := _facade_material(Color(0.48, 0.13, 0.10))
-	var dark_glass := _facade_material(Color(0.12, 0.19, 0.21))
+	var iron := Color(0.12, 0.14, 0.14)
+	var brass := Color(0.63, 0.48, 0.27)
+	var stone := Color(0.48, 0.43, 0.35)
+	var enamel_red := Color(0.48, 0.13, 0.10)
+	var dark_glass := Color(0.12, 0.19, 0.21)
 	# 1–2. Paired stone tree pits and 3–4. compact street trees frame the block.
 	for side in [-1.0, 1.0]:
-		var tree_x := side * 46.0
+		var side_value: float = float(side)
+		var tree_x: float = side_value * 46.0
 		_add_streetscape_box(Vector3(tree_x, 0.15, 13.2), Vector3(1.85, 0.30, 1.85), stone)
 		_add_streetscape_box(Vector3(tree_x, 0.32, 13.2), Vector3(1.52, 0.08, 1.52), _facade_material(Color(0.20, 0.17, 0.13)))
 		var trunk := MeshInstance3D.new()
@@ -493,11 +494,12 @@ func _build_bell_street_civic_street_composition() -> void:
 	# 10. Two short enamel direction plates finish the street corners without
 	# introducing new collision or narrowing the existing walkable approach.
 	for side in [-1.0, 1.0]:
-		var sign_x := side * 48.0
+		var side_value: float = float(side)
+		var sign_x: float = side_value * 48.0
 		_add_streetscape_box(Vector3(sign_x, 1.30, 13.0), Vector3(0.10, 2.6, 0.10), iron)
 		_add_streetscape_box(Vector3(sign_x, 2.32, 13.0), Vector3(0.92, 0.34, 0.12), brass)
 		var direction := Label3D.new()
-		direction.text = "BELL ST" if side < 0.0 else "TOWN"
+		direction.text = "BELL ST" if side_value < 0.0 else "TOWN"
 		direction.position = Vector3(sign_x, 2.32, 12.92)
 		direction.font_size = 13
 		direction.modulate = Color(0.16, 0.16, 0.14)
