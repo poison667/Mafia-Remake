@@ -619,3 +619,7 @@ The M095 pass refines the reading-room front elevation at x≈41–59 and z≈�
 
 ### M096 — Reading-room entrance assembly
 The main entrance retains its original portal position and opening. The visible joinery is layered over the existing double-leaf arrangement: oak panel mouldings, inset lower panels, brass kick plates and pulls, iron hinge leaves, divided upper glazing and a framed transom. The threshold uses a brass nosing and stone end blocks. The details are decorative only and do not alter access or collision.
+
+
+### M097 — East elevation detailing
+The reading room's exposed east wall retains its three original side windows and rear-corner rainwater pipe. M097 adds recessed reveal strips, lintel caps, sill brackets, a defined plinth joint and cap, corner quoins, pipe clips and cleanout detail, plus stone drip blocks at both upper corners. A low apron ties the wall visually into the square paving. All pieces are decorative and non-colliding.
