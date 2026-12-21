@@ -606,3 +606,6 @@ M087 follow-up correction: streetscape helper calls now receive `Color` values w
 - Existing display windows remain centred at x≈44.9 and 55.1. New jambs flank each opening; lintels sit near y≈3.13 and projecting sills near y≈0.48.
 - Brass transoms and iron mullions overlay the existing glazing as static trim; sill support brackets sit below the glass line.
 - No collision, portal, destination, or interaction changes.
+
+## M093 — Bell Square reading-room upper elevation
+The public reading room at approximately (50, 0, -39) receives a second-stage front elevation above the M092 ground-floor finish. The upper work is laid out across the 18-unit frontage, with three sash bays centred near x=44.65, 50.0 and 55.35. Stone surrounds, recessed dark glazing, brass transom rails and iron mullions establish the window module. Paired end pilasters and four narrow recessed masonry panels balance the openings. A layered cornice at approximately y=8.6, dentil blocks, a raised central parapet and two low roof ventilators complete the roof silhouette. The pass is decorative, static and non-colliding; the original portal and side elevation remain intact.
