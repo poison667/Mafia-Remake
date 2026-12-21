@@ -597,3 +597,12 @@ M087 follow-up correction: streetscape helper calls now receive `Color` values w
 - Threshold landing: centred near (50, -45.92), with shallow approach course extending to z≈-46.55.
 - Paired lantern fittings flank the portal; an enamel civic plaque sits on the east side of the entrance composition.
 - All M091 elements are non-colliding. The entrance portal, destination transform, square routes and existing sign remain unchanged.
+
+
+## Reading room ground-floor facade — M092
+- Principal frontage remains centred at x=50, z≈-45.25.
+- Continuous plinth spans x≈41.25–58.75 at y≈0.34; projecting cap at y≈0.61; upper stringcourse at y≈3.22.
+- End pilasters sit near x≈41.55 and 58.45.
+- Existing display windows remain centred at x≈44.9 and 55.1. New jambs flank each opening; lintels sit near y≈3.13 and projecting sills near y≈0.48.
+- Brass transoms and iron mullions overlay the existing glazing as static trim; sill support brackets sit below the glass line.
+- No collision, portal, destination, or interaction changes.
