@@ -877,3 +877,12 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added paired cast-iron bollards at the outer ends of the retail row.
 - Kept all new geometry visual-only and non-colliding; the bus stop, shop prompts, doorway clearances, portal transforms, navigation, and save state are unchanged.
 - Validation pending: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime screenshot capture.
+
+
+## M086 — Bell Square civic focal point
+
+- Added a compact octagonal stone fountain at the centre of the existing public square.
+- Added a layered basin, still-water surface, brass rim, stepped pedestal, upper bowl and finial.
+- Added eight radial paving inlays and a Bell Square dedication tablet facing the reading-room approach.
+- All elements are deterministic, low-poly and visual-only. No collision, lighting, interaction, portal, navigation, or save systems were changed.
+- Validation: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture.
