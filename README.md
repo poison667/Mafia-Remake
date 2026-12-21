@@ -560,3 +560,7 @@ The public reading-room entrance now has layered oak door mouldings, recessed lo
 
 ### M097 — Reading-room east elevation finish
 The exposed east elevation now has deeper window reveals, pale lintel caps, sill support brackets, a plinth shadow joint and cap, alternating corner quoins, refined downpipe clips and cleanout cover, upper corner drip blocks, and a continuous low stone apron. Existing windows, drainage alignment and all gameplay access remain unchanged.
+
+
+## M098 — Reading-room rear elevation
+The rear wall now continues the civic building's dressed-stone plinth, belt course, sash-window language, service access, corner quoins and returned cornice. The north-facing elevation uses restrained static geometry and shared period materials; it does not alter the building footprint, portal, collision, navigation or save data.
