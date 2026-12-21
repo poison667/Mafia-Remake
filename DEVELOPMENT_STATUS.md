@@ -1010,3 +1010,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** front, west-side, east-side and rear dressed-stone apron panels; matching pale perimeter bands; dark expansion joints; transverse paving joints; four shallow corner stones; brass entrance threshold bar; paired iron end shoes.
 
 **Scope:** static, non-colliding ground-plane integration around the public reading room. Existing door portals, collision, pedestrian routes, square furniture, fountain and save data are unchanged. Godot 4.8 CI import/parser, headless scene launch and runtime viewport capture remain the acceptance gates.
+
+
+## M106 — Reading-room facade base material transitions
+**Implemented:** recessed plinth shadow line; lower cap highlight; modular plinth joints; recessed display-window spandrels; pale sill rails; dark glazing gaskets; controlled glass highlights; brass sill end-pins; front-corner plinth returns; side-base shadow joints; connecting brass datum line; and low corner end shoes.
+
+All additions are static, non-colliding visual geometry. Existing windows, entrance portal, building collision and public-square circulation remain unchanged. Godot 4.8 CI gates determine parser, scene-launch and runtime-capture status.
