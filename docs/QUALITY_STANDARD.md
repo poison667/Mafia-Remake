@@ -258,3 +258,11 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Existing storefront lettering, awnings, lanterns, browse prompts, and interior transitions must remain intact.
 - Props remain low-poly and use no additional real-time lights or collision bodies.
 - Godot 4.8 parser, headless main-scene launch, and display-backed capture must pass before visual acceptance.
+
+
+## M078 roofline acceptance
+
+- Bell Street shop roofs should read as finished mid-century commercial buildings, not flat unarticulated boxes.
+- Shared coping and cornice details should align across the block; parapet silhouettes should vary by business.
+- Chimneys, vents, hatch details, and finials remain low-poly and visual-only.
+- New roof geometry must not change doorway clearance, collision, interaction positions, or pedestrian circulation.
