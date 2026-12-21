@@ -660,3 +660,9 @@
 - Completed the Bell Street side-elevation and corner-detail pass with wrapped quoins, corner piers, returned stringcourses and parapet coping.
 - Added recessed side sash assemblies, stone sills/brackets, rear rainwater stacks, selected service-door/ventilator variants, and corner lantern plaques.
 - Kept the additions deterministic, low-poly and visual-only; no collision or gameplay geometry changed.
+
+## M081
+
+- Refined central Bell Street property boundaries with recessed party-wall seams, dressed seam beads and returned plinths.
+- Added cornice/belt-course end treatments, threshold stones, address tablets, selected service grilles and parapet seam caps.
+- Kept the pass deterministic, low-poly and visual-only.
