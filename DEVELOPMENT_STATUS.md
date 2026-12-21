@@ -1026,3 +1026,7 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 
 ## Save integrity and recovery — M108
 **Implemented:** save files now use schema version 2, timestamps and SHA-256 integrity checks. Writes stage a temporary file and replace the primary only after a successful flush. Each successful replacement preserves the previous primary as a recovery backup. Loads validate the complete payload before changing live game state, reject invalid checksums and unreasonable player coordinates, and automatically recover from the backup when the primary is damaged. Recovery restores the primary without overwriting the valid backup. Version-one saves remain supported. Added an automated Godot test covering first/second saves, backup rotation, checksum tampering, recovery, backup preservation and legacy compatibility. The GitHub Actions workflow now runs this regression test before launching the game.
+
+
+## Autosave and story checkpoints — M109
+**Implemented:** active gameplay now creates a silent autosave every 240 seconds. Completing the opening neighborhood mission or any Town Chronicle chapter also writes a checkpoint. The pause-menu quit action writes a final checkpoint before exiting. Manual save/load feedback remains visible; autosaves do not interrupt play with dialogue. Autosave write failures are logged as warnings, and the M108 checksum/backup recovery path remains in use.
