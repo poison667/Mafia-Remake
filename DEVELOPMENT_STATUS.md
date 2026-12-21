@@ -777,3 +777,12 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added a pillar post box, glazed telephone kiosk, public clock, fire hydrant, civic notice case, and paired enamel direction plates.
 - Kept all additions visual-only; existing collision, navigation, door targets, and road geometry are unchanged.
 - Pending automated Godot 4.8 validation and actual runtime capture.
+
+## M077 — Bell Street shop-window merchandising
+- Grocery: produce crates, coloured produce forms, and a fresh-daily window board.
+- Bookshop: three display shelves, varied upright book spines, and a brass reading lamp.
+- Tailor: display form, garment rail with coat silhouettes, and folded fabric bolts.
+- Added a shared brass display rail to unify the window exhibits.
+- Existing shop entrances, interaction IDs, interior rooms, and collision remain unchanged.
+- M076 follow-up: corrected typed street-composition values and helper colour arguments after runtime capture exposed those issues. The original M076 workflow's parser and headless stages passed, but its display-backed capture failed; revalidation is required.
+- M077 validation and runtime capture pending.
