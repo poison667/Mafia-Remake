@@ -708,3 +708,10 @@
 - Added an octagonal paving apron, stone and brass rings, four approach stones, paired stone seats, drain grilles, lantern plinths and brass paving studs.
 - Changed the runtime capture framing to show Bell Square and its fountain rather than the default Bell Street spawn view.
 - Preserved gameplay camera behaviour, collision, interaction targets, portals, navigation and save data.
+
+
+### M087 validation correction
+
+- Fixed fountain-surround color argument typing and explicit seat-coordinate typing.
+- Raised radial fountain inlays to remain visible above the apron.
+- Fresh Godot CI validation pending.
