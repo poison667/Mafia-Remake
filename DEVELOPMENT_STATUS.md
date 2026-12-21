@@ -966,3 +966,7 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added sill support brackets and refined the plinth-to-wall transition with a shadow joint and projecting cap.
 - Added alternating corner quoins, downpipe clips, a cleanout cover, upper corner drip blocks and a low stone apron.
 - Preserved the existing window openings, downpipe alignment, portal and square circulation. All additions are static and non-colliding.
+
+
+## M098 — Completed reading-room envelope
+M098 closes the rear elevation with three sash bays, a discreet service door, continuous masonry datums, corner quoins and a returned cornice. This completes the architectural detailing pass around the reading room's four elevations.
