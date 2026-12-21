@@ -6462,13 +6462,13 @@ func _build_bell_square_reading_room_rear_service_court_pass() -> void:
 	_add_reading_room_material_box(Vector3(59.05, 0.12, -32.48), Vector3(0.78, 0.10, 0.72), kerb)
 	_add_reading_room_material_box(Vector3(58.55, 0.105, -32.12), Vector3(0.10, 0.045, 0.72), iron)
 	# 10. An enamel service plate identifies the staff-side entrance without adding an interaction.
-	_add_reading_room_material_box(Vector3(57.25, 2.65, -33.075), Vector3(0.82, 0.36, 0.045), iron)
-	_add_reading_room_material_box(Vector3(57.25, 2.65, -33.105), Vector3(0.70, 0.25, 0.018), enamel)
+	_add_reading_room_material_box(Vector3(57.25, 2.65, -32.72), Vector3(0.82, 0.36, 0.045), iron)
+	_add_reading_room_material_box(Vector3(57.25, 2.65, -32.69), Vector3(0.70, 0.25, 0.018), enamel)
 	# 11. Brass inscription bars and 12. stone end blocks finish the plaque as static trim.
 	for bar_y in [2.57, 2.72]:
-		_add_reading_room_material_box(Vector3(57.25, bar_y, -33.12), Vector3(0.42, 0.018, 0.012), brass)
+		_add_reading_room_material_box(Vector3(57.25, bar_y, -32.665), Vector3(0.42, 0.018, 0.012), brass)
 	for side in [-1.0, 1.0]:
-		_add_reading_room_material_box(Vector3(57.25 + side * 0.49, 2.65, -33.10), Vector3(0.08, 0.40, 0.06), kerb)
+		_add_reading_room_material_box(Vector3(57.25 + side * 0.49, 2.65, -32.69), Vector3(0.08, 0.40, 0.06), kerb)
 
 
 func _build_bell_square_reading_room_side_elevation_finish_pass() -> void:
