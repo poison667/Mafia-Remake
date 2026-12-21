@@ -371,3 +371,9 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Use restrained period materials: dark iron, deep green enamel, oak, brass, and aged paper.
 - Keep public-information text readable at close range without adding expensive lighting or transparent glass layers.
 - Preserve existing square interactions and all pedestrian clearance; props remain non-colliding.
+
+
+## M089 streetscape quality gate
+- Public furniture must remain subordinate to the fountain and preserve clear pedestrian approaches.
+- Use low-profile stone, iron, enamel, and brass details with restrained geometry counts.
+- No new dynamic lights, physics bodies, or per-frame updates for static furniture.
