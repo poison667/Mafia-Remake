@@ -29,16 +29,7 @@ func _run_tests() -> void:
 	root.add_child(save_manager)
 	var player := CharacterBody3D.new()
 	root.add_child(player)
-	var mission := Node.new()
-	mission.set_script(load("res://tests/dummy_save_state.gd")) if ResourceLoader.exists("res://tests/dummy_save_state.gd") else null
-	if mission.get_script() == null:
-		mission.set_meta("value", 0)
-		mission.set_script(null)
-		var save_stub := RefCounted.new()
-		_check(save_stub != null, "Save fixture should initialize.")
-		# Use a minimal Node script-compatible state object supplied by the test below.
-		mission.free()
-		mission = _create_mission_stub()
+	var mission = load("res://tests/profile_save_stub.gd").new()
 	root.add_child(mission)
 	_check(save_manager.save_game(player, mission, null, null, null, null, null, null, null, true, profile), "Profile-aware save should succeed.")
 	profile.standing_points = 0
