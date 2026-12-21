@@ -296,3 +296,15 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Parapet seam caps must remain within the existing roof silhouette.
 - The pass is central-city only, deterministic, low-poly and non-colliding; no navigation, interaction IDs, save fields or building dimensions change.
 - Verify the result in both rotated and unrotated Bell Street rows using the display-backed main-scene capture.
+
+
+## M082 entrance-detail acceptance checks
+
+- The new limestone jambs and lintel must frame the existing central entrance without covering the adjacent display windows.
+- Transom glazing and brass muntins must sit above the door leaf and remain visually separate from the main shop sign.
+- Door pull and kick plate must remain shallow decorative meshes and must not change collision or doorway clearance.
+- Number and opening-hours plaques must remain legible at normal third-person street distance and must not be confused with interaction prompts.
+- Trade crests must use the matching grocery, bookshop and tailor accent colours.
+- The caption rail must remain below the window merchandise and not obscure the shop's browse target.
+- The pass must remain deterministic, low-poly and visual-only; no new collision, lights, portal transforms, interaction IDs or save fields.
+- Validate with Godot 4.8 import/parser, headless main-scene launch and an actual display-backed runtime capture.
