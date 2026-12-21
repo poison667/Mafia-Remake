@@ -584,6 +584,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 			_add_bell_street_facade_depth_pass(body, dimensions, front_z, wood)
 			_add_bell_street_upper_window_pass(body, dimensions, front_z)
 			_add_bell_street_corner_elevation_pass(body, dimensions)
+			_add_bell_street_masonry_transition_pass(body, dimensions, front_z)
 	add_child(body)
 
 
@@ -838,6 +839,69 @@ func _add_bell_street_corner_elevation_pass(body: Node3D, dimensions: Vector3) -
 		_add_facade_box(body, Vector3(0.08, 0.24, 0.20), Vector3(corner_x + side_value * 0.18, lantern_y, -depth * 0.5 + 0.62), brass)
 		if variant == 1 or variant == 3:
 			_add_facade_box(body, Vector3(0.045, height - 0.80, 0.045), Vector3(side_value * (width * 0.5 - 0.30), 0, 0), limestone)
+
+
+func _add_bell_street_masonry_transition_pass(body: Node3D, dimensions: Vector3, front_z: float) -> void:
+	# M081: articulate the joins between neighbouring commercial properties and their street-level bases.
+	# Every addition is a shallow mesh attached to the existing building body.
+	var width: float = dimensions.x
+	var height: float = dimensions.y
+	var depth: float = dimensions.z
+	var stone := _facade_material(Color(0.64, 0.56, 0.45))
+	var pale := _facade_material(Color(0.73, 0.66, 0.54))
+	var dark := _facade_material(Color(0.12, 0.14, 0.14))
+	var brass := _facade_material(Color(0.64, 0.48, 0.27))
+	var shadow := _facade_material(Color(0.10, 0.105, 0.10))
+	var variant: int = posmod(int(abs(width * 11.0 + height * 3.0 + depth)), 3)
+
+	# 1. Recessed party-wall seams make each building read as an individual property.
+	for side in [-1.0, 1.0]:
+		var seam_x: float = float(side) * (width * 0.5 - 0.055)
+		_add_facade_box(body, Vector3(0.055, height - 0.68, 0.035), Vector3(seam_x, 0, front_z - 0.145), shadow)
+		# 2. Stone seam beads give the joint a fine dressed edge.
+		_add_facade_box(body, Vector3(0.035, height - 0.78, 0.045), Vector3(seam_x + float(side) * 0.055, 0, front_z - 0.18), pale)
+
+		# 3. Ground-floor plinth returns visually connect the front base to the side wall.
+		_add_facade_box(body, Vector3(0.34, 0.42, 0.34), Vector3(float(side) * (width * 0.5 + 0.02), -height * 0.5 + 0.34, front_z + 0.02), stone)
+		# 4. Plinth capstones create a crisp transition below the shop glazing.
+		_add_facade_box(body, Vector3(0.42, 0.075, 0.40), Vector3(float(side) * (width * 0.5 + 0.02), -height * 0.5 + 0.58, front_z - 0.02), pale)
+
+	# 5. A stepped cornice end block closes each horizontal roof band at the property edge.
+	for side in [-1.0, 1.0]:
+		var edge_x: float = float(side) * (width * 0.5 - 0.14)
+		_add_facade_box(body, Vector3(0.38, 0.30, 0.34), Vector3(edge_x, height * 0.5 - 0.56, front_z - 0.12), stone)
+		_add_facade_box(body, Vector3(0.48, 0.075, 0.42), Vector3(edge_x, height * 0.5 - 0.38, front_z - 0.16), brass)
+
+	# 6. A continuous intermediate belt receives small end stops rather than an abrupt cutoff.
+	var belt_y: float = -height * 0.5 + 2.42
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.24, 0.16, 0.22), Vector3(float(side) * (width * 0.5 + 0.06), belt_y, front_z - 0.12), pale)
+
+	# 7. Doorway thresholds gain dressed end stones aligned to the existing entrance opening.
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.18, 0.24, 0.24), Vector3(float(side) * 0.72, -height * 0.5 + 0.16, front_z - 0.20), stone)
+
+	# 8. Selected properties receive a narrow enamel address tablet beside the entrance.
+	if variant != 1:
+		var plaque_x: float = -width * 0.5 + 0.62
+		var plaque_y: float = -height * 0.5 + 2.15
+		_add_facade_box(body, Vector3(0.12, 0.42, 0.34), Vector3(plaque_x, plaque_y, front_z - 0.22), dark)
+		_add_facade_box(body, Vector3(0.055, 0.30, 0.24), Vector3(plaque_x - 0.08, plaque_y, front_z - 0.26), brass)
+		for line in range(3):
+			_add_facade_box(body, Vector3(0.025, 0.025, 0.14), Vector3(plaque_x - 0.12, plaque_y + 0.09 - float(line) * 0.09, front_z - 0.30), pale)
+
+	# 9. A compact wall service grille adds a practical ground-floor detail to selected blocks.
+	if variant == 0:
+		var grille_x: float = width * 0.5 - 0.62
+		var grille_y: float = -height * 0.5 + 1.05
+		_add_facade_box(body, Vector3(0.62, 0.42, 0.10), Vector3(grille_x, grille_y, front_z - 0.16), dark)
+		for slat in range(5):
+			_add_facade_box(body, Vector3(0.035, 0.32, 0.055), Vector3(grille_x - 0.24 + float(slat) * 0.12, grille_y, front_z - 0.22), brass)
+
+	# 10. The parapet receives a shallow centre joint and paired cap bosses for a finished skyline seam.
+	_add_facade_box(body, Vector3(0.06, 0.12, 0.34), Vector3(0, height * 0.5 + 0.22, front_z - 0.10), shadow)
+	for side in [-1.0, 1.0]:
+		_add_facade_box(body, Vector3(0.16, 0.16, 0.18), Vector3(float(side) * (width * 0.5 - 0.26), height * 0.5 + 0.24, front_z - 0.18), brass)
 
 
 func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
