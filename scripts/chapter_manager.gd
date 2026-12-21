@@ -34,6 +34,57 @@ const CHAPTERS := [
 			{"target":"reading_room_catalogue","objective":"Cross-check the public reading room catalogue."},
 			{"target":"ida_mercer","objective":"Deliver the completed town history to Ida."}
 		]
+
+	},
+	{
+		"title": "Chapter IV — Letters Across Town",
+		"reward": 34,
+		"steps": [
+			{"target":"westfield_post_counter","objective":"Ask the post counter about the old neighbourhood delivery routes."},
+			{"target":"civic_mail_shelves","objective":"Review the civic office's archived mail shelves."},
+			{"target":"westfield_post_boxes","objective":"Check the public post boxes for the dated route notices."},
+			{"target":"ida_mercer","objective":"Return to Ida with the verified postal history."}
+		]
+	},
+	{
+		"title": "Chapter V — The Country Almanac",
+		"reward": 38,
+		"steps": [
+			{"target":"northline_visitor_reception","objective":"Visit the Northline visitor centre and ask about regional records."},
+			{"target":"northline_visitor_wall_map","objective":"Compare the marked countryside routes on the regional map."},
+			{"target":"willow_lake_nature_board","objective":"Read the Willow Lake nature guide and seasonal notes."},
+			{"target":"ida_mercer","objective":"Bring the countryside notes back to Ida."}
+		]
+	},
+	{
+		"title": "Chapter VI — The Goods Ledger",
+		"reward": 42,
+		"steps": [
+			{"target":"northline_depot_manifest","objective":"Inspect the Northline goods depot manifest."},
+			{"target":"northline_depot_inventory","objective":"Check the depot's recorded inventory categories."},
+			{"target":"northline_delivery_route_board","objective":"Review the regional delivery route board."},
+			{"target":"ida_mercer","objective":"Deliver the reconciled goods ledger to Ida."}
+		]
+	},
+	{
+		"title": "Chapter VII — The Last Timetable",
+		"reward": 46,
+		"steps": [
+			{"target":"bell_street_east_station","objective":"Visit Bell Street East station and inspect its public history."},
+			{"target":"station_service_board","objective":"Read the station service board and route information."},
+			{"target":"northline_fields_station","objective":"Check the Northline Fields rural platform records."},
+			{"target":"ida_mercer","objective":"Return the completed railway timeline to Ida."}
+		]
+	},
+	{
+		"title": "Chapter VIII — A Living Landscape",
+		"reward": 52,
+		"steps": [
+			{"target":"ridgeview_reserve_survey","objective":"Read the Ridgeview community wildlife survey."},
+			{"target":"ridgeview_reserve_observation_deck","objective":"Visit the reserve observation deck and compare the habitat notes."},
+			{"target":"willow_lake_bird_hide","objective":"Inspect the Willow Lake birdwatching shelter and its visitor guidance."},
+			{"target":"ida_mercer","objective":"Present the completed landscape record to Ida."}
+		]
 	}
 ]
 
@@ -83,8 +134,28 @@ func get_current_objective() -> String:
 	var steps: Array = chapter["steps"]
 	return String(steps[step_index]["objective"])
 
+func get_campaign_progress() -> Dictionary:
+	var total_steps := 0
+	var completed_steps := 0
+	for index in range(CHAPTERS.size()):
+		var steps: Array = CHAPTERS[index]["steps"]
+		total_steps += steps.size()
+		if index < chapter_index or completed:
+			completed_steps += steps.size()
+		elif index == chapter_index:
+			completed_steps += step_index
+	return {
+		"chapter_index": chapter_index,
+		"chapter_count": CHAPTERS.size(),
+		"completed_chapters": completed_chapters,
+		"completed_steps": completed_steps,
+		"total_steps": total_steps,
+		"fraction": float(completed_steps) / float(maxi(1, total_steps))
+	}
+
 func get_save_data() -> Dictionary:
 	return {
+		"schema_version": 2,
 		"chapter_index": chapter_index,
 		"step_index": step_index,
 		"completed_chapters": completed_chapters,
@@ -106,9 +177,15 @@ func load_save_data(data: Dictionary) -> void:
 	_emit_status()
 
 func _emit_status() -> void:
+	var progress := get_campaign_progress()
+	var progress_line := "Campaign: %d / %d chapters  |  %d / %d objectives" % [
+		int(progress["completed_chapters"]),
+		int(progress["chapter_count"]),
+		int(progress["completed_steps"]),
+		int(progress["total_steps"])
+	]
 	if completed:
-		chapter_changed.emit("THE BELL STREET ARCHIVE", get_current_objective())
+		chapter_changed.emit("THE BELL STREET ARCHIVE", get_current_objective() + "\n" + progress_line)
 		return
 	var chapter: Dictionary = CHAPTERS[chapter_index]
-	var steps: Array = chapter["steps"]
-	chapter_changed.emit(String(chapter["title"]), get_current_objective() + "\nProgress: %d / %d chapters complete" % [completed_chapters, CHAPTERS.size()])
+	chapter_changed.emit(String(chapter["title"]), get_current_objective() + "\n" + progress_line)
