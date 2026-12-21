@@ -469,3 +469,10 @@ The grocery, bookshop, and tailor now have distinct street-facing window exhibit
 - M078 adds a ten-part roofline kit to the three Bell Street shops: coping, cornices, varied parapets, chimney stacks and caps, ventilators, roof access hatch, brass pull plate, corner piers, and finial details.
 - These additions are lightweight visual geometry; shop entrances, interaction points, collision, and pedestrian routes are unchanged.
 - Runtime screenshot publication is accepted only when the GitHub Actions capture step succeeds.
+
+
+## Latest visual work — M079
+
+- M079 refines Bell Street upper-storey sash windows with layered stone architraves, inner shadow reveals, brass mullions and meeting rails, projecting sills, sill brackets, keystones, apron panels, selected iron guards, and brass corner bosses.
+- The pass applies only to upper floors of the central Bell Street building kit; ground-floor shop glazing and entrances are unchanged.
+- All details are lightweight visual geometry and do not add collision or change navigation.
