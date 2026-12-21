@@ -808,3 +808,13 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - The pass skips the ground-floor retail openings, preserving shop windows, doors, and interaction positions.
 - Geometry remains low-poly and visual-only; building collision and pedestrian navigation are unchanged.
 - Validation is pending the M079 GitHub Actions Godot parser, headless scene, and runtime capture workflow.
+
+## M080 — Corner architecture and side elevations
+
+- Added a dedicated central-city side-elevation pass to the existing procedural facade pipeline.
+- Wrapped corner piers, alternating masonry quoins and two horizontal stringcourses around both side elevations.
+- Added recessed upper side sash windows with stone surrounds, shadow reveals, brass meeting rails, projecting sills and paired brackets.
+- Returned parapet coping across the side-wall roof edge; added rear-corner rainwater stacks, brackets and shoes.
+- Added deterministic variants for recessed service doors, ventilator panels, vertical facade joints and corner lantern plaques.
+- All additions are non-colliding visual meshes; building footprints, doors, navigation, interactions and save data are unchanged.
+- Automated parser, headless scene and display-backed capture validation are pending for this commit.
