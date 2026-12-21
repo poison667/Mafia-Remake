@@ -2277,10 +2277,14 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 func _build_bell_square_fountain_surround_pass() -> void:
 	# M087: complete the civic focal point with a restrained stone surround and seating.
 	var center := Vector3(48.0, 0.0, -24.0)
-	var pale_stone := _facade_material(Color(0.62, 0.57, 0.48))
-	var warm_stone := _facade_material(Color(0.43, 0.40, 0.34))
-	var dark_iron := _facade_material(Color(0.13, 0.15, 0.15))
-	var brass := _facade_material(Color(0.58, 0.43, 0.23))
+	var pale_stone_color := Color(0.62, 0.57, 0.48)
+	var warm_stone_color := Color(0.43, 0.40, 0.34)
+	var dark_iron_color := Color(0.13, 0.15, 0.15)
+	var brass_color := Color(0.58, 0.43, 0.23)
+	var pale_stone := _facade_material(pale_stone_color)
+	var warm_stone := _facade_material(warm_stone_color)
+	var dark_iron := _facade_material(dark_iron_color)
+	var brass := _facade_material(brass_color)
 	# 1. Broad octagonal paving apron; its low profile remains flush with the square.
 	var apron := MeshInstance3D.new()
 	var apron_mesh := CylinderMesh.new()
@@ -2314,21 +2318,21 @@ func _build_bell_square_fountain_surround_pass() -> void:
 	add_child(inner_ring)
 	# 4. Four broad approach stones align the apron with the square's main axes.
 	for axis in [-1.0, 1.0]:
-		_add_streetscape_box(center + Vector3(axis * 6.0, 0.095, 0), Vector3(1.65, 0.035, 2.2), pale_stone)
+		_add_streetscape_box(center + Vector3(axis * 6.0, 0.095, 0), Vector3(1.65, 0.035, 2.2), pale_stone_color)
 		_add_streetscape_box(center + Vector3(0, 0.095, axis * 6.0), Vector3(2.2, 0.035, 1.65), pale_stone)
 	# 5. Two low-backed stone seats on the east and west sides of the apron.
 	for side in [-1.0, 1.0]:
-		var seat_x := center.x + side * 7.2
-		_add_streetscape_box(Vector3(seat_x, 0.24, center.z), Vector3(2.1, 0.34, 0.72), warm_stone)
+		var seat_x: float = center.x + side * 7.2
+		_add_streetscape_box(Vector3(seat_x, 0.24, center.z), Vector3(2.1, 0.34, 0.72), warm_stone_color)
 		_add_streetscape_box(Vector3(seat_x, 0.48, center.z - 0.27), Vector3(2.1, 0.18, 0.16), pale_stone)
 		# 6. Brass end caps make the seat edges read as finished civic furniture.
 		for end_sign in [-1.0, 1.0]:
-			_add_streetscape_box(Vector3(seat_x + end_sign * 0.96, 0.49, center.z), Vector3(0.08, 0.055, 0.78), brass)
+			_add_streetscape_box(Vector3(seat_x + end_sign * 0.96, 0.49, center.z), Vector3(0.08, 0.055, 0.78), brass_color)
 	# 7. Four compact iron drain grilles sit just outside the apron.
 	for side_x in [-1.0, 1.0]:
 		for side_z in [-1.0, 1.0]:
 			var grate_at := center + Vector3(side_x * 5.8, 0.105, side_z * 5.8)
-			_add_streetscape_box(grate_at, Vector3(0.72, 0.025, 0.48), dark_iron)
+			_add_streetscape_box(grate_at, Vector3(0.72, 0.025, 0.48), dark_iron_color)
 			# 8. Three inset bars give each grille a readable cast-iron pattern.
 			for bar_index in range(3):
 				_add_streetscape_box(grate_at + Vector3(-0.22 + float(bar_index) * 0.22, 0.018, 0), Vector3(0.035, 0.018, 0.40), brass)
