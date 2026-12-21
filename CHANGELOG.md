@@ -729,3 +729,10 @@
 - Added four low stone bollards with brass cap details to articulate the north approach.
 - Added a three-loop cast-iron bicycle stand and a low enamel-and-brass reading-room direction marker.
 - Preserved existing public-square interactions and pedestrian circulation; all new geometry is visual-only.
+
+
+## M090 — Reading room side elevation
+- Added a dressed-stone plinth, upper belt course, and projecting cornice to the exposed east elevation.
+- Added three recessed side windows with stone surrounds, sills, brass vertical sash dividers, and transom rails.
+- Added a cast-iron rainwater stack with stand-off brackets and a stone rain shoe.
+- Kept all additions static and non-colliding.
