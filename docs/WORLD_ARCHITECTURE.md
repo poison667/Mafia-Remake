@@ -543,3 +543,8 @@ The three original Bell Street retail fronts now share a coherent entrance assem
 ## M083 — Timber retail door assemblies
 
 The three Bell Street retail entrances now have distinct door leaves within the M082 limestone entrance surrounds. Each assembly uses a stained-oak slab, recessed glazed upper lite with oak stiles and cross rail, two moulded lower panels, brass push plate, key escutcheon and three hinge leaves. A brass threshold strip closes the base, while a small trade-name label sits inside the upper glazing. The assemblies are shallow world-space meshes aligned to the existing frontage and do not introduce collision, new interaction targets or portal changes.
+
+
+## Bell Street storefront display layer — M084
+
+The grocery, bookshop, and tailor at X = -18, 0, and +18 share a coordinated display-window finish. The display pass is attached to the existing storefront front plane (approximately Z = 42.5) and does not alter the building footprints, entrance transforms, shop-interaction targets, or interior portal coordinates. Retail identity remains differentiated by the existing business-specific merchandise and the M084 additions: produce crates/baskets, book display/title cards, and tailor garment accents. All new geometry is decorative and non-colliding.
