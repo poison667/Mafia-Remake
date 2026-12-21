@@ -9,7 +9,7 @@ const RANKS := [
 	{"points": 25, "title": "Familiar Face", "description": "People around town are beginning to recognize you."},
 	{"points": 75, "title": "Trusted Neighbor", "description": "Your reliability is becoming part of your reputation."},
 	{"points": 150, "title": "Community Pillar", "description": "Your contributions are known across the districts."},
-	{"points": 250, "title": "Keeper of the Chronicle", "description": "Your work has become part of Empire Bay's shared history."}
+	{"points": 200, "title": "Keeper of the Chronicle", "description": "Your work has become part of Empire Bay's shared history."}
 ]
 
 var standing_points := 0
