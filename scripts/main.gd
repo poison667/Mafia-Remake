@@ -1748,6 +1748,85 @@ func _build_bell_street_display_finish_pass() -> void:
 		_add_streetscape_box(Vector3(shop_x, 2.64, 42.47), Vector3(11.55, 0.035, 0.07), brass)
 
 
+func _build_bell_street_shop_approach_pass() -> void:
+	# M085: finish the public footway immediately outside the three Bell Street shops.
+	# Geometry is shallow, deterministic and non-colliding; the bus stop remains clear.
+	var paving := Color(0.39, 0.37, 0.33)
+	var paving_light := Color(0.49, 0.46, 0.40)
+	var joint := Color(0.23, 0.23, 0.21)
+	var oak := Color(0.20, 0.13, 0.085)
+	var oak_light := Color(0.34, 0.23, 0.14)
+	var iron := Color(0.12, 0.14, 0.15)
+	var brass := Color(0.68, 0.51, 0.27)
+	var cream := Color(0.83, 0.76, 0.62)
+	# 1. A continuous stone forecourt links the three shop entrances.
+	_add_streetscape_box(Vector3(0, 0.052, 40.65), Vector3(60.0, 0.045, 3.7), paving)
+	# 2. Narrow contrasting perimeter bands give the forecourt a deliberate edge.
+	for z_edge in [38.82, 42.48]:
+		_add_streetscape_box(Vector3(0, 0.079, z_edge), Vector3(60.0, 0.035, 0.09), paving_light)
+	for x_edge in [-29.9, 29.9]:
+		_add_streetscape_box(Vector3(x_edge, 0.079, 40.65), Vector3(0.09, 0.035, 3.7), paving_light)
+	# 3. Repeated paving joints establish a human-scale module along the storefront row.
+	for x in range(-28, 29, 2):
+		_add_streetscape_box(Vector3(float(x), 0.079, 40.65), Vector3(0.025, 0.018, 3.45), joint)
+	for z in [39.75, 41.55]:
+		_add_streetscape_box(Vector3(0, 0.079, z), Vector3(59.2, 0.018, 0.025), joint)
+	# 4. Individual stone landing pads make each doorway read as a separate threshold.
+	for shop_x in [-18.0, 0.0, 18.0]:
+		_add_streetscape_box(Vector3(shop_x, 0.092, 41.75), Vector3(2.25, 0.045, 1.05), paving_light)
+		# 5. A slim brass nosing marks the front edge of each landing.
+		_add_streetscape_box(Vector3(shop_x, 0.125, 41.20), Vector3(2.12, 0.025, 0.055), brass)
+	# 6. Three dark-oak A-frame boards add a period retail cue without blocking the doors.
+	var board_xs := [-24.8, -6.8, 24.8]
+	var board_texts := ["FRESH PRODUCE", "BOOKS & MAPS", "REPAIRS & FITTINGS"]
+	for board_index in range(3):
+		var board_x: float = board_xs[board_index]
+		_add_streetscape_box(Vector3(board_x, 0.68, 40.20), Vector3(1.05, 0.82, 0.10), oak)
+		# 7. Brass inset rails and a pale chalk panel frame the hand-written message.
+		_add_streetscape_box(Vector3(board_x, 0.69, 40.135), Vector3(0.88, 0.62, 0.035), cream)
+		for side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(board_x + side * 0.52, 0.43, 40.23), Vector3(0.075, 0.86, 0.075), oak_light)
+			_add_streetscape_box(Vector3(board_x + side * 0.43, 0.20, 40.22), Vector3(0.30, 0.06, 0.34), iron)
+		var board_label := Label3D.new()
+		board_label.text = board_texts[board_index]
+		board_label.position = Vector3(board_x, 0.70, 40.105)
+		board_label.font_size = 10
+		board_label.modulate = Color(0.25, 0.24, 0.20)
+		board_label.rotation.y = PI
+		add_child(board_label)
+	# 8. A compact iron newspaper rack sits at the far end of the public footway.
+	_add_streetscape_box(Vector3(-28.2, 0.52, 41.20), Vector3(0.72, 0.95, 0.48), iron)
+	_add_streetscape_box(Vector3(-28.2, 1.03, 40.94), Vector3(0.78, 0.10, 0.54), brass)
+	for paper_index in range(3):
+		_add_streetscape_box(Vector3(-28.43 + float(paper_index) * 0.22, 0.70, 40.91), Vector3(0.16, 0.46, 0.035), cream)
+	# 9. A brass-rimmed umbrella stand adds a small everyday shopfront prop near the tailor.
+	var umbrella_stand := MeshInstance3D.new()
+	var stand_mesh := CylinderMesh.new()
+	stand_mesh.top_radius = 0.20
+	stand_mesh.bottom_radius = 0.25
+	stand_mesh.height = 0.52
+	stand_mesh.radial_segments = 10
+	umbrella_stand.mesh = stand_mesh
+	umbrella_stand.position = Vector3(28.0, 0.30, 41.55)
+	umbrella_stand.material_override = _facade_material(oak)
+	add_child(umbrella_stand)
+	_add_streetscape_box(Vector3(28.0, 0.55, 41.55), Vector3(0.48, 0.045, 0.48), brass)
+	for umbrella_index in range(3):
+		var umbrella := MeshInstance3D.new()
+		var umbrella_mesh := CylinderMesh.new()
+		umbrella_mesh.top_radius = 0.018
+		umbrella_mesh.bottom_radius = 0.018
+		umbrella_mesh.height = 0.78
+		umbrella.mesh = umbrella_mesh
+		umbrella.position = Vector3(27.86 + float(umbrella_index) * 0.14, 0.93, 41.55)
+		umbrella.material_override = _facade_material([Color(0.28,0.34,0.36), Color(0.48,0.24,0.17), Color(0.36,0.39,0.27)][umbrella_index])
+		add_child(umbrella)
+	# 10. Paired cast-iron bollards terminate the shop row at its outer corners.
+	for bollard_x in [-31.0, 31.0]:
+		_add_streetscape_box(Vector3(bollard_x, 0.38, 40.65), Vector3(0.20, 0.72, 0.20), iron)
+		_add_streetscape_box(Vector3(bollard_x, 0.76, 40.65), Vector3(0.27, 0.08, 0.27), brass)
+
+
 func _build_clock_landmark() -> void:
 	var base := MeshInstance3D.new()
 	var base_mesh := BoxMesh.new()
