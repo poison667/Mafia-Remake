@@ -525,3 +525,7 @@ The grocery, bookshop, and tailor share a reusable low-poly roofline detail pass
 ## M079 — Upper-storey window detail pass
 
 The central Bell Street building kit now receives an upper-floor-only joinery pass. Each eligible sash opening gains a layered stone architrave, recessed reveal, brass mullion and meeting rail, projecting sill with brackets, keystone, and apron panel. A deterministic subset receives low iron guards. The pass intentionally excludes ground-floor retail glazing and doors, and adds no collision or navigation geometry.
+
+## M080 — Side elevations and facade transitions
+
+The central Bell Street building kit now treats the side elevations as finished public-facing architecture rather than blank box walls. The side pass is attached to the same local building body as the front facade, so the existing rotation of the north-facing row also rotates the new details correctly. Both side planes receive full-height corner piers, alternating stone quoins and returned stringcourses. Upper side windows use layered stone surrounds, dark recesses, brass sash rails and projecting sills with brackets. The roof coping returns along the side parapets, while rear-corner rainwater stacks and selected side service doors provide a functional architectural reading. Variants are derived from building dimensions, so the result remains deterministic without adding per-building state.
