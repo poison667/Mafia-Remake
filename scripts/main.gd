@@ -178,6 +178,7 @@ func _ready() -> void:
 	_build_bell_square_corner_transition_pass()
 	_build_bell_square_side_frontage_pass()
 	_build_bell_square_building_street_transition_pass()
+	_build_bell_square_facade_base_material_transition_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6825,3 +6826,59 @@ func _build_bell_square_building_street_transition_pass() -> void:
 	_add_streetscape_box(Vector3(50.0, 0.102, -45.18), Vector3(6.8, 0.025, 0.055), brass)
 	for side_x in [-1.0, 1.0]:
 		_add_streetscape_box(Vector3(50.0 + side_x * 3.48, 0.103, -45.18), Vector3(0.12, 0.025, 0.12), iron)
+
+func _build_bell_square_facade_base_material_transition_pass() -> void:
+	# M106: improve the material and depth transitions between the reading room's plinth,
+	# ground-floor glazing and surrounding street-level stonework. Static visual meshes only.
+	var base_stone := StandardMaterial3D.new()
+	base_stone.albedo_color = Color(0.60, 0.55, 0.46)
+	base_stone.roughness = 0.94
+	var pale_stone := StandardMaterial3D.new()
+	pale_stone.albedo_color = Color(0.80, 0.73, 0.60)
+	pale_stone.roughness = 0.88
+	var shadow_stone := StandardMaterial3D.new()
+	shadow_stone.albedo_color = Color(0.23, 0.23, 0.21)
+	shadow_stone.roughness = 0.98
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.10, 0.19, 0.21)
+	glass.roughness = 0.24
+	glass.metallic = 0.10
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.62, 0.46, 0.24)
+	brass.metallic = 0.58
+	brass.roughness = 0.40
+	# 1. Recessed dark reveal line separates the dressed plinth from the upper wall face.
+	_add_reading_room_material_box(Vector3(50.0, 0.635, -45.405), Vector3(17.35, 0.035, 0.035), shadow_stone)
+	# 2. Fine pale cap highlights the plinth's lower edge and ties into the entrance stone.
+	_add_reading_room_material_box(Vector3(50.0, 0.105, -45.405), Vector3(17.25, 0.055, 0.035), pale_stone)
+	# 3. Vertical plinth joints establish a consistent masonry module between openings.
+	for x_joint in [42.35, 43.55, 46.15, 47.35, 52.65, 53.85, 56.45, 57.65]:
+		_add_reading_room_material_box(Vector3(x_joint, 0.36, -45.392), Vector3(0.022, 0.40, 0.018), shadow_stone)
+	# 4. Recessed spandrel panels below each display window add a darker material layer.
+	for window_x in [44.9, 55.1]:
+		_add_reading_room_material_box(Vector3(window_x, 0.78, -45.405), Vector3(3.62, 0.22, 0.025), base_stone)
+	# 5. Pale panel rails create a crisp boundary between the spandrel and stone sill.
+	for window_x in [44.9, 55.1]:
+		_add_reading_room_material_box(Vector3(window_x, 0.91, -45.425), Vector3(3.70, 0.045, 0.035), pale_stone)
+	# 6. Dark glazing gaskets visually separate glass from the existing timber/iron frames.
+	for window_x in [44.9, 55.1]:
+		for side in [-1.0, 1.0]:
+			_add_reading_room_material_box(Vector3(window_x + side * 1.88, 1.82, -45.414), Vector3(0.028, 1.95, 0.022), shadow_stone)
+	# 7. Slim reflected glass strips add controlled highlights without extra lights or transparency.
+	for window_x in [44.9, 55.1]:
+		_add_reading_room_material_box(Vector3(window_x - 1.18, 1.92, -45.425), Vector3(0.035, 1.54, 0.018), glass)
+	# 8. Brass sill end-pins visually connect the display-window hardware to the civic entrance.
+	for window_x in [44.9, 55.1]:
+		for side in [-1.0, 1.0]:
+			_add_reading_room_material_box(Vector3(window_x + side * 2.02, 0.49, -45.435), Vector3(0.10, 0.045, 0.025), brass)
+	# 9. Matching pale-stone return pieces close the plinth at both front facade corners.
+	for corner_x in [41.20, 58.80]:
+		_add_reading_room_material_box(Vector3(corner_x, 0.36, -45.37), Vector3(0.24, 0.44, 0.12), pale_stone)
+	# 10. Short shadow joints align the front plinth with the side elevation's base datum.
+	for corner_x in [41.12, 58.88]:
+		_add_reading_room_material_box(Vector3(corner_x, 0.64, -39.0), Vector3(0.035, 0.035, 11.45), shadow_stone)
+	# 11. A narrow brass datum line links the paired display-window sill courses.
+	_add_reading_room_material_box(Vector3(50.0, 0.565, -45.438), Vector3(7.15, 0.025, 0.018), brass)
+	# 12. Low stone end shoes visually finish the base where the facade meets the side returns.
+	for corner_x in [41.12, 58.88]:
+		_add_reading_room_material_box(Vector3(corner_x, 0.18, -45.40), Vector3(0.36, 0.12, 0.20), base_stone)
