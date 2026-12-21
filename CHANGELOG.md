@@ -694,3 +694,10 @@
 - Added a continuous paved shop forecourt with modular joints and stone entrance landings.
 - Added three period retail A-frame boards, a newspaper rack, umbrella stand, and cast-iron bollards.
 - Preserved existing shop access, public transport stop, and interaction systems.
+
+
+## M086 — Bell Square civic fountain
+
+- Added a low octagonal fountain with layered stone basin, still-water insert, brass rim, pedestal, upper bowl and finial.
+- Added eight radial paving inlays and a Bell Square dedication tablet.
+- Preserved public-square circulation, reading-room access, interactions and save data.
