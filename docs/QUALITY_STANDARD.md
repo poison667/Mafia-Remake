@@ -427,3 +427,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Door hardware, glazing divisions and mouldings must remain visually aligned with the two existing door leaves.
 - Entrance detailing must not cover the portal trigger, change its destination, obstruct the approach or introduce collision.
 - Use static box meshes and shared low-cost materials; avoid additional real-time lights and high-poly assets.
+
+
+### M097 — Side-elevation quality gate
+- Keep side-window reveals, lintels and sill supports aligned with the existing three window openings.
+- Preserve the rainwater pipe position and ensure decorative clips do not obscure it.
+- Maintain a continuous plinth datum and readable corner transitions without blocking pedestrian circulation.
+- Keep additions static, low-poly and non-colliding.
