@@ -722,3 +722,10 @@
 - Added a compact oak book-exchange cabinet with enamel identification, brass pull, and return-by plaque at the eastern edge of the square.
 - Kept all new furniture visual-only and lightweight; existing notice interaction and pedestrian routes remain unchanged.
 - Godot 4.8 import, headless launch, and runtime capture are tracked by the M088 CI run.
+
+
+## M089 — Bell Square streetscape finish
+- Added two detailed cast-iron litter bins with raised lids, brass trim, and enamel civic marks.
+- Added four low stone bollards with brass cap details to articulate the north approach.
+- Added a three-loop cast-iron bicycle stand and a low enamel-and-brass reading-room direction marker.
+- Preserved existing public-square interactions and pedestrian circulation; all new geometry is visual-only.
