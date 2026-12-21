@@ -620,3 +620,10 @@ The rear service side now meets the square through a small stone court with modu
 - Added a scrollable journal for the main story, side errands, relationships, delivery/freight activities, retail stock and exploration.
 - Added live manager summaries and automatic refresh after interactions.
 - Added field-journal regression tests to the Godot CI workflow.
+
+
+### M111 — Persistent community standing
+- Added a five-rank community reputation system linked to completed story and side activities.
+- Prevents duplicate awards with a persistent unique-event ledger.
+- Displays rank progress in the Field Journal and announces rank advancement.
+- Saves reputation and event history using save schema version 3 with legacy migration support.
