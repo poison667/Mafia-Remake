@@ -601,3 +601,10 @@ The rear service side now meets the square through a small stone court with modu
 - Finished the kerbs with pale dressed-stone coping and fine shadow joints.
 - Added recessed linear side drains with brass grate ribs, shallow approach landings, end blocks and flush brass datum plates.
 - Kept all pedestrian approaches open; the new details are static and non-colliding.
+
+
+### M108 — Save integrity and recovery
+- Added timestamped, version-two save files with SHA-256 integrity verification.
+- Added staged writes and automatic last-known-good recovery backups.
+- Added automatic backup recovery when the primary save is damaged, while preserving the valid backup.
+- Kept version-one save compatibility and added automated regression coverage to GitHub Actions.
