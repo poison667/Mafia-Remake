@@ -160,6 +160,7 @@ func _ready() -> void:
 	_build_public_square(player)
 	_build_bell_street_civic_square_fountain_pass()
 	_build_bell_square_fountain_surround_pass()
+	_build_bell_square_community_civic_furniture_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -2272,6 +2273,62 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 	inscription.modulate = Color(0.91, 0.82, 0.63)
 	inscription.rotation.y = PI
 	add_child(inscription)
+
+
+
+func _build_bell_square_community_civic_furniture_pass() -> void:
+	# M088: finish the square as a lived-in civic space with period public information furniture.
+	var iron := Color(0.12, 0.15, 0.16)
+	var enamel := Color(0.16, 0.27, 0.26)
+	var brass := Color(0.59, 0.44, 0.24)
+	var oak := Color(0.27, 0.17, 0.11)
+	var paper := Color(0.76, 0.70, 0.57)
+	# 1. Recessed stone foot plinth under the existing public notice location.
+	_add_streetscape_box(Vector3(42.0, 0.16, -18.5), Vector3(2.65, 0.24, 0.72), Color(0.48, 0.44, 0.37))
+	# 2. Paired cast-iron uprights and 3. the enamel header establish a period notice case.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(42.0 + side * 1.18, 1.48, -18.72), Vector3(0.09, 2.55, 0.10), iron)
+		_add_streetscape_box(Vector3(42.0 + side * 1.18, 2.78, -18.72), Vector3(0.22, 0.12, 0.22), brass)
+	_add_streetscape_box(Vector3(42.0, 2.66, -18.72), Vector3(2.45, 0.34, 0.16), enamel)
+	var header := Label3D.new()
+	header.text = "BELL SQUARE NOTICES"
+	header.position = Vector3(42.0, 2.64, -18.815)
+	header.font_size = 16
+	header.pixel_size = 0.008
+	header.modulate = Color(0.94, 0.86, 0.68)
+	add_child(header)
+	# 4. Dark case backing and 5. three individually framed paper notices.
+	_add_streetscape_box(Vector3(42.0, 1.55, -18.70), Vector3(2.30, 1.72, 0.12), iron)
+	for index in range(3):
+		var notice_x := 41.28 + float(index) * 0.72
+		_add_streetscape_box(Vector3(notice_x, 1.62, -18.79), Vector3(0.62, 1.28, 0.035), paper)
+		_add_streetscape_box(Vector3(notice_x, 2.08, -18.815), Vector3(0.48, 0.035, 0.025), enamel)
+		for line in range(3):
+			_add_streetscape_box(Vector3(notice_x, 1.82 - float(line) * 0.19, -18.815), Vector3(0.46 - float(line) * 0.035, 0.018, 0.025), Color(0.38, 0.34, 0.28))
+	# 6. Brass lower rail and 7. a shallow protective canopy.
+	_add_streetscape_box(Vector3(42.0, 0.66, -18.78), Vector3(2.42, 0.07, 0.13), brass)
+	_add_streetscape_box(Vector3(42.0, 2.94, -18.66), Vector3(2.70, 0.10, 0.48), oak)
+	# 8. Small cast-iron book-exchange cabinet on the quiet eastern edge of the square.
+	_add_streetscape_box(Vector3(58.0, 0.78, -29.1), Vector3(1.45, 1.55, 0.72), oak)
+	_add_streetscape_box(Vector3(58.0, 1.62, -29.1), Vector3(1.55, 0.12, 0.80), iron)
+	_add_streetscape_box(Vector3(58.0, 0.88, -28.72), Vector3(1.12, 0.88, 0.055), Color(0.11, 0.14, 0.15))
+	var exchange_label := Label3D.new()
+	exchange_label.text = "BOOK EXCHANGE"
+	exchange_label.position = Vector3(58.0, 1.28, -28.68)
+	exchange_label.font_size = 12
+	exchange_label.pixel_size = 0.007
+	exchange_label.modulate = Color(0.92, 0.84, 0.65)
+	add_child(exchange_label)
+	# 9. Brass door pull and 10. a small enamel return-by plaque complete the cabinet.
+	_add_streetscape_box(Vector3(58.0, 0.84, -28.665), Vector3(0.12, 0.20, 0.035), brass)
+	_add_streetscape_box(Vector3(58.0, 0.39, -28.66), Vector3(0.82, 0.16, 0.035), enamel)
+	var return_label := Label3D.new()
+	return_label.text = "TAKE ONE / LEAVE ONE"
+	return_label.position = Vector3(58.0, 0.38, -28.625)
+	return_label.font_size = 8
+	return_label.pixel_size = 0.006
+	return_label.modulate = Color(0.94, 0.87, 0.70)
+	add_child(return_label)
 
 
 func _build_bell_square_fountain_surround_pass() -> void:
