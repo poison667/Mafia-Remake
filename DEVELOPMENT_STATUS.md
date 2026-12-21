@@ -938,3 +938,10 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added a layered projecting cornice, dentil rhythm, raised central parapet coping and two roof ventilators.
 - Geometry is static and non-colliding; existing entrance, ground-floor details, side elevation and interactions remain unchanged.
 - Godot CI import/parser, headless launch and graphical viewport capture are the validation gates for this milestone.
+
+## M094 — Reading-room roof and elevation continuity
+- Added a low-profile roof deck and raised front/east roof curbs.
+- Returned the front cornice around the east corner and added a matching east-side fascia and coping cap.
+- Added a small roof hatch and louver slats to the existing ventilators.
+- Finished the east rainwater hopper, lower shoe and pipe strap.
+- All additions are visual-only and non-colliding; existing routes, portal and building interactions are unchanged.
