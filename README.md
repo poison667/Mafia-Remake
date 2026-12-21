@@ -523,3 +523,7 @@ Completed the pedestrian approach immediately outside the grocery, bookshop, and
 
 
 M087 validation correction: the first display-backed run exposed a material-type mismatch in the new streetscape calls and an inferred seat-coordinate type. Both are corrected in the latest source commit. Fountain radial inlays are raised to the apron surface so they remain visible above the new paving layer. The corrected revision is undergoing a fresh CI run.
+
+
+### Bell Square civic furniture (M088)
+The square's existing public notice point now has a period cast-iron and enamel notice case with three paper notices. A separate oak book-exchange cabinet adds a small community-use landmark near the eastern edge of the square. Both are static, visual-only props.
