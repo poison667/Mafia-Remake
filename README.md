@@ -512,3 +512,11 @@ Completed the pedestrian approach immediately outside the grocery, bookshop, and
 - Added a low octagonal stone fountain with a recessed basin, still-water surface, brass inner rim, stepped pedestal, upper bowl and finial.
 - Added eight radial paving inlays and a small Bell Square dedication tablet.
 - Kept the fountain decorative and non-colliding; existing square circulation, reading-room access, benches, planters and interaction targets remain unchanged.
+
+
+### M087 — Bell Square fountain surround
+
+- Added a flush octagonal stone apron, pale perimeter ring and brass inner ring around the M086 fountain.
+- Added four approach stones, paired low-backed stone seats with brass end caps, four cast-iron drain grilles with inset bars, and two low lantern plinths.
+- Updated the display-backed CI capture camera to frame Bell Square for visual verification; this is a temporary capture transform and does not alter player camera state or saves.
+- All new square elements remain decorative and non-colliding.
