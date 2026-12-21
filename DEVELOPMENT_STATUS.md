@@ -952,3 +952,10 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added upper corner quoins and a continuous shadow course below the cornice.
 - Refined ground-floor display glazing with darker inset panels and reflected panes.
 - Uses dedicated static materials and simple box meshes; no new lights, collision or gameplay dependencies.
+
+
+## M096 — Reading-room entrance detail pass
+- Added shadowed inner jamb reveals and layered oak mouldings on both door leaves.
+- Added recessed lower panels, brass kick plates, divided upper glazing, pull hardware and hinge leaves.
+- Added a framed glazed transom with brass divisions and finished the threshold with brass nosing and stone end blocks.
+- Preserved the existing portal, interaction wiring, collision and circulation; all additions are static and non-colliding.
