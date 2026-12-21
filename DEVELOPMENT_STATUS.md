@@ -829,3 +829,14 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Finished the parapet transition with a centre seam and paired cap bosses.
 - All details are attached to the existing building body and remain non-colliding; no footprint, doorway, navigation, interaction or save changes.
 - Automated validation and actual runtime capture are pending.
+
+
+## M082 — Bell Street shop entrance identity
+
+- Added a shared entrance-finish pass for the grocery, bookshop and tailor.
+- Added paired limestone jambs and cap blocks, a projecting lintel, recessed transom glazing and brass transom muntins.
+- Added a vertical brass door pull and dark kick plate.
+- Added distinct enamel entrance-number plaques and compact opening-hours plates.
+- Added trade-colour crest medallions and a brass display caption rail.
+- Kept all additions deterministic and visual-only; shop interaction IDs, portal transforms, collision, navigation and save data are unchanged.
+- Automated import/parser, headless launch and display-backed capture are pending.
