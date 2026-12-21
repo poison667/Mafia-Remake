@@ -568,3 +568,9 @@ The rear wall now continues the civic building's dressed-stone plinth, belt cour
 
 ## M099 — Reading-room rear service court
 The rear service side now meets the square through a small stone court with modular setts, pale paving accents, low kerbs, a shallow door landing, two low risers, brass nosing, a linear drain and an enamel service plaque. The additions are static visual geometry; the existing public-square routes, building portal, collision and save state are unchanged.
+
+
+### M100 — Reading-room corner and roof integration
+- Unified all four civic reading-room corners with balanced dressed-stone quoins, plinth returns, aligned shadow joints and roof-coping transitions.
+- Closed the west and rear roof-curb runs, matched coping thickness, and completed front/rear cornice returns.
+- Added restrained corner datum and drip details. All additions are static, low-cost presentation geometry; the building footprint, portals, collision and navigation remain unchanged.
