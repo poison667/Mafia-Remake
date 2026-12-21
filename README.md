@@ -505,3 +505,10 @@ Refined the grocery, bookshop, and tailor windows with shared dark display plint
 ## Milestone 085 — Bell Street shop approach and footway
 
 Completed the pedestrian approach immediately outside the grocery, bookshop, and tailor. Added a continuous stone forecourt, contrasting perimeter bands, modular paving joints, individual doorway landing pads, brass threshold nosings, three business-specific A-frame boards, a compact newspaper rack, an umbrella stand, and paired cast-iron bollards at the row ends. All additions are deterministic, low-poly, and non-colliding. The existing bus stop, shop entrances, interaction targets, and interior portals are preserved.
+
+
+### M086 — Bell Square civic fountain
+
+- Added a low octagonal stone fountain with a recessed basin, still-water surface, brass inner rim, stepped pedestal, upper bowl and finial.
+- Added eight radial paving inlays and a small Bell Square dedication tablet.
+- Kept the fountain decorative and non-colliding; existing square circulation, reading-room access, benches, planters and interaction targets remain unchanged.
