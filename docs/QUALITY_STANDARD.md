@@ -308,3 +308,15 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - The caption rail must remain below the window merchandise and not obscure the shop's browse target.
 - The pass must remain deterministic, low-poly and visual-only; no new collision, lights, portal transforms, interaction IDs or save fields.
 - Validate with Godot 4.8 import/parser, headless main-scene launch and an actual display-backed runtime capture.
+
+
+## M083 timber-door acceptance checks
+
+- Each door leaf must sit inside the M082 jambs without covering the transom or neighbouring display windows.
+- The glazed upper lite must remain visibly distinct from the stained-oak framing.
+- Lower panel mouldings must remain within the door slab and not protrude into the pedestrian approach.
+- Brass push plates, escutcheons and hinges must align to the same leaf on all three shops.
+- Threshold strips must remain shallow and must not alter the existing doorway collision or portal.
+- Trade lettering must be decorative only and must not be mistaken for an interaction prompt.
+- The pass must remain deterministic, low-poly and visual-only, with no new collision, lights, save fields or interaction IDs.
+- Validate through Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture.
