@@ -641,3 +641,10 @@
 - Added distinct grocery, bookshop, and tailor window displays with period-appropriate props.
 - Added a shared brass display rail.
 - Fixed M076 capture-stage GDScript typing and material argument errors in the street-composition pass.
+
+
+## 078 — Bell Street roofline differentiation
+
+- Added ten roofline details across the grocery, bookshop, and tailor: coping, cornice, distinct parapet profiles, chimney stacks, chimney caps, ventilators, roof hatch, hatch pull plate, corner piers, and finial.
+- Preserved the existing storefronts, shop entrances, interaction targets, and walkable space.
+- Fixed two M077 material-type errors found by the Godot parser.
