@@ -701,3 +701,10 @@
 - Added a low octagonal fountain with layered stone basin, still-water insert, brass rim, pedestal, upper bowl and finial.
 - Added eight radial paving inlays and a Bell Square dedication tablet.
 - Preserved public-square circulation, reading-room access, interactions and save data.
+
+
+## M087 — Bell Square fountain surround
+
+- Added an octagonal paving apron, stone and brass rings, four approach stones, paired stone seats, drain grilles, lantern plinths and brass paving studs.
+- Changed the runtime capture framing to show Bell Square and its fountain rather than the default Bell Street spawn view.
+- Preserved gameplay camera behaviour, collision, interaction targets, portals, navigation and save data.
