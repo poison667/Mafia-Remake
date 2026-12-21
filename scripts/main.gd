@@ -163,6 +163,7 @@ func _ready() -> void:
 	_build_bell_square_community_civic_furniture_pass()
 	_build_bell_square_streetscape_finish_pass()
 	_build_bell_square_reading_room_side_elevation_pass()
+	_build_bell_square_reading_room_frontage_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6052,3 +6053,46 @@ func _add_bell_street_architectural_detail(body: Node3D, dimensions: Vector3, fr
 	for vent_x in [-wall_width * 0.28, wall_width * 0.28]:
 		_add_facade_box(body, Vector3(0.42, 0.22, 0.36), Vector3(vent_x, wall_height * 0.5 + 0.30, dimensions.z * 0.18), dark_metal)
 
+
+
+func _build_bell_square_reading_room_frontage_pass() -> void:
+	# M091: give the reading room a legible civic entrance and a finished approach.
+	# Geometry is decorative, non-colliding, and kept clear of the portal trigger.
+	var stone := Color(0.62, 0.56, 0.46)
+	var pale_stone := Color(0.76, 0.69, 0.56)
+	var dark_wood := Color(0.16, 0.12, 0.09)
+	var glass := Color(0.10, 0.18, 0.20)
+	var brass := Color(0.62, 0.47, 0.25)
+	var iron := Color(0.12, 0.14, 0.15)
+	var front_z := -45.28
+	# 1. Paired limestone entrance piers establish a clear central doorway.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side * 1.28, 1.72, front_z), Vector3(0.28, 3.44, 0.34), stone)
+		_add_streetscape_box(Vector3(50.0 + side * 1.28, 3.28, front_z - 0.035), Vector3(0.42, 0.16, 0.42), pale_stone)
+	# 2. A broad lintel and 3. stepped crown visually tie the piers together.
+	_add_streetscape_box(Vector3(50.0, 3.43, front_z), Vector3(2.92, 0.30, 0.42), pale_stone)
+	_add_streetscape_box(Vector3(50.0, 3.62, front_z + 0.015), Vector3(2.58, 0.075, 0.34), brass)
+	# 4. Paired oak door leaves give the existing portal a visible physical entrance.
+	for side in [-1.0, 1.0]:
+		var door_x := 50.0 + side * 0.48
+		_add_streetscape_box(Vector3(door_x, 1.36, front_z - 0.10), Vector3(0.91, 2.66, 0.10), dark_wood)
+		# 5. Recessed upper glazing and 6. moulded lower door panels.
+		_add_streetscape_box(Vector3(door_x, 1.93, front_z - 0.165), Vector3(0.67, 0.92, 0.035), glass)
+		_add_streetscape_box(Vector3(door_x, 0.78, front_z - 0.17), Vector3(0.67, 0.66, 0.045), stone)
+		_add_streetscape_box(Vector3(door_x, 0.78, front_z - 0.205), Vector3(0.53, 0.52, 0.025), dark_wood)
+		# 7. Brass pull plates and handles distinguish the two leaves.
+		_add_streetscape_box(Vector3(door_x - side * 0.30, 1.28, front_z - 0.22), Vector3(0.075, 0.36, 0.035), brass)
+		_add_streetscape_box(Vector3(door_x - side * 0.30, 1.28, front_z - 0.255), Vector3(0.055, 0.16, 0.035), iron)
+	# 8. A continuous dressed threshold and two shallow approach steps connect the door to the square.
+	_add_streetscape_box(Vector3(50.0, 0.13, -45.92), Vector3(3.65, 0.20, 1.10), pale_stone)
+	_add_streetscape_box(Vector3(50.0, 0.075, -46.55), Vector3(4.15, 0.10, 0.48), stone)
+	# 9. Matching wall lanterns and enamel civic plaque finish the entrance composition.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side * 2.05, 3.02, front_z - 0.20), Vector3(0.22, 0.48, 0.16), iron)
+		_add_streetscape_box(Vector3(50.0 + side * 2.05, 3.03, front_z - 0.30), Vector3(0.12, 0.25, 0.05), brass)
+	_add_streetscape_box(Vector3(53.45, 2.15, front_z - 0.16), Vector3(0.72, 0.42, 0.08), iron)
+	_add_streetscape_box(Vector3(53.45, 2.15, front_z - 0.215), Vector3(0.60, 0.29, 0.035), brass)
+	# 10. Fine stone joints and a low brass door sill complete the public approach.
+	for joint_x in [48.8, 49.6, 50.4, 51.2]:
+		_add_streetscape_box(Vector3(joint_x, 0.245, -45.92), Vector3(0.025, 0.012, 0.88), stone)
+	_add_streetscape_box(Vector3(50.0, 0.255, -45.36), Vector3(1.92, 0.035, 0.12), brass)
