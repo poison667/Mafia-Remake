@@ -342,3 +342,13 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - The existing bus shelter and its passenger waiting area must remain unobstructed.
 - No new collision bodies, interaction targets, portal transforms, navigation routes, or save fields are permitted.
 - Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture must pass before visual verification is claimed.
+
+
+## M086 civic-square acceptance checks
+
+- The fountain remains within the existing 28 × 20-unit public-square footprint and leaves the reading-room approach and existing bench/planter zones clear.
+- The octagonal basin, cap course, recessed bowl, water insert, brass rim, pedestal and finial remain concentric and visually layered.
+- The eight radial inlays remain shallow and sit close to the existing paving surface without visible z-fighting.
+- The dedication tablet faces the reading-room approach and does not resemble an interaction prompt.
+- The fountain remains visual-only: no collision bodies, particles, realtime lights, interaction IDs, portal transforms, navigation changes or save fields.
+- Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture must pass; inspect the actual screenshot before making visual-quality claims.
