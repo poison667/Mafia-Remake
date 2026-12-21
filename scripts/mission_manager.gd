@@ -67,3 +67,16 @@ func _emit_status() -> void:
 	objective += "\n\nCash: $%d" % cash_balance
 	mission_changed.emit(MISSION_TITLE, objective)
 	cash_changed.emit(cash_balance)
+
+func get_journal_summary() -> String:
+	var status := "NOT STARTED"
+	if state == MissionState.ACTIVE:
+		status = "IN PROGRESS"
+	elif state == MissionState.COMPLETED:
+		status = "COMPLETED"
+	var objective := "Speak with Nico Bellini to begin."
+	if state == MissionState.ACTIVE:
+		objective = OBJECTIVES[objective_index]
+	elif state == MissionState.COMPLETED:
+		objective = "Neighborhood favor completed."
+	return "NEIGHBORHOOD MISSION  |  %s\n%s\nCompleted missions: %d   |   Wallet: $%d" % [status, objective, completed_count, cash_balance]
