@@ -165,6 +165,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_side_elevation_pass()
 	_build_bell_square_reading_room_frontage_pass()
 	_build_bell_square_reading_room_ground_floor_finish_pass()
+	_build_bell_square_reading_room_upper_facade_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6135,3 +6136,49 @@ func _build_bell_square_reading_room_ground_floor_finish_pass() -> void:
 	# 10. Small brass nameplate at the west end ties the frontage to the civic identity.
 	_add_streetscape_box(Vector3(41.75, 2.12, facade_z - 0.17), Vector3(0.92, 0.34, 0.07), iron)
 	_add_streetscape_box(Vector3(41.75, 2.12, facade_z - 0.22), Vector3(0.78, 0.22, 0.035), brass)
+
+func _build_bell_square_reading_room_upper_facade_pass() -> void:
+	# M093: complete the reading room's upper civic elevation and roof silhouette.
+	# Static visual-only pieces; no new collision, lights, scripts or physics.
+	var limestone := Color(0.70, 0.64, 0.53)
+	var pale_stone := Color(0.81, 0.74, 0.61)
+	var shadow_stone := Color(0.39, 0.36, 0.30)
+	var brass := Color(0.59, 0.44, 0.24)
+	var iron := Color(0.12, 0.15, 0.16)
+	var glass := Color(0.075, 0.13, 0.15)
+	var front_z := -45.31
+	# 1. Upper-floor belt course continues the horizontal datum of M092.
+	_add_streetscape_box(Vector3(50.0, 4.12, front_z), Vector3(17.65, 0.16, 0.26), pale_stone)
+	# 2. Three upper sash bays establish a balanced civic facade rhythm.
+	for window_x in [44.65, 50.0, 55.35]:
+		_add_streetscape_box(Vector3(window_x, 6.20, front_z - 0.025), Vector3(2.92, 2.92, 0.25), limestone)
+		# 3. Recessed dark glazing sits behind each dressed-stone reveal.
+		_add_streetscape_box(Vector3(window_x, 6.20, front_z - 0.17), Vector3(2.48, 2.43, 0.055), glass)
+		# 4. Projecting lintel and 5. sill give each bay a legible stone profile.
+		_add_streetscape_box(Vector3(window_x, 7.70, front_z - 0.20), Vector3(3.18, 0.18, 0.34), pale_stone)
+		_add_streetscape_box(Vector3(window_x, 4.70, front_z - 0.20), Vector3(3.18, 0.18, 0.34), pale_stone)
+		# 6. Brass transom rails and dark iron mullions divide the tall sash.
+		_add_streetscape_box(Vector3(window_x, 6.55, front_z - 0.215), Vector3(2.38, 0.055, 0.035), brass)
+		for mullion_offset in [-0.78, 0.0, 0.78]:
+			_add_streetscape_box(Vector3(window_x + mullion_offset, 6.18, front_z - 0.22), Vector3(0.045, 2.32, 0.035), iron)
+	# 7. Paired upper pilasters visually carry the facade into the cornice.
+	for pilaster_x in [41.85, 58.15]:
+		_add_streetscape_box(Vector3(pilaster_x, 6.25, front_z - 0.07), Vector3(0.30, 4.05, 0.30), limestone)
+		_add_streetscape_box(Vector3(pilaster_x, 8.23, front_z - 0.13), Vector3(0.48, 0.14, 0.38), pale_stone)
+		_add_streetscape_box(Vector3(pilaster_x, 4.28, front_z - 0.13), Vector3(0.48, 0.14, 0.38), pale_stone)
+	# 8. Recessed masonry panels fill the solid bays without crowding the windows.
+	for panel_x in [42.85, 47.25, 52.75, 57.15]:
+		_add_streetscape_box(Vector3(panel_x, 6.20, front_z - 0.055), Vector3(0.62, 2.15, 0.07), shadow_stone)
+		_add_streetscape_box(Vector3(panel_x, 6.20, front_z - 0.10), Vector3(0.48, 1.98, 0.045), limestone)
+	# 9. A layered projecting cornice and small dentil rhythm define the roof edge.
+	_add_streetscape_box(Vector3(50.0, 8.55, front_z - 0.10), Vector3(18.05, 0.22, 0.48), limestone)
+	_add_streetscape_box(Vector3(50.0, 8.72, front_z - 0.16), Vector3(18.35, 0.12, 0.56), pale_stone)
+	for dentil_x in range(42, 59, 2):
+		_add_streetscape_box(Vector3(float(dentil_x), 8.39, front_z - 0.19), Vector3(0.34, 0.16, 0.22), shadow_stone)
+	# 10. Raised central parapet panel, coping and restrained roof ventilators finish the silhouette.
+	_add_streetscape_box(Vector3(50.0, 9.12, -39.0), Vector3(7.8, 0.42, 0.42), limestone)
+	_add_streetscape_box(Vector3(50.0, 9.36, -39.0), Vector3(8.2, 0.10, 0.52), pale_stone)
+	for vent_x in [45.0, 55.0]:
+		_add_streetscape_box(Vector3(vent_x, 9.13, -38.8), Vector3(0.72, 0.46, 0.62), shadow_stone)
+		_add_streetscape_box(Vector3(vent_x, 9.38, -38.8), Vector3(0.86, 0.08, 0.70), iron)
+
