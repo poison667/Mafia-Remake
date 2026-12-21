@@ -479,3 +479,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Stone caps, sett joints and drainage details must share the square's established material palette.
 - Drain mouths must sit beside clear pedestrian openings, never across the primary walking line.
 - Survey markers remain flush and visually restrained.
+
+
+## M104 — Side-street frontage acceptance
+- Kerbs must remain low and segmented so lateral approaches stay visually and physically open.
+- Coping and shadow joints should match the reading-room forecourt's stone palette.
+- Drainage channels must sit inside the kerb line and avoid the main walking axis.
+- Datum plates and landing details remain flush or shallow, with no new collision obstacles.
