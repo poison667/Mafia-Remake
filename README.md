@@ -564,3 +564,7 @@ The exposed east elevation now has deeper window reveals, pale lintel caps, sill
 
 ## M098 — Reading-room rear elevation
 The rear wall now continues the civic building's dressed-stone plinth, belt course, sash-window language, service access, corner quoins and returned cornice. The north-facing elevation uses restrained static geometry and shared period materials; it does not alter the building footprint, portal, collision, navigation or save data.
+
+
+## M099 — Reading-room rear service court
+The rear service side now meets the square through a small stone court with modular setts, pale paving accents, low kerbs, a shallow door landing, two low risers, brass nosing, a linear drain and an enamel service plaque. The additions are static visual geometry; the existing public-square routes, building portal, collision and save state are unchanged.
