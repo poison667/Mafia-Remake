@@ -494,3 +494,9 @@ The three original Bell Street businesses now have a coordinated entrance-detail
 ### M083 — Period timber retail doors
 
 The three Bell Street shop entrances now have visible stained-oak door leaves rather than relying on the entrance surround alone. Each door receives a recessed glazed upper lite, moulded lower panels, brass push plate and key escutcheon, three hinge leaves, a brass threshold strip, and restrained trade lettering in the glass. The door details sit behind the existing M082 hardware and do not alter shop access or interaction logic.
+
+
+## Milestone 084 — Bell Street retail display finish
+
+Refined the grocery, bookshop, and tailor windows with shared dark display plinths, brass sill beads, pale stone returns, pane-dividing rails, enamel display captions, and business-specific merchandise accents. The grocery receives slatted produce crates and basket silhouettes; the bookshop receives an open-book display, lectern detail, and title cards; the tailor receives garment lapels, buttons, and a shaped presentation plinth. Added restrained display housings, brass corner rosettes, and an upper trim bead. All additions are deterministic, low-poly, non-colliding presentation meshes; shop interactions, doorway clearance, portals, and save data are unchanged.
+
