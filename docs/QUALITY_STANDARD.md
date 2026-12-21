@@ -352,3 +352,13 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - The dedication tablet faces the reading-room approach and does not resemble an interaction prompt.
 - The fountain remains visual-only: no collision bodies, particles, realtime lights, interaction IDs, portal transforms, navigation changes or save fields.
 - Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture must pass; inspect the actual screenshot before making visual-quality claims.
+
+
+## M087 Bell Square acceptance checks
+
+- The octagonal apron remains flush with the square and does not cover the fountain basin or its existing radial inlays.
+- Pale outer and brass inner rings remain concentric with the fountain.
+- Four approach stones remain aligned to the cardinal axes; paired seats, drain grilles and lantern plinths remain inside the square footprint and outside the reading-room doorway approach.
+- New props remain visual-only, with no collision bodies, interaction IDs, navigation routes, portal changes or save fields.
+- The CI camera override is confined to `scripts/ci_capture.gd` and does not write to player settings or persistent state.
+- The runtime artifact must show the actual Godot scene with the fountain visible; inspect the image before claiming visual success.
