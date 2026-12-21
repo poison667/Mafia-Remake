@@ -480,3 +480,7 @@ The grocery, bookshop, and tailor now have distinct street-facing window exhibit
 ### M080 — Corner architecture and side elevations
 
 Bell Street's central buildings now carry their architectural language around the side walls: full-height corner piers, alternating quoins, returned stone/brass stringcourses, recessed side sash windows with joinery and bracketed sills, parapet coping returns, rear rainwater stacks, selected service doors and ventilator panels, and corner lantern plaques. The pass is deterministic, visual-only and restricted to the central-city building set.
+
+### M081 — Masonry and neighbouring-facade transitions
+
+Added a central Bell Street transition pass to make each commercial property read as a separately finished building: recessed party-wall seams, dressed seam beads, returned shop-level plinths and capstones, stepped cornice end blocks, belt-course end stops, entrance threshold stones, selective enamel address tablets and service grilles, plus parapet seam caps. The pass is deterministic, low-poly and visual-only.
