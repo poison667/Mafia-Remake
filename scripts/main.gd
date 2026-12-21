@@ -168,6 +168,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_upper_facade_pass()
 	_build_bell_square_reading_room_roof_continuity_pass()
 	_build_bell_square_reading_room_material_readability_pass()
+	_build_bell_square_reading_room_entrance_detail_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6284,3 +6285,69 @@ func _add_reading_room_material_box(at: Vector3, dimensions: Vector3, material: 
 	detail.material_override = material
 	add_child(detail)
 
+
+
+func _build_bell_square_reading_room_entrance_detail_pass() -> void:
+	# M096: refine the existing civic entrance with layered joinery and threshold details.
+	# All additions are static, low-poly and non-colliding; the portal remains untouched.
+	var dark_wood := StandardMaterial3D.new()
+	dark_wood.albedo_color = Color(0.12, 0.085, 0.055)
+	dark_wood.roughness = 0.88
+	var oak := StandardMaterial3D.new()
+	oak.albedo_color = Color(0.29, 0.19, 0.11)
+	oak.roughness = 0.82
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.67, 0.51, 0.27)
+	brass.metallic = 0.58
+	brass.roughness = 0.36
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.10, 0.12, 0.12)
+	iron.roughness = 0.72
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.16, 0.25, 0.26)
+	glass.roughness = 0.24
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.77, 0.70, 0.58)
+	stone.roughness = 0.91
+	# 1. Deep inner jamb strips create a shadowed reveal inside the existing entrance piers.
+	for side in [-1.0, 1.0]:
+		_add_reading_room_material_box(Vector3(50.0 + side * 0.91, 1.78, -45.475), Vector3(0.055, 2.76, 0.045), dark_wood)
+	# 2. Raised oak mouldings articulate the lower panel on each door leaf.
+	for side in [-1.0, 1.0]:
+		var door_x: float = 50.0 + side * 0.48
+		for edge_x in [-0.30, 0.30]:
+			_add_reading_room_material_box(Vector3(door_x + edge_x, 0.78, -45.475), Vector3(0.045, 0.55, 0.045), oak)
+		for edge_y in [0.51, 1.05]:
+			_add_reading_room_material_box(Vector3(door_x, edge_y, -45.475), Vector3(0.64, 0.045, 0.045), oak)
+	# 3. Recessed inner lower panels add a second layer to the existing moulded door panels.
+	for side in [-1.0, 1.0]:
+		var door_x: float = 50.0 + side * 0.48
+		_add_reading_room_material_box(Vector3(door_x, 0.78, -45.452), Vector3(0.48, 0.39, 0.018), dark_wood)
+	# 4. A narrow brass kick plate protects the bottom edge of both leaves visually.
+	for side in [-1.0, 1.0]:
+		_add_reading_room_material_box(Vector3(50.0 + side * 0.48, 0.34, -45.49), Vector3(0.76, 0.10, 0.025), brass)
+	# 5. Upper door glazing receives a central cross rail and paired vertical muntins.
+	_add_reading_room_material_box(Vector3(50.0, 2.02, -45.49), Vector3(1.72, 0.045, 0.035), brass)
+	for muntin_x in [49.52, 50.48]:
+		_add_reading_room_material_box(Vector3(muntin_x, 1.94, -45.49), Vector3(0.035, 0.82, 0.035), iron)
+	# 6. Solid brass escutcheons and dark pull grips clarify the paired door hardware.
+	for handle_x in [49.78, 50.22]:
+		_add_reading_room_material_box(Vector3(handle_x, 1.28, -45.505), Vector3(0.09, 0.31, 0.035), brass)
+		_add_reading_room_material_box(Vector3(handle_x, 1.29, -45.53), Vector3(0.035, 0.19, 0.025), iron)
+	# 7. Three small hinge leaves on each outer stile give the oak leaves a finished edge.
+	for side in [-1.0, 1.0]:
+		for hinge_y in [0.62, 1.36, 2.10]:
+			_add_reading_room_material_box(Vector3(50.0 + side * 0.88, hinge_y, -45.48), Vector3(0.07, 0.16, 0.025), iron)
+	# 8. A framed glazed transom fills the space between the door heads and the main lintel.
+	_add_reading_room_material_box(Vector3(50.0, 2.98, -45.43), Vector3(2.12, 0.34, 0.035), glass)
+	_add_reading_room_material_box(Vector3(50.0, 2.79, -45.49), Vector3(2.28, 0.055, 0.045), stone)
+	_add_reading_room_material_box(Vector3(50.0, 3.17, -45.49), Vector3(2.28, 0.055, 0.045), stone)
+	for transom_x in [49.28, 49.76, 50.24, 50.72]:
+		_add_reading_room_material_box(Vector3(transom_x, 2.98, -45.49), Vector3(0.035, 0.31, 0.035), brass)
+	# 9. Brass threshold nosing and two stone end blocks finish the entrance floor transition.
+	_add_reading_room_material_box(Vector3(50.0, 0.265, -45.80), Vector3(1.96, 0.035, 0.16), brass)
+	for side in [-1.0, 1.0]:
+		_add_reading_room_material_box(Vector3(50.0 + side * 1.08, 0.23, -45.82), Vector3(0.20, 0.10, 0.28), stone)
+	# 10. Discreet stone corner blocks tie the entrance piers into the existing plinth.
+	for side in [-1.0, 1.0]:
+		_add_reading_room_material_box(Vector3(50.0 + side * 1.28, 0.73, -45.49), Vector3(0.38, 0.18, 0.12), stone)
