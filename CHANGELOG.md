@@ -648,3 +648,9 @@
 - Added ten roofline details across the grocery, bookshop, and tailor: coping, cornice, distinct parapet profiles, chimney stacks, chimney caps, ventilators, roof hatch, hatch pull plate, corner piers, and finial.
 - Preserved the existing storefronts, shop entrances, interaction targets, and walkable space.
 - Fixed two M077 material-type errors found by the Godot parser.
+
+
+## 079 — Upper-storey sash-window detail
+
+- Added layered upper-floor window frames, shadow reveals, brass sash joinery, stone sills and brackets, keystones, apron panels, selective iron guards, and brass corner accents across Bell Street's central building kit.
+- Kept the retail ground floor, collision, and navigation unchanged.
