@@ -1250,6 +1250,8 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	# 10. A shared brass display rail visually ties the individual window exhibits together.
 	_add_facade_box(self, Vector3(0.08, 1.88, 0.08), at + Vector3(0, 1.62, -4.50), display_brass)
 
+	_add_bell_street_shop_roofline(at, posmod(int(abs(at.x / 18.0)), 3))
+
 	var sign := Label3D.new()
 	sign.text = sign_text
 	sign.position = at + Vector3(0, 4.15, -4.12)
@@ -1269,6 +1271,63 @@ func _add_shopfront(sign_text: String, at: Vector3, trim_color: Color, target_id
 	_add_period_wall_lantern(at + Vector3(-5.15, 3.55, -4.35))
 	_add_period_wall_lantern(at + Vector3(5.15, 3.55, -4.35))
 	_add_world_interactable(target_id, display_name, first_text, repeat_text, Vector3(at.x, 0, at.z - 4.7), "E  BROWSE")
+
+func _add_bell_street_shop_roofline(at: Vector3, variant: int) -> void:
+	# M078: a shared roofline kit gives the three Bell Street shops individual
+	# mid-century silhouettes while keeping every addition visual-only.
+	var limestone := _facade_material(Color(0.61, 0.54, 0.43))
+	var pale_stone := _facade_material(Color(0.72, 0.65, 0.52))
+	var dark_iron := _facade_material(Color(0.13, 0.15, 0.15))
+	var brick := _facade_material(Color(0.35, 0.22, 0.17))
+	var brass := _facade_material(Color(0.67, 0.50, 0.27))
+	var roof_y := 9.12
+	# 1. Continuous coping course and 2. projecting cornice define the roof edge.
+	_add_facade_box(self, Vector3(12.28, 0.16, 8.22), at + Vector3(0, roof_y, 0), pale_stone)
+	_add_facade_box(self, Vector3(12.48, 0.10, 8.38), at + Vector3(0, roof_y - 0.18, 0), limestone)
+	# 3. A raised central parapet creates a distinct silhouette for each shop.
+	if variant == 0:
+		_add_facade_box(self, Vector3(5.1, 0.72, 0.48), at + Vector3(0, roof_y + 0.40, -3.72), brick)
+		_add_facade_box(self, Vector3(5.35, 0.12, 0.58), at + Vector3(0, roof_y + 0.82, -3.72), brass)
+	elif variant == 1:
+		for step in range(3):
+			var step_width: float = 6.8 - float(step) * 1.25
+			_add_facade_box(self, Vector3(step_width, 0.18, 0.50), at + Vector3(0, roof_y + 0.12 + float(step) * 0.18, -3.72), limestone)
+	else:
+		for side in [-1.0, 1.0]:
+			_add_facade_box(self, Vector3(1.35, 0.88, 0.58), at + Vector3(side * 4.05, roof_y + 0.45, -3.68), brick)
+			_add_facade_box(self, Vector3(1.52, 0.12, 0.68), at + Vector3(side * 4.05, roof_y + 0.94, -3.68), brass)
+	# 4–5. Paired brick chimney stacks and separate stone rain caps.
+	for chimney_side in [-1.0, 1.0]:
+		var chimney_x: float = chimney_side * (3.75 if variant == 1 else 4.55)
+		_add_facade_box(self, Vector3(0.58, 1.20, 0.62), at + Vector3(chimney_x, roof_y + 0.62, 2.35), brick)
+		_add_facade_box(self, Vector3(0.76, 0.14, 0.78), at + Vector3(chimney_x, roof_y + 1.29, 2.35), pale_stone)
+	# 6. Two low-profile roof ventilators avoid adding lights or simulation.
+	for vent_side in [-1.0, 1.0]:
+		var vent := MeshInstance3D.new()
+		var vent_mesh := CylinderMesh.new()
+		vent_mesh.top_radius = 0.18
+		vent_mesh.bottom_radius = 0.28
+		vent_mesh.height = 0.42
+		vent_mesh.radial_segments = 8
+		vent.mesh = vent_mesh
+		vent.position = at + Vector3(vent_side * 2.55, roof_y + 0.25, 1.15)
+		vent.material_override = dark_iron
+		add_child(vent)
+	# 7. A raised roof access hatch and 8. its brass pull plate add service detail.
+	_add_facade_box(self, Vector3(1.12, 0.18, 1.35), at + Vector3(0, roof_y + 0.12, 0.75), dark_iron)
+	_add_facade_box(self, Vector3(0.18, 0.08, 0.12), at + Vector3(0.38, roof_y + 0.25, 0.75), brass)
+	# 9. Corner roof piers and 10. a small central finial finish the skyline.
+	for pier_side in [-1.0, 1.0]:
+		_add_facade_box(self, Vector3(0.42, 0.56, 0.48), at + Vector3(pier_side * 5.62, roof_y + 0.28, -3.75), limestone)
+	var finial := MeshInstance3D.new()
+	var finial_mesh := SphereMesh.new()
+	finial_mesh.radius = 0.20
+	finial_mesh.height = 0.42
+	finial.mesh = finial_mesh
+	finial.position = at + Vector3(0, roof_y + 1.12, -3.72)
+	finial.material_override = brass
+	add_child(finial)
+
 
 func _add_period_wall_lantern(at: Vector3) -> void:
 	# Small wall-mounted metal lantern; emissive glass avoids adding more real-time lights.
