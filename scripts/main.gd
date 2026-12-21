@@ -6545,34 +6545,34 @@ func _build_bell_square_reading_room_corner_integration_pass() -> void:
 	# 1. West elevation corner quoins balance the previously detailed east corners.
 	for corner_z in [-44.55, -33.45]:
 		for course_y in [1.10, 2.05, 3.00, 4.00, 7.35]:
-			_add_reading_room_material_box(Vector3(40.66, course_y, corner_z), Vector3(0.28, 0.22, 0.42), pale_stone)
+			_add_reading_room_material_box(Vector3(40.66, course_y, corner_z), Vector3(0.28, 0.22, 0.42), pale_stone.albedo_color)
 	# 2. Front-west dressed return closes the front facade's exposed masonry edge.
 	for course_y in [0.72, 1.10, 2.05, 3.00, 4.00, 7.35]:
-		_add_reading_room_material_box(Vector3(41.08, course_y, -45.34), Vector3(0.42, 0.22, 0.20), limestone)
+		_add_reading_room_material_box(Vector3(41.08, course_y, -45.34), Vector3(0.42, 0.22, 0.20), limestone.albedo_color)
 	# 3. Rear-west dressed return mirrors the rear-east corner treatment.
 	for course_y in [0.72, 1.10, 2.05, 3.00, 4.00, 7.35]:
-		_add_reading_room_material_box(Vector3(41.08, course_y, -32.82), Vector3(0.42, 0.22, 0.20), limestone)
+		_add_reading_room_material_box(Vector3(41.08, course_y, -32.82), Vector3(0.42, 0.22, 0.20), limestone.albedo_color)
 	# 4. A west plinth cap turns continuously around the building's rear corner.
-	_add_reading_room_material_box(Vector3(40.66, 0.70, -39.0), Vector3(0.30, 0.10, 11.72), pale_stone)
+	_add_reading_room_material_box(Vector3(40.66, 0.70, -39.0), Vector3(0.30, 0.10, 11.72), pale_stone.albedo_color)
 	# 5. The rear plinth cap receives short east and west end returns.
 	for corner_x in [41.10, 58.90]:
-		_add_reading_room_material_box(Vector3(corner_x, 0.70, -32.68), Vector3(0.46, 0.10, 0.28), pale_stone)
+		_add_reading_room_material_box(Vector3(corner_x, 0.70, -32.68), Vector3(0.46, 0.10, 0.28), pale_stone.albedo_color)
 	# 6. A west-side shadow joint aligns the plinth datum with the east elevation.
 	_add_reading_room_material_box(Vector3(40.675, 0.76, -39.0), Vector3(0.045, 0.045, 11.50), shadow)
 	# 7. The west roof curb closes the roof deck perimeter.
 	_add_streetscape_box(Vector3(41.22, 9.13, -39.0), Vector3(0.22, 0.16, 10.95), lead.albedo_color)
 	# 8. Matching coping caps the west roof curb.
-	_add_streetscape_box(Vector3(41.22, 9.24, -39.0), Vector3(0.34, 0.07, 11.05), pale_stone)
+	_add_streetscape_box(Vector3(41.22, 9.24, -39.0), Vector3(0.34, 0.07, 11.05), pale_stone.albedo_color)
 	# 9. Rear roof curb returns between the two side elevations.
 	_add_streetscape_box(Vector3(50.0, 9.13, -33.22), Vector3(17.25, 0.16, 0.22), lead.albedo_color)
 	# 10. Rear coping aligns with the front and side roof edge thickness.
-	_add_streetscape_box(Vector3(50.0, 9.24, -33.22), Vector3(17.55, 0.07, 0.34), pale_stone)
+	_add_streetscape_box(Vector3(50.0, 9.24, -33.22), Vector3(17.55, 0.07, 0.34), pale_stone.albedo_color)
 	# 11. Four compact corner caps make the roof perimeter read as one continuous assembly.
 	for corner_x in [41.22, 58.78]:
 		for corner_z in [-44.58, -33.22]:
-			_add_streetscape_box(Vector3(corner_x, 9.30, corner_z), Vector3(0.48, 0.10, 0.48), limestone)
+			_add_streetscape_box(Vector3(corner_x, 9.30, corner_z), Vector3(0.48, 0.10, 0.48), limestone.albedo_color)
 	# 12. The front cornice receives a west-end return to match its east-end block.
-	_add_streetscape_box(Vector3(40.98, 8.72, -45.20), Vector3(0.42, 0.24, 0.42), limestone)
+	_add_streetscape_box(Vector3(40.98, 8.72, -45.20), Vector3(0.42, 0.24, 0.42), limestone.albedo_color)
 	# 13. Rear cornice shadow line continues into both side elevations.
 	_add_reading_room_material_box(Vector3(50.0, 8.49, -32.69), Vector3(17.82, 0.055, 0.10), shadow)
 	# 14. Short brass datum markers emphasize the four aligned corner courses.
@@ -6581,7 +6581,7 @@ func _build_bell_square_reading_room_corner_integration_pass() -> void:
 			_add_reading_room_material_box(Vector3(corner_x, 4.12, corner_z), Vector3(0.055, 0.045, 0.30), brass)
 	# 15. Small stone drip blocks finish the west roof/elevation junctions.
 	for corner_z in [-44.82, -33.18]:
-		_add_reading_room_material_box(Vector3(40.70, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone)
+		_add_reading_room_material_box(Vector3(40.70, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone.albedo_color)
 
 
 func _build_bell_square_reading_room_forecourt_integration_pass() -> void:
