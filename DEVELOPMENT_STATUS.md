@@ -931,3 +931,10 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Framed both existing display windows with stone jambs and lintels; added projecting sills and support brackets.
 - Added brass transoms, vertical iron mullions, and a restrained civic nameplate.
 - Kept the existing glazing, M091 entrance, portal transform, interaction IDs, and square circulation unchanged. All new pieces are static and non-colliding.
+
+## M093 — Bell Square reading-room upper facade
+- Added three balanced upper sash-window bays with dressed-stone surrounds, recessed glazing, lintels and sills.
+- Added brass transoms, iron mullions, paired upper pilasters and four recessed masonry panels.
+- Added a layered projecting cornice, dentil rhythm, raised central parapet coping and two roof ventilators.
+- Geometry is static and non-colliding; existing entrance, ground-floor details, side elevation and interactions remain unchanged.
+- Godot CI import/parser, headless launch and graphical viewport capture are the validation gates for this milestone.
