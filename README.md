@@ -531,3 +531,7 @@ The square's existing public notice point now has a period cast-iron and enamel 
 
 ### Bell Square streetscape finish (M089)
 Added two cast-iron litter bins, four low stone bollards, a three-loop bicycle stand, and a small enamel-and-brass wayfinding slab pointing toward the public reading room. All details are visual-only and preserve the existing square interactions and circulation.
+
+
+### Reading room side elevation (M090)
+Finished the exposed east wall with a continuous dressed-stone plinth, upper belt course, projecting cornice, three framed windows with recessed glazing and brass sash details, and a cast-iron rainwater stack with stand-offs and stone shoe. Static presentation geometry only.
