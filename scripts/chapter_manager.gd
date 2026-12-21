@@ -201,3 +201,18 @@ func _emit_status() -> void:
 		return
 	var chapter: Dictionary = CHAPTERS[chapter_index]
 	chapter_changed.emit(String(chapter["title"]), get_current_objective() + "\n" + progress_line)
+
+func get_journal_summary() -> String:
+	var progress := get_campaign_progress()
+	var title := "THE TOWN CHRONICLE"
+	var objective := get_current_objective()
+	if not completed:
+		title = String(CHAPTERS[chapter_index]["title"])
+	return "%s\nChapter %d / %d   |   Objective %d / %d\n%s" % [
+		title,
+		int(progress["completed_chapters"]) + (0 if completed else 1),
+		int(progress["chapter_count"]),
+		int(progress["completed_steps"]),
+		int(progress["total_steps"]),
+		objective
+	]
