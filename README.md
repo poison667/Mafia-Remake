@@ -543,3 +543,6 @@ Added paired limestone entrance piers and lintel, oak double doors with recessed
 
 ### Reading room ground-floor facade (M092)
 The principal elevation now has a continuous dressed-stone plinth and cap, upper stringcourse, paired end pilasters, framed display-window jambs and lintels, projecting sills with support brackets, brass transoms, vertical iron mullions, and a small civic nameplate. Existing glazing and the entrance portal are retained; additions are static and non-colliding.
+
+### M093 — Reading-room upper facade and roofline
+The Bell Street Public Reading Room now has a coordinated upper-floor facade: three framed sash bays, recessed glazing, brass transoms, iron mullions, paired pilasters, recessed masonry panels, a layered cornice, dentil blocks, a raised parapet and two restrained roof ventilators. All additions are static visual geometry with no collision or runtime-system changes.
