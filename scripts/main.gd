@@ -177,6 +177,7 @@ func _ready() -> void:
 	_build_bell_square_public_realm_finish_pass()
 	_build_bell_square_corner_transition_pass()
 	_build_bell_square_side_frontage_pass()
+	_build_bell_square_building_street_transition_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6784,3 +6785,43 @@ func _build_bell_square_side_frontage_pass() -> void:
 		plate.position = Vector3(x_plate, 0.091, -24.5)
 		plate.material_override = _facade_material(brass)
 		add_child(plate)
+
+func _build_bell_square_building_street_transition_pass() -> void:
+	# M105: finish the reading room's ground-level interface with the surrounding civic paving.
+	# All additions are static and non-colliding; door access and the square's clear routes remain open.
+	var field_stone := Color(0.47, 0.43, 0.36)
+	var pale_stone := Color(0.72, 0.66, 0.55)
+	var dark_joint := Color(0.18, 0.19, 0.18)
+	var brass := Color(0.58, 0.43, 0.23)
+	var iron := Color(0.15, 0.17, 0.17)
+	# 1. A broad front apron closes the narrow gap between the forecourt and the facade base.
+	_add_flat_surface(Vector3(50.0, 0.071, -45.78), Vector2(17.2, 0.92), field_stone)
+	# 2. West-side paving ties the exposed elevation into the adjacent side-street frontage.
+	_add_flat_surface(Vector3(40.35, 0.071, -39.0), Vector2(0.82, 11.1), field_stone)
+	# 3. East-side paving completes the matching facade-to-footway transition.
+	_add_flat_surface(Vector3(59.65, 0.071, -39.0), Vector2(0.82, 11.1), field_stone)
+	# 4. Rear apron closes the last exposed strip between the service court and rear wall.
+	_add_flat_surface(Vector3(50.0, 0.071, -32.18), Vector2(17.2, 0.86), field_stone)
+	# 5. Pale dressed-stone perimeter bands give all four aprons a consistent outer datum.
+	_add_streetscape_box(Vector3(50.0, 0.091, -46.23), Vector3(17.2, 0.035, 0.09), pale_stone)
+	_add_streetscape_box(Vector3(50.0, 0.091, -31.75), Vector3(17.2, 0.035, 0.09), pale_stone)
+	for x_edge in [39.91, 60.09]:
+		_add_streetscape_box(Vector3(x_edge, 0.091, -39.0), Vector3(0.09, 0.035, 11.1), pale_stone)
+	# 6. Dark expansion joints separate the new apron panels from the existing square paving.
+	_add_streetscape_box(Vector3(50.0, 0.094, -45.30), Vector3(16.9, 0.022, 0.035), dark_joint)
+	_add_streetscape_box(Vector3(50.0, 0.094, -32.62), Vector3(16.9, 0.022, 0.035), dark_joint)
+	# 7. Paired side joints make the narrow returns read as deliberate paving panels.
+	for x_edge in [40.72, 59.28]:
+		_add_streetscape_box(Vector3(x_edge, 0.094, -39.0), Vector3(0.035, 0.022, 10.7), dark_joint)
+	# 8. Transverse stone joints divide the front and rear aprons into buildable paving modules.
+	for x_joint in [-5.7, -2.85, 0.0, 2.85, 5.7]:
+		_add_streetscape_box(Vector3(50.0 + x_joint, 0.095, -45.78), Vector3(0.035, 0.022, 0.82), dark_joint)
+		_add_streetscape_box(Vector3(50.0 + x_joint, 0.095, -32.18), Vector3(0.035, 0.022, 0.76), dark_joint)
+	# 9. Four shallow corner stones terminate the paving bands at the building's footprint corners.
+	for corner_x in [41.0, 59.0]:
+		for corner_z in [-45.18, -32.82]:
+			_add_streetscape_box(Vector3(corner_x, 0.108, corner_z), Vector3(0.38, 0.055, 0.38), pale_stone)
+	# 10. Brass threshold bars and iron end shoes finish the front approach without raising its walking surface.
+	_add_streetscape_box(Vector3(50.0, 0.102, -45.18), Vector3(6.8, 0.025, 0.055), brass)
+	for side_x in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side_x * 3.48, 0.103, -45.18), Vector3(0.12, 0.025, 0.12), iron)
