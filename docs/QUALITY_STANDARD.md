@@ -522,3 +522,11 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - A damaged primary must recover from the backup without overwriting that valid backup.
 - Version-one saves without checksums must remain loadable for migration.
 - Run `tests/save_manager_test.gd` with Godot 4.8 in headless mode on every CI push.
+
+
+## Autosave acceptance
+- Autosaves run only while gameplay is active and pause while the game is paused.
+- Autosaves use the same checksum, staged-write and backup-recovery path as manual saves.
+- Mission completion, chapter completion and pause-menu exit trigger checkpoints.
+- Autosaves must not interrupt play with modal dialogue or steal player input.
+- Failed autosaves must preserve the previous valid primary or backup save.
