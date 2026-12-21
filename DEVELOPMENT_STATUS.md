@@ -959,3 +959,10 @@ Added a coherent side-elevation treatment to the exposed east wall: stone base, 
 - Added recessed lower panels, brass kick plates, divided upper glazing, pull hardware and hinge leaves.
 - Added a framed glazed transom with brass divisions and finished the threshold with brass nosing and stone end blocks.
 - Preserved the existing portal, interaction wiring, collision and circulation; all additions are static and non-colliding.
+
+
+## M097 — Reading-room east elevation finish
+- Added recessed reveal strips and pale lintel caps to the three existing east-side window bays.
+- Added sill support brackets and refined the plinth-to-wall transition with a shadow joint and projecting cap.
+- Added alternating corner quoins, downpipe clips, a cleanout cover, upper corner drip blocks and a low stone apron.
+- Preserved the existing window openings, downpipe alignment, portal and square circulation. All additions are static and non-colliding.
