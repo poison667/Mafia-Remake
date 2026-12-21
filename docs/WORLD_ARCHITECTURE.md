@@ -566,3 +566,9 @@ M087 extends the M086 fountain treatment at X = 48, Z = -24. A flush octagonal a
 
 
 M087 follow-up correction: streetscape helper calls now receive `Color` values while the apron and mesh overrides retain material resources. The eight radial inlays are raised to the apron top surface so they remain visible. The first M087 CI run exposed these source issues; the corrected revision is awaiting fresh runtime verification.
+
+
+## Bell Square civic furniture — M088
+- Public notice case centred at (42, -18.5), with a stone foot, cast-iron uprights, enamel header, three paper notice panels, brass lower rail, and shallow timber canopy.
+- Book-exchange cabinet centred at (58, -29.1), with oak housing, dark inset face, brass pull, enamel identifier, and return-by plaque.
+- Geometry is visual-only and does not alter collision, pedestrian routes, or existing interaction IDs.
