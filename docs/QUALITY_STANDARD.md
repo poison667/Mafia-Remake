@@ -503,3 +503,12 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Sill rails and brass pins must align symmetrically across both display windows.
 - All additions remain non-colliding and must preserve the entrance portal and public circulation.
 - Validate through Godot 4.8 script parsing, headless scene launch and actual viewport capture.
+
+
+## Campaign progression acceptance
+- Every authored chapter objective target must resolve to an existing world interaction ID.
+- Objective progression must advance only when the current target is interacted with; unrelated interactions must not skip steps.
+- Campaign progress must report completed chapters and completed objectives accurately, including the fully completed state.
+- Version-one saves completing the original three chapters must migrate to Chapter IV in the expanded campaign.
+- Invalid chapter indices must be clamped before indexing the chapter array.
+- Verify all eight chapters, 32 objectives, save/load migration and HUD updates in Godot 4.8 runtime testing.
