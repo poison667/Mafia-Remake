@@ -715,3 +715,10 @@
 - Fixed fountain-surround color argument typing and explicit seat-coordinate typing.
 - Raised radial fountain inlays to remain visible above the apron.
 - Fresh Godot CI validation pending.
+
+
+## M088 — Bell Square civic information and book exchange
+- Added a stone-footed, cast-iron public notice case with enamel header, protective canopy, brass lower rail, and three individually framed notice sheets.
+- Added a compact oak book-exchange cabinet with enamel identification, brass pull, and return-by plaque at the eastern edge of the square.
+- Kept all new furniture visual-only and lightweight; existing notice interaction and pedestrian routes remain unchanged.
+- Godot 4.8 import, headless launch, and runtime capture are tracked by the M088 CI run.
