@@ -673,3 +673,10 @@
 - Finished the three Bell Street shop entrances with limestone jambs, lintels, transom glazing and brass muntins.
 - Added door pulls, kick plates, enamel number and opening-hours plaques, trade crests and display caption rails.
 - Preserved existing shop interactions, portals, collision and save data.
+
+
+## M083
+
+- Added stained-oak door leaves, glazed upper lites, moulded lower panels and oak framing to the three Bell Street shops.
+- Added brass push plates, key escutcheons, hinge leaves, threshold strips and restrained trade lettering.
+- Preserved existing shop access and gameplay interaction logic.
