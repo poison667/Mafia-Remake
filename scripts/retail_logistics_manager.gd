@@ -2,6 +2,7 @@ extends Node
 class_name RetailLogisticsManager
 
 signal logistics_changed(message: String)
+signal progression_event(event_id: String, points: int, reason: String)
 
 const DELIVERY_REWARD := 22
 const ITEM_TO_STORE := {
@@ -46,6 +47,7 @@ func register_interaction(target_id: String) -> void:
 		4:
 			if target_id == "northline_warehouse_manager":
 				delivery_state = 5
+				progression_event.emit("northline_retail_replenishment", 15, "Completed the three-store retail replenishment route.")
 				for store_id in stock_levels.keys():
 					stock_levels[store_id] = 100
 				if mission_manager != null:
