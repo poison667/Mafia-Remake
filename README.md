@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**Visual Foundation 001 — Character presentation and environment direction.** The player, NPCs, and pedestrians now use a shared low-poly humanoid appearance; the HUD is being consolidated and the reusable building helper now adds period-style façade details. Geographic expansion is paused while Bell Street is brought up to a coherent visual baseline.
+**M084 — Bell Street retail display finish.** The three central shop windows now have a coordinated period display treatment layered onto the existing grocery, bookshop, and tailor exhibits. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. The GitHub Actions workflow validates imports, script parsing, main-scene launch, and produces an actual player-camera runtime capture.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
