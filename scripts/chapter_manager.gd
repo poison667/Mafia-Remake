@@ -111,7 +111,7 @@ func register_interaction(target_id: String) -> void:
 		_complete_chapter(chapter)
 		return
 	_emit_status()
-	chapter_message.emit("Archive progress updated: " + String(steps[step_index]["objective"]))
+	chapter_message.emit("Story progress updated: " + String(steps[step_index]["objective"]))
 
 func _complete_chapter(chapter: Dictionary) -> void:
 	var reward := int(chapter["reward"])
@@ -124,12 +124,12 @@ func _complete_chapter(chapter: Dictionary) -> void:
 	step_index = 0
 	if chapter_index >= CHAPTERS.size():
 		completed = true
-		chapter_message.emit("The Bell Street archive is complete. The town's history has been preserved.")
+		chapter_message.emit("The Town Chronicle is complete. Bell Street and the surrounding countryside have been documented.")
 	_emit_status()
 
 func get_current_objective() -> String:
 	if completed:
-		return "Complete: The Bell Street Archive. All three chapters finished."
+		return "Complete: The Town Chronicle. All eight chapters finished."
 	var chapter: Dictionary = CHAPTERS[chapter_index]
 	var steps: Array = chapter["steps"]
 	return String(steps[step_index]["objective"])
@@ -197,7 +197,7 @@ func _emit_status() -> void:
 		int(progress["total_steps"])
 	]
 	if completed:
-		chapter_changed.emit("THE BELL STREET ARCHIVE", get_current_objective() + "\n" + progress_line)
+		chapter_changed.emit("THE TOWN CHRONICLE", get_current_objective() + "\n" + progress_line)
 		return
 	var chapter: Dictionary = CHAPTERS[chapter_index]
 	chapter_changed.emit(String(chapter["title"]), get_current_objective() + "\n" + progress_line)
