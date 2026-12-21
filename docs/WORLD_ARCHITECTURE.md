@@ -548,3 +548,8 @@ The three Bell Street retail entrances now have distinct door leaves within the 
 ## Bell Street storefront display layer — M084
 
 The grocery, bookshop, and tailor at X = -18, 0, and +18 share a coordinated display-window finish. The display pass is attached to the existing storefront front plane (approximately Z = 42.5) and does not alter the building footprints, entrance transforms, shop-interaction targets, or interior portal coordinates. Retail identity remains differentiated by the existing business-specific merchandise and the M084 additions: produce crates/baskets, book display/title cards, and tailor garment accents. All new geometry is decorative and non-colliding.
+
+
+## Bell Street shop approach — M085
+
+The pedestrian forecourt occupies the existing shop-facing footway at approximately X = -30..30 and Z = 38.8..42.5, immediately south of the storefront plane. Three entrance landing pads align with the shop centres at X = -18, 0, and +18. The A-frame boards are offset from the door axes, while the newspaper rack, umbrella stand, and terminal bollards remain at the ends of the row. The additions do not move the bus shelter, alter shop interaction positions, or change interior portal destinations. All meshes are decorative and non-colliding.
