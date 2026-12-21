@@ -667,3 +667,7 @@ The narrative campaign is structured as eight chapters and 32 interaction object
 
 ## Persistent state and recovery
 Persistent player and world-manager state is serialized through `SaveManager`. Version-two files include a system timestamp and SHA-256 checksum. Writes are staged in a temporary file before the primary is replaced, while the previous primary is retained as a recovery backup. Loads validate the save structure and checksum before applying any state. If the primary is invalid, the manager attempts the last known-good backup and restores it without discarding that backup. Version-one saves remain readable so earlier campaign progress can migrate forward.
+
+
+## Autosave and progression checkpoints
+The main world controller performs a silent autosave every 240 seconds of active play. Mission and Town Chronicle chapter completions trigger immediate progression checkpoints, and the pause-menu quit action saves before exiting. All automatic writes use the same version-two checksummed and backup-protected SaveManager pipeline as manual saves. Autosaves pause with gameplay and do not display interrupting dialogue.
