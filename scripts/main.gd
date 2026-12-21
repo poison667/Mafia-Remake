@@ -171,6 +171,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_entrance_detail_pass()
 	_build_bell_square_reading_room_side_elevation_finish_pass()
 	_build_bell_square_reading_room_rear_elevation_pass()
+	_build_bell_square_reading_room_rear_service_court_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6410,6 +6411,64 @@ func _build_bell_square_reading_room_rear_elevation_pass() -> void:
 	_add_reading_room_material_box(Vector3(50.0, 8.49, -32.91), Vector3(17.96, 0.055, 0.10), shadow)
 	# A shallow rear apron completes the wall-to-paving transition without changing collision.
 	_add_reading_room_material_box(Vector3(50.0, 0.12, -32.63), Vector3(17.60, 0.16, 0.42), stone)
+
+
+func _build_bell_square_reading_room_rear_service_court_pass() -> void:
+	# M099: make the rear service elevation meet the square through a deliberate stone court.
+	# Presentation geometry only; existing paths, portals and collision remain unchanged.
+	var paving := StandardMaterial3D.new()
+	paving.albedo_color = Color(0.38, 0.35, 0.30)
+	paving.roughness = 0.96
+	var paving_light := StandardMaterial3D.new()
+	paving_light.albedo_color = Color(0.48, 0.44, 0.37)
+	paving_light.roughness = 0.94
+	var kerb := StandardMaterial3D.new()
+	kerb.albedo_color = Color(0.66, 0.60, 0.49)
+	kerb.roughness = 0.92
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.12, 0.14, 0.14)
+	iron.roughness = 0.82
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.59, 0.44, 0.24)
+	brass.metallic = 0.48
+	brass.roughness = 0.46
+	var enamel := StandardMaterial3D.new()
+	enamel.albedo_color = Color(0.12, 0.24, 0.23)
+	enamel.roughness = 0.72
+	# 1. Large-format stone setts extend the existing square paving to the rear wall.
+	for tile_x in range(42, 59, 2):
+		for tile_z in [-31.35, -32.25]:
+			_add_reading_room_material_box(Vector3(float(tile_x), 0.105, tile_z), Vector3(1.82, 0.055, 0.82), paving)
+	# 2. Alternating pale setts break the broad paving into a legible period module.
+	for tile_x in [43.0, 47.0, 51.0, 55.0]:
+		_add_reading_room_material_box(Vector3(tile_x, 0.138, -31.80), Vector3(1.72, 0.025, 0.72), paving_light)
+	# 3. A transverse stone band marks the transition from public square to service court.
+	_add_reading_room_material_box(Vector3(50.0, 0.125, -30.98), Vector3(17.8, 0.07, 0.18), kerb)
+	# 4. Low side kerbs define the court edges without narrowing the pedestrian route.
+	for edge_x in [40.95, 59.05]:
+		_add_reading_room_material_box(Vector3(edge_x, 0.16, -31.80), Vector3(0.16, 0.16, 2.45), kerb)
+	# 5. A broad shallow landing gives the existing rear service door a clear approach.
+	_add_reading_room_material_box(Vector3(57.25, 0.105, -32.12), Vector3(2.45, 0.13, 1.12), kerb)
+	# 6. Two low stone risers ease the transition to the door threshold.
+	_add_reading_room_material_box(Vector3(57.25, 0.075, -31.48), Vector3(2.12, 0.08, 0.36), paving_light)
+	_add_reading_room_material_box(Vector3(57.25, 0.125, -31.82), Vector3(2.28, 0.08, 0.28), kerb)
+	# 7. A narrow brass nosing gives the landing a crisp visual edge.
+	_add_reading_room_material_box(Vector3(57.25, 0.174, -32.63), Vector3(2.20, 0.025, 0.045), brass)
+	# 8. A shallow iron drainage channel runs along the wall-side edge of the paving.
+	_add_reading_room_material_box(Vector3(49.0, 0.105, -32.55), Vector3(15.5, 0.055, 0.18), iron)
+	for grate_x in range(42, 57, 2):
+		_add_reading_room_material_box(Vector3(float(grate_x), 0.139, -32.55), Vector3(0.075, 0.018, 0.13), brass)
+	# 9. A stone splash pad and short drain resolve runoff at the east rear corner.
+	_add_reading_room_material_box(Vector3(59.05, 0.12, -32.48), Vector3(0.78, 0.10, 0.72), kerb)
+	_add_reading_room_material_box(Vector3(58.55, 0.105, -32.12), Vector3(0.10, 0.045, 0.72), iron)
+	# 10. An enamel service plate identifies the staff-side entrance without adding an interaction.
+	_add_reading_room_material_box(Vector3(57.25, 2.65, -33.075), Vector3(0.82, 0.36, 0.045), iron)
+	_add_reading_room_material_box(Vector3(57.25, 2.65, -33.105), Vector3(0.70, 0.25, 0.018), enamel)
+	# 11. Brass inscription bars and 12. stone end blocks finish the plaque as static trim.
+	for bar_y in [2.57, 2.72]:
+		_add_reading_room_material_box(Vector3(57.25, bar_y, -33.12), Vector3(0.42, 0.018, 0.012), brass)
+	for side in [-1.0, 1.0]:
+		_add_reading_room_material_box(Vector3(57.25 + side * 0.49, 2.65, -33.10), Vector3(0.08, 0.40, 0.06), kerb)
 
 
 func _build_bell_square_reading_room_side_elevation_finish_pass() -> void:
