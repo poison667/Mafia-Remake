@@ -33,3 +33,14 @@ func get_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	state = clampi(int(data.get("state", ErrandState.NOT_OFFERED)), ErrandState.NOT_OFFERED, ErrandState.COMPLETED)
+
+func get_journal_summary() -> String:
+	var status := "Not offered"
+	match state:
+		ErrandState.OFFERED:
+			status = "Accepted — collect Rosa's parcel."
+		ErrandState.PARCEL_COLLECTED:
+			status = "Parcel collected — deliver it to Eddie at the diner."
+		ErrandState.COMPLETED:
+			status = "Completed — $%d reward received." % REWARD
+	return "NEIGHBORHOOD ERRAND  |  %s" % status
