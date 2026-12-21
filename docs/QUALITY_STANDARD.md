@@ -320,3 +320,14 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Trade lettering must be decorative only and must not be mistaken for an interaction prompt.
 - The pass must remain deterministic, low-poly and visual-only, with no new collision, lights, save fields or interaction IDs.
 - Validate through Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture.
+
+
+## M084 retail display acceptance checks
+
+- Display plinths, sill beads, stone returns, and brass pane rails must remain aligned with the three existing shop window bays.
+- Grocery produce details must remain within the grocery glazing and not spill into the entrance or public footway.
+- Bookshop display props and title cards must remain behind the display plane and preserve the readable book merchandise.
+- Tailor garment accents and plinth must remain within the tailor window footprint and not intersect the doorway.
+- Brass display housings and rosettes are decorative; they must not add real-time lights or new interaction prompts.
+- No new collision bodies, portal transforms, shop target IDs, navigation routes, or save fields are permitted.
+- Godot 4.8 import/parser, headless main-scene launch, and display-backed screenshot capture must pass; inspect the actual screenshot before making visual-quality claims.
