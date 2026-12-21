@@ -407,3 +407,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Pilasters, wall panels and cornice must align with the existing ground-floor stringcourse and building width.
 - Roofline additions must remain within the reading-room footprint and must not obstruct the entrance, square circulation or existing side-elevation details.
 - All M093 pieces remain static and non-colliding to preserve low-end Compatibility-renderer performance.
+
+## M094 — Roof and corner continuity gate
+- Front and east roof edges must meet without a visible break at the building corner.
+- Coping and cornice profiles must remain consistent in material and projection across the turn.
+- Roof fixtures must remain low-profile and within the building footprint; avoid blocking the existing parapet and ventilators.
+- Rainwater hopper and shoe must align with the east downpipe.
+- All roof additions remain static and non-colliding for Compatibility-renderer performance.
