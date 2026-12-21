@@ -623,3 +623,7 @@ The main entrance retains its original portal position and opening. The visible 
 
 ### M097 — East elevation detailing
 The reading room's exposed east wall retains its three original side windows and rear-corner rainwater pipe. M097 adds recessed reveal strips, lintel caps, sill brackets, a defined plinth joint and cap, corner quoins, pipe clips and cleanout detail, plus stone drip blocks at both upper corners. A low apron ties the wall visually into the square paving. All pieces are decorative and non-colliding.
+
+
+## M098 — Rear elevation integration
+The public reading room now has a designed rear elevation: three regularly spaced sash windows, a service entrance, dressed-stone base, continuous horizontal courses, corner quoins and a cornice return. The rear treatment uses the same material vocabulary and vertical datums as the front and east side, closing the building envelope without changing its 18 × 12-unit footprint.
