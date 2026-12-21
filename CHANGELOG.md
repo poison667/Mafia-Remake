@@ -840,3 +840,11 @@
 - Added postal-history, countryside-almanac, goods-ledger, railway-timetable and wildlife-landscape chapters using existing world interactions.
 - Added overall chapter/objective progress reporting and versioned campaign save data.
 - Migrated completed legacy three-chapter saves forward to Chapter IV, preserving player progress.
+
+
+## M108 — Save integrity and recovery
+- Added schema-versioned, timestamped saves with SHA-256 integrity verification.
+- Added staged file replacement and automatic last-known-good backup rotation.
+- Added validation before mutating live game state and recovery from a damaged primary save.
+- Preserved the recovery backup during restoration and retained compatibility with version-one saves.
+- Added automated regression tests for backup rotation, checksum tampering, recovery and legacy loading; wired them into CI.
