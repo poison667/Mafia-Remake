@@ -5929,6 +5929,7 @@ func _save_from_pause() -> void:
 
 func _load_from_pause() -> void:
 	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+	_refresh_journal()
 
 func _build_navigation_ui() -> void:
 	map_panel = PanelContainer.new()
