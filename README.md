@@ -489,3 +489,8 @@ Added a central Bell Street transition pass to make each commercial property rea
 ### M082 — Bell Street shop entrance identity
 
 The three original Bell Street businesses now have a coordinated entrance-detail kit: paired limestone jambs, a projecting lintel, recessed glazed transom, brass muntins and pull, dark kick plate, individual enamel number and opening-hours plaques, colour-coded trade crests, and a brass display caption rail. These are presentation-only additions; the existing shop interaction targets and interior portals are unchanged.
+
+
+### M083 — Period timber retail doors
+
+The three Bell Street shop entrances now have visible stained-oak door leaves rather than relying on the entrance surround alone. Each door receives a recessed glazed upper lite, moulded lower panels, brass push plate and key escutcheon, three hinge leaves, a brass threshold strip, and restrained trade lettering in the glass. The door details sit behind the existing M082 hardware and do not alter shop access or interaction logic.
