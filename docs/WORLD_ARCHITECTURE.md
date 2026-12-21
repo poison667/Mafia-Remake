@@ -563,3 +563,6 @@ The existing public square is centred at approximately X = 48, Z = -22. M086 add
 ## M087 — Bell Square public-realm finish
 
 M087 extends the M086 fountain treatment at X = 48, Z = -24. A flush octagonal apron (approximately 10.1 units across) is edged by a pale stone perimeter ring and a fine brass inner ring. Four pale approach stones align with the square axes. Two low-backed stone seats sit east and west of the apron, with brass end caps. Four compact cast-iron drain grilles with inset bars occupy the apron corners, and two low square plinths mark the north approach. All geometry is visual-only and remains within the public-square footprint. The CI capture script temporarily moves the player's camera to (63, 8.5, -8) and looks toward the fountain to produce a focused runtime verification image; this transform is applied only in the disposable CI scene instance.
+
+
+M087 follow-up correction: streetscape helper calls now receive `Color` values while the apron and mesh overrides retain material resources. The eight radial inlays are raised to the apron top surface so they remain visible. The first M087 CI run exposed these source issues; the corrected revision is awaiting fresh runtime verification.
