@@ -827,3 +827,9 @@
 - Added front, side and rear dressed-stone apron panels around the public reading room.
 - Added aligned perimeter bands, expansion joints, paving modules, corner stones and a brass entrance threshold detail.
 - Kept all new geometry static and non-colliding; existing portals and pedestrian circulation are unchanged.
+
+
+## 106 — Reading-room facade base material transitions
+- Added layered plinth shadow and cap lines, modular masonry joints and corner returns.
+- Improved ground-floor display-window spandrels, glazing reveals, highlights and sill hardware.
+- Added restrained brass datum details tying the display bays into the civic entrance.
