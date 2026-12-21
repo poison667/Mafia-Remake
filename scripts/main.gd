@@ -166,6 +166,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_frontage_pass()
 	_build_bell_square_reading_room_ground_floor_finish_pass()
 	_build_bell_square_reading_room_upper_facade_pass()
+	_build_bell_square_reading_room_roof_continuity_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6181,4 +6182,38 @@ func _build_bell_square_reading_room_upper_facade_pass() -> void:
 	for vent_x in [45.0, 55.0]:
 		_add_streetscape_box(Vector3(vent_x, 9.13, -38.8), Vector3(0.72, 0.46, 0.62), shadow_stone)
 		_add_streetscape_box(Vector3(vent_x, 9.38, -38.8), Vector3(0.86, 0.08, 0.70), iron)
+
+func _build_bell_square_reading_room_roof_continuity_pass() -> void:
+	# M094: unify the front and east roof edges and finish the low civic roof.
+	# Decorative static geometry only; no collision shapes or extra lights.
+	var roof := Color(0.20, 0.22, 0.22)
+	var lead_edge := Color(0.31, 0.32, 0.29)
+	var limestone := Color(0.70, 0.64, 0.53)
+	var pale_stone := Color(0.81, 0.74, 0.61)
+	var iron := Color(0.12, 0.15, 0.16)
+	var brass := Color(0.59, 0.44, 0.24)
+	# 1. Low matte roof deck closes the building top without a high-poly roof mesh.
+	_add_streetscape_box(Vector3(50.0, 9.035, -39.0), Vector3(17.55, 0.09, 11.55), roof)
+	# 2. Raised front roof curb aligns behind the M093 cornice.
+	_add_streetscape_box(Vector3(50.0, 9.13, -44.58), Vector3(17.25, 0.16, 0.22), lead_edge)
+	# 3. East roof curb turns the corner and 4. receives a pale coping cap.
+	_add_streetscape_box(Vector3(58.78, 9.13, -39.0), Vector3(0.22, 0.16, 10.95), lead_edge)
+	_add_streetscape_box(Vector3(58.78, 9.24, -39.0), Vector3(0.34, 0.07, 11.05), pale_stone)
+	# 5. Front cornice end block returns onto the east elevation.
+	_add_streetscape_box(Vector3(59.02, 8.72, -45.20), Vector3(0.42, 0.24, 0.42), limestone)
+	# 6. Matching east-side cornice fascia closes the visible seam.
+	_add_streetscape_box(Vector3(59.18, 8.55, -39.0), Vector3(0.32, 0.20, 11.95), limestone)
+	# 7. A restrained raised roof hatch with a stone upstand.
+	_add_streetscape_box(Vector3(53.0, 9.17, -37.2), Vector3(1.35, 0.20, 1.10), limestone)
+	_add_streetscape_box(Vector3(53.0, 9.30, -37.2), Vector3(1.10, 0.08, 0.86), iron)
+	# 8. Four low louver slats make the existing roof ventilators read as working vents.
+	for vent_x in [45.0, 55.0]:
+		for slat_y in [9.12, 9.22]:
+			_add_streetscape_box(Vector3(vent_x, slat_y, -38.42), Vector3(0.56, 0.035, 0.035), brass)
+	# 9. Cast-iron rainwater hopper sits above the existing east downpipe.
+	_add_streetscape_box(Vector3(59.38, 8.08, -33.35), Vector3(0.28, 0.42, 0.28), iron)
+	_add_streetscape_box(Vector3(59.40, 7.82, -33.35), Vector3(0.16, 0.12, 0.16), brass)
+	# 10. Stone drip shoe and wall strap complete the downpipe termination.
+	_add_streetscape_box(Vector3(59.34, 0.25, -33.35), Vector3(0.34, 0.32, 0.30), limestone)
+	_add_streetscape_box(Vector3(59.39, 1.08, -33.35), Vector3(0.18, 0.08, 0.16), brass)
 
