@@ -998,3 +998,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** four shallow corner aprons; pale edge bars; dark sett joints; four capped granite corner transition blocks; two south-corner drain mouths with brass ribs; four flush brass datum studs; paired southern transition bands and separation joints.
 
 **Scope:** low-profile, visual-only public-realm details. No new collision, barriers, or route closures. Existing square access, fountain approach and building portals remain unchanged. Runtime capture remains a separate CI gate.
+
+
+## M104 — Bell Square side-street frontage
+**Implemented:** paired segmented side-street kerb runs; pale coping strips; kerb shadow joints; two recessed linear drainage channels; brass grate ribs; two shallow dressed-stone approach landings; four kerb end blocks; two flush brass datum plates.
+
+**Scope:** visual-only streetscape finishing. No collision geometry or access restrictions added. Existing square routes, fountain approach, seating, planting and reading-room portals are unchanged. CI runtime capture is the visual validation gate.
