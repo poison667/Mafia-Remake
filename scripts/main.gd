@@ -6263,10 +6263,10 @@ func _build_bell_square_reading_room_material_readability_pass() -> void:
 			_add_reading_room_material_box(Vector3(corner_x, course_y, -45.49), Vector3(0.42, 0.18, 0.13), pale_stone)
 	# 7. Ground-floor display glazing receives a darker inner reveal.
 	for window_x in [44.9, 55.1]:
-		_add_reading_room_material_box(Vector3(window_x, 1.82, -45.455), Vector3(3.62, 2.12, 0.025), glass)
+		_add_reading_room_material_box(Vector3(window_x, 1.82, -45.365), Vector3(3.62, 2.12, 0.025), glass)
 		# 8. Two slim reflected panes preserve the display-window rhythm.
 		for pane_x in [-1.18, 1.18]:
-			_add_reading_room_material_box(Vector3(window_x + pane_x, 1.86, -45.48), Vector3(0.045, 1.78, 0.012), reflection)
+			_add_reading_room_material_box(Vector3(window_x + pane_x, 1.86, -45.39), Vector3(0.045, 1.78, 0.012), reflection)
 	# 9. Brass end plates finish the ground-floor display sills.
 	for window_x in [44.9, 55.1]:
 		for side in [-1.0, 1.0]:
