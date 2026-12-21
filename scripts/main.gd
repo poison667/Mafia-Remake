@@ -175,6 +175,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_corner_integration_pass()
 	_build_bell_square_reading_room_forecourt_integration_pass()
 	_build_bell_square_public_realm_finish_pass()
+	_build_bell_square_corner_transition_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6681,3 +6682,59 @@ func _build_bell_square_public_realm_finish_pass() -> void:
 	for x in [33.93, 61.63]:
 		for z in [-22.72, -21.28]:
 			_add_streetscape_box(Vector3(x, 0.29, z), Vector3(0.055, 0.035, 0.055), iron)
+
+
+func _build_bell_square_corner_transition_pass() -> void:
+	# M103: make the four square corners read as deliberate transitions between civic paving and street.
+	# Low static presentation details only; the corner openings and all traversal routes remain clear.
+	var granite := Color(0.43, 0.40, 0.34)
+	var pale_stone := Color(0.72, 0.66, 0.55)
+	var dark_joint := Color(0.18, 0.19, 0.18)
+	var iron := Color(0.15, 0.17, 0.17)
+	var brass := Color(0.59, 0.44, 0.24)
+	# 1. Four shallow corner aprons soften the square's paving-to-street transitions.
+	for corner_x in [34.2, 61.8]:
+		for corner_z in [-12.9, -31.1]:
+			_add_flat_surface(Vector3(corner_x, 0.067, corner_z), Vector2(1.45, 1.25), granite)
+	# 2. Pale stone edge bars define each apron without forming a raised barrier.
+	for corner_x in [34.2, 61.8]:
+		for corner_z in [-12.9, -31.1]:
+			_add_streetscape_box(Vector3(corner_x, 0.083, corner_z + 0.60), Vector3(1.42, 0.035, 0.07), pale_stone)
+	# 3. Dark joints divide the corner aprons into two large setts.
+	for corner_x in [34.2, 61.8]:
+		for corner_z in [-12.9, -31.1]:
+			_add_streetscape_box(Vector3(corner_x, 0.086, corner_z), Vector3(0.045, 0.025, 1.12), dark_joint)
+	# 4. Granite transition blocks cap the four outer paving corners.
+	for corner_x in [33.35, 62.65]:
+		for corner_z in [-12.9, -31.1]:
+			_add_streetscape_box(Vector3(corner_x, 0.13, corner_z), Vector3(0.22, 0.18, 0.72), granite)
+	# 5. Thin pale caps give the corner blocks a consistent dressed-stone top.
+	for corner_x in [33.35, 62.65]:
+		for corner_z in [-12.9, -31.1]:
+			_add_streetscape_box(Vector3(corner_x, 0.225, corner_z), Vector3(0.27, 0.035, 0.76), pale_stone)
+	# 6. Short iron drain mouths sit beside, not across, the pedestrian corner openings.
+	for corner_x in [35.1, 60.9]:
+		_add_streetscape_box(Vector3(corner_x, 0.079, -13.45), Vector3(0.42, 0.025, 0.16), iron)
+	# 7. Brass grate ribs identify the two south-corner drain mouths.
+	for corner_x in [35.1, 60.9]:
+		for offset in [-0.12, 0.0, 0.12]:
+			_add_streetscape_box(Vector3(corner_x + offset, 0.096, -13.45), Vector3(0.025, 0.022, 0.16), brass)
+	# 8. Flush brass survey studs mark the four corner paving datums.
+	for corner_x in [34.2, 61.8]:
+		for corner_z in [-12.9, -31.1]:
+			var stud := CylinderMesh.new()
+			stud.top_radius = 0.055
+			stud.bottom_radius = 0.055
+			stud.height = 0.018
+			stud.radial_segments = 8
+			var stud_node := MeshInstance3D.new()
+			stud_node.mesh = stud
+			stud_node.position = Vector3(corner_x + 0.52, 0.091, corner_z - 0.38)
+			stud_node.material_override = _facade_material(brass)
+			add_child(stud_node)
+	# 9. Two short pale transition bands tie the southern aprons into the existing perimeter course.
+	for corner_x in [34.2, 61.8]:
+		_add_streetscape_box(Vector3(corner_x, 0.086, -12.18), Vector3(1.42, 0.035, 0.09), pale_stone)
+	# 10. Recessed dark joints keep the new transition bands visually separated from the main paving.
+	for corner_x in [34.2, 61.8]:
+		_add_streetscape_box(Vector3(corner_x, 0.089, -12.06), Vector3(1.28, 0.022, 0.035), dark_joint)
