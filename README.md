@@ -476,3 +476,7 @@ The grocery, bookshop, and tailor now have distinct street-facing window exhibit
 - M079 refines Bell Street upper-storey sash windows with layered stone architraves, inner shadow reveals, brass mullions and meeting rails, projecting sills, sill brackets, keystones, apron panels, selected iron guards, and brass corner bosses.
 - The pass applies only to upper floors of the central Bell Street building kit; ground-floor shop glazing and entrances are unchanged.
 - All details are lightweight visual geometry and do not add collision or change navigation.
+
+### M080 — Corner architecture and side elevations
+
+Bell Street's central buildings now carry their architectural language around the side walls: full-height corner piers, alternating quoins, returned stone/brass stringcourses, recessed side sash windows with joinery and bracketed sills, parapet coping returns, rear rainwater stacks, selected service doors and ventilator panels, and corner lantern plaques. The pass is deterministic, visual-only and restricted to the central-city building set.
