@@ -855,3 +855,11 @@
 - Added checkpoint saves after mission and story-chapter completion.
 - Added a final checkpoint before quitting from the pause menu.
 - Kept autosaves unobtrusive while retaining the existing manual save feedback.
+
+
+## M110 — Unified Empire Bay Field Journal
+- Replaced the compact mission panel with a scrollable field journal covering the main campaign and side activities.
+- Added manager summaries for campaign objectives, neighborhood mission, parcel errand, resident relationships/favors, rail freight, depot audit, rural deliveries and retail stock replenishment.
+- Added exploration discovery and active waypoint details.
+- Refreshes journal data after interactions and progression changes; uses the existing J key binding.
+- Added automated field-journal regression tests to CI.
