@@ -331,3 +331,14 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Brass display housings and rosettes are decorative; they must not add real-time lights or new interaction prompts.
 - No new collision bodies, portal transforms, shop target IDs, navigation routes, or save fields are permitted.
 - Godot 4.8 import/parser, headless main-scene launch, and display-backed screenshot capture must pass; inspect the actual screenshot before making visual-quality claims.
+
+
+## M085 shop-approach acceptance checks
+
+- The forecourt must stay within the existing shop-side pedestrian zone and must not extend into the carriageway.
+- Each stone landing and brass nosing must align with its existing entrance centre.
+- A-frame boards must remain offset from the doorway interaction axes and leave a clear approach to each entrance.
+- Newspaper rack, umbrella stand, and bollards must remain at the outer edges of the retail frontage.
+- The existing bus shelter and its passenger waiting area must remain unobstructed.
+- No new collision bodies, interaction targets, portal transforms, navigation routes, or save fields are permitted.
+- Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture must pass before visual verification is claimed.
