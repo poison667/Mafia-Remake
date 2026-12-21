@@ -6321,8 +6321,8 @@ func _build_bell_square_reading_room_entrance_detail_pass() -> void:
 			_add_reading_room_material_box(Vector3(door_x, edge_y, -45.475), Vector3(0.64, 0.045, 0.045), oak)
 	# 3. Recessed inner lower panels add a second layer to the existing moulded door panels.
 	for side in [-1.0, 1.0]:
-		var door_x: float = 50.0 + side * 0.48
-		_add_reading_room_material_box(Vector3(door_x, 0.78, -45.452), Vector3(0.48, 0.39, 0.018), dark_wood)
+		var door_panel_x: float = 50.0 + side * 0.48
+		_add_reading_room_material_box(Vector3(door_panel_x, 0.78, -45.452), Vector3(0.48, 0.39, 0.018), dark_wood)
 	# 4. A narrow brass kick plate protects the bottom edge of both leaves visually.
 	for side in [-1.0, 1.0]:
 		_add_reading_room_material_box(Vector3(50.0 + side * 0.48, 0.34, -45.49), Vector3(0.76, 0.10, 0.025), brass)
