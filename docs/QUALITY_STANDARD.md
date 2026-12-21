@@ -486,3 +486,11 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Coping and shadow joints should match the reading-room forecourt's stone palette.
 - Drainage channels must sit inside the kerb line and avoid the main walking axis.
 - Datum plates and landing details remain flush or shallow, with no new collision obstacles.
+
+
+## M105 — Building-to-street transition acceptance
+- Front, side and rear apron panels must meet the reading-room facade without covering door openings or existing plinth details.
+- Pale perimeter bands and dark joints must align cleanly at all four corners without z-fighting.
+- Paving joints remain shallow and non-colliding; no new raised barriers or route restrictions are permitted.
+- Brass threshold details must remain outside the portal activation volume and preserve the clear entrance approach.
+- Validate with Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture before visual acceptance.
