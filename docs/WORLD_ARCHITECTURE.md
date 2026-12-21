@@ -580,3 +580,11 @@ M087 follow-up correction: streetscape helper calls now receive `Color` values w
 - Bicycle stand: three iron hoops near x=53–54.6, z=-13.7.
 - Reading-room wayfinding slab: centred at (59, -14), with stone base, enamel direction panel, and brass title strip.
 - All props are non-colliding; existing interaction IDs and routes remain unchanged.
+
+
+## Reading room east elevation — M090
+- Elevation centreline: x≈59.18, extending along z≈-45 to -33.
+- Continuous stone plinth at y=0.38; belt course at y=3.42; cornice at y=8.72.
+- Three window bays centred at z=-43, -39, and -35, with recessed dark glazing and brass sash details.
+- Rear-corner rainwater stack near z=-33.35 with five stand-offs and a stone shoe.
+- Static visual geometry; existing reading-room portal and public-square interactions remain unchanged.
