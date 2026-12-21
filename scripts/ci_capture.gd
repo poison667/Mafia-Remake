@@ -32,6 +32,11 @@ func _capture_running_game() -> void:
 		push_error("Runtime capture failed: player camera was not found")
 		quit(4)
 		return
+	# M087: frame the civic square so the runtime artifact verifies the new landmark.
+	# This only changes the temporary CI capture camera, never the player's saved camera.
+	camera.global_position = Vector3(63.0, 8.5, -8.0)
+	camera.look_at(Vector3(48.0, 1.0, -24.0), Vector3.UP)
+	camera.fov = 62.0
 	camera.make_current()
 	await process_frame
 	await process_frame
@@ -60,7 +65,7 @@ func _capture_running_game() -> void:
 	if manifest != null:
 		manifest.store_line("Source scene: res://scenes/main.tscn")
 		manifest.store_line("Capture: live Godot viewport after 180 rendered frames")
-		manifest.store_line("Camera: player CharacterBody3D camera")
+		manifest.store_line("Camera: temporary player camera transform framed on Bell Square fountain")
 		manifest.store_line("Renderer: Compatibility")
 		manifest.store_line("Image: %s x %s" % [image.get_width(), image.get_height()])
 		manifest.close()
