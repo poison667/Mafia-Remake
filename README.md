@@ -520,3 +520,6 @@ Completed the pedestrian approach immediately outside the grocery, bookshop, and
 - Added four approach stones, paired low-backed stone seats with brass end caps, four cast-iron drain grilles with inset bars, and two low lantern plinths.
 - Updated the display-backed CI capture camera to frame Bell Square for visual verification; this is a temporary capture transform and does not alter player camera state or saves.
 - All new square elements remain decorative and non-colliding.
+
+
+M087 validation correction: the first display-backed run exposed a material-type mismatch in the new streetscape calls and an inferred seat-coordinate type. Both are corrected in the latest source commit. Fountain radial inlays are raised to the apron surface so they remain visible above the new paving layer. The corrected revision is undergoing a fresh CI run.
