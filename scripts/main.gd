@@ -164,6 +164,7 @@ func _ready() -> void:
 	_build_bell_square_streetscape_finish_pass()
 	_build_bell_square_reading_room_side_elevation_pass()
 	_build_bell_square_reading_room_frontage_pass()
+	_build_bell_square_reading_room_ground_floor_finish_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6096,3 +6097,40 @@ func _build_bell_square_reading_room_frontage_pass() -> void:
 	for joint_x in [48.8, 49.6, 50.4, 51.2]:
 		_add_streetscape_box(Vector3(joint_x, 0.245, -45.92), Vector3(0.025, 0.012, 0.88), stone)
 	_add_streetscape_box(Vector3(50.0, 0.255, -45.36), Vector3(1.92, 0.035, 0.12), brass)
+
+
+func _build_bell_square_reading_room_ground_floor_finish_pass() -> void:
+	# M092: unify the reading-room ground floor with its entrance and square paving.
+	# The original window glass and portal remain in place; all additions are non-colliding.
+	var limestone := Color(0.70, 0.64, 0.52)
+	var pale_limestone := Color(0.79, 0.72, 0.59)
+	var shadow_stone := Color(0.39, 0.36, 0.30)
+	var brass := Color(0.58, 0.43, 0.23)
+	var iron := Color(0.13, 0.15, 0.15)
+	var facade_z := -45.245
+	# 1. Continuous dressed-stone plinth anchors the entire public frontage.
+	_add_streetscape_box(Vector3(50.0, 0.34, facade_z), Vector3(17.5, 0.48, 0.22), limestone)
+	# 2. Projecting cap course gives the plinth a clean shadow line.
+	_add_streetscape_box(Vector3(50.0, 0.61, facade_z - 0.035), Vector3(17.8, 0.09, 0.28), pale_limestone)
+	# 3. A continuous upper stringcourse separates the ground floor from upper masonry.
+	_add_streetscape_box(Vector3(50.0, 3.22, facade_z), Vector3(17.7, 0.18, 0.24), pale_limestone)
+	# 4. Paired end pilasters visually terminate the long front elevation.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side * 8.45, 1.78, facade_z), Vector3(0.30, 2.45, 0.30), limestone)
+		_add_streetscape_box(Vector3(50.0 + side * 8.45, 2.98, facade_z - 0.04), Vector3(0.48, 0.12, 0.38), pale_limestone)
+	# 5. Deep stone jambs and 6. lintels frame both original display windows.
+	for side in [-1.0, 1.0]:
+		var window_x: float = 50.0 + side * 5.1
+		for jamb_side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(window_x + jamb_side * 2.02, 1.82, facade_z - 0.075), Vector3(0.16, 2.62, 0.20), limestone)
+		_add_streetscape_box(Vector3(window_x, 3.13, facade_z - 0.08), Vector3(4.18, 0.18, 0.24), pale_limestone)
+		# 7. Projecting sill and 8. a shallow apron panel complete each window base.
+		_add_streetscape_box(Vector3(window_x, 0.48, facade_z - 0.12), Vector3(4.22, 0.16, 0.34), pale_limestone)
+		_add_streetscape_box(Vector3(window_x, 0.77, facade_z - 0.075), Vector3(3.55, 0.36, 0.12), shadow_stone)
+		# 9. Brass transom and vertical glazing bars add a restrained period rhythm.
+		_add_streetscape_box(Vector3(window_x, 2.18, facade_z - 0.155), Vector3(3.62, 0.055, 0.035), brass)
+		for mullion_x in [-0.92, 0.0, 0.92]:
+			_add_streetscape_box(Vector3(window_x + mullion_x, 1.80, facade_z - 0.16), Vector3(0.045, 2.10, 0.035), iron)
+	# 10. Small brass nameplate at the west end ties the frontage to the civic identity.
+	_add_streetscape_box(Vector3(41.75, 2.12, facade_z - 0.17), Vector3(0.92, 0.34, 0.07), iron)
+	_add_streetscape_box(Vector3(41.75, 2.12, facade_z - 0.22), Vector3(0.78, 0.22, 0.035), brass)
