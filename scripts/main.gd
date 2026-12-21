@@ -1668,6 +1668,85 @@ func _build_bell_street_door_leaf_pass() -> void:
 		add_child(glass_label)
 
 
+func _build_bell_street_display_finish_pass() -> void:
+	# M084: refine the three shop-window exhibits with small period retail details.
+	# Every mesh is decorative, deterministic and non-colliding.
+	var oak := Color(0.19, 0.12, 0.08)
+	var oak_light := Color(0.34, 0.23, 0.14)
+	var brass := Color(0.68, 0.51, 0.27)
+	var cream := Color(0.82, 0.75, 0.61)
+	var dark := Color(0.10, 0.13, 0.14)
+	var grocery_green := Color(0.30, 0.39, 0.23)
+	var book_red := Color(0.40, 0.20, 0.15)
+	var shop_x_values := [-18.0, 0.0, 18.0]
+	for shop_index in range(3):
+		var shop_x: float = shop_x_values[shop_index]
+		var display_z := 42.58
+		# 1. Continuous dark display plinths give the three window bays a common base.
+		for side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(shop_x + side * 3.45, 0.22, display_z), Vector3(5.65, 0.12, 0.16), oak)
+			# 2. Brass sill bead and 3. pale stone end returns sharpen the glazing edge.
+			_add_streetscape_box(Vector3(shop_x + side * 3.45, 0.34, display_z - 0.025), Vector3(5.72, 0.035, 0.18), brass)
+			_add_streetscape_box(Vector3(shop_x + side * 6.15, 1.25, display_z + 0.04), Vector3(0.12, 2.05, 0.18), cream)
+		# 4. Fine brass horizontal rails divide the broad shop display into proper panes.
+		for rail_y in [0.48, 2.52]:
+			_add_streetscape_box(Vector3(shop_x, rail_y, display_z - 0.045), Vector3(11.85, 0.045, 0.06), brass)
+		# 5. A small enamel display caption sits below the centre of each window.
+		_add_streetscape_box(Vector3(shop_x, 0.62, display_z - 0.075), Vector3(1.55, 0.22, 0.045), dark)
+		var caption := Label3D.new()
+		caption.text = ["PROVISIONS", "NEW & USED", "MADE TO MEASURE"][shop_index]
+		caption.position = Vector3(shop_x, 0.60, display_z - 0.11)
+		caption.font_size = 9
+		caption.modulate = cream
+		caption.rotation.y = PI
+		add_child(caption)
+	# 6. Grocery: slatted produce-crate faces and a pair of woven-basket silhouettes.
+	for crate_x in [-22.4, -20.95, -15.05, -13.6]:
+		for slat_y in [0.70, 0.88, 1.06]:
+			_add_streetscape_box(Vector3(crate_x, slat_y, 42.50), Vector3(0.82, 0.035, 0.08), oak_light)
+	for basket_x in [-16.2, -14.9]:
+		var basket := MeshInstance3D.new()
+		var basket_mesh := CylinderMesh.new()
+		basket_mesh.top_radius = 0.27
+		basket_mesh.bottom_radius = 0.22
+		basket_mesh.height = 0.34
+		basket_mesh.radial_segments = 10
+		basket.mesh = basket_mesh
+		basket.position = Vector3(basket_x, 0.78, 42.50)
+		basket.material_override = _facade_material(grocery_green)
+		add_child(basket)
+	# 7. Bookshop: an open-book silhouette, brass lectern stem and small title cards.
+	_add_streetscape_box(Vector3(-0.95, 1.18, 42.48), Vector3(0.52, 0.045, 0.42), cream)
+	_add_streetscape_box(Vector3(-0.95, 1.22, 42.46), Vector3(0.035, 0.08, 0.44), brass)
+	_add_streetscape_box(Vector3(0.95, 1.12, 42.49), Vector3(0.42, 0.58, 0.06), book_red)
+	_add_streetscape_box(Vector3(0.95, 1.43, 42.45), Vector3(0.46, 0.035, 0.08), brass)
+	for card_x in [-4.35, -3.55, -2.75, 1.85, 2.65, 3.45]:
+		_add_streetscape_box(Vector3(card_x, 2.08, 42.49), Vector3(0.38, 0.22, 0.045), cream)
+	# 8. Tailor: lapel accents, buttons and a shaped plinth finish the window garments.
+	for garment_x in [20.7, 21.4, 22.1]:
+		_add_streetscape_box(Vector3(garment_x, 1.72, 42.48), Vector3(0.12, 0.42, 0.035), cream)
+		_add_streetscape_box(Vector3(garment_x + 0.12, 1.77, 42.45), Vector3(0.045, 0.045, 0.045), brass)
+	_add_streetscape_box(Vector3(21.45, 0.66, 42.50), Vector3(2.65, 0.18, 0.52), oak)
+	_add_streetscape_box(Vector3(21.45, 0.77, 42.47), Vector3(2.42, 0.045, 0.42), brass)
+	# 9. Three compact brass display spot housings add readable highlights without lights.
+	for shop_x in shop_x_values:
+		for side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(shop_x + side * 4.0, 2.72, 42.43), Vector3(0.24, 0.10, 0.18), brass)
+			_add_streetscape_box(Vector3(shop_x + side * 4.0, 2.64, 42.38), Vector3(0.16, 0.045, 0.10), cream)
+	# 10. Brass corner rosettes and a continuous upper bead tie the window assemblies together.
+	for shop_x in shop_x_values:
+		for side in [-1.0, 1.0]:
+			var rosette := MeshInstance3D.new()
+			var rosette_mesh := SphereMesh.new()
+			rosette_mesh.radius = 0.075
+			rosette_mesh.height = 0.12
+			rosette.mesh = rosette_mesh
+			rosette.position = Vector3(shop_x + side * 5.82, 2.55, 42.43)
+			rosette.material_override = _facade_material(brass)
+			add_child(rosette)
+		_add_streetscape_box(Vector3(shop_x, 2.64, 42.47), Vector3(11.55, 0.035, 0.07), brass)
+
+
 func _build_clock_landmark() -> void:
 	var base := MeshInstance3D.new()
 	var base_mesh := BoxMesh.new()
