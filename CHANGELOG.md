@@ -797,3 +797,9 @@
 - Completed the four-corner masonry transition pass, including west elevation quoins and front/rear returns.
 - Connected the west and rear roof curb/coping runs and finished the perimeter corner caps.
 - Aligned plinth caps, shadow joints and cornice returns across adjacent elevations.
+
+
+## M101 — Reading-room civic forecourt
+- Added a coherent paved approach from Bell Square to the public reading-room entrance.
+- Added stone panel joints, border bands, brass threshold marker, drainage grate and flush civic medallion.
+- Preserved existing pedestrian access and interaction geometry.
