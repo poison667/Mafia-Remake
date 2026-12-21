@@ -472,3 +472,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Planter caps and metal accents use restrained period materials and consistent dimensions.
 - Entry markers define the edge without blocking pedestrian movement.
 - Drainage channels remain flush, visually legible and outside primary walking routes.
+
+
+## M103 — Street-corner transition acceptance
+- Corner treatments must clarify the edge between civic paving and street without creating collision obstacles.
+- Stone caps, sett joints and drainage details must share the square's established material palette.
+- Drain mouths must sit beside clear pedestrian openings, never across the primary walking line.
+- Survey markers remain flush and visually restrained.
