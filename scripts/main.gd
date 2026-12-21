@@ -176,6 +176,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_forecourt_integration_pass()
 	_build_bell_square_public_realm_finish_pass()
 	_build_bell_square_corner_transition_pass()
+	_build_bell_square_side_frontage_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6738,3 +6739,48 @@ func _build_bell_square_corner_transition_pass() -> void:
 	# 10. Recessed dark joints keep the new transition bands visually separated from the main paving.
 	for corner_x in [34.2, 61.8]:
 		_add_streetscape_box(Vector3(corner_x, 0.089, -12.06), Vector3(1.28, 0.022, 0.035), dark_joint)
+
+
+func _build_bell_square_side_frontage_pass() -> void:
+	# M104: articulate the east and west side-street edges with low-profile civic frontage details.
+	# Keep the square open; all pieces are static presentation meshes without collision.
+	var curb_stone := Color(0.47, 0.44, 0.37)
+	var coping := Color(0.72, 0.66, 0.55)
+	var joint := Color(0.18, 0.19, 0.18)
+	var iron := Color(0.15, 0.17, 0.17)
+	var brass := Color(0.57, 0.42, 0.22)
+	# 1–2. Segmented low kerb runs establish the west and east side-street boundaries.
+	for x_edge in [34.05, 61.95]:
+		for segment_z in [-27.0, -22.0]:
+			_add_streetscape_box(Vector3(x_edge, 0.105, segment_z), Vector3(0.18, 0.19, 4.55), curb_stone)
+	# 3–4. Pale coping strips finish both kerb runs with a consistent dressed-stone top.
+	for x_edge in [34.05, 61.95]:
+		for segment_z in [-27.0, -22.0]:
+			_add_streetscape_box(Vector3(x_edge, 0.215, segment_z), Vector3(0.23, 0.045, 4.62), coping)
+	# 5. Fine shadow joints separate the coping from the kerb faces.
+	for x_edge in [33.94, 61.84]:
+		for segment_z in [-27.0, -22.0]:
+			_add_streetscape_box(Vector3(x_edge, 0.185, segment_z), Vector3(0.025, 0.025, 4.42), joint)
+	# 6. Recessed side-edge drainage channels sit just inside the kerb line.
+	for x_edge in [34.36, 61.64]:
+		_add_streetscape_box(Vector3(x_edge, 0.073, -24.5), Vector3(0.12, 0.025, 8.9), iron)
+	# 7. Brass grate ribs make each linear channel readable at pedestrian scale.
+	for x_edge in [34.36, 61.64]:
+		for z_slot in [-28.0, -26.5, -25.0, -23.5, -22.0, -20.5]:
+			_add_streetscape_box(Vector3(x_edge, 0.092, z_slot), Vector3(0.12, 0.022, 0.045), brass)
+	# 8. Two shallow dressed-stone landings ease the transition from the side approaches.
+	for x_landing in [35.0, 61.0]:
+		_add_flat_surface(Vector3(x_landing, 0.068, -24.5), Vector2(0.85, 3.0), curb_stone)
+	# 9. Small pale end blocks terminate the kerb runs cleanly at both ends.
+	for x_edge in [34.05, 61.95]:
+		for z_end in [-29.28, -19.72]:
+			_add_streetscape_box(Vector3(x_edge, 0.16, z_end), Vector3(0.26, 0.28, 0.28), coping)
+	# 10. Flush brass datum plates mark the two side-street thresholds without creating obstacles.
+	for x_plate in [34.95, 61.05]:
+		var plate := MeshInstance3D.new()
+		var plate_mesh := BoxMesh.new()
+		plate_mesh.size = Vector3(0.22, 0.018, 0.36)
+		plate.mesh = plate_mesh
+		plate.position = Vector3(x_plate, 0.091, -24.5)
+		plate.material_override = _facade_material(brass)
+		add_child(plate)
