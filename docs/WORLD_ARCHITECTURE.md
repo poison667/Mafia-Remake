@@ -655,3 +655,7 @@ The east and west edges of Bell Square now have a consistent low kerb language. 
 
 ## M105 — Reading-room ground-level transitions
 The public reading room's facade base now meets its surrounding civic paving through a coordinated set of front, west, east and rear apron panels. Pale perimeter bands align the four transitions; dark expansion joints and transverse courses divide the stone into readable modules. Shallow corner stones close the footprint corners, while a restrained brass threshold bar and iron end shoes complete the principal entrance edge. The additions are visual-only and leave the building footprint, portal, collision and square circulation unchanged.
+
+
+## M106 — Facade base and glazing material transitions
+The public reading room's ground-floor facade now has a more legible material hierarchy: a recessed shadow line separates the plinth from the wall, fine vertical joints establish a masonry module, and pale cap details connect the base to the dressed window surrounds. Beneath each display window, recessed spandrels and sill rails provide a layered transition. Dark glazing gaskets and restrained highlights add depth without additional real-time lighting or transparency. Small brass sill pins and a continuous datum accent tie the window bays to the entrance. All pieces remain static and non-colliding.
