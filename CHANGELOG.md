@@ -743,3 +743,10 @@
 - Added oak double doors with recessed glazing, moulded lower panels, brass pull plates, and handles.
 - Added a stone threshold, shallow approach steps, paired lantern fittings, and an enamel civic plaque.
 - Preserved the existing portal destination, interaction wiring, collision and square circulation; all new details are non-colliding.
+
+
+## M092 — Reading-room ground-floor facade
+- Added a dressed-stone plinth, cap course, and upper stringcourse across the principal frontage.
+- Added paired end pilasters, stone window surrounds, lintels, sills, and sill brackets.
+- Added brass transom rails, iron mullions, and a small civic nameplate.
+- Preserved the existing window glazing, M091 entrance and portal, and pedestrian circulation.
