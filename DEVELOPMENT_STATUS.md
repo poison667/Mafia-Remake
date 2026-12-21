@@ -1030,3 +1030,7 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 
 ## Autosave and story checkpoints — M109
 **Implemented:** active gameplay now creates a silent autosave every 240 seconds. Completing the opening neighborhood mission or any Town Chronicle chapter also writes a checkpoint. The pause-menu quit action writes a final checkpoint before exiting. Manual save/load feedback remains visible; autosaves do not interrupt play with dialogue. Autosave write failures are logged as warnings, and the M108 checksum/backup recovery path remains in use.
+
+
+## Unified field journal — M110
+**Implemented:** replaced the small mission-only panel with a scrollable Empire Bay Field Journal. It consolidates the eight-chapter Town Chronicle, the opening neighborhood mission, Rosa's parcel errand, four resident relationships and their favors, the rail freight audit, goods depot audit, rural delivery loop, retail replenishment route and store stock levels, plus discovered regions and the active navigation waypoint. Each gameplay manager now exposes a concise journal summary. The journal refreshes after world interactions and progression changes, and opens through the existing J key input action. Added automated tests for each summary and progression update; the GitHub Actions workflow runs them alongside save-system regression tests.
