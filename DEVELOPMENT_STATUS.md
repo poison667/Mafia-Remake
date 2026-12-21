@@ -980,3 +980,9 @@ M099 connects the newly detailed rear elevation to the public square with a cohe
 **Implemented:** balanced west-corner quoins; front-west and rear-west masonry returns; continuous west plinth cap and shadow joint; rear plinth end returns; west and rear roof curbs with matching coping; four roof corner caps; west front cornice return; rear cornice shadow continuation; corner datum markers and drip blocks.
 
 **Scope:** visual architecture only. No changes to footprint, interaction portals, collision, navigation, mission logic or save data. Godot 4.8 import/parser, headless scene launch and runtime viewport capture are checked by the repository workflow for this commit.
+
+
+## M101 — Reading-room civic forecourt
+**Implemented:** broad dressed-stone apron; pale central approach axis; paired dark border strips; six transverse paving joints; brass entrance-transition inlay; paired edge bands; linear drainage slot and grate bars; four flush corner markers; flush brass civic medallion.
+
+**Scope:** street-level visual integration only. No changes to portal placement, fountain, collision, navigation, mission logic or save data. The repository's Godot 4.8 workflow validates parsing, headless launch and runtime capture for the resulting commit.
