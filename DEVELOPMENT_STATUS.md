@@ -864,3 +864,16 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added low-profile display housings, brass corner rosettes, and an upper trim bead.
 - Kept all details deterministic, non-colliding, and independent of shop interaction, portal, save, and navigation state.
 - Validation: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture are required; report visual verification only after inspecting the produced screenshot.
+
+
+## Milestone 085 — Bell Street shop approach and footway
+
+- Added a continuous stone forecourt across the central shop frontage.
+- Added contrasting perimeter bands and modular paving joints.
+- Added separate stone landing pads and brass nosings at all three entrances.
+- Added three period A-frame boards with business-specific messages.
+- Added a compact iron newspaper rack and display papers.
+- Added an umbrella stand with three muted umbrella forms.
+- Added paired cast-iron bollards at the outer ends of the retail row.
+- Kept all new geometry visual-only and non-colliding; the bus stop, shop prompts, doorway clearances, portal transforms, navigation, and save state are unchanged.
+- Validation pending: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime screenshot capture.
