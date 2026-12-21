@@ -484,3 +484,8 @@ Bell Street's central buildings now carry their architectural language around th
 ### M081 — Masonry and neighbouring-facade transitions
 
 Added a central Bell Street transition pass to make each commercial property read as a separately finished building: recessed party-wall seams, dressed seam beads, returned shop-level plinths and capstones, stepped cornice end blocks, belt-course end stops, entrance threshold stones, selective enamel address tablets and service grilles, plus parapet seam caps. The pass is deterministic, low-poly and visual-only.
+
+
+### M082 — Bell Street shop entrance identity
+
+The three original Bell Street businesses now have a coordinated entrance-detail kit: paired limestone jambs, a projecting lintel, recessed glazed transom, brass muntins and pull, dark kick plate, individual enamel number and opening-hours plaques, colour-coded trade crests, and a brass display caption rail. These are presentation-only additions; the existing shop interaction targets and interior portals are unchanged.
