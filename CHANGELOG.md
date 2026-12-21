@@ -687,3 +687,10 @@
 - Refined all three storefront windows with brass-framed display bays, enamel captions, and stone returns.
 - Added business-specific grocery, bookshop, and tailor display details.
 - Added restrained brass display fittings and trim without new collision, lighting, interaction, or save systems.
+
+
+## 085 — Bell Street public footway
+
+- Added a continuous paved shop forecourt with modular joints and stone entrance landings.
+- Added three period retail A-frame boards, a newspaper rack, umbrella stand, and cast-iron bollards.
+- Preserved existing shop access, public transport stop, and interaction systems.
