@@ -851,3 +851,16 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Added brass threshold strips and small trade-name glazing labels.
 - Kept the pass deterministic and visual-only; existing entrance hardware, shop browse targets, portal transforms, collision and save data are unchanged.
 - Godot import/parser, headless scene launch and display-backed runtime capture are pending.
+
+
+## Milestone 084 — Bell Street retail display finish
+
+- Added continuous dark display plinths and brass sill beads to all three Bell Street shop windows.
+- Added pale stone display-bay returns and fine brass pane-divider rails.
+- Added individual enamel captions for the grocery, bookshop, and tailor.
+- Added grocery crate slats and basket silhouettes.
+- Added an open-book display, lectern accents, and title cards to the bookshop.
+- Added tailor garment lapels, buttons, and a shaped presentation plinth.
+- Added low-profile display housings, brass corner rosettes, and an upper trim bead.
+- Kept all details deterministic, non-colliding, and independent of shop interaction, portal, save, and navigation state.
+- Validation: Godot 4.8 import/parser, headless main-scene launch, and display-backed runtime capture are required; report visual verification only after inspecting the produced screenshot.
