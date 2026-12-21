@@ -2319,12 +2319,12 @@ func _build_bell_square_fountain_surround_pass() -> void:
 	# 4. Four broad approach stones align the apron with the square's main axes.
 	for axis in [-1.0, 1.0]:
 		_add_streetscape_box(center + Vector3(axis * 6.0, 0.095, 0), Vector3(1.65, 0.035, 2.2), pale_stone_color)
-		_add_streetscape_box(center + Vector3(0, 0.095, axis * 6.0), Vector3(2.2, 0.035, 1.65), pale_stone)
+		_add_streetscape_box(center + Vector3(0, 0.095, axis * 6.0), Vector3(2.2, 0.035, 1.65), pale_stone_color)
 	# 5. Two low-backed stone seats on the east and west sides of the apron.
 	for side in [-1.0, 1.0]:
 		var seat_x: float = center.x + side * 7.2
 		_add_streetscape_box(Vector3(seat_x, 0.24, center.z), Vector3(2.1, 0.34, 0.72), warm_stone_color)
-		_add_streetscape_box(Vector3(seat_x, 0.48, center.z - 0.27), Vector3(2.1, 0.18, 0.16), pale_stone)
+		_add_streetscape_box(Vector3(seat_x, 0.48, center.z - 0.27), Vector3(2.1, 0.18, 0.16), pale_stone_color)
 		# 6. Brass end caps make the seat edges read as finished civic furniture.
 		for end_sign in [-1.0, 1.0]:
 			_add_streetscape_box(Vector3(seat_x + end_sign * 0.96, 0.49, center.z), Vector3(0.08, 0.055, 0.78), brass_color)
@@ -2335,16 +2335,16 @@ func _build_bell_square_fountain_surround_pass() -> void:
 			_add_streetscape_box(grate_at, Vector3(0.72, 0.025, 0.48), dark_iron_color)
 			# 8. Three inset bars give each grille a readable cast-iron pattern.
 			for bar_index in range(3):
-				_add_streetscape_box(grate_at + Vector3(-0.22 + float(bar_index) * 0.22, 0.018, 0), Vector3(0.035, 0.018, 0.40), brass)
+				_add_streetscape_box(grate_at + Vector3(-0.22 + float(bar_index) * 0.22, 0.018, 0), Vector3(0.035, 0.018, 0.40), brass_color)
 	# 9. A pair of low square lantern plinths marks the north approach without adding lights.
 	for side in [-1.0, 1.0]:
 		var plinth := center + Vector3(side * 8.5, 0.0, -7.0)
-		_add_streetscape_box(plinth + Vector3(0, 0.16, 0), Vector3(0.72, 0.32, 0.72), warm_stone)
-		_add_streetscape_box(plinth + Vector3(0, 0.34, 0), Vector3(0.82, 0.08, 0.82), pale_stone)
+		_add_streetscape_box(plinth + Vector3(0, 0.16, 0), Vector3(0.72, 0.32, 0.72), warm_stone_color)
+		_add_streetscape_box(plinth + Vector3(0, 0.34, 0), Vector3(0.82, 0.08, 0.82), pale_stone_color)
 	# 10. Small brass centre studs finish the approach stones.
 	for axis in [-1.0, 1.0]:
-		_add_streetscape_box(center + Vector3(axis * 6.0, 0.12, 0), Vector3(0.10, 0.025, 0.10), brass)
-		_add_streetscape_box(center + Vector3(0, 0.12, axis * 6.0), Vector3(0.10, 0.025, 0.10), brass)
+		_add_streetscape_box(center + Vector3(axis * 6.0, 0.12, 0), Vector3(0.10, 0.025, 0.10), brass_color)
+		_add_streetscape_box(center + Vector3(0, 0.12, axis * 6.0), Vector3(0.10, 0.025, 0.10), brass_color)
 
 
 func _build_reading_room(player_ref: CharacterBody3D) -> void:
