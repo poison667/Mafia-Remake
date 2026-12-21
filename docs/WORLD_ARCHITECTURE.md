@@ -651,3 +651,7 @@ Each of the four civic-square corners now has a shallow sett apron with a pale d
 
 ## M104 — Bell Square side-street frontage
 The east and west edges of Bell Square now have a consistent low kerb language. Segmented stone runs receive pale coping and a fine shadow joint; recessed linear drains sit just inside the kerb with small brass grate ribs. Shallow dressed-stone landings and pale end blocks clarify the lateral transitions without closing access. Flush brass datum plates mark the approaches while remaining below foot level. These are non-colliding presentation elements and do not change the square's route layout.
+
+
+## M105 — Reading-room ground-level transitions
+The public reading room's facade base now meets its surrounding civic paving through a coordinated set of front, west, east and rear apron panels. Pale perimeter bands align the four transitions; dark expansion joints and transverse courses divide the stone into readable modules. Shallow corner stones close the footprint corners, while a restrained brass threshold bar and iron end shoes complete the principal entrance edge. The additions are visual-only and leave the building footprint, portal, collision and square circulation unchanged.
