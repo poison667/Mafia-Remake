@@ -647,3 +647,7 @@ The square's small architectural elements now share a consistent stone-and-metal
 
 ## M103 — Bell Square street-corner transitions
 Each of the four civic-square corners now has a shallow sett apron with a pale dressed-stone edge and a restrained joint line. Capped granite blocks articulate the outer corners without extending into the clear pedestrian openings. The two southern corners receive compact iron drain mouths with brass ribs; flush brass studs mark the paving datums. Short pale transition bands align the aprons with the square's existing southern perimeter course. All additions are presentation-only and deliberately remain low to the ground.
+
+
+## M104 — Bell Square side-street frontage
+The east and west edges of Bell Square now have a consistent low kerb language. Segmented stone runs receive pale coping and a fine shadow joint; recessed linear drains sit just inside the kerb with small brass grate ribs. Shallow dressed-stone landings and pale end blocks clarify the lateral transitions without closing access. Flush brass datum plates mark the approaches while remaining below foot level. These are non-colliding presentation elements and do not change the square's route layout.
