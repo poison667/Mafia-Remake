@@ -167,6 +167,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_ground_floor_finish_pass()
 	_build_bell_square_reading_room_upper_facade_pass()
 	_build_bell_square_reading_room_roof_continuity_pass()
+	_build_bell_square_reading_room_material_readability_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6216,4 +6217,70 @@ func _build_bell_square_reading_room_roof_continuity_pass() -> void:
 	# 10. Stone drip shoe and wall strap complete the downpipe termination.
 	_add_streetscape_box(Vector3(59.34, 0.25, -33.35), Vector3(0.34, 0.32, 0.30), limestone)
 	_add_streetscape_box(Vector3(59.39, 1.08, -33.35), Vector3(0.18, 0.08, 0.16), brass)
+
+func _build_bell_square_reading_room_material_readability_pass() -> void:
+	# M095: improve material separation, glazing depth and stonework readability.
+	# Every addition is a low-cost static mesh with no collision or extra lighting.
+	var pale_stone := StandardMaterial3D.new()
+	pale_stone.albedo_color = Color(0.82, 0.76, 0.64)
+	pale_stone.roughness = 0.86
+	var limestone := StandardMaterial3D.new()
+	limestone.albedo_color = Color(0.66, 0.60, 0.49)
+	limestone.roughness = 0.92
+	var shadow_stone := StandardMaterial3D.new()
+	shadow_stone.albedo_color = Color(0.25, 0.25, 0.23)
+	shadow_stone.roughness = 0.98
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.12, 0.22, 0.25)
+	glass.roughness = 0.22
+	glass.metallic = 0.12
+	var reflection := StandardMaterial3D.new()
+	reflection.albedo_color = Color(0.36, 0.43, 0.42)
+	reflection.roughness = 0.18
+	reflection.metallic = 0.18
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.62, 0.47, 0.25)
+	brass.metallic = 0.62
+	brass.roughness = 0.38
+	# 1. Dark recessed shadow lines deepen the three upper window reveals.
+	for window_x in [44.65, 50.0, 55.35]:
+		_add_reading_room_material_box(Vector3(window_x - 1.31, 6.20, -45.505), Vector3(0.055, 2.42, 0.035), shadow_stone)
+		_add_reading_room_material_box(Vector3(window_x + 1.31, 6.20, -45.505), Vector3(0.055, 2.42, 0.035), shadow_stone)
+		# 2. Separate inset glazing panels make each sash read as glass, not a flat dark plate.
+		for pane_x in [-0.57, 0.57]:
+			_add_reading_room_material_box(Vector3(window_x + pane_x, 6.20, -45.535), Vector3(1.05, 2.22, 0.025), glass)
+		# 3. Narrow reflected highlights add controlled material contrast without real-time lights.
+		_add_reading_room_material_box(Vector3(window_x - 0.82, 6.25, -45.56), Vector3(0.035, 1.88, 0.012), reflection)
+		# 4. A projecting keystone centres the lintel above each upper sash.
+		_add_reading_room_material_box(Vector3(window_x, 7.91, -45.54), Vector3(0.44, 0.22, 0.24), pale_stone)
+	# 5. Small brass sill end-caps sharpen the upper window bases.
+	for window_x in [44.65, 50.0, 55.35]:
+		for side in [-1.0, 1.0]:
+			_add_reading_room_material_box(Vector3(window_x + side * 1.43, 4.70, -45.55), Vector3(0.12, 0.09, 0.035), brass)
+	# 6. Upper corner quoins establish a clear end to the long front elevation.
+	for corner_x in [41.35, 58.65]:
+		for course_y in [4.65, 5.55, 6.45, 7.35]:
+			_add_reading_room_material_box(Vector3(corner_x, course_y, -45.49), Vector3(0.42, 0.18, 0.13), pale_stone)
+	# 7. Ground-floor display glazing receives a darker inner reveal.
+	for window_x in [44.9, 55.1]:
+		_add_reading_room_material_box(Vector3(window_x, 1.82, -45.455), Vector3(3.62, 2.12, 0.025), glass)
+		# 8. Two slim reflected panes preserve the display-window rhythm.
+		for pane_x in [-1.18, 1.18]:
+			_add_reading_room_material_box(Vector3(window_x + pane_x, 1.86, -45.48), Vector3(0.045, 1.78, 0.012), reflection)
+	# 9. Brass end plates finish the ground-floor display sills.
+	for window_x in [44.9, 55.1]:
+		for side in [-1.0, 1.0]:
+			_add_reading_room_material_box(Vector3(window_x + side * 1.95, 0.49, -45.56), Vector3(0.12, 0.07, 0.035), brass)
+	# 10. A thin stone shadow course ties the upper pilasters into the cornice.
+	_add_reading_room_material_box(Vector3(50.0, 8.31, -45.48), Vector3(17.35, 0.055, 0.12), shadow_stone)
+
+
+func _add_reading_room_material_box(at: Vector3, dimensions: Vector3, material: Material) -> void:
+	var detail := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	detail.mesh = mesh
+	detail.position = at
+	detail.material_override = material
+	add_child(detail)
 
