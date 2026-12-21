@@ -2253,7 +2253,7 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 		var inlay_mesh := BoxMesh.new()
 		inlay_mesh.size = Vector3(0.075, 0.018, 2.65)
 		inlay.mesh = inlay_mesh
-		inlay.position = center + Vector3(sin(angle) * 3.25, 0.073, cos(angle) * 3.25)
+		inlay.position = center + Vector3(sin(angle) * 3.25, 0.115, cos(angle) * 3.25)
 		inlay.rotation.y = angle
 		inlay.material_override = brass
 		add_child(inlay)
