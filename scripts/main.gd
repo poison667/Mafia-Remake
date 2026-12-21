@@ -158,6 +158,7 @@ func _ready() -> void:
 	_build_shop_interiors(player)
 	_build_residential_district(player)
 	_build_public_square(player)
+	_build_bell_street_civic_square_fountain_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -2147,6 +2148,130 @@ func _build_public_square(player_ref: CharacterBody3D) -> void:
 	entrance.interacted.connect(_on_world_interaction)
 	_add_world_interactable("public_square_notice", "Public square notice case", "The notice case lists the reading room hours, a neighborhood book exchange, and the next community meeting.", "The latest notice invites residents to leave a book for someone else to discover.", Vector3(42, 0, -18.5), "E  READ")
 	_build_reading_room(player_ref)
+
+
+func _build_bell_street_civic_square_fountain_pass() -> void:
+	# M086: a restrained civic fountain gives the public square a clear focal point.
+	# Every element is visual-only; the square's paths and existing interactions stay open.
+	var stone := _facade_material(Color(0.53, 0.49, 0.41))
+	var pale_stone := _facade_material(Color(0.69, 0.63, 0.52))
+	var dark_stone := _facade_material(Color(0.25, 0.27, 0.26))
+	var brass := _facade_material(Color(0.58, 0.43, 0.23))
+	var water := StandardMaterial3D.new()
+	water.albedo_color = Color(0.16, 0.27, 0.29, 0.88)
+	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water.roughness = 0.28
+	var center := Vector3(48.0, 0.0, -24.0)
+	# 1. Low octagonal basin plinth.
+	var base := MeshInstance3D.new()
+	var base_mesh := CylinderMesh.new()
+	base_mesh.top_radius = 2.05
+	base_mesh.bottom_radius = 2.18
+	base_mesh.height = 0.34
+	base_mesh.radial_segments = 8
+	base.mesh = base_mesh
+	base.position = center + Vector3(0, 0.20, 0)
+	base.material_override = stone
+	add_child(base)
+	# 2. Pale cap course gives the basin a crisp, readable silhouette.
+	var cap := MeshInstance3D.new()
+	var cap_mesh := CylinderMesh.new()
+	cap_mesh.top_radius = 2.10
+	cap_mesh.bottom_radius = 2.10
+	cap_mesh.height = 0.16
+	cap_mesh.radial_segments = 8
+	cap.mesh = cap_mesh
+	cap.position = center + Vector3(0, 0.43, 0)
+	cap.material_override = pale_stone
+	add_child(cap)
+	# 3. Recessed dark inner bowl.
+	var bowl := MeshInstance3D.new()
+	var bowl_mesh := CylinderMesh.new()
+	bowl_mesh.top_radius = 1.78
+	bowl_mesh.bottom_radius = 1.60
+	bowl_mesh.height = 0.12
+	bowl_mesh.radial_segments = 8
+	bowl.mesh = bowl_mesh
+	bowl.position = center + Vector3(0, 0.48, 0)
+	bowl.material_override = dark_stone
+	add_child(bowl)
+	# 4. Still water surface, kept flat to avoid particle and transparency costs.
+	var water_surface := MeshInstance3D.new()
+	var water_mesh := CylinderMesh.new()
+	water_mesh.top_radius = 1.48
+	water_mesh.bottom_radius = 1.48
+	water_mesh.height = 0.025
+	water_mesh.radial_segments = 24
+	water_surface.mesh = water_mesh
+	water_surface.position = center + Vector3(0, 0.56, 0)
+	water_surface.material_override = water
+	add_child(water_surface)
+	# 5. Brass inner rim.
+	var rim := MeshInstance3D.new()
+	var rim_mesh := TorusMesh.new()
+	rim_mesh.inner_radius = 1.53
+	rim_mesh.outer_radius = 1.60
+	rim.mesh = rim_mesh
+	rim.position = center + Vector3(0, 0.57, 0)
+	rim.material_override = brass
+	add_child(rim)
+	# 6. Stepped central pedestal.
+	var pedestal := MeshInstance3D.new()
+	var pedestal_mesh := CylinderMesh.new()
+	pedestal_mesh.top_radius = 0.38
+	pedestal_mesh.bottom_radius = 0.56
+	pedestal_mesh.height = 0.92
+	pedestal_mesh.radial_segments = 8
+	pedestal.mesh = pedestal_mesh
+	pedestal.position = center + Vector3(0, 1.02, 0)
+	pedestal.material_override = pale_stone
+	add_child(pedestal)
+	# 7. Small upper bowl and 8. brass finial.
+	var upper_bowl := MeshInstance3D.new()
+	var upper_mesh := CylinderMesh.new()
+	upper_mesh.top_radius = 0.55
+	upper_mesh.bottom_radius = 0.22
+	upper_mesh.height = 0.24
+	upper_mesh.radial_segments = 8
+	upper_bowl.mesh = upper_mesh
+	upper_bowl.position = center + Vector3(0, 1.58, 0)
+	upper_bowl.material_override = stone
+	add_child(upper_bowl)
+	var finial := MeshInstance3D.new()
+	var finial_mesh := SphereMesh.new()
+	finial_mesh.radius = 0.16
+	finial_mesh.height = 0.32
+	finial.mesh = finial_mesh
+	finial.position = center + Vector3(0, 1.83, 0)
+	finial.material_override = brass
+	add_child(finial)
+	# 9. Eight shallow radial paving inlays connect the fountain to the square's paving grid.
+	for spoke in range(8):
+		var angle := TAU * float(spoke) / 8.0
+		var inlay := MeshInstance3D.new()
+		var inlay_mesh := BoxMesh.new()
+		inlay_mesh.size = Vector3(0.075, 0.018, 2.65)
+		inlay.mesh = inlay_mesh
+		inlay.position = center + Vector3(sin(angle) * 3.25, 0.073, cos(angle) * 3.25)
+		inlay.rotation.y = angle
+		inlay.material_override = brass
+		add_child(inlay)
+	# 10. A small enamel dedication tablet faces the reading-room approach.
+	var tablet := MeshInstance3D.new()
+	var tablet_mesh := BoxMesh.new()
+	tablet_mesh.size = Vector3(1.05, 0.48, 0.09)
+	tablet.mesh = tablet_mesh
+	tablet.position = center + Vector3(0, 0.88, 2.24)
+	tablet.material_override = dark_stone
+	add_child(tablet)
+	var inscription := Label3D.new()
+	inscription.text = "BELL SQUARE"
+	inscription.position = center + Vector3(0, 0.91, 2.18)
+	inscription.font_size = 12
+	inscription.modulate = Color(0.91, 0.82, 0.63)
+	inscription.rotation.y = PI
+	add_child(inscription)
+
 
 func _build_reading_room(player_ref: CharacterBody3D) -> void:
 	var center := Vector3(50, -18, -39)
