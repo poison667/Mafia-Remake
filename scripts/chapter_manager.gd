@@ -3,6 +3,7 @@ class_name ChapterManager
 
 signal chapter_changed(title: String, objective: String)
 signal chapter_message(message: String)
+signal progression_event(event_id: String, points: int, reason: String)
 
 const CHAPTERS := [
 	{
@@ -115,7 +116,9 @@ func register_interaction(target_id: String) -> void:
 
 func _complete_chapter(chapter: Dictionary) -> void:
 	var reward := int(chapter["reward"])
+	var completed_index := chapter_index
 	completed_chapters += 1
+	progression_event.emit("town_chronicle_chapter_%d" % (completed_index + 1), 12, "Completed %s." % String(chapter["title"]))
 	if mission_manager != null:
 		mission_manager.set("cash_balance", int(mission_manager.get("cash_balance")) + reward)
 		mission_manager.cash_changed.emit(int(mission_manager.get("cash_balance")))
