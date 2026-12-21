@@ -242,6 +242,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
 		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+		_refresh_journal()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
 		_toggle_inventory()
@@ -2924,7 +2925,7 @@ func _build_hud() -> void:
 	status_stack.add_child(district_title)
 
 	var controls := Label.new()
-	controls.text = "WASD MOVE  SHIFT RUN  C CROUCH  E USE  M MAP  F1 INFO"
+	controls.text = "WASD MOVE  SHIFT RUN  C CROUCH  E USE  J JOURNAL  M MAP  F1 INFO"
 	controls.add_theme_font_size_override("font_size", 11)
 	controls.add_theme_color_override("font_color", Color(0.82, 0.78, 0.69))
 	status_stack.add_child(controls)
@@ -3031,16 +3032,38 @@ func _build_hud() -> void:
 	layer.add_child(dialogue_panel)
 
 	journal_panel = PanelContainer.new()
-	journal_panel.position = Vector2(900, 70)
-	journal_panel.size = Vector2(340, 190)
+	journal_panel.position = Vector2(700, 48)
+	journal_panel.size = Vector2(550, 620)
 	journal_panel.visible = false
 	var journal_margin := MarginContainer.new()
 	_set_margins(journal_margin, 14)
 	journal_panel.add_child(journal_margin)
+	var journal_stack := VBoxContainer.new()
+	journal_stack.add_theme_constant_override("separation", 8)
+	journal_margin.add_child(journal_stack)
+	var journal_heading := Label.new()
+	journal_heading.text = "EMPIRE BAY  |  FIELD JOURNAL"
+	journal_heading.add_theme_font_size_override("font_size", 20)
+	journal_heading.add_theme_color_override("font_color", Color(0.91, 0.77, 0.53))
+	journal_stack.add_child(journal_heading)
+	var journal_hint := Label.new()
+	journal_hint.text = "MISSIONS  •  CAMPAIGN  •  NEIGHBORS  •  DELIVERIES"
+	journal_hint.add_theme_font_size_override("font_size", 11)
+	journal_stack.add_child(journal_hint)
+	var journal_scroll := ScrollContainer.new()
+	journal_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	journal_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	journal_stack.add_child(journal_scroll)
 	objective_label = Label.new()
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective_label.add_theme_font_size_override("font_size", 17)
-	journal_margin.add_child(objective_label)
+	objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	objective_label.add_theme_font_size_override("font_size", 15)
+	journal_scroll.add_child(objective_label)
+	var journal_footer := Label.new()
+	journal_footer.text = "J  CLOSE JOURNAL"
+	journal_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	journal_footer.add_theme_font_size_override("font_size", 11)
+	journal_stack.add_child(journal_footer)
 	layer.add_child(journal_panel)
 
 	inventory_panel = PanelContainer.new()
@@ -3094,9 +3117,10 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	freight_manager.register_interaction(target_id)
 	retail_logistics_manager.register_interaction(target_id)
 	chapter_manager.register_interaction(target_id)
+	_refresh_journal()
 
-func _on_mission_changed(title: String, objective: String) -> void:
-	objective_label.text = "MISSION JOURNAL\n" + title + "\n\n" + objective
+func _on_mission_changed(_title: String, _objective: String) -> void:
+	_refresh_journal()
 
 func _on_mission_finished(message: String) -> void:
 	_show_dialogue(message)
@@ -3118,6 +3142,35 @@ func _quit_game() -> void:
 
 func _toggle_journal() -> void:
 	journal_panel.visible = not journal_panel.visible
+	if journal_panel.visible:
+		_refresh_journal()
+
+func _refresh_journal() -> void:
+	if objective_label == null:
+		return
+	var sections: Array[String] = ["EMPIRE BAY  |  FIELD NOTES"]
+	if chapter_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\nSTORY CAMPAIGN\n" + chapter_manager.get_journal_summary())
+	if mission_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + mission_manager.get_journal_summary())
+	if errand_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + errand_manager.get_journal_summary())
+	if social_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + social_manager.get_journal_summary())
+	if freight_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + freight_manager.get_journal_summary())
+	if retail_logistics_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + retail_logistics_manager.get_journal_summary())
+	if navigation_manager != null:
+		var discovered: Array = navigation_manager.get("discovered")
+		var waypoint_text := "No active waypoint."
+		if player != null and not String(navigation_manager.get("waypoint_id")).is_empty():
+			waypoint_text = navigation_manager.get_waypoint_summary(player.global_position)
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\nEXPLORATION\nRegions discovered: %d / %d\n%s" % [
+			discovered.size(), navigation_manager.get_locations().size(), waypoint_text
+		])
+	sections.append("\n━━━━━━━━━━━━━━━━━━━━\nCONTROLS\nE interact  |  J journal  |  R relationships  |  M map\nF5 save  |  F9 load  |  Esc pause")
+	objective_label.text = "\n".join(sections)
 
 func _on_cash_changed(amount: int) -> void:
 	if wallet_label != null:
