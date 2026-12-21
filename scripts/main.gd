@@ -90,6 +90,7 @@ func _ready() -> void:
 	_build_district_expansion()
 	_build_bell_street_streetscape()
 	_build_bell_street_foreground_finish()
+	_build_bell_street_shop_identity_pass()
 	_build_bell_street_public_realm_pass()
 	_build_bell_street_civic_street_composition()
 	_build_ambience()
@@ -1531,6 +1532,78 @@ func _add_period_wall_lantern(at: Vector3) -> void:
 	_add_facade_box(self, Vector3(0.34, 0.08, 0.28), at + Vector3(0, -0.91, -0.02), metal)
 	_add_facade_box(self, Vector3(0.34, 0.08, 0.28), at + Vector3(0, -0.52, -0.02), metal)
 
+
+
+func _build_bell_street_shop_identity_pass() -> void:
+	# M082: finish the three original Bell Street entrances with a shared period identity kit.
+	# Every element is shallow, deterministic presentation geometry; no collision or gameplay state changes.
+	var stone := _facade_material(Color(0.62, 0.55, 0.44))
+	var pale_stone := _facade_material(Color(0.76, 0.68, 0.54))
+	var brass := _facade_material(Color(0.68, 0.51, 0.27))
+	var dark_iron := _facade_material(Color(0.12, 0.14, 0.15))
+	var dark_glass := _facade_material(Color(0.10, 0.18, 0.20))
+	var shop_specs := [
+		[-18.0, "GROCERY", "08-21", Color(0.50, 0.31, 0.18)],
+		[0.0, "BOOKS", "09-20", Color(0.26, 0.37, 0.40)],
+		[18.0, "TAILOR", "08-18", Color(0.43, 0.29, 0.31)]
+	]
+	for spec in shop_specs:
+		var shop_x: float = float(spec[0])
+		var trade_name: String = String(spec[1])
+		var hours_text: String = String(spec[2])
+		var enamel: Color = spec[3]
+		var front_z := 42.42
+		# 1. Paired limestone door jambs establish a deliberate entrance opening.
+		for side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(shop_x + side * 1.12, 1.18, front_z), Vector3(0.18, 2.36, 0.20), stone.albedo_color)
+			_add_streetscape_box(Vector3(shop_x + side * 1.12, 2.38, front_z - 0.04), Vector3(0.34, 0.16, 0.30), pale_stone.albedo_color)
+		# 2. A continuous projecting lintel and 3. recessed glazed transom.
+		_add_streetscape_box(Vector3(shop_x, 2.42, front_z), Vector3(2.42, 0.18, 0.24), pale_stone.albedo_color)
+		_add_streetscape_box(Vector3(shop_x, 2.16, front_z - 0.045), Vector3(1.72, 0.30, 0.035), dark_glass.albedo_color)
+		# 4. Brass transom muntins split the glass into three period panes.
+		for mullion_x in [-0.29, 0.29]:
+			_add_streetscape_box(Vector3(shop_x + mullion_x, 2.16, front_z - 0.075), Vector3(0.035, 0.28, 0.035), brass.albedo_color)
+		# 5. A vertical brass pull and 6. a dark kick plate articulate the entrance leaf.
+		_add_streetscape_box(Vector3(shop_x + 0.72, 1.18, front_z - 0.09), Vector3(0.055, 0.52, 0.055), brass.albedo_color)
+		_add_streetscape_box(Vector3(shop_x, 0.22, front_z - 0.085), Vector3(1.70, 0.30, 0.045), dark_iron.albedo_color)
+		# 7. Enamel number plaque and 8. compact opening-hours plaque sit beside the handle.
+		_add_streetscape_box(Vector3(shop_x - 0.76, 1.72, front_z - 0.10), Vector3(0.34, 0.28, 0.045), enamel)
+		var number_label := Label3D.new()
+		number_label.text = str(int(shop_x + 24.0))
+		number_label.position = Vector3(shop_x - 0.76, 1.70, front_z - 0.14)
+		number_label.font_size = 14
+		number_label.modulate = Color(0.97, 0.89, 0.72)
+		number_label.rotation.y = PI
+		add_child(number_label)
+		_add_streetscape_box(Vector3(shop_x + 0.72, 1.72, front_z - 0.10), Vector3(0.58, 0.28, 0.045), dark_iron.albedo_color)
+		var hours_label := Label3D.new()
+		hours_label.text = hours_text
+		hours_label.position = Vector3(shop_x + 0.72, 1.70, front_z - 0.14)
+		hours_label.font_size = 11
+		hours_label.modulate = Color(0.94, 0.86, 0.68)
+		hours_label.rotation.y = PI
+		add_child(hours_label)
+		# 9. A small enamel trade crest gives each entrance a distinct colour identity.
+		var crest := MeshInstance3D.new()
+		var crest_mesh := CylinderMesh.new()
+		crest_mesh.top_radius = 0.19
+		crest_mesh.bottom_radius = 0.19
+		crest_mesh.height = 0.07
+		crest_mesh.radial_segments = 16
+		crest.mesh = crest_mesh
+		crest.position = Vector3(shop_x, 2.86, front_z - 0.11)
+		crest.rotation_degrees.x = 90.0
+		crest.material_override = _facade_material(enamel)
+		add_child(crest)
+		# 10. A brass caption rail anchors the lower display glazing without hiding merchandise.
+		_add_streetscape_box(Vector3(shop_x, 0.42, 42.48), Vector3(3.15, 0.10, 0.08), brass.albedo_color)
+		var caption := Label3D.new()
+		caption.text = trade_name + "  •  EST. 1932"
+		caption.position = Vector3(shop_x, 0.48, 42.39)
+		caption.font_size = 10
+		caption.modulate = Color(0.86, 0.78, 0.63)
+		caption.rotation.y = PI
+		add_child(caption)
 
 
 func _build_clock_landmark() -> void:
