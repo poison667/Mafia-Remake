@@ -111,3 +111,9 @@ func load_save_data(data: Dictionary) -> void:
 	state = clampi(int(data.get("state", JobState.AVAILABLE)), JobState.AVAILABLE, JobState.COMPLETED)
 	depot_state = clampi(int(data.get("depot_state", 0)), 0, 4)
 	route_state = clampi(int(data.get("route_state", 0)), 0, 4)
+
+func get_journal_summary() -> String:
+	var freight_steps := ["Available — inspect the freight manifest.", "Manifest checked — inspect the produce pallet bays.", "Pallets checked — inspect the waiting freight wagon.", "Wagon checked — report to Owen Price.", "Completed — freight dispatch signed off."]
+	var depot_steps := ["Available — review the goods depot manifest.", "Manifest reviewed — check storage inventory.", "Inventory checked — inspect the loading bay.", "Loading bay checked — report to Martha Cole.", "Completed — depot stock audit signed off."]
+	var route_steps := ["Available — review the rural delivery route board.", "Route started — check the produce collection stop.", "Produce collected — check the Northline Hamlet stop.", "Stops confirmed — report to Henry Vale.", "Completed — rural delivery loop signed off."]
+	return "RAIL FREIGHT  |  %s\nGOODS DEPOT  |  %s\nRURAL DELIVERY  |  %s" % [freight_steps[state], depot_steps[depot_state], route_steps[route_state]]
