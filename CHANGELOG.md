@@ -636,3 +636,8 @@
 - Added paired street trees in stone-edged pits.
 - Added period public fixtures: pillar post box, telephone kiosk, clock, hydrant, civic notice case, and corner direction plates.
 - No gameplay IDs, collision geometry, roads, or navigation routes changed.
+
+## M077 — Bell Street shop-window merchandising
+- Added distinct grocery, bookshop, and tailor window displays with period-appropriate props.
+- Added a shared brass display rail.
+- Fixed M076 capture-stage GDScript typing and material argument errors in the street-composition pass.
