@@ -161,6 +161,7 @@ func _ready() -> void:
 	_build_bell_street_civic_square_fountain_pass()
 	_build_bell_square_fountain_surround_pass()
 	_build_bell_square_community_civic_furniture_pass()
+	_build_bell_square_streetscape_finish_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -2274,6 +2275,61 @@ func _build_bell_street_civic_square_fountain_pass() -> void:
 	inscription.rotation.y = PI
 	add_child(inscription)
 
+
+
+
+func _build_bell_square_streetscape_finish_pass() -> void:
+	# M089: add restrained street furniture and pedestrian-scale wayfinding to Bell Square.
+	var iron := Color(0.12, 0.14, 0.15)
+	var brass := Color(0.59, 0.44, 0.24)
+	var stone := Color(0.52, 0.48, 0.40)
+	var enamel := Color(0.15, 0.27, 0.26)
+	# 1. Two compact cast-iron litter bins on the outer edge of the square.
+	for x_pos in [44.0, 52.0]:
+		_add_streetscape_box(Vector3(x_pos, 0.52, -30.1), Vector3(0.62, 0.98, 0.58), iron)
+		# 2. Raised lid and 3. brass rim make the bins readable from the footway.
+		_add_streetscape_box(Vector3(x_pos, 1.04, -30.1), Vector3(0.70, 0.10, 0.66), Color(0.18, 0.20, 0.20))
+		_add_streetscape_box(Vector3(x_pos, 0.91, -29.79), Vector3(0.36, 0.045, 0.025), brass)
+		# 4. Small enamel civic mark on the front face.
+		_add_streetscape_box(Vector3(x_pos, 0.55, -29.795), Vector3(0.28, 0.20, 0.025), enamel)
+	# 5. Four low stone bollards define the square's north approach without blocking it.
+	for x_pos in [37.0, 41.0, 55.0, 59.0]:
+		var bollard := MeshInstance3D.new()
+		var bollard_mesh := CylinderMesh.new()
+		bollard_mesh.top_radius = 0.16
+		bollard_mesh.bottom_radius = 0.22
+		bollard_mesh.height = 0.72
+		bollard_mesh.radial_segments = 8
+		bollard.mesh = bollard_mesh
+		bollard.position = Vector3(x_pos, 0.36, -31.0)
+		bollard.material_override = _facade_material(stone)
+		add_child(bollard)
+		# 6. Brass cap studs finish each bollard.
+		_add_streetscape_box(Vector3(x_pos, 0.73, -31.0), Vector3(0.20, 0.045, 0.20), brass)
+	# 7. A three-loop iron bicycle stand provides a practical public amenity.
+	for x_pos in [53.0, 53.8, 54.6]:
+		var hoop := MeshInstance3D.new()
+		var hoop_mesh := TorusMesh.new()
+		hoop_mesh.inner_radius = 0.25
+		hoop_mesh.outer_radius = 0.31
+		hoop.mesh = hoop_mesh
+		hoop.position = Vector3(x_pos, 0.48, -13.7)
+		hoop.rotation.x = PI * 0.5
+		hoop.material_override = _facade_material(iron)
+		add_child(hoop)
+	# 8. Low stone wayfinding slab at the south-east approach.
+	_add_streetscape_box(Vector3(59.0, 0.13, -14.0), Vector3(1.65, 0.18, 0.78), stone)
+	# 9. Enamel direction panel and 10. brass title strip identify the public reading room.
+	_add_streetscape_box(Vector3(59.0, 0.34, -14.0), Vector3(1.40, 0.28, 0.055), enamel)
+	_add_streetscape_box(Vector3(59.0, 0.51, -14.0), Vector3(1.40, 0.045, 0.06), brass)
+	var wayfinding := Label3D.new()
+	wayfinding.text = "READING ROOM  >"
+	wayfinding.position = Vector3(59.0, 0.34, -13.965)
+	wayfinding.font_size = 10
+	wayfinding.pixel_size = 0.006
+	wayfinding.modulate = Color(0.94, 0.87, 0.70)
+	wayfinding.rotation.y = PI
+	add_child(wayfinding)
 
 
 func _build_bell_square_community_civic_furniture_pass() -> void:
