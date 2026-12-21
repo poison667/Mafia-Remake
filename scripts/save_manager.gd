@@ -79,7 +79,7 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	_apply_optional_section(payload, "navigation", navigation_manager)
 	_apply_optional_section(payload, "chapters", chapter_manager)
 	if recovered_from_backup:
-		_write_payload_atomically(payload)
+		_restore_recovered_payload(payload)
 		save_message.emit("The main save was damaged. Your recovery backup was loaded and restored.")
 	else:
 		save_message.emit("Game loaded successfully.")
@@ -118,6 +118,29 @@ func _read_valid_payload(path: String) -> Dictionary:
 	if not payload.get("mission", {}) is Dictionary:
 		return {}
 	return payload
+
+func _restore_recovered_payload(payload: Dictionary) -> void:
+	# Restore without rotating the good backup over the damaged primary file.
+	var restored := payload.duplicate(true)
+	restored["version"] = SAVE_VERSION
+	restored["saved_at"] = Time.get_datetime_string_from_system()
+	restored.erase("checksum")
+	restored["checksum"] = _calculate_checksum(restored)
+	var temp_file := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
+	if temp_file == null:
+		return
+	temp_file.store_string(JSON.stringify(restored, "\t"))
+	temp_file.flush()
+	var write_ok := temp_file.get_error() == OK
+	temp_file.close()
+	if not write_ok:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMP_PATH))
+		return
+	var save_absolute := ProjectSettings.globalize_path(SAVE_PATH)
+	var temp_absolute := ProjectSettings.globalize_path(TEMP_PATH)
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(save_absolute)
+	DirAccess.rename_absolute(temp_absolute, save_absolute)
 
 func _calculate_checksum(payload: Dictionary) -> String:
 	var context := HashingContext.new()
