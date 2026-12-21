@@ -6126,7 +6126,8 @@ func _build_bell_square_reading_room_ground_floor_finish_pass() -> void:
 		_add_streetscape_box(Vector3(window_x, 3.13, facade_z - 0.08), Vector3(4.18, 0.18, 0.24), pale_limestone)
 		# 7. Projecting sill and 8. a shallow apron panel complete each window base.
 		_add_streetscape_box(Vector3(window_x, 0.48, facade_z - 0.12), Vector3(4.22, 0.16, 0.34), pale_limestone)
-		_add_streetscape_box(Vector3(window_x, 0.77, facade_z - 0.075), Vector3(3.55, 0.36, 0.12), shadow_stone)
+		for bracket_x in [-1.22, 1.22]:
+			_add_streetscape_box(Vector3(window_x + bracket_x, 0.40, facade_z - 0.22), Vector3(0.24, 0.09, 0.20), shadow_stone)
 		# 9. Brass transom and vertical glazing bars add a restrained period rhythm.
 		_add_streetscape_box(Vector3(window_x, 2.18, facade_z - 0.155), Vector3(3.62, 0.055, 0.035), brass)
 		for mullion_x in [-0.92, 0.0, 0.92]:
