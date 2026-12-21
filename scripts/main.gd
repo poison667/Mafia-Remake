@@ -2296,6 +2296,7 @@ func _build_bell_square_community_civic_furniture_pass() -> void:
 	header.font_size = 16
 	header.pixel_size = 0.008
 	header.modulate = Color(0.94, 0.86, 0.68)
+	header.rotation.y = PI
 	add_child(header)
 	# 4. Dark case backing and 5. three individually framed paper notices.
 	_add_streetscape_box(Vector3(42.0, 1.55, -18.70), Vector3(2.30, 1.72, 0.12), iron)
@@ -2318,6 +2319,7 @@ func _build_bell_square_community_civic_furniture_pass() -> void:
 	exchange_label.font_size = 12
 	exchange_label.pixel_size = 0.007
 	exchange_label.modulate = Color(0.92, 0.84, 0.65)
+	exchange_label.rotation.y = PI
 	add_child(exchange_label)
 	# 9. Brass door pull and 10. a small enamel return-by plaque complete the cabinet.
 	_add_streetscape_box(Vector3(58.0, 0.84, -28.665), Vector3(0.12, 0.20, 0.035), brass)
@@ -2328,6 +2330,7 @@ func _build_bell_square_community_civic_furniture_pass() -> void:
 	return_label.font_size = 8
 	return_label.pixel_size = 0.006
 	return_label.modulate = Color(0.94, 0.87, 0.70)
+	return_label.rotation.y = PI
 	add_child(return_label)
 
 
