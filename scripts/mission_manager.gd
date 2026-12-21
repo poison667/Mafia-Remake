@@ -4,6 +4,7 @@ class_name MissionManager
 signal mission_changed(title: String, objective: String)
 signal mission_finished(message: String)
 signal cash_changed(amount: int)
+signal progression_event(event_id: String, points: int, reason: String)
 
 enum MissionState { NOT_STARTED, ACTIVE, COMPLETED }
 
@@ -38,6 +39,7 @@ func register_interaction(target_id: String) -> void:
 		state = MissionState.COMPLETED
 		completed_count += 1
 		cash_balance += 25
+		progression_event.emit("opening_neighborhood_mission", 15, "Completed the opening neighborhood mission.")
 		mission_finished.emit("Neighborhood favor completed. You earned $25. Current cash: $%d." % cash_balance)
 		_emit_status()
 
