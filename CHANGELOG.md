@@ -736,3 +736,10 @@
 - Added three recessed side windows with stone surrounds, sills, brass vertical sash dividers, and transom rails.
 - Added a cast-iron rainwater stack with stand-off brackets and a stone rain shoe.
 - Kept all additions static and non-colliding.
+
+
+## M091 — Bell Square reading-room entrance frontage
+- Framed the public reading-room entrance with paired limestone piers, a dressed lintel, and a brass crown course.
+- Added oak double doors with recessed glazing, moulded lower panels, brass pull plates, and handles.
+- Added a stone threshold, shallow approach steps, paired lantern fittings, and an enamel civic plaque.
+- Preserved the existing portal destination, interaction wiring, collision and square circulation; all new details are non-colliding.
