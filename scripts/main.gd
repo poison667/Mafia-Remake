@@ -29,6 +29,7 @@ const NAVIGATION_SCRIPT := preload("res://scripts/navigation_manager.gd")
 const WORLD_MAP_SCRIPT := preload("res://scripts/world_map_view.gd")
 const CHAPTER_MANAGER_SCRIPT := preload("res://scripts/chapter_manager.gd")
 const COMMUNITY_PROFILE_SCRIPT := preload("res://scripts/community_profile_manager.gd")
+const STORY_CONSEQUENCE_SCRIPT := preload("res://scripts/story_consequence_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -81,6 +82,8 @@ var waypoint_marker: Node3D
 var map_open := false
 var chapter_manager: Node
 var community_profile_manager: Node
+var story_consequence_manager: Node
+var story_choice_panel: PanelContainer
 var chapter_status_label: Label
 var map_refresh_timer := 0.0
 var autosave_elapsed := 0.0
@@ -152,6 +155,9 @@ func _ready() -> void:
 	chapter_manager.progression_event.connect(_on_progression_event)
 	chapter_manager.setup(mission_manager)
 	add_child(chapter_manager)
+	story_consequence_manager = STORY_CONSEQUENCE_SCRIPT.new()
+	story_consequence_manager.decisions_changed.connect(_on_story_decisions_changed)
+	add_child(story_consequence_manager)
 	community_profile_manager = COMMUNITY_PROFILE_SCRIPT.new()
 	community_profile_manager.profile_changed.connect(_on_profile_changed)
 	community_profile_manager.rank_advanced.connect(_on_profile_rank_advanced)
@@ -3103,8 +3109,70 @@ func _build_hud() -> void:
 	social_label.add_theme_font_size_override("font_size", 17)
 	social_margin.add_child(social_label)
 	layer.add_child(social_panel)
+	_build_story_choice_ui(layer)
 	add_child(layer)
 
+
+func _build_story_choice_ui(layer: CanvasLayer) -> void:
+	story_choice_panel = PanelContainer.new()
+	story_choice_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	story_choice_panel.position = Vector2(-270, -120)
+	story_choice_panel.custom_minimum_size = Vector2(540, 240)
+	story_choice_panel.visible = false
+	story_choice_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	var margin := MarginContainer.new()
+	_set_margins(margin, 18)
+	story_choice_panel.add_child(margin)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 12)
+	margin.add_child(stack)
+	var heading := Label.new()
+	heading.name = "ChoiceHeading"
+	heading.add_theme_font_size_override("font_size", 20)
+	heading.add_theme_color_override("font_color", Color(0.91, 0.77, 0.53))
+	stack.add_child(heading)
+	var prompt := Label.new()
+	prompt.name = "ChoicePrompt"
+	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.add_theme_font_size_override("font_size", 15)
+	stack.add_child(prompt)
+	var options := HBoxContainer.new()
+	options.name = "ChoiceOptions"
+	options.add_theme_constant_override("separation", 10)
+	stack.add_child(options)
+	layer.add_child(story_choice_panel)
+
+func _present_story_choice(definition: Dictionary) -> void:
+	if definition.is_empty() or story_choice_panel == null:
+		return
+	story_choice_panel.get_node("MarginContainer/VBoxContainer/ChoiceHeading").text = String(definition["title"])
+	story_choice_panel.get_node("MarginContainer/VBoxContainer/ChoicePrompt").text = String(definition["prompt"])
+	var options: HBoxContainer = story_choice_panel.get_node("MarginContainer/VBoxContainer/ChoiceOptions")
+	for child in options.get_children():
+		child.queue_free()
+	for option in definition["options"]:
+		var button := Button.new()
+		button.text = String(option["label"])
+		button.custom_minimum_size = Vector2(245, 64)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_select_story_choice.bind(String(definition["id"]), String(option["id"])))
+		options.add_child(button)
+	story_choice_panel.visible = true
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _select_story_choice(decision_id: String, choice_id: String) -> void:
+	if story_consequence_manager == null or not story_consequence_manager.choose(decision_id, choice_id):
+		return
+	story_choice_panel.visible = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_show_dialogue("Decision recorded. Its consequences will appear later in the Town Chronicle.")
+	_save_checkpoint(false)
+	_refresh_journal()
+
+func _on_story_decisions_changed(_summary: String) -> void:
+	_refresh_journal()
 
 func _toggle_hud_details() -> void:
 	hud_details_visible = not hud_details_visible
@@ -3130,6 +3198,12 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	freight_manager.register_interaction(target_id)
 	retail_logistics_manager.register_interaction(target_id)
 	chapter_manager.register_interaction(target_id)
+	var callback_text := story_consequence_manager.consume_callback(target_id) if story_consequence_manager != null else ""
+	if not callback_text.is_empty():
+		_queue_errand_message(callback_text)
+	var story_choice := story_consequence_manager.get_decision_for_trigger(target_id) if story_consequence_manager != null else {}
+	if not story_choice.is_empty():
+		call_deferred("_present_story_choice", story_choice)
 	if community_profile_manager != null and int(community_profile_manager.get("standing_points")) != standing_before:
 		_save_checkpoint(false)
 	_refresh_journal()
@@ -3178,6 +3252,8 @@ func _refresh_journal() -> void:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\nSTORY CAMPAIGN\n" + chapter_manager.get_journal_summary())
 	if community_profile_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + community_profile_manager.get_journal_summary())
+	if story_consequence_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + story_consequence_manager.get_journal_summary())
 	if mission_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + mission_manager.get_journal_summary())
 	if errand_manager != null:
