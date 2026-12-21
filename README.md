@@ -574,3 +574,9 @@ The rear service side now meets the square through a small stone court with modu
 - Unified all four civic reading-room corners with balanced dressed-stone quoins, plinth returns, aligned shadow joints and roof-coping transitions.
 - Closed the west and rear roof-curb runs, matched coping thickness, and completed front/rear cornice returns.
 - Added restrained corner datum and drip details. All additions are static, low-cost presentation geometry; the building footprint, portals, collision and navigation remain unchanged.
+
+
+### M101 — Reading-room civic forecourt
+- Connected the public reading-room entrance to Bell Square with a broad stone apron and a lighter central approach axis.
+- Added framed paving joints, edge bands, a brass threshold inlay, a linear drainage channel with grate bars, flush corner markers and a small civic medallion.
+- Kept the entrance portal, fountain route and traversal clear; all additions are static presentation geometry.
