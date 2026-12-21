@@ -173,6 +173,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_rear_elevation_pass()
 	_build_bell_square_reading_room_rear_service_court_pass()
 	_build_bell_square_reading_room_corner_integration_pass()
+	_build_bell_square_reading_room_forecourt_integration_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6581,3 +6582,47 @@ func _build_bell_square_reading_room_corner_integration_pass() -> void:
 	# 15. Small stone drip blocks finish the west roof/elevation junctions.
 	for corner_z in [-44.82, -33.18]:
 		_add_reading_room_material_box(Vector3(40.70, 8.48, corner_z), Vector3(0.40, 0.18, 0.36), limestone)
+
+
+func _build_bell_square_reading_room_forecourt_integration_pass() -> void:
+	# M101: connect Bell Square to the reading-room entrance as one coherent civic forecourt.
+	# Static low-poly surface details only; existing paths, fountain, portal and collision remain clear.
+	var field_stone := Color(0.43, 0.39, 0.32)
+	var pale_stone := Color(0.69, 0.63, 0.52)
+	var dark_joint := Color(0.20, 0.20, 0.18)
+	var brass := Color(0.58, 0.43, 0.23)
+	# 1. Broad dressed-stone apron bridges the square edge to the entrance.
+	_add_flat_surface(Vector3(50.0, 0.066, -38.0), Vector2(18.0, 12.4), field_stone)
+	# 2. Lighter central walking axis leads directly to the double doors.
+	_add_flat_surface(Vector3(50.0, 0.074, -38.0), Vector2(7.2, 12.0), pale_stone)
+	# 3. Paired dark border strips frame the central route.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side * 3.82, 0.092, -38.0), Vector3(0.09, 0.035, 11.85), dark_joint)
+	# 4. Cross-joints divide the approach into large stone panels.
+	for z in [-32.8, -35.0, -37.2, -39.4, -41.6, -43.8]:
+		_add_streetscape_box(Vector3(50.0, 0.091, z), Vector3(17.6, 0.025, 0.055), dark_joint)
+	# 5. Brass inlay marks the transition to the entrance landing.
+	_add_streetscape_box(Vector3(50.0, 0.096, -44.25), Vector3(7.15, 0.025, 0.055), brass)
+	# 6. Pale edge bands connect the apron to the existing square perimeter.
+	for side in [-1.0, 1.0]:
+		_add_streetscape_box(Vector3(50.0 + side * 8.55, 0.09, -38.0), Vector3(0.18, 0.045, 12.2), pale_stone)
+	# 7. Drainage slot sits outside the main walking axis at the forecourt's north edge.
+	_add_streetscape_box(Vector3(50.0, 0.083, -32.35), Vector3(16.8, 0.025, 0.12), dark_joint)
+	# 8. Brass grate bars make the drainage channel legible at street level.
+	for x in range(42, 59, 2):
+		_add_streetscape_box(Vector3(float(x), 0.101, -32.35), Vector3(0.055, 0.025, 0.12), brass)
+	# 9. Flush stone corner markers terminate the paving bands.
+	for side_x in [-1.0, 1.0]:
+		for side_z in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(50.0 + side_x * 8.65, 0.105, -38.0 + side_z * 6.0), Vector3(0.28, 0.055, 0.28), pale_stone)
+	# 10. Flush civic medallion anchors the apron without creating an obstacle.
+	var medallion := CylinderMesh.new()
+	medallion.top_radius = 0.34
+	medallion.bottom_radius = 0.34
+	medallion.height = 0.025
+	medallion.radial_segments = 12
+	var medallion_node := MeshInstance3D.new()
+	medallion_node.mesh = medallion
+	medallion_node.position = Vector3(50.0, 0.112, -37.0)
+	medallion_node.material_override = _facade_material(brass)
+	add_child(medallion_node)
