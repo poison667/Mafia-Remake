@@ -635,3 +635,7 @@ A compact paved court now bridges the Bell Square paving to the reading room's r
 
 ## M100 — Reading-room corner and roof integration
 The public reading room now has a coordinated four-corner architectural envelope. The west elevation receives the matching quoin rhythm, while front-west and rear-west dressed returns close exposed masonry edges. Plinth caps and shadow joints carry around the west and rear corners. The roof perimeter is closed with west and rear curb runs, consistent coping, four corner caps and matching cornice returns. These details are static presentation meshes and do not alter the established building footprint or traversal systems.
+
+
+## M101 — Reading-room civic forecourt
+The space between the public reading room and Bell Square now reads as a deliberate civic forecourt rather than a leftover gap. A broad dressed-stone apron carries a lighter central approach to the double doors. Dark border strips and transverse joints divide the surface into large paving panels; pale edge bands tie it to the square. A shallow linear drain, brass grate bars, threshold inlay and flush corner markers complete the ground plane. The medallion is nearly flush and remains outside the fountain approach. No collision or portal changes are introduced.
