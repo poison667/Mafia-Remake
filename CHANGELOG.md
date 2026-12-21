@@ -777,3 +777,10 @@
 - Improved side-window reveals, lintels and sill support details.
 - Completed the plinth transition, corner quoins and rainwater pipe fittings.
 - Added upper corner drip blocks and a low stone apron; no gameplay access or collision changes.
+
+
+## M098 — Reading-room rear elevation
+- Completed the north-facing rear wall with aligned plinth, cap, shadow joint and belt course.
+- Added three rear sash bays with stone lintels/sills and restrained brass joinery.
+- Added a compact service door, rear corner quoins, cornice return and shallow paving apron.
+- All additions are static, low-poly and non-colliding; no portal, footprint, route or save-state changes.
