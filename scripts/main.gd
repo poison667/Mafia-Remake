@@ -91,6 +91,7 @@ func _ready() -> void:
 	_build_bell_street_streetscape()
 	_build_bell_street_foreground_finish()
 	_build_bell_street_shop_identity_pass()
+	_build_bell_street_door_leaf_pass()
 	_build_bell_street_public_realm_pass()
 	_build_bell_street_civic_street_composition()
 	_build_ambience()
@@ -1604,6 +1605,67 @@ func _build_bell_street_shop_identity_pass() -> void:
 		caption.modulate = Color(0.86, 0.78, 0.63)
 		caption.rotation.y = PI
 		add_child(caption)
+
+
+func _build_bell_street_door_leaf_pass() -> void:
+	# M083: add recognisable period timber door leaves behind the M082 entrance hardware.
+	# Shallow presentation geometry only; all existing interaction points remain unchanged.
+	var oak := Color(0.19, 0.12, 0.085)
+	var oak_light := Color(0.29, 0.19, 0.12)
+	var shadow := Color(0.075, 0.095, 0.095)
+	var glass := Color(0.16, 0.25, 0.27)
+	var brass := Color(0.70, 0.53, 0.29)
+	var brass_dark := Color(0.43, 0.32, 0.18)
+	var cream := Color(0.87, 0.80, 0.65)
+	var shop_specs := [
+		[-18.0, "GROCERY"],
+		[0.0, "BOOKS"],
+		[18.0, "TAILOR"]
+	]
+	for spec in shop_specs:
+		var shop_x: float = float(spec[0])
+		var trade_name: String = String(spec[1])
+		var door_z := 42.315
+		# 1. Solid stained-oak door leaf sits behind the existing brass pull and kick plate.
+		_add_streetscape_box(Vector3(shop_x, 1.12, door_z), Vector3(1.62, 1.92, 0.075), oak)
+		# 2. Recessed upper glazed lite, 3. oak perimeter stiles and 4. cross rail.
+		_add_streetscape_box(Vector3(shop_x, 1.55, door_z - 0.043), Vector3(0.78, 0.64, 0.025), shadow)
+		for side in [-1.0, 1.0]:
+			_add_streetscape_box(Vector3(shop_x + side * 0.46, 1.55, door_z - 0.065), Vector3(0.075, 0.78, 0.045), oak_light)
+		_add_streetscape_box(Vector3(shop_x, 1.55, door_z - 0.065), Vector3(0.88, 0.075, 0.045), oak_light)
+	# 5. Paired lower raised panels and 6. their narrow moulded borders.
+		for panel_y in [0.55, 1.02]:
+			_add_streetscape_box(Vector3(shop_x, panel_y, door_z - 0.047), Vector3(0.78, 0.34, 0.025), shadow)
+			for panel_side in [-1.0, 1.0]:
+				_add_streetscape_box(Vector3(shop_x + panel_side * 0.405, panel_y, door_z - 0.068), Vector3(0.035, 0.39, 0.035), oak_light)
+			for rail_y in [panel_y - 0.19, panel_y + 0.19]:
+				_add_streetscape_box(Vector3(shop_x, rail_y, door_z - 0.068), Vector3(0.84, 0.035, 0.035), oak_light)
+		# 7. A brass push plate and key escutcheon complement the existing vertical pull.
+		_add_streetscape_box(Vector3(shop_x - 0.48, 1.12, door_z - 0.075), Vector3(0.16, 0.46, 0.025), brass_dark)
+		var keyhole := MeshInstance3D.new()
+		var keyhole_mesh := CylinderMesh.new()
+		keyhole_mesh.top_radius = 0.055
+		keyhole_mesh.bottom_radius = 0.055
+		keyhole_mesh.height = 0.025
+		keyhole_mesh.radial_segments = 12
+		keyhole.mesh = keyhole_mesh
+		keyhole.position = Vector3(shop_x + 0.48, 1.12, door_z - 0.083)
+		keyhole.rotation_degrees.x = 90.0
+		keyhole.material_override = _facade_material(brass)
+		add_child(keyhole)
+		# 8. Three visible brass hinge leaves articulate the opening edge.
+		for hinge_y in [0.38, 1.12, 1.84]:
+			_add_streetscape_box(Vector3(shop_x - 0.79, hinge_y, door_z - 0.078), Vector3(0.11, 0.20, 0.025), brass)
+		# 9. A narrow brass threshold strip bridges the stone sill and door leaf.
+		_add_streetscape_box(Vector3(shop_x, 0.105, door_z - 0.035), Vector3(1.58, 0.045, 0.16), brass_dark)
+		# 10. The glazed upper lite carries a restrained business name, not a new prompt.
+		var glass_label := Label3D.new()
+		glass_label.text = trade_name
+		glass_label.position = Vector3(shop_x, 1.55, door_z - 0.09)
+		glass_label.font_size = 9
+		glass_label.modulate = cream
+		glass_label.rotation.y = PI
+		add_child(glass_label)
 
 
 func _build_clock_landmark() -> void:
