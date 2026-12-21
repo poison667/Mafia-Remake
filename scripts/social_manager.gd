@@ -216,3 +216,24 @@ func load_save_data(data: Dictionary) -> void:
 					elif key == "acquaintance_memories":
 						acquaintance_memories[character_id] = saved[character_id].duplicate() if saved[character_id] is Array else []
 	relationships_changed.emit()
+
+func get_journal_summary() -> String:
+	var result := "NEIGHBORHOOD RELATIONSHIPS\n"
+	for character_id in RESIDENTS:
+		var score := int(relationship_scores.get(character_id, 0))
+		var favor_state := int(favor_states.get(character_id, FavorState.NOT_OFFERED))
+		var favor_text := "No favor offered"
+		match favor_state:
+			FavorState.OFFERED:
+				favor_text = "Favor available — " + String(FAVOR_OBJECTIVES[character_id]["task"])
+			FavorState.TASK_DONE:
+				favor_text = "Task done — return to " + String(RESIDENTS[character_id])
+			FavorState.COMPLETED:
+				favor_text = "Favor completed"
+		result += "%s  |  %d / 100\n  %s\n" % [String(RESIDENTS[character_id]), score, favor_text]
+	var known_count := 0
+	for character_id in CHARACTER_DIRECTORY:
+		if int(acquaintance_counts.get(character_id, 0)) > 0:
+			known_count += 1
+	result += "Other acquaintances met: %d / %d" % [known_count, CHARACTER_DIRECTORY.size() - RESIDENTS.size()]
+	return result
