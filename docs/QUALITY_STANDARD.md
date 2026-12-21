@@ -400,3 +400,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Mullions and transoms remain thin static trim; no real-time lights or expensive material effects.
 - End pilasters must align with the building corners and remain clear of the M091 entrance piers and portal.
 - Preserve pedestrian circulation and low-end Compatibility-renderer performance.
+
+## M093 — Civic upper-facade quality gate
+- Upper openings must share a consistent module, reveal depth, sill height and lintel alignment.
+- Stone surrounds must remain visually distinct from recessed glazing; brass and iron divisions must be restrained and legible.
+- Pilasters, wall panels and cornice must align with the existing ground-floor stringcourse and building width.
+- Roofline additions must remain within the reading-room footprint and must not obstruct the entrance, square circulation or existing side-elevation details.
+- All M093 pieces remain static and non-colliding to preserve low-end Compatibility-renderer performance.
