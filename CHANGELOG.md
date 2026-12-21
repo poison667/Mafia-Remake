@@ -803,3 +803,9 @@
 - Added a coherent paved approach from Bell Square to the public reading-room entrance.
 - Added stone panel joints, border bands, brass threshold marker, drainage grate and flush civic medallion.
 - Preserved existing pedestrian access and interaction geometry.
+
+
+## M102 — Bell Square public-realm finish
+- Finished streetlamp bases, bench paving pads and planter coping with coordinated civic stonework.
+- Defined the lateral square thresholds and completed the north-edge paving/drainage transition.
+- Kept the existing public-space layout and traversal unchanged.
