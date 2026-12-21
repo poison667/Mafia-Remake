@@ -465,3 +465,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Paving hierarchy uses a central lighter axis, restrained border strips and consistent large-format joints.
 - Drainage and metal inlays remain flush enough to avoid creating traversal obstacles.
 - Decorative geometry must not obstruct the fountain, existing benches, entrance portal or navigation.
+
+
+## M102 — Public-realm finishing acceptance
+- Street furniture must appear grounded by coordinated plinths or paving pads rather than floating above the square.
+- Planter caps and metal accents use restrained period materials and consistent dimensions.
+- Entry markers define the edge without blocking pedestrian movement.
+- Drainage channels remain flush, visually legible and outside primary walking routes.
