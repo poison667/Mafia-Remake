@@ -863,3 +863,12 @@
 - Added exploration discovery and active waypoint details.
 - Refreshes journal data after interactions and progression changes; uses the existing J key binding.
 - Added automated field-journal regression tests to CI.
+
+
+## M111 — Persistent community standing
+- Added five persistent reputation ranks and point progression for completed story and neighborhood activities.
+- Added a unique activity ledger to prevent repeat awards.
+- Connected mission, chapter, errand, social, freight, depot, rural delivery and retail completion events.
+- Added rank-up notifications and a Community Standing section to the Field Journal.
+- Upgraded save schema to version 3 with profile persistence while retaining legacy save support.
+- Added automated rank, deduplication and save/load regression tests.
