@@ -556,3 +556,7 @@ The public reading room now has stronger material separation across the upper an
 
 ### M096 — Reading-room entrance joinery
 The public reading-room entrance now has layered oak door mouldings, recessed lower panels, brass kick plates and escutcheons, divided upper glazing, hinge leaves, a framed glazed transom, and a finished brass-and-stone threshold. The pass uses static low-poly meshes and dedicated materials; the existing portal, interaction, collision and pedestrian routing are unchanged.
+
+
+### M097 — Reading-room east elevation finish
+The exposed east elevation now has deeper window reveals, pale lintel caps, sill support brackets, a plinth shadow joint and cap, alternating corner quoins, refined downpipe clips and cleanout cover, upper corner drip blocks, and a continuous low stone apron. Existing windows, drainage alignment and all gameplay access remain unchanged.
