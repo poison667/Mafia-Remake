@@ -594,3 +594,10 @@ The rear service side now meets the square through a small stone court with modu
 - Finished the four outer corners with capped granite transition blocks.
 - Added two south-corner drain mouths with brass ribs and four flush brass paving-datum studs.
 - Tied the southern corner aprons into the existing perimeter course without closing pedestrian openings.
+
+
+### M104 — Bell Square side-street frontage
+- Added segmented low kerb runs along both lateral edges of the civic square.
+- Finished the kerbs with pale dressed-stone coping and fine shadow joints.
+- Added recessed linear side drains with brass grate ribs, shallow approach landings, end blocks and flush brass datum plates.
+- Kept all pedestrian approaches open; the new details are static and non-colliding.
