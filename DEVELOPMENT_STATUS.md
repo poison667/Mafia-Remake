@@ -907,3 +907,7 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 
 ## M088 — Bell Square civic furniture
 The civic square now includes a detailed public notice case and a separate book-exchange cabinet. Both are low-cost static presentation geometry; no new collision, navigation, or frame-loop systems were introduced. Runtime capture and CI validation are pending for this revision.
+
+
+## M089 — Bell Square streetscape finish
+The square now has two cast-iron litter bins with enamel civic marks, four low stone bollards, a three-loop bicycle stand, and a compact reading-room direction marker. The additions are static presentation geometry; no new collision or navigation systems were introduced. CI validation and runtime capture are pending.
