@@ -903,3 +903,7 @@ The shared humanoid visual now keeps hands and lower-leg details attached to the
 - Explicitly typed the seat X coordinate as `float` for Godot 4.8 static analysis.
 - Raised the eight M086 radial inlays above the M087 apron surface so the paving detail is not buried.
 - The initial M087 display-backed run failed at script parsing; the corrected source is committed and requires a fresh CI validation before runtime approval.
+
+
+## M088 — Bell Square civic furniture
+The civic square now includes a detailed public notice case and a separate book-exchange cabinet. Both are low-cost static presentation geometry; no new collision, navigation, or frame-loop systems were introduced. Runtime capture and CI validation are pending for this revision.
