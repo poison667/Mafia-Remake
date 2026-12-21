@@ -256,7 +256,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_world_map()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, true, community_profile_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, true, community_profile_manager, story_consequence_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
 		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager)
@@ -3233,7 +3233,7 @@ func _on_chapter_message(message: String) -> void:
 func _save_checkpoint(notify: bool = false) -> void:
 	if save_manager == null or player == null or mission_manager == null:
 		return
-	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, notify, community_profile_manager)
+	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, notify, community_profile_manager, story_consequence_manager)
 
 func _quit_game() -> void:
 	_save_checkpoint(false)
@@ -6028,10 +6028,10 @@ func _toggle_pause() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if game_paused else Input.MOUSE_MODE_CAPTURED
 
 func _save_from_pause() -> void:
-	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager, story_consequence_manager)
 
 func _load_from_pause() -> void:
-	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager, story_consequence_manager)
 	_refresh_journal()
 
 func _build_navigation_ui() -> void:
