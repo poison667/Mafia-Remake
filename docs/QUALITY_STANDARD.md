@@ -365,3 +365,9 @@ Display-backed validation must compile dependent scripts as well as the main wor
 
 
 M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, while `MeshInstance3D.material_override` retains `Material` resources. Seat coordinate arithmetic is explicitly typed. Radial inlays must sit above the apron top surface rather than being occluded. Do not mark M087 visually accepted until the corrected revision's Godot parser, headless launch and runtime screenshot all pass.
+
+
+## M088 civic furniture quality gate
+- Use restrained period materials: dark iron, deep green enamel, oak, brass, and aged paper.
+- Keep public-information text readable at close range without adding expensive lighting or transparent glass layers.
+- Preserve existing square interactions and all pedestrian clearance; props remain non-colliding.
