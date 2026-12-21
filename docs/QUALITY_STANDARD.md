@@ -384,3 +384,11 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Window rhythm must be regular and restrained; use recessed glazing and narrow brass details rather than oversized decorative panels.
 - Drainage elements should terminate at a visible stone shoe and use sparse wall brackets.
 - Side-elevation additions remain non-colliding and must not obstruct the square's existing routes.
+
+
+## M091 reading-room entrance quality gate
+- Entrance piers and lintel must frame the existing portal without narrowing its activation or player-clearance area.
+- Door leaves, glazing, lower panels and brass hardware must remain visually aligned and subordinate to the reading-room sign.
+- Threshold and approach steps must connect to the square without creating collision or navigation obstacles.
+- Lantern fittings must use static/emissive presentation geometry only; do not add real-time light sources.
+- Preserve the existing portal destination, interaction IDs, square circulation and low-end Compatibility-renderer budget.
