@@ -4,7 +4,7 @@ A clean-start Godot 4 project for an original mid-century open-world narrative g
 
 ## Current status
 
-**M084 — Bell Street retail display finish.** The three central shop windows now have a coordinated period display treatment layered onto the existing grocery, bookshop, and tailor exhibits. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. The GitHub Actions workflow validates imports, script parsing, main-scene launch, and produces an actual player-camera runtime capture.
+**M085 — Bell Street shop approach and footway.** The three shop entrances now sit within a finished pedestrian forecourt with modular paving, individual stone landings, period A-frame shop boards, and small retail street furniture. The project remains a lightweight procedural Godot 4 prototype using the Compatibility renderer. GitHub Actions validates imports, script parsing, main-scene launch, and captures the actual player-camera runtime.
 
 Earlier milestones established the Bell Street commercial and residential districts, public square and civic services, market, bus route, ambient traffic and signals, parking, and Northline Service. The project remains a lightweight, procedural Godot 4 prototype using the Compatibility renderer.
 
@@ -500,3 +500,8 @@ The three Bell Street shop entrances now have visible stained-oak door leaves ra
 
 Refined the grocery, bookshop, and tailor windows with shared dark display plinths, brass sill beads, pale stone returns, pane-dividing rails, enamel display captions, and business-specific merchandise accents. The grocery receives slatted produce crates and basket silhouettes; the bookshop receives an open-book display, lectern detail, and title cards; the tailor receives garment lapels, buttons, and a shaped presentation plinth. Added restrained display housings, brass corner rosettes, and an upper trim bead. All additions are deterministic, low-poly, non-colliding presentation meshes; shop interactions, doorway clearance, portals, and save data are unchanged.
 
+
+
+## Milestone 085 — Bell Street shop approach and footway
+
+Completed the pedestrian approach immediately outside the grocery, bookshop, and tailor. Added a continuous stone forecourt, contrasting perimeter bands, modular paving joints, individual doorway landing pads, brass threshold nosings, three business-specific A-frame boards, a compact newspaper rack, an umbrella stand, and paired cast-iron bollards at the row ends. All additions are deterministic, low-poly, and non-colliding. The existing bus stop, shop entrances, interaction targets, and interior portals are preserved.
