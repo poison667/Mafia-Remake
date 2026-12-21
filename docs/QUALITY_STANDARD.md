@@ -494,3 +494,12 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Paving joints remain shallow and non-colliding; no new raised barriers or route restrictions are permitted.
 - Brass threshold details must remain outside the portal activation volume and preserve the clear entrance approach.
 - Validate with Godot 4.8 import/parser, headless main-scene launch and display-backed runtime capture before visual acceptance.
+
+
+## M106 — Facade base and glazing acceptance
+- Plinth shadow and cap courses must remain visually separated and avoid z-fighting with existing facade geometry.
+- Masonry joints must be restrained, aligned to the display bays and must not read as structural cracks.
+- Glazing reveals and highlights must remain subtle, with no opaque overlays obscuring the original window glass.
+- Sill rails and brass pins must align symmetrically across both display windows.
+- All additions remain non-colliding and must preserve the entrance portal and public circulation.
+- Validate through Godot 4.8 script parsing, headless scene launch and actual viewport capture.
