@@ -680,3 +680,10 @@
 - Added stained-oak door leaves, glazed upper lites, moulded lower panels and oak framing to the three Bell Street shops.
 - Added brass push plates, key escutcheons, hinge leaves, threshold strips and restrained trade lettering.
 - Preserved existing shop access and gameplay interaction logic.
+
+
+## 084 — Bell Street retail displays
+
+- Refined all three storefront windows with brass-framed display bays, enamel captions, and stone returns.
+- Added business-specific grocery, bookshop, and tailor display details.
+- Added restrained brass display fittings and trim without new collision, lighting, interaction, or save systems.
