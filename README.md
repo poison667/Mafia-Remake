@@ -546,3 +546,6 @@ The principal elevation now has a continuous dressed-stone plinth and cap, upper
 
 ### M093 — Reading-room upper facade and roofline
 The Bell Street Public Reading Room now has a coordinated upper-floor facade: three framed sash bays, recessed glazing, brass transoms, iron mullions, paired pilasters, recessed masonry panels, a layered cornice, dentil blocks, a raised parapet and two restrained roof ventilators. All additions are static visual geometry with no collision or runtime-system changes.
+
+### M094 — Reading-room roof continuity
+The reading room now has a low matte roof deck, aligned front and east roof curbs, a capped east return, a continuous side cornice fascia, a raised roof hatch, louver details on the roof ventilators, and a finished rainwater hopper and downpipe shoe. The work closes the visible front/east roof junction while remaining static and non-colliding.
