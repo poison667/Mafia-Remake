@@ -451,3 +451,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Drainage channel, grate accents and splash pad must align with the east rear corner and avoid z-fighting.
 - The enamel service plaque faces the court and remains decorative, with no new interaction ID.
 - Preserve the Compatibility-renderer budget; require Godot import/parser, headless launch and display-backed capture before visual acceptance.
+
+
+## M100 — Reading-room corner integration acceptance
+- All four building corners must read as deliberate intersections of adjacent elevations, not isolated facade planes.
+- Horizontal plinth, shadow-joint, cornice and roof-coping datums must align across adjoining walls.
+- Roof curb and coping runs must close at the corners with consistent thickness and restrained materials.
+- Decorative additions remain low-poly, static and non-colliding; no portal, footprint or navigation regression is permitted.
