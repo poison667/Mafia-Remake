@@ -421,3 +421,9 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Stone, shadow joints, glass and brass must remain visually distinguishable at the default camera distance.
 - Added details must not cover existing mullions, signs, door hardware or usable entrances.
 - Prefer simple box meshes and shared local materials; do not add collision or dynamic lights for decorative trim.
+
+
+### M096 — Entrance-detail quality gate
+- Door hardware, glazing divisions and mouldings must remain visually aligned with the two existing door leaves.
+- Entrance detailing must not cover the portal trigger, change its destination, obstruct the approach or introduce collision.
+- Use static box meshes and shared low-cost materials; avoid additional real-time lights and high-poly assets.
