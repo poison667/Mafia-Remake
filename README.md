@@ -608,3 +608,8 @@ The rear service side now meets the square through a small stone court with modu
 - Added staged writes and automatic last-known-good recovery backups.
 - Added automatic backup recovery when the primary save is damaged, while preserving the valid backup.
 - Kept version-one save compatibility and added automated regression coverage to GitHub Actions.
+
+### M109 — Autosave and story checkpoints
+- Added silent autosaves every four minutes during active gameplay.
+- Added automatic checkpoints after mission and chapter completion.
+- Added a final save before quitting from the pause menu.
