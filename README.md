@@ -552,3 +552,7 @@ The reading room now has a low matte roof deck, aligned front and east roof curb
 
 ### M095 — Reading-room material and glazing pass
 The public reading room now has stronger material separation across the upper and ground-floor windows: recessed reveals, individually inset panes, restrained reflected highlights, lintel keystones, sill end-caps, upper corner quoins and a shadow course below the cornice. Dedicated low-cost materials distinguish glass, limestone, shadow stone and brass without adding real-time lights or collision.
+
+
+### M096 — Reading-room entrance joinery
+The public reading-room entrance now has layered oak door mouldings, recessed lower panels, brass kick plates and escutcheons, divided upper glazing, hinge leaves, a framed glazed transom, and a finished brass-and-stone threshold. The pass uses static low-poly meshes and dedicated materials; the existing portal, interaction, collision and pedestrian routing are unchanged.
