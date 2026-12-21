@@ -587,3 +587,10 @@ The rear service side now meets the square through a small stone court with modu
 - Defined the lateral square entries with low granite threshold blocks and iron inset plates.
 - Finished the north paving edge with a pale boundary course and a recessed drainage line with brass grate bars.
 - All additions are static presentation meshes and preserve the existing square layout and pedestrian routes.
+
+
+### M103 — Bell Square street-corner transitions
+- Added four shallow corner aprons, dressed-stone edge bars and divided sett joints.
+- Finished the four outer corners with capped granite transition blocks.
+- Added two south-corner drain mouths with brass ribs and four flush brass paving-datum studs.
+- Tied the southern corner aprons into the existing perimeter course without closing pedestrian openings.
