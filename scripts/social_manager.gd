@@ -3,6 +3,7 @@ class_name SocialManager
 
 signal relationships_changed
 signal social_message(message: String)
+signal progression_event(event_id: String, points: int, reason: String)
 
 enum FavorState { NOT_OFFERED, OFFERED, TASK_DONE, COMPLETED }
 
@@ -82,6 +83,7 @@ func _update_resident_favor(character_id: String) -> void:
 		favor_states[character_id] = FavorState.COMPLETED
 		relationship_scores[character_id] = mini(100, int(relationship_scores.get(character_id, 0)) + 15)
 		_add_memory(character_id, FAVOR_OBJECTIVES[character_id]["memory"])
+		progression_event.emit("resident_favor_" + character_id, 12, "Completed a favor for %s." % RESIDENTS[character_id])
 		social_message.emit("%s: I appreciate the help. I'll remember that. Relationship +15." % RESIDENTS[character_id])
 		relationships_changed.emit()
 
