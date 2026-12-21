@@ -631,3 +631,7 @@ The public reading room now has a designed rear elevation: three regularly space
 
 ## M099 — Rear service court integration
 A compact paved court now bridges the Bell Square paving to the reading room's rear elevation. Large-format setts, alternating pale stones, edge kerbs, a shallow service-door landing, drainage channel and corner splash pad give the staff-side frontage a complete ground-level transition. The service plaque is decorative only; no new interaction target, portal or collision is introduced.
+
+
+## M100 — Reading-room corner and roof integration
+The public reading room now has a coordinated four-corner architectural envelope. The west elevation receives the matching quoin rhythm, while front-west and rear-west dressed returns close exposed masonry edges. Plinth caps and shadow joints carry around the west and rear corners. The roof perimeter is closed with west and rear curb runs, consistent coping, four corner caps and matching cornice returns. These details are static presentation meshes and do not alter the established building footprint or traversal systems.
