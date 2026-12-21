@@ -34,12 +34,25 @@ func _run_tests() -> void:
 	_check(save_manager.save_game(player, mission), "Second save should succeed.")
 	_check(FileAccess.file_exists("user://mremake_save.backup.json"), "Second save should create a recovery backup.")
 
+	var tamper_file := FileAccess.open("user://mremake_save.json", FileAccess.READ)
+	_check(tamper_file != null, "Primary save should be readable for checksum test.")
+	if tamper_file == null:
+		quit(1)
+		return
+	var tampered_payload: Variant = JSON.parse_string(tamper_file.get_as_text())
+	tamper_file.close()
+	_check(tampered_payload is Dictionary, "Primary save should contain a JSON dictionary.")
+	if not tampered_payload is Dictionary:
+		quit(1)
+		return
+	var tampered_position: Array = tampered_payload["player_position"]
+	tampered_position[0] = 777.0
 	var damaged := FileAccess.open("user://mremake_save.json", FileAccess.WRITE)
-	_check(damaged != null, "Primary save should be writable for corruption test.")
+	_check(damaged != null, "Primary save should be writable for checksum test.")
 	if damaged == null:
 		quit(1)
 		return
-	damaged.store_string("{ damaged save")
+	damaged.store_string(JSON.stringify(tampered_payload))
 	damaged.close()
 
 	player.global_position = Vector3.ZERO
@@ -68,7 +81,7 @@ func _run_tests() -> void:
 	_check(mission.value == 5, "Legacy save should restore its mission state.")
 
 	_cleanup_save_files()
-	print("SAVE_MANAGER_TESTS: PASS — atomic save, backup rotation, corrupt-primary recovery, backup preservation, and legacy compatibility.")
+	print("SAVE_MANAGER_TESTS: PASS — atomic save, backup rotation, checksum-tamper recovery, backup preservation, and legacy compatibility.")
 	quit(0)
 
 func _check(condition: bool, message: String) -> void:
