@@ -174,6 +174,7 @@ func _ready() -> void:
 	_build_bell_square_reading_room_rear_service_court_pass()
 	_build_bell_square_reading_room_corner_integration_pass()
 	_build_bell_square_reading_room_forecourt_integration_pass()
+	_build_bell_square_public_realm_finish_pass()
 	_build_bell_street_archive_story()
 	_build_town_cafe(player)
 	_build_town_services(player)
@@ -6626,3 +6627,57 @@ func _build_bell_square_reading_room_forecourt_integration_pass() -> void:
 	medallion_node.position = Vector3(50.0, 0.112, -37.0)
 	medallion_node.material_override = _facade_material(brass)
 	add_child(medallion_node)
+
+
+func _build_bell_square_public_realm_finish_pass() -> void:
+	# M102: finish the square's street-level interfaces with consistent civic stonework.
+	# All additions are static visual meshes; existing seating, planting, fountain and paths remain usable.
+	var pale_stone := Color(0.72, 0.66, 0.55)
+	var mid_stone := Color(0.48, 0.43, 0.35)
+	var dark_joint := Color(0.19, 0.19, 0.17)
+	var iron := Color(0.16, 0.18, 0.18)
+	var brass := Color(0.57, 0.42, 0.22)
+	# 1. Octagonal stone feet visually anchor the two existing square streetlamps.
+	for x in [36.0, 60.0]:
+		var lamp_foot := CylinderMesh.new()
+		lamp_foot.top_radius = 0.34
+		lamp_foot.bottom_radius = 0.42
+		lamp_foot.height = 0.18
+		lamp_foot.radial_segments = 8
+		var lamp_node := MeshInstance3D.new()
+		lamp_node.mesh = lamp_foot
+		lamp_node.position = Vector3(x, 0.12, -28.0)
+		lamp_node.material_override = _facade_material(pale_stone)
+		add_child(lamp_node)
+	# 2. Brass collars finish the lamp foot-to-pole junction.
+	for x in [36.0, 60.0]:
+		_add_streetscape_box(Vector3(x, 0.225, -28.0), Vector3(0.34, 0.035, 0.34), brass)
+	# 3. Flush stone pads give the two existing benches a defined ground plane.
+	for x in [39.0, 57.0]:
+		_add_flat_surface(Vector3(x, 0.071, -18.0), Vector2(2.65, 1.25), mid_stone)
+	# 4. Fine dark perimeter joints frame each bench pad.
+	for x in [39.0, 57.0]:
+		_add_streetscape_box(Vector3(x, 0.086, -18.62), Vector3(2.65, 0.022, 0.045), dark_joint)
+	# 5. Pale coping caps refine the two existing square planters.
+	for x in [35.5, 60.5]:
+		_add_streetscape_box(Vector3(x, 0.61, -16.0), Vector3(2.34, 0.10, 1.22), pale_stone)
+	# 6. A narrow brass inset marks the planter coping's outer edge.
+	for x in [35.5, 60.5]:
+		_add_streetscape_box(Vector3(x, 0.668, -16.0), Vector3(2.08, 0.018, 0.035), brass)
+	# 7. Low granite threshold blocks define the two lateral square entries.
+	for x in [34.15, 61.85]:
+		_add_streetscape_box(Vector3(x, 0.14, -22.0), Vector3(0.42, 0.28, 1.55), mid_stone)
+	# 8. Dark iron inset plates distinguish the threshold blocks from the paving.
+	for x in [34.15, 61.85]:
+		_add_streetscape_box(Vector3(x, 0.292, -22.0), Vector3(0.25, 0.025, 0.92), iron)
+	# 9. A continuous pale edge course sharpens the square's north paving boundary.
+	_add_streetscape_box(Vector3(48.0, 0.085, -31.45), Vector3(27.0, 0.07, 0.16), pale_stone)
+	# 10. A recessed drainage line follows the same boundary, outside the central fountain route.
+	_add_streetscape_box(Vector3(48.0, 0.077, -31.25), Vector3(25.8, 0.025, 0.055), dark_joint)
+	# 11. Short brass grate bars make the north-edge drainage channel legible.
+	for x in range(36, 61, 2):
+		_add_streetscape_box(Vector3(float(x), 0.096, -31.25), Vector3(0.045, 0.022, 0.055), brass)
+	# 12. Small iron corner shoes finish the threshold block ends.
+	for x in [33.93, 61.63]:
+		for z in [-22.72, -21.28]:
+			_add_streetscape_box(Vector3(x, 0.29, z), Vector3(0.055, 0.035, 0.055), iron)
