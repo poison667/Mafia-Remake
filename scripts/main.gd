@@ -28,6 +28,7 @@ const RETAIL_VAN_SCRIPT := preload("res://scripts/retail_delivery_van.gd")
 const NAVIGATION_SCRIPT := preload("res://scripts/navigation_manager.gd")
 const WORLD_MAP_SCRIPT := preload("res://scripts/world_map_view.gd")
 const CHAPTER_MANAGER_SCRIPT := preload("res://scripts/chapter_manager.gd")
+const COMMUNITY_PROFILE_SCRIPT := preload("res://scripts/community_profile_manager.gd")
 
 var dialogue_label: Label
 var dialogue_panel: PanelContainer
@@ -79,6 +80,7 @@ var navigation_status_label: Label
 var waypoint_marker: Node3D
 var map_open := false
 var chapter_manager: Node
+var community_profile_manager: Node
 var chapter_status_label: Label
 var map_refresh_timer := 0.0
 var autosave_elapsed := 0.0
@@ -105,6 +107,7 @@ func _ready() -> void:
 	mission_manager.mission_changed.connect(_on_mission_changed)
 	mission_manager.mission_finished.connect(_on_mission_finished)
 	mission_manager.cash_changed.connect(_on_cash_changed)
+	mission_manager.progression_event.connect(_on_progression_event)
 	add_child(mission_manager)
 	shop_manager = SHOP_MANAGER_SCRIPT.new()
 	shop_manager.setup(mission_manager)
@@ -113,17 +116,21 @@ func _ready() -> void:
 	errand_manager = ERRAND_MANAGER_SCRIPT.new()
 	errand_manager.setup(mission_manager)
 	errand_manager.errand_message.connect(_queue_errand_message)
+	errand_manager.progression_event.connect(_on_progression_event)
 	add_child(errand_manager)
 	social_manager = SOCIAL_MANAGER_SCRIPT.new()
 	social_manager.social_message.connect(_queue_errand_message)
 	social_manager.relationships_changed.connect(_on_relationships_changed)
+	social_manager.progression_event.connect(_on_progression_event)
 	add_child(social_manager)
 	freight_manager = FREIGHT_MANAGER_SCRIPT.new()
 	freight_manager.freight_message.connect(_queue_errand_message)
+	freight_manager.progression_event.connect(_on_progression_event)
 	freight_manager.setup(mission_manager)
 	add_child(freight_manager)
 	retail_logistics_manager = RETAIL_LOGISTICS_SCRIPT.new()
 	retail_logistics_manager.logistics_changed.connect(_on_retail_logistics_changed)
+	retail_logistics_manager.progression_event.connect(_on_progression_event)
 	retail_logistics_manager.setup(mission_manager)
 	add_child(retail_logistics_manager)
 	shop_manager.set("retail_logistics_manager", retail_logistics_manager)
@@ -142,8 +149,13 @@ func _ready() -> void:
 	chapter_manager = CHAPTER_MANAGER_SCRIPT.new()
 	chapter_manager.chapter_changed.connect(_on_chapter_changed)
 	chapter_manager.chapter_message.connect(_on_chapter_message)
+	chapter_manager.progression_event.connect(_on_progression_event)
 	chapter_manager.setup(mission_manager)
 	add_child(chapter_manager)
+	community_profile_manager = COMMUNITY_PROFILE_SCRIPT.new()
+	community_profile_manager.profile_changed.connect(_on_profile_changed)
+	community_profile_manager.rank_advanced.connect(_on_profile_rank_advanced)
+	add_child(community_profile_manager)
 	player = PLAYER_SCENE.instantiate()
 	player.position = Vector3(0, 1.2, 8)
 	player.dialogue_started.connect(_show_dialogue)
@@ -238,10 +250,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_world_map()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("save_game"):
-		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+		save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, true, community_profile_manager)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
-		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager)
+		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager)
 		_refresh_journal()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
@@ -3111,13 +3123,26 @@ func _queue_errand_message(message: String) -> void:
 	call_deferred("_show_dialogue", message)
 
 func _on_world_interaction(target_id: String, _response: String) -> void:
+	var standing_before := int(community_profile_manager.get("standing_points")) if community_profile_manager != null else 0
 	mission_manager.register_interaction(target_id)
 	errand_manager.register_interaction(target_id)
 	social_manager.register_interaction(target_id)
 	freight_manager.register_interaction(target_id)
 	retail_logistics_manager.register_interaction(target_id)
 	chapter_manager.register_interaction(target_id)
+	if community_profile_manager != null and int(community_profile_manager.get("standing_points")) != standing_before:
+		_save_checkpoint(false)
 	_refresh_journal()
+
+func _on_progression_event(event_id: String, points: int, reason: String) -> void:
+	if community_profile_manager != null:
+		community_profile_manager.award(event_id, points, reason)
+
+func _on_profile_changed(_summary: String) -> void:
+	_refresh_journal()
+
+func _on_profile_rank_advanced(_title: String, message: String) -> void:
+	_queue_errand_message(message)
 
 func _on_mission_changed(_title: String, _objective: String) -> void:
 	_refresh_journal()
@@ -3134,7 +3159,7 @@ func _on_chapter_message(message: String) -> void:
 func _save_checkpoint(notify: bool = false) -> void:
 	if save_manager == null or player == null or mission_manager == null:
 		return
-	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, notify)
+	save_manager.save_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, notify, community_profile_manager)
 
 func _quit_game() -> void:
 	_save_checkpoint(false)
@@ -3151,6 +3176,8 @@ func _refresh_journal() -> void:
 	var sections: Array[String] = ["EMPIRE BAY  |  FIELD NOTES"]
 	if chapter_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\nSTORY CAMPAIGN\n" + chapter_manager.get_journal_summary())
+	if community_profile_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + community_profile_manager.get_journal_summary())
 	if mission_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + mission_manager.get_journal_summary())
 	if errand_manager != null:
