@@ -583,6 +583,7 @@ func _add_building(at: Vector3, dimensions: Vector3) -> void:
 			_add_bell_street_depth_pass(body, at, dimensions, front_z, stone, wood)
 			_add_bell_street_facade_depth_pass(body, dimensions, front_z, wood)
 			_add_bell_street_upper_window_pass(body, dimensions, front_z)
+			_add_bell_street_corner_elevation_pass(body, dimensions)
 	add_child(body)
 
 
@@ -759,6 +760,84 @@ func _add_bell_street_upper_window_pass(body: Node3D, dimensions: Vector3, front
 			# 10. Small brass corner bosses provide a final crafted joinery accent.
 			for boss_side in [-1.0, 1.0]:
 				_add_facade_box(body, Vector3(0.09, 0.09, 0.08), Vector3(window_x + boss_side * 0.48, window_y + 0.70, front_z - 0.31), brass)
+
+
+func _add_bell_street_corner_elevation_pass(body: Node3D, dimensions: Vector3) -> void:
+	# M080: finish the side elevations and wrap the masonry language around each corner.
+	# The pass is central-city only, deterministic, visual-only and uses the existing facade kit.
+	var width: float = dimensions.x
+	var height: float = dimensions.y
+	var depth: float = dimensions.z
+	var pale := _facade_material(Color(0.68, 0.60, 0.48))
+	var limestone := _facade_material(Color(0.52, 0.45, 0.36))
+	var brass := _facade_material(Color(0.62, 0.46, 0.25))
+	var iron := _facade_material(Color(0.13, 0.15, 0.15))
+	var shadow := _facade_material(Color(0.09, 0.10, 0.10))
+	var timber := _facade_material(Color(0.19, 0.12, 0.08))
+	var variant: int = posmod(int(abs(width * 7.0 + depth * 3.0 + height)), 4)
+
+	# 1. Full-height corner piers give the front and side walls a shared structural edge.
+	for side in [-1.0, 1.0]:
+		var side_value: float = float(side)
+		var corner_x: float = side_value * (width * 0.5 + 0.035)
+		_add_facade_box(body, Vector3(0.20, height - 0.38, 0.22), Vector3(corner_x, 0, -depth * 0.5 + 0.10), pale)
+		_add_facade_box(body, Vector3(0.20, height - 0.38, 0.22), Vector3(corner_x, 0, depth * 0.5 - 0.10), pale)
+
+		# 2. Alternating corner quoins wrap onto the side plane instead of stopping at the front.
+		for course in range(5):
+			var course_y: float = -height * 0.5 + 0.62 + float(course) * 0.92
+			var course_z: float = -depth * 0.5 + 0.16 if course % 2 == 0 else depth * 0.5 - 0.16
+			_add_facade_box(body, Vector3(0.27, 0.34, 0.34), Vector3(corner_x + side_value * 0.035, course_y, course_z), limestone)
+
+		# 3. Brass-and-stone stringcourses turn the front elevation onto both side walls.
+		for band_y in [-height * 0.5 + 2.42, height * 0.5 - 1.28]:
+			_add_facade_box(body, Vector3(0.18, 0.13, depth + 0.18), Vector3(corner_x, band_y, 0), pale)
+			_add_facade_box(body, Vector3(0.20, 0.045, depth + 0.20), Vector3(corner_x + side_value * 0.025, band_y - 0.10, 0), brass)
+
+		# 4. Recessed side sash windows, each with 5. stone surrounds and 6. brass joinery.
+		if depth >= 5.4:
+			for floor_index in range(1, 3):
+				var window_y: float = -height * 0.5 + 2.55 + float(floor_index) * 2.65
+				if window_y > height * 0.5 - 0.90:
+					continue
+				for pane_index in range(2):
+					var pane_z: float = (-0.22 if pane_index == 0 else 0.22) * depth
+					var frame_x: float = side_value * (width * 0.5 + 0.055)
+					_add_facade_box(body, Vector3(0.13, 1.48, 1.14), Vector3(frame_x, window_y, pane_z), pale)
+					_add_facade_box(body, Vector3(0.055, 1.20, 0.88), Vector3(frame_x + side_value * 0.075, window_y, pane_z), shadow)
+					_add_facade_box(body, Vector3(0.045, 1.08, 0.035), Vector3(frame_x + side_value * 0.12, window_y, pane_z), brass)
+					_add_facade_box(body, Vector3(0.045, 0.055, 0.78), Vector3(frame_x + side_value * 0.12, window_y + 0.06, pane_z), brass)
+					# 5. Deep sill and paired brackets visually seat each side window.
+					_add_facade_box(body, Vector3(0.24, 0.12, 1.22), Vector3(frame_x + side_value * 0.06, window_y - 0.82, pane_z), limestone)
+					for bracket_side in [-1.0, 1.0]:
+						_add_facade_box(body, Vector3(0.16, 0.18, 0.12), Vector3(frame_x + side_value * 0.04, window_y - 0.96, pane_z + float(bracket_side) * 0.39), limestone)
+
+		# 7. Roof coping returns down the side parapet and caps the exposed wall edge.
+		_add_facade_box(body, Vector3(0.30, 0.16, depth + 0.30), Vector3(corner_x, height * 0.5 + 0.12, 0), pale)
+
+		# 8. A rear-corner rainwater stack, shoe and offset brackets add a readable service edge.
+		var rear_z: float = depth * 0.5 - 0.28
+		_add_facade_box(body, Vector3(0.085, height - 0.62, 0.085), Vector3(corner_x + side_value * 0.10, 0, rear_z), iron)
+		for bracket_y in [-height * 0.5 + 1.10, 0.0, height * 0.5 - 1.05]:
+			_add_facade_box(body, Vector3(0.22, 0.07, 0.07), Vector3(corner_x + side_value * 0.12, bracket_y, rear_z), brass)
+		_add_facade_box(body, Vector3(0.18, 0.22, 0.18), Vector3(corner_x + side_value * 0.10, -height * 0.5 + 0.52, rear_z), iron)
+
+		# 9. Selected properties receive a recessed side service door and ventilator.
+		if variant == 0 or variant == 2:
+			var door_z: float = depth * 0.05
+			var door_x: float = side_value * (width * 0.5 + 0.06)
+			_add_facade_box(body, Vector3(0.13, 2.10, 1.12), Vector3(door_x, -height * 0.5 + 1.08, door_z), limestone)
+			_add_facade_box(body, Vector3(0.055, 1.82, 0.82), Vector3(door_x + side_value * 0.08, -height * 0.5 + 1.08, door_z), timber)
+			_add_facade_box(body, Vector3(0.07, 0.12, 0.92), Vector3(door_x + side_value * 0.09, -height * 0.5 + 2.08, door_z), pale)
+			_add_facade_box(body, Vector3(0.045, 0.26, 0.44), Vector3(door_x + side_value * 0.10, -height * 0.5 + 0.70, door_z), iron)
+			_add_facade_box(body, Vector3(0.10, 0.30, 0.62), Vector3(door_x + side_value * 0.08, -height * 0.5 + 2.42, door_z), shadow)
+
+		# 10. A corner lantern plaque and vertical joint finish the change of facade plane.
+		var lantern_y: float = -height * 0.5 + 3.15
+		_add_facade_box(body, Vector3(0.12, 0.42, 0.34), Vector3(corner_x + side_value * 0.11, lantern_y, -depth * 0.5 + 0.62), iron)
+		_add_facade_box(body, Vector3(0.08, 0.24, 0.20), Vector3(corner_x + side_value * 0.18, lantern_y, -depth * 0.5 + 0.62), brass)
+		if variant == 1 or variant == 3:
+			_add_facade_box(body, Vector3(0.045, height - 0.80, 0.045), Vector3(side_value * (width * 0.5 - 0.30), 0, 0), limestone)
 
 
 func _add_bell_street_silhouette_pass(body: Node3D, at: Vector3, dimensions: Vector3, front_z: float, stone: Material, glass: Material, wood: Material) -> void:
