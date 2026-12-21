@@ -377,3 +377,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Public furniture must remain subordinate to the fountain and preserve clear pedestrian approaches.
 - Use low-profile stone, iron, enamel, and brass details with restrained geometry counts.
 - No new dynamic lights, physics bodies, or per-frame updates for static furniture.
+
+
+## M090 architectural quality gate
+- Exposed side elevations must receive the same deliberate base, opening, horizontal-course, and roof-termination treatment as the principal frontage.
+- Window rhythm must be regular and restrained; use recessed glazing and narrow brass details rather than oversized decorative panels.
+- Drainage elements should terminate at a visible stone shoe and use sparse wall brackets.
+- Side-elevation additions remain non-colliding and must not obstruct the square's existing routes.
