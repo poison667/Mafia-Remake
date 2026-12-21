@@ -93,6 +93,7 @@ func _ready() -> void:
 	_build_bell_street_shop_identity_pass()
 	_build_bell_street_door_leaf_pass()
 	_build_bell_street_display_finish_pass()
+	_build_bell_street_shop_approach_pass()
 	_build_bell_street_public_realm_pass()
 	_build_bell_street_civic_street_composition()
 	_build_ambience()
