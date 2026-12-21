@@ -530,3 +530,12 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Mission completion, chapter completion and pause-menu exit trigger checkpoints.
 - Autosaves must not interrupt play with modal dialogue or steal player input.
 - Failed autosaves must preserve the previous valid primary or backup save.
+
+
+## Field journal acceptance
+- The journal must report current campaign chapter and objective progress without altering progression state.
+- Mission, errand, social favor, freight, depot, rural delivery and retail stock summaries must reflect manager state.
+- Exploration summary must report discovered regions and the current waypoint when selected.
+- Journal refreshes after world interactions, story changes, relationship changes and save loading.
+- Journal content must remain scrollable on the 1280×720 validation viewport.
+- Run `tests/field_journal_test.gd` with Godot 4.8 headless on every CI push.
