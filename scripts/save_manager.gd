@@ -8,7 +8,7 @@ const SAVE_VERSION := 3
 
 signal save_message(message: String)
 
-func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null, notify: bool = true, profile_manager: Node = null) -> bool:
+func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null, notify: bool = true, profile_manager: Node = null, story_manager: Node = null) -> bool:
 	if player == null or mission_manager == null:
 		_report_save_message("Save failed: required game state is unavailable.", notify)
 		return false
@@ -25,7 +25,8 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		"retail_logistics": retail_logistics_manager.get_save_data() if retail_logistics_manager != null else {},
 		"navigation": navigation_manager.get_save_data() if navigation_manager != null else {},
 		"chapters": chapter_manager.get_save_data() if chapter_manager != null else {},
-		"profile": profile_manager.get_save_data() if profile_manager != null else {}
+		"profile": profile_manager.get_save_data() if profile_manager != null else {},
+		"story_consequences": story_manager.get_save_data() if story_manager != null else {}
 	}
 	payload["checksum"] = _calculate_checksum(payload)
 	if not _write_payload_atomically(payload):
@@ -35,7 +36,7 @@ func save_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		save_message.emit("Game saved safely. A recovery backup is maintained.")
 	return true
 
-func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null, profile_manager: Node = null) -> bool:
+func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Node = null, errand_manager: Node = null, social_manager: Node = null, freight_manager: Node = null, retail_logistics_manager: Node = null, navigation_manager: Node = null, chapter_manager: Node = null, profile_manager: Node = null, story_manager: Node = null) -> bool:
 	if player == null or mission_manager == null:
 		save_message.emit("Load failed: required game systems are unavailable.")
 		return false
@@ -63,7 +64,7 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 		save_message.emit("Load failed: mission data is invalid.")
 		return false
 	# Validate the entire payload before mutating any live game systems.
-	var optional_sections := ["shops", "errands", "social", "freight", "retail_logistics", "navigation", "chapters", "profile"]
+	var optional_sections := ["shops", "errands", "social", "freight", "retail_logistics", "navigation", "chapters", "profile", "story_consequences"]
 	for section in optional_sections:
 		var section_data: Variant = payload.get(section, {})
 		if not section_data is Dictionary:
@@ -81,6 +82,7 @@ func load_game(player: CharacterBody3D, mission_manager: Node, shop_manager: Nod
 	_apply_optional_section(payload, "navigation", navigation_manager)
 	_apply_optional_section(payload, "chapters", chapter_manager)
 	_apply_optional_section(payload, "profile", profile_manager)
+	_apply_optional_section(payload, "story_consequences", story_manager)
 	if recovered_from_backup:
 		_restore_recovered_payload(payload)
 		save_message.emit("The main save was damaged. Your recovery backup was loaded and restored.")
