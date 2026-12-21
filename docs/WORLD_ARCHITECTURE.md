@@ -553,3 +553,8 @@ The grocery, bookshop, and tailor at X = -18, 0, and +18 share a coordinated dis
 ## Bell Street shop approach — M085
 
 The pedestrian forecourt occupies the existing shop-facing footway at approximately X = -30..30 and Z = 38.8..42.5, immediately south of the storefront plane. Three entrance landing pads align with the shop centres at X = -18, 0, and +18. The A-frame boards are offset from the door axes, while the newspaper rack, umbrella stand, and terminal bollards remain at the ends of the row. The additions do not move the bus shelter, alter shop interaction positions, or change interior portal destinations. All meshes are decorative and non-colliding.
+
+
+## M086 — Bell Square civic fountain
+
+The existing public square is centred at approximately X = 48, Z = -22. M086 adds a compact octagonal fountain centred at X = 48, Z = -24, with a low stone plinth, pale cap course, recessed basin, flat still-water surface, brass inner rim, stepped central pedestal, upper bowl and finial. Eight shallow radial inlays extend from the fountain into the existing paving field. A small enamel dedication tablet faces the reading-room approach. The assembly is composed from low-poly Godot primitives and adds no collision, particles, realtime lights, interaction IDs or save fields. Existing benches, planters, notice case and portal routes remain in place.
