@@ -755,3 +755,8 @@
 - Completed the upper civic elevation with three sash-window bays, stone reveals, brass/iron glazing divisions and recessed wall panels.
 - Added paired pilasters, layered cornice, dentils, raised parapet coping and roof ventilators.
 - Kept the pass visual-only and non-colliding.
+
+## M094 — Roof continuity
+- Closed the reading-room front/east roof junction with aligned curbs, coping and a continuous side cornice fascia.
+- Added low roof deck, hatch, vent louvers and rainwater hopper/termination details.
+- Preserved static, non-colliding construction.
