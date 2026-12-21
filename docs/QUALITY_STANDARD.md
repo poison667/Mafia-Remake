@@ -266,3 +266,12 @@ Display-backed validation must compile dependent scripts as well as the main wor
 - Shared coping and cornice details should align across the block; parapet silhouettes should vary by business.
 - Chimneys, vents, hatch details, and finials remain low-poly and visual-only.
 - New roof geometry must not change doorway clearance, collision, interaction positions, or pedestrian circulation.
+
+
+## M079 upper-window acceptance
+
+- Upper-storey windows should read as individually framed sash openings, not flat dark rectangles.
+- Stone framing, shadow depth, brass joinery, sills, and keystones must remain aligned with the existing window grid.
+- Iron guards are selective accents, not a repeated continuous barrier.
+- Ground-floor retail displays and door clearance must remain unobstructed.
+- Added detail remains visual-only and low-cost for the Compatibility renderer.
