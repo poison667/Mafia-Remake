@@ -458,3 +458,10 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Horizontal plinth, shadow-joint, cornice and roof-coping datums must align across adjoining walls.
 - Roof curb and coping runs must close at the corners with consistent thickness and restrained materials.
 - Decorative additions remain low-poly, static and non-colliding; no portal, footprint or navigation regression is permitted.
+
+
+## M101 — Civic forecourt acceptance
+- The entrance approach must read as a continuous pedestrian route from the square to the doorway.
+- Paving hierarchy uses a central lighter axis, restrained border strips and consistent large-format joints.
+- Drainage and metal inlays remain flush enough to avoid creating traversal obstacles.
+- Decorative geometry must not obstruct the fountain, existing benches, entrance portal or navigation.
