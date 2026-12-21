@@ -94,3 +94,19 @@ func _emit_status() -> void:
 		int(stock_levels["supermarket"]), int(stock_levels["pharmacy"]), int(stock_levels["home_store"])
 	]
 	logistics_changed.emit(summary)
+
+func get_journal_summary() -> String:
+	var stages := [
+		"Available — review the warehouse dispatch manifest.",
+		"Manifest approved — inspect the loading check.",
+		"Loading checked — confirm the supermarket delivery.",
+		"Supermarket supplied — complete pharmacy and home-store drops.",
+		"Shop deliveries complete — report to Victor Hayes.",
+		"Completed — all three stores replenished."
+	]
+	return "RETAIL SUPPLY ROUTE  |  %s\n%s" % [stages[delivery_state], _stock_summary()]
+
+func _stock_summary() -> String:
+	return "Stock levels — Supermarket %d%%  |  Pharmacy %d%%  |  Home Store %d%%" % [
+		int(stock_levels["supermarket"]), int(stock_levels["pharmacy"]), int(stock_levels["home_store"])
+	]
