@@ -392,3 +392,11 @@ M087 follow-up gate: `_add_streetscape_box` must receive `Color` arguments, whil
 - Threshold and approach steps must connect to the square without creating collision or navigation obstacles.
 - Lantern fittings must use static/emissive presentation geometry only; do not add real-time light sources.
 - Preserve the existing portal destination, interaction IDs, square circulation and low-end Compatibility-renderer budget.
+
+
+## M092 reading-room ground-floor facade gate
+- Continuous plinth and stringcourse must read as one aligned masonry system across the frontage.
+- Window jambs, lintels, sills, and support brackets must frame the existing glazing without obscuring the usable glass area.
+- Mullions and transoms remain thin static trim; no real-time lights or expensive material effects.
+- End pilasters must align with the building corners and remain clear of the M091 entrance piers and portal.
+- Preserve pedestrian circulation and low-end Compatibility-renderer performance.
