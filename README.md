@@ -614,3 +614,9 @@ The rear service side now meets the square through a small stone court with modu
 - Added automatic checkpoints after mission and chapter completion.
 - Added a final save before quitting from the pause menu.
 - Automated regression coverage includes silent autosave mode.
+
+
+### M110 — Unified Empire Bay Field Journal
+- Added a scrollable journal for the main story, side errands, relationships, delivery/freight activities, retail stock and exploration.
+- Added live manager summaries and automatic refresh after interactions.
+- Added field-journal regression tests to the Godot CI workflow.
