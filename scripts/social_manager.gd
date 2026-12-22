@@ -131,17 +131,17 @@ func get_character_response(character_id: String, default_greeting: String, conv
 			var remembered_text := String(remembered[memory_index])
 			if remembered_text.begins_with("Chronicle:"):
 				return "%s: I heard about the town-history work. %s" % [CHARACTER_DIRECTORY[character_id], remembered_text.trim_prefix("Chronicle: ")]
-		var location_name := _get_location_context(world_position)
-		if not location_name.is_empty() and count > 0:
-			return "%s: This is a good place to catch up. %s has become one of the town's familiar meeting points." % [CHARACTER_DIRECTORY[character_id], location_name]
+		var acquaintance_location := _get_location_context(world_position)
+		if not acquaintance_location.is_empty() and count > 0:
+			return "%s: This is a good place to catch up. %s has become one of the town's familiar meeting points." % [CHARACTER_DIRECTORY[character_id], acquaintance_location]
 		if score >= 12:
 			return "%s: Good to see you. You're becoming a familiar face around here." % CHARACTER_DIRECTORY[character_id]
 		if count > 1:
 			return "%s: Hello again. I remember our earlier conversation." % CHARACTER_DIRECTORY[character_id]
 		return "%s: %s" % [CHARACTER_DIRECTORY[character_id], default_greeting]
-	var location_name := _get_location_context(world_position)
-	if not location_name.is_empty() and conversations > 1:
-		return "%s: Good to see you here at %s. There is always someone to exchange a bit of news with." % [RESIDENTS[character_id], location_name]
+	var resident_location := _get_location_context(world_position)
+	if not resident_location.is_empty() and conversations > 1:
+		return "%s: Good to see you here at %s. There is always someone to exchange a bit of news with." % [RESIDENTS[character_id], resident_location]
 	var state := int(favor_states.get(character_id, FavorState.NOT_OFFERED))
 	if state == FavorState.TASK_DONE:
 		return "%s: Thanks for checking that for me. I would be glad to hear what you found." % RESIDENTS[character_id]
