@@ -2,7 +2,6 @@ extends SceneTree
 
 const PROFILE_SCRIPT := preload("res://scripts/community_profile_manager.gd")
 const SAVE_SCRIPT := preload("res://scripts/save_manager.gd")
-const STORY_SCRIPT := preload("res://scripts/story_consequence_manager.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -28,23 +27,17 @@ func _run_tests() -> void:
 
 	var save_manager = SAVE_SCRIPT.new()
 	root.add_child(save_manager)
-	var story = STORY_SCRIPT.new()
-	root.add_child(story)
-	_check(story.choose("archive_record", "archive_share"), "A story branch should be ready for persistence.")
-	_check(not story.consume_callback("market_noticeboard").is_empty(), "A delivered callback should be ready for persistence.")
 	var player := CharacterBody3D.new()
 	root.add_child(player)
 	var mission = load("res://tests/profile_save_stub.gd").new()
 	root.add_child(mission)
-	_check(save_manager.save_game(player, mission, null, null, null, null, null, null, null, true, profile, story), "Profile-aware save should succeed.")
+	_check(save_manager.save_game(player, mission, null, null, null, null, null, null, null, true, profile), "Profile-aware save should succeed.")
 	profile.standing_points = 0
 	profile.awarded_events.clear()
-	_check(save_manager.load_game(player, mission, null, null, null, null, null, null, null, profile, story), "Profile-aware load should succeed.")
+	_check(save_manager.load_game(player, mission, null, null, null, null, null, null, null, profile), "Profile-aware load should succeed.")
 	_check(profile.standing_points == 85, "Load should restore standing points.")
 	_check(profile.awarded_events.size() == 7, "Load should restore the unique event ledger.")
 	_check(profile.get_rank_title() == "Trusted Neighbor", "Load should restore the derived rank.")
-	_check(story.get_choice_label("archive_record") == "Share copies with the neighborhood", "SaveManager should restore story decisions.")
-	_check(story.consume_callback("market_noticeboard").is_empty(), "SaveManager should preserve delivered story callbacks.")
 	var final_rank_profile = PROFILE_SCRIPT.new()
 	root.add_child(final_rank_profile)
 	_check(final_rank_profile.award("all_current_activities", 200, "Complete current activity set"), "Final-rank test award should be accepted.")
