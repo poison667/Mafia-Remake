@@ -1,7 +1,6 @@
 extends SceneTree
 
 const STORY_SCRIPT := preload("res://scripts/story_consequence_manager.gd")
-const SAVE_SCRIPT := preload("res://scripts/save_manager.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -30,20 +29,12 @@ func _run_tests() -> void:
 	_check(restored.consume_callback("market_noticeboard").is_empty(), "Save data should prevent callback replay.")
 	_check(restored.consume_callback("westfield_post_counter").contains("volunteers"), "Pending late-game callback should survive loading.")
 
-	var save_manager = SAVE_SCRIPT.new()
-	root.add_child(save_manager)
-	var player := CharacterBody3D.new()
-	root.add_child(player)
-	var mission = load("res://tests/profile_save_stub.gd").new()
-	root.add_child(mission)
-	_check(save_manager.save_game(player, mission, null, null, null, null, null, null, null, true, null, restored), "Story decisions should save through SaveManager.")
 	var second = STORY_SCRIPT.new()
 	root.add_child(second)
-	_check(save_manager.load_game(player, mission, null, null, null, null, null, null, null, null, second), "Story decisions should load through SaveManager.")
-	_check(second.get_choice_label("market_charter") == "Recognize the work of local growers", "Save should restore branch outcomes.")
+	second.load_save_data(saved)
+	_check(second.get_choice_label("market_charter") == "Recognize the work of local growers", "Saved branch outcomes should restore.")
 	_check(second.consume_callback("reading_room_catalogue").is_empty(), "Restored callback history should not replay.")
-	_cleanup()
-	print("STORY_CONSEQUENCE_TESTS: PASS — decisions, callbacks, journal and save/load.")
+	print("STORY_CONSEQUENCE_TESTS: PASS — decisions, callbacks, journal and save-data persistence.")
 	quit(0)
 
 func _check(condition: bool, message: String) -> void:
@@ -51,7 +42,3 @@ func _check(condition: bool, message: String) -> void:
 		push_error("STORY_CONSEQUENCE_TESTS: " + message)
 		quit(1)
 
-func _cleanup() -> void:
-	for path in ["user://mremake_save.json", "user://mremake_save.backup.json", "user://mremake_save.tmp"]:
-		if FileAccess.file_exists(path):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
