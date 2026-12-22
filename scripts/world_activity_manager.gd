@@ -9,6 +9,8 @@ var event_elapsed := 0.0
 var current_phase := "At home"
 var event_index := 0
 var phase_event_index := -1
+var story_events: Array[String] = []
+var story_event_index := 0
 
 const PHASE_OPENERS := {
 	"At home": [
@@ -58,7 +60,20 @@ func set_phase(phase_name: String) -> void:
 	phase_event_index = (phase_event_index + 1) % openers.size()
 	activity_changed.emit(str(openers[phase_event_index]))
 
+func set_story_events(effects: Array[Dictionary]) -> void:
+	story_events.clear()
+	for effect in effects:
+		var message := String(effect.get("ambient", ""))
+		if not message.is_empty() and not story_events.has(message):
+			story_events.append(message)
+	story_event_index = 0
+
 func _emit_next_event() -> void:
-	var message := str(AMBIENT_EVENTS[event_index % AMBIENT_EVENTS.size()])
+	var message: String
+	if not story_events.is_empty() and (event_index + 1) % 3 == 0:
+		message = story_events[story_event_index % story_events.size()]
+		story_event_index += 1
+	else:
+		message = str(AMBIENT_EVENTS[event_index % AMBIENT_EVENTS.size()])
 	event_index += 1
 	activity_changed.emit(message)
