@@ -260,6 +260,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("load_game"):
 		save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager, story_consequence_manager)
+		_refresh_story_world_state()
 		_refresh_journal()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("inventory"):
@@ -3171,7 +3172,23 @@ func _select_story_choice(decision_id: String, choice_id: String) -> void:
 	_save_checkpoint(false)
 	_refresh_journal()
 
+func _refresh_story_world_state() -> void:
+	if story_consequence_manager == null:
+		return
+	var effects: Array[Dictionary] = story_consequence_manager.get_world_effects()
+	for effect in effects:
+		if social_manager != null:
+			social_manager.apply_story_influence(
+				String(effect["event_id"]),
+				String(effect["character_id"]),
+				int(effect["points"]),
+				String(effect["memory"])
+			)
+	if activity_manager != null:
+		activity_manager.set_story_events(effects)
+
 func _on_story_decisions_changed(_summary: String) -> void:
+	_refresh_story_world_state()
 	_refresh_journal()
 
 func _toggle_hud_details() -> void:
@@ -6032,6 +6049,7 @@ func _save_from_pause() -> void:
 
 func _load_from_pause() -> void:
 	save_manager.load_game(player, mission_manager, shop_manager, errand_manager, social_manager, freight_manager, retail_logistics_manager, navigation_manager, chapter_manager, community_profile_manager, story_consequence_manager)
+	_refresh_story_world_state()
 	_refresh_journal()
 
 func _build_navigation_ui() -> void:
