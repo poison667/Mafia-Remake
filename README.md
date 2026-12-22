@@ -660,3 +660,8 @@ The town calendar now runs timed gatherings at authored Empire Bay locations. Ne
 
 ### M119 — Resident activity routines
 Residents now perform phase-specific idle activities, face their destinations and activity focus points, and reference their current routine in conversation. Live community gatherings temporarily switch nearby residents into socializing poses before their normal routine resumes. The Field Journal includes active resident schedule summaries.
+
+
+### M120 — Living pedestrian encounters
+
+Passing pedestrians can now pause for short friendly greetings with nearby named residents. Both characters face one another, use temporary socializing activity poses, and resume their routines after the encounter. Pair cooldowns prevent repetitive greetings, and the lightweight encounter manager avoids crowd spawning and navigation-mesh costs.
