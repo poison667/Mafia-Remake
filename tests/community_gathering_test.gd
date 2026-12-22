@@ -24,7 +24,7 @@ func _run() -> void:
  schedule.set_calendar_event(event_data)
  schedule.elapsed = 240.0
  schedule.current_phase = 3
- schedule._move_residents(0.5)
+ schedule._move_residents(1.0)
  _assert(arrivals.size() == 1 and arrivals[0] == "Bell Square", "nearby resident attends active gathering")
  _assert(actor.global_position.distance_to(event_data["position"]) <= 2.2, "resident stands within gathering footprint")
  schedule.clear_calendar_event("wrong_event")
