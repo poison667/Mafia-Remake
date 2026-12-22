@@ -54,3 +54,26 @@ func _assert(condition: bool, message: String) -> void:
 	if not condition:
 		push_error("FAIL: " + message)
 		quit(1)
+
+
+func _test_calendar_gathering_routing() -> void:
+	var schedule = SCHEDULE_SCRIPT.new()
+	var actor = StaticBody3D.new()
+	actor.set("character_id", "calendar_guest")
+	actor.global_position = Vector3(47, 0, -22)
+	root.add_child(actor)
+	root.add_child(schedule)
+	schedule.setup([{"actor": actor, "home": Vector3(47, 0, -22), "garden": Vector3(47, 0, -22), "lane": Vector3(47, 0, -22), "public": Vector3(47, 0, -22), "public_name": "Bell Square"}])
+	schedule.set_calendar_event({"id":"test_market","cycle":1,"location":"Bell Square","position":Vector3(48,0,-22),"radius":20.0})
+	schedule.elapsed = 240.0
+	schedule.current_phase = 3
+	var arrivals: Array[String] = []
+	schedule.resident_arrived.connect(func(character_id: String, location_name: String): arrivals.append(location_name))
+	schedule._move_residents(0.5)
+	_assert(arrivals.size() == 1 and arrivals[0] == "Bell Square", "resident is routed to active calendar gathering")
+	schedule.clear_calendar_event("another_event")
+	_assert(not schedule.calendar_event.is_empty(), "unrelated event end cannot clear active gathering")
+	schedule.clear_calendar_event("test_market")
+	_assert(schedule.calendar_event.is_empty(), "matching event end clears active gathering")
+	schedule.queue_free()
+	actor.queue_free()
