@@ -1,23 +1,33 @@
 extends SceneTree
 
-const NPC_SCRIPT := preload("res://scripts/npc.gd")
-const PEDESTRIAN_SCRIPT := preload("res://scripts/pedestrian.gd")
 const LIFE_SCRIPT := preload("res://scripts/pedestrian_life_manager.gd")
+
+class TestActor:
+	extends Node3D
+	var character_id := ""
+	var character_name := ""
+	var social_encounter_remaining := 0.0
+	var routine_activity := ""
+	var focus_position := Vector3.ZERO
+
+	func begin_social_encounter(focus: Vector3, duration: float) -> void:
+		social_encounter_remaining = maxf(social_encounter_remaining, duration)
+		focus_position = focus
+		routine_activity = "socializing"
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var pedestrian := CharacterBody3D.new()
-	pedestrian.set_script(PEDESTRIAN_SCRIPT)
-	pedestrian.set("character_id", "life_test_pedestrian")
-	pedestrian.set("character_name", "Marta Klein")
-	pedestrian.position = Vector3.ZERO
+	var pedestrian := TestActor.new()
+	pedestrian.character_id = "life_test_pedestrian"
+	pedestrian.character_name = "Marta Klein"
+	pedestrian.add_to_group("pedestrian_actor")
 	root.add_child(pedestrian)
-	var resident := StaticBody3D.new()
-	resident.set_script(NPC_SCRIPT)
-	resident.set("character_id", "life_test_resident")
-	resident.set("character_name", "Walter Reed")
+	var resident := TestActor.new()
+	resident.character_id = "life_test_resident"
+	resident.character_name = "Walter Reed"
+	resident.add_to_group("named_character")
 	resident.position = Vector3(2.0, 0.0, 0.0)
 	root.add_child(resident)
 	var manager = LIFE_SCRIPT.new()
@@ -27,9 +37,9 @@ func _run() -> void:
 	manager.encounter_reported.connect(func(message: String, _a: String, _b: String) -> void: reports.append(message))
 	manager._scan_encounters()
 	_assert(manager.encounter_total == 1, "nearby pedestrian and resident create one encounter")
-	_assert(pedestrian.get("social_encounter_remaining") > 0.0, "pedestrian pauses for the greeting")
-	_assert(resident.get("social_encounter_remaining") > 0.0, "resident enters a temporary social pose")
-	_assert(resident.get("routine_activity") == "socializing", "resident receives the socializing activity")
+	_assert(pedestrian.social_encounter_remaining > 0.0, "pedestrian pauses for the greeting")
+	_assert(resident.social_encounter_remaining > 0.0, "resident enters a temporary social pose")
+	_assert(resident.routine_activity == "socializing", "resident receives the socializing activity")
 	_assert(reports.size() == 1 and reports[0].contains("Marta Klein"), "encounter produces a named neighborhood report")
 	manager._scan_encounters()
 	_assert(manager.encounter_total == 1, "pair cooldown prevents repeated greeting spam")
