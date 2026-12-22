@@ -906,3 +906,12 @@
 - Public records are reconstructed from the existing saved decision data after loading; no duplicate save ledger or migration is required.
 - The Field Journal now lists every published public record alongside decision and callback status.
 - Added regression coverage for all six outcomes, correct location targeting, unselected/unknown locations, journal visibility and save/load reconstruction.
+
+
+## M116 — Living community calendar
+
+- Added an eight-event recurring town calendar spanning Bell Square, the Bell Street Reading Room, Northline Market, Westfield Post Office, Willow Lake, Northline Visitor Centre and Pine Hollow Campground.
+- Events announce at fixed gameplay intervals through the existing neighborhood HUD without spawning crowds, adding physics bodies or increasing scene rendering cost.
+- Added current/next event queries, deterministic event order, catch-up handling for long frames and a Field Journal calendar section.
+- Kept calendar state session-scoped; no save migration or duplicate reward path was introduced.
+- Added regression coverage for event timing, ordering, location metadata, multi-interval catch-up and journal output.
