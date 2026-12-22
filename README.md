@@ -642,3 +642,8 @@ The rear service side now meets the square through a small stone court with modu
 - The three major story decisions now alter the text permanently displayed at the market noticeboard, reading-room catalogue and Westfield rural post counter.
 - Updates appear on both first and repeat visits, survive save/load reconstruction and are listed in the Field Journal.
 - All six outcomes are covered by a dedicated Godot regression test.
+
+
+## Community calendar
+
+The living-town calendar rotates through eight low-cost neighborhood gatherings across Bell Square, Northline, Westfield, Willow Lake and the countryside. Events are announced in the neighborhood HUD and tracked in the Field Journal; they do not spawn costly crowd simulations.
