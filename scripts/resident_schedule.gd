@@ -54,7 +54,7 @@ func _move_residents(delta: float) -> void:
 			continue
 		var destination: Vector3 = entry.get(destination_key, entry.get("lane", actor.global_position))
 		actor.global_position = actor.global_position.move_toward(destination, MOVE_SPEED * delta)
-		if current_phase == 3 and actor.global_position.distance_to(destination) <= 0.28:
+		if current_phase == 3 and entry.has("public") and actor.global_position.distance_to(destination) <= 0.28:
 			var character_id := String(actor.get("character_id"))
 			var arrival_key := character_id + "_" + String(entry.get("public_name", "Community gathering point"))
 			if not public_arrivals.has(arrival_key):
