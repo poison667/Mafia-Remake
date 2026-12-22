@@ -40,6 +40,9 @@ jobs:
       - name: Run story-consequence regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/story_consequence_test.gd
 
+      - name: Run story-world impact regression tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/story_world_impact_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
