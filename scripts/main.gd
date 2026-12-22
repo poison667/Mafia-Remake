@@ -51,6 +51,7 @@ var social_manager: Node
 var social_panel: PanelContainer
 var social_label: Label
 var activity_manager: Node
+var community_calendar_manager: Node
 var activity_label: Label
 var transit_label: Label
 var traffic_label: Label
@@ -141,6 +142,9 @@ func _ready() -> void:
 	activity_manager = WORLD_ACTIVITY_SCRIPT.new()
 	activity_manager.activity_changed.connect(_on_world_activity_changed)
 	add_child(activity_manager)
+	community_calendar_manager = preload("res://scripts/community_calendar_manager.gd").new()
+	community_calendar_manager.event_announced.connect(_on_community_event_announced)
+	add_child(community_calendar_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
 	add_child(save_manager)
@@ -3304,6 +3308,8 @@ func _refresh_journal() -> void:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + errand_manager.get_journal_summary())
 	if social_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + social_manager.get_journal_summary())
+	if community_calendar_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + community_calendar_manager.get_journal_summary())
 	if freight_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + freight_manager.get_journal_summary())
 	if retail_logistics_manager != null:
@@ -3340,6 +3346,13 @@ func _on_resident_phase_changed(phase_name: String) -> void:
 func _on_world_activity_changed(message: String) -> void:
 	if activity_label != null:
 		activity_label.text = "NEIGHBORHOOD  |  " + message
+
+func _on_community_event_announced(title: String, location: String, description: String) -> void:
+	if activity_label != null:
+		activity_label.text = "TOWN CALENDAR  |  %s — %s" % [title, location]
+	if dialogue_label != null and dialogue_panel != null and dialogue_panel.visible:
+		return
+	_refresh_journal()
 
 func _on_inventory_changed(summary: String) -> void:
 	if inventory_label != null:
