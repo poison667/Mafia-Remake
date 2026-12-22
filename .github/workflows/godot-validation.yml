@@ -64,6 +64,9 @@ jobs:
       - name: Run pedestrian-life regression tests
         run: timeout 30s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/pedestrian_life_test.gd
 
+      - name: Run pedestrian-crossing and traffic-yield regression tests
+        run: timeout 30s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/pedestrian_crossing_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
