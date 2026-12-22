@@ -61,7 +61,7 @@ func interact() -> String:
 	var response := ""
 	var social_managers := get_tree().get_nodes_in_group("social_manager")
 	if not social_managers.is_empty() and social_managers[0].has_method("get_character_response"):
-		response = social_managers[0].get_character_response(character_id, greeting, conversations)
+		response = social_managers[0].get_character_response(character_id, greeting, conversations, global_position)
 	if response.is_empty():
 		if conversations == 1:
 			response = "%s: %s" % [character_name, greeting]
