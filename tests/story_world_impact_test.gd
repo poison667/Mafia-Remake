@@ -35,6 +35,9 @@ func _run_tests() -> void:
 	_check(not social.apply_story_influence(String(ida_effect["event_id"]), String(ida_effect["character_id"]), int(ida_effect["points"]), String(ida_effect["memory"])), "The same story influence must never apply twice.")
 	var greeting := social.get_character_response("ida_mercer", "Welcome.", 2)
 	_check(greeting.contains("Chronicle") and greeting.contains("preserve the original"), "Returning characters should acknowledge the chosen branch.")
+	social.register_interaction("ida_mercer")
+	var later_greeting := social.get_character_response("ida_mercer", "Welcome back.", 3)
+	_check(later_greeting.contains("preserve the original"), "First-meeting memories must not erase a prior branch-specific Chronicle memory.")
 	_check(social.get_journal_summary().contains("Ida Mercer"), "The journal should include the affected acquaintance.")
 
 	var social_save: Dictionary = social.get_save_data()
