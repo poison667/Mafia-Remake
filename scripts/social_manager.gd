@@ -272,7 +272,10 @@ func get_journal_summary() -> String:
 		if int(acquaintance_counts.get(character_id, 0)) > 0:
 			known_count += 1
 			var notes: Array = acquaintance_memories.get(character_id, [])
-			if not notes.is_empty() and String(notes[notes.size() - 1]).begins_with("Chronicle:"):
-				result += "\n%s  |  %d / 30\n  %s\n" % [String(CHARACTER_DIRECTORY[character_id]), int(acquaintance_scores.get(character_id, 0)), String(notes[notes.size() - 1])]
+			for memory_index in range(notes.size() - 1, -1, -1):
+				var note_text := String(notes[memory_index])
+				if note_text.begins_with("Chronicle:"):
+					result += "\n%s  |  %d / 30\n  %s\n" % [String(CHARACTER_DIRECTORY[character_id]), int(acquaintance_scores.get(character_id, 0)), note_text]
+					break
 	result += "Other acquaintances met: %d / %d" % [known_count, CHARACTER_DIRECTORY.size() - RESIDENTS.size()]
 	return result
