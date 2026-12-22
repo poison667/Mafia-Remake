@@ -1,6 +1,7 @@
 extends SceneTree
 const CALENDAR_SCRIPT = preload("res://scripts/community_calendar_manager.gd")
 const SCHEDULE_SCRIPT = preload("res://scripts/resident_schedule.gd")
+const NPC_SCRIPT = preload("res://scripts/npc.gd")
 func _initialize() -> void:
  call_deferred("_run")
 func _run() -> void:
@@ -8,7 +9,9 @@ func _run() -> void:
  root.add_child(calendar)
  var schedule = SCHEDULE_SCRIPT.new()
  var actor = StaticBody3D.new()
+ actor.set_script(NPC_SCRIPT)
  actor.set("character_id","calendar_guest")
+ actor.set("character_name","Calendar Guest")
  actor.global_position = Vector3(47,0,-22)
  root.add_child(actor)
  root.add_child(schedule)
