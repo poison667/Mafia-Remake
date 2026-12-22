@@ -31,6 +31,7 @@ func _run() -> void:
 	schedule.elapsed = 80.0
 	schedule._update_schedule(true)
 	schedule._move_residents(0.5)
+	print("RESIDENT_ACTIVITY_TRACE garden activity=", actor.get("routine_activity"), " pose=", actor.get_node("CharacterAppearance").get("activity_pose"), " position=", actor.global_position, " rotation=", actor.rotation.y)
 	_assert(actor.get("routine_activity") == "tending", "garden phase applies the authored activity")
 	var appearance = actor.get_node("CharacterAppearance")
 	_assert(appearance.get("activity_pose") == "tending", "character visual receives the correct garden pose")
@@ -41,13 +42,16 @@ func _run() -> void:
 	schedule.elapsed = 160.0
 	schedule._update_schedule(true)
 	schedule._move_residents(0.5)
+	print("RESIDENT_ACTIVITY_TRACE lane activity=", actor.get("routine_activity"), " position=", actor.global_position)
 	_assert(actor.get("routine_activity") == "working", "lane phase changes to the authored lane activity")
 	schedule.elapsed = 240.0
 	schedule._update_schedule(true)
 	schedule._move_residents(0.5)
+	print("RESIDENT_ACTIVITY_TRACE public activity=", actor.get("routine_activity"), " position=", actor.global_position)
 	_assert(actor.get("routine_activity") == "observing", "public phase uses its authored activity")
 	schedule.set_calendar_event({"id":"test_event","cycle":1,"title":"Test Gathering","location":"Bell Square","position":Vector3(12,0,0),"radius":20.0})
 	schedule._move_residents(0.5)
+	print("RESIDENT_ACTIVITY_TRACE event activity=", actor.get("routine_activity"), " journal=", schedule.get_journal_summary())
 	_assert(actor.get("routine_activity") == "socializing", "active calendar gathering overrides the normal public activity")
 	_assert(schedule.get_journal_summary().contains("Test Gathering"), "routine journal reports the gathering focus")
 	schedule.clear_calendar_event("test_event")
