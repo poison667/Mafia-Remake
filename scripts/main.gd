@@ -84,6 +84,7 @@ var map_open := false
 var chapter_manager: Node
 var community_profile_manager: Node
 var story_consequence_manager: Node
+var pedestrian_life_manager: Node
 var story_choice_panel: PanelContainer
 var story_interactable_registry: Dictionary = {}
 var chapter_status_label: Label
@@ -179,6 +180,9 @@ func _ready() -> void:
 	add_child(player)
 	_build_npcs()
 	_build_pedestrians()
+	pedestrian_life_manager = preload("res://scripts/pedestrian_life_manager.gd").new()
+	pedestrian_life_manager.encounter_reported.connect(_on_pedestrian_encounter_reported)
+	add_child(pedestrian_life_manager)
 	_build_noticeboard()
 	_build_vehicle(player)
 	_build_interior(player)
@@ -3213,9 +3217,9 @@ func _refresh_public_story_records() -> void:
 			continue
 		var first_text := String(entry.get("first_text", ""))
 		var repeat_text := String(entry.get("repeat_text", ""))
-		var public_record := story_consequence_manager.get_public_record(String(target_id))
+		var public_record: String = story_consequence_manager.get_public_record(String(target_id))
 		if not public_record.is_empty():
-			var update := "\n\nPUBLIC CHRONICLE UPDATE: " + public_record
+			var update: String = "\n\nPUBLIC CHRONICLE UPDATE: " + public_record
 			first_text += update
 			repeat_text += update
 		item.set("first_text", first_text)
@@ -3249,10 +3253,10 @@ func _on_world_interaction(target_id: String, _response: String) -> void:
 	freight_manager.register_interaction(target_id)
 	retail_logistics_manager.register_interaction(target_id)
 	chapter_manager.register_interaction(target_id)
-	var callback_text := story_consequence_manager.consume_callback(target_id) if story_consequence_manager != null else ""
+	var callback_text: String = story_consequence_manager.consume_callback(target_id) if story_consequence_manager != null else ""
 	if not callback_text.is_empty():
 		_queue_errand_message(callback_text)
-	var story_choice := story_consequence_manager.get_decision_for_trigger(target_id) if story_consequence_manager != null else {}
+	var story_choice: Dictionary = story_consequence_manager.get_decision_for_trigger(target_id) if story_consequence_manager != null else {}
 	if not story_choice.is_empty():
 		call_deferred("_present_story_choice", story_choice)
 	if community_profile_manager != null and int(community_profile_manager.get("standing_points")) != standing_before:
@@ -3337,6 +3341,12 @@ func _refresh_journal() -> void:
 func _on_cash_changed(amount: int) -> void:
 	if wallet_label != null:
 		wallet_label.text = "WALLET   $%d" % amount
+
+func _on_pedestrian_encounter_reported(message: String, _first_id: String, _second_id: String) -> void:
+	if activity_manager != null:
+		activity_manager.queue_priority_event(message)
+	if activity_label != null:
+		activity_label.text = "NEIGHBORHOOD  |  " + message
 
 func _on_resident_arrived(character_id: String, location_name: String) -> void:
 	if community_calendar_manager != null:
