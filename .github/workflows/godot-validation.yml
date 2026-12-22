@@ -56,7 +56,7 @@ jobs:
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_life_test.gd
 
       - name: Run resident-activity regression tests
-        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_activity_test.gd
+        run: timeout 30s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_activity_test.gd
 
       - name: Run community gathering regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_gathering_test.gd
