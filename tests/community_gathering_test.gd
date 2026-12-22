@@ -2,6 +2,7 @@ extends SceneTree
 const CALENDAR_SCRIPT = preload("res://scripts/community_calendar_manager.gd")
 const SCHEDULE_SCRIPT = preload("res://scripts/resident_schedule.gd")
 const NPC_SCRIPT = preload("res://scripts/npc.gd")
+var failures := 0
 func _initialize() -> void:
  call_deferred("_run")
 func _run() -> void:
@@ -12,7 +13,7 @@ func _run() -> void:
  actor.set_script(NPC_SCRIPT)
  actor.set("character_id","calendar_guest")
  actor.set("character_name","Calendar Guest")
- actor.global_position = Vector3(47,0,-22)
+ actor.position = Vector3(47,0,-22)
  root.add_child(actor)
  root.add_child(schedule)
  schedule.setup([{"actor":actor,"home":Vector3(47,0,-22),"garden":Vector3(47,0,-22),"lane":Vector3(47,0,-22),"public":Vector3(47,0,-22),"public_name":"Bell Square"}])
@@ -36,8 +37,8 @@ func _run() -> void:
  actor.queue_free()
  calendar.queue_free()
  print("Community gathering tests passed.")
- quit()
+ quit(1 if failures > 0 else 0)
 func _assert(condition: bool, message: String) -> void:
  if not condition:
+  failures += 1
   push_error("FAIL: " + message)
-  quit(1)
