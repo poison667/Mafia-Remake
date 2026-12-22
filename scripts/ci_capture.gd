@@ -18,7 +18,7 @@ func _capture_running_game() -> void:
 
 	# Allow _ready(), procedural world construction, camera activation and
 	# several rendered frames to complete before reading the real viewport.
-	for frame_index in range(60):
+	for frame_index in range(8):
 		await process_frame
 
 	var player := game_scene.get_tree().get_first_node_in_group("player_character")
@@ -67,7 +67,7 @@ func _capture_running_game() -> void:
 	var manifest := FileAccess.open(output_dir.path_join("capture-manifest.txt"), FileAccess.WRITE)
 	if manifest != null:
 		manifest.store_line("Source scene: res://scenes/main.tscn")
-		manifest.store_line("Capture: live Godot viewport after 60 rendered frames")
+		manifest.store_line("Capture: live Godot viewport after 8 rendered frames")
 		manifest.store_line("Camera: independent temporary CI camera framed on Bell Square fountain")
 		manifest.store_line("Renderer: Compatibility")
 		manifest.store_line("Image: %s x %s" % [image.get_width(), image.get_height()])
