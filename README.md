@@ -652,3 +652,7 @@ The living-town calendar rotates through eight low-cost neighborhood gatherings 
 ## Resident routines
 
 Residents follow home, garden, lane and community-place phases. Their conversations can acknowledge nearby named locations, while public gathering arrivals are surfaced through the neighborhood HUD.
+
+
+### M118 — Active community gatherings
+The town calendar now runs timed gatherings at authored Empire Bay locations. Nearby residents converge during their public-place schedule phase, attendance is counted once per resident, the Field Journal reports active-event status and residents resume regular routes when gatherings end. Calendar notices are integrated into the existing low-cost ambient activity system.
