@@ -85,7 +85,7 @@ func _move_residents(delta: float) -> void:
 				focus_position = event_position
 				arrival_location = String(calendar_event.get("location", arrival_location))
 				attending_calendar = true
-		var activity := String(entry.get("activity_" + destination_key, _default_activity(destination_key)))
+		var activity := String(entry.get("activity_" + destination_key, _default_activity(destination_key, index)))
 		if attending_calendar:
 			activity = "socializing"
 		var character_id := String(actor.get("character_id"))
@@ -113,16 +113,18 @@ func _move_residents(delta: float) -> void:
 				public_arrivals[arrival_key] = true
 				resident_arrived.emit(character_id, arrival_location)
 
-func _default_activity(destination_key: String) -> String:
+func _default_activity(destination_key: String, resident_index: int) -> String:
+	var variants: Array[String] = []
 	match destination_key:
 		"home":
-			return "resting"
+			variants = ["resting", "reading", "working"]
 		"garden":
-			return "tending"
+			variants = ["tending", "observing", "reading"]
 		"lane":
-			return "socializing"
+			variants = ["socializing", "working", "observing"]
 		_:
-			return "observing"
+			variants = ["observing", "socializing", "reading"]
+	return variants[posmod(resident_index, variants.size())]
 
 func get_journal_summary() -> String:
 	var lines: Array[String] = ["RESIDENT ROUTINES"]
