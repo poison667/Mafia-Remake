@@ -9,6 +9,8 @@ const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
 @export var walk_speed := 1.15
 @export var pause_duration := 1.4
 @export var route: PackedVector3Array = PackedVector3Array()
+@export var crossing_signal_controller: Node
+@export var crossing_waypoint_indices := PackedInt32Array()
 
 var conversations := 0
 var waypoint_index := 0
@@ -16,6 +18,8 @@ var pause_remaining := 0.0
 var body_color := Color(0.32, 0.36, 0.39)
 var social_encounter_remaining := 0.0
 var social_focus_position := Vector3.ZERO
+var crossing_active := false
+var crossing_waiting := false
 
 func _ready() -> void:
 	add_to_group("talkable")
@@ -64,12 +68,21 @@ func _physics_process(delta: float) -> void:
 		pause_remaining = maxf(0.0, pause_remaining - delta)
 		velocity = Vector3.ZERO
 		return
+	if crossing_waypoint_indices.has(waypoint_index):
+		if not _pedestrians_may_cross():
+			crossing_waiting = true
+			velocity = Vector3.ZERO
+			return
+		crossing_waiting = false
+		crossing_active = true
 	var target := route[waypoint_index]
 	var flat_target := Vector3(target.x, global_position.y, target.z)
 	var offset := flat_target - global_position
 	if offset.length() <= 0.28:
+		if crossing_active:
+			crossing_active = false
 		waypoint_index = (waypoint_index + 1) % route.size()
-		pause_remaining = pause_duration
+		pause_remaining = 0.35 if crossing_waypoint_indices.has((waypoint_index - 1 + route.size()) % route.size()) else pause_duration
 		var next_target := route[waypoint_index]
 		var next_direction := Vector3(next_target.x - global_position.x, 0, next_target.z - global_position.z)
 		if next_direction.length_squared() > 0.01:
@@ -80,6 +93,9 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * walk_speed
 	move_and_slide()
 	look_at(global_position + direction, Vector3.UP)
+
+func _pedestrians_may_cross() -> bool:
+	return crossing_signal_controller != null and crossing_signal_controller.has_method("pedestrians_may_cross") and crossing_signal_controller.call("pedestrians_may_cross")
 
 func begin_social_encounter(focus_position: Vector3, duration: float) -> void:
 	social_encounter_remaining = maxf(social_encounter_remaining, duration)
