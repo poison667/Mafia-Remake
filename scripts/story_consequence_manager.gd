@@ -48,8 +48,38 @@ const DECISIONS := {
 	}
 }
 
+const WORLD_EFFECTS := {
+	"archive_record": {
+		"archive_preserve": {"character_id": "ida_mercer", "points": 12, "memory": "Chronicle: You helped Ida preserve the original neighborhood photograph in the civic archive.", "ambient": "Ida Mercer has added a protected archive copy to the reading room's local-history collection."},
+		"archive_share": {"character_id": "town_news_vendor", "points": 12, "memory": "Chronicle: You helped Ada Finch share the historic photograph with neighborhood readers.", "ambient": "Ada Finch is collecting residents' recollections beside the neighborhood news display."}
+	},
+	"market_charter": {
+		"market_local": {"character_id": "northline_farmer_graham", "points": 12, "memory": "Chronicle: You helped recognize the Northline growers' contribution to the town market.", "ambient": "Northline growers' histories are now featured in the market's weekly community notes."},
+		"market_access": {"character_id": "market_produce_vendor", "points": 12, "memory": "Chronicle: You helped document the market as a shared place for every shopper.", "ambient": "The market board now highlights shared access and practical information for every shopper."}
+	},
+	"archive_credit": {
+		"credit_volunteers": {"character_id": "westfield_schoolteacher", "points": 12, "memory": "Chronicle: You helped recognize the volunteers who kept Westfield's local records together.", "ambient": "Westfield volunteers are preparing a community display about the town's shared history."},
+		"credit_civic": {"character_id": "civic_clerk", "points": 12, "memory": "Chronicle: You helped recognize the civic archivists who maintained the official town collection.", "ambient": "The civic office has added an archivists' credit panel to its public-history display."}
+	}
+}
+
 var decisions: Dictionary = {}
 var delivered_callbacks: Array[String] = []
+
+func get_world_effects() -> Array[Dictionary]:
+	var effects: Array[Dictionary] = []
+	for decision_id in decisions:
+		var choice_id := String(decisions[decision_id])
+		var decision_effects: Dictionary = WORLD_EFFECTS.get(decision_id, {})
+		var effect: Dictionary = decision_effects.get(choice_id, {})
+		if effect.is_empty():
+			continue
+		var result: Dictionary = effect.duplicate(true)
+		result["event_id"] = "story:" + String(decision_id) + ":" + choice_id
+		result["decision_id"] = String(decision_id)
+		result["choice_id"] = choice_id
+		effects.append(result)
+	return effects
 
 func get_decision_for_trigger(target_id: String) -> Dictionary:
 	for decision_id in DECISIONS:
