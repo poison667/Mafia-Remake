@@ -84,6 +84,7 @@ var chapter_manager: Node
 var community_profile_manager: Node
 var story_consequence_manager: Node
 var story_choice_panel: PanelContainer
+var story_interactable_registry: Dictionary = {}
 var chapter_status_label: Label
 var map_refresh_timer := 0.0
 var autosave_elapsed := 0.0
@@ -1921,6 +1922,11 @@ func _add_world_interactable(target_id: String, display_name: String, first_text
 	item.set("prompt_text", prompt)
 	item.position = at
 	add_child(item)
+	story_interactable_registry[target_id] = {
+		"node": item,
+		"first_text": first_text,
+		"repeat_text": repeat_text
+	}
 	item.interacted.connect(_on_world_interaction)
 
 func _build_ambience() -> void:
@@ -3178,6 +3184,7 @@ func _refresh_story_world_state() -> void:
 	var effects: Array[Dictionary] = story_consequence_manager.get_world_effects()
 	if chapter_manager != null:
 		chapter_manager.set_story_decisions(story_consequence_manager.decisions)
+	_refresh_public_story_records()
 	for effect in effects:
 		if social_manager != null:
 			social_manager.apply_story_influence(
@@ -3188,6 +3195,24 @@ func _refresh_story_world_state() -> void:
 			)
 	if activity_manager != null:
 		activity_manager.set_story_events(effects)
+
+func _refresh_public_story_records() -> void:
+	if story_consequence_manager == null:
+		return
+	for target_id in story_interactable_registry:
+		var entry: Dictionary = story_interactable_registry[target_id]
+		var item: Node = entry.get("node")
+		if item == null or not is_instance_valid(item):
+			continue
+		var first_text := String(entry.get("first_text", ""))
+		var repeat_text := String(entry.get("repeat_text", ""))
+		var public_record := story_consequence_manager.get_public_record(String(target_id))
+		if not public_record.is_empty():
+			var update := "\n\nPUBLIC CHRONICLE UPDATE: " + public_record
+			first_text += update
+			repeat_text += update
+		item.set("first_text", first_text)
+		item.set("repeat_text", repeat_text)
 
 func _on_story_decisions_changed(_summary: String) -> void:
 	_refresh_story_world_state()
