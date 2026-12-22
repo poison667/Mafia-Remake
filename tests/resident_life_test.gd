@@ -9,7 +9,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var schedule = SCHEDULE_SCRIPT.new()
 	root.add_child(schedule)
-	var actor := Node3D.new()
+	var actor := StaticBody3D.new()
 	actor.set_script(preload("res://scripts/npc.gd"))
 	actor.set("character_id", "test_neighbor")
 	actor.set("character_name", "Test Neighbor")
