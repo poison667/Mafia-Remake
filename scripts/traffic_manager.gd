@@ -39,6 +39,8 @@ func _process(delta: float) -> void:
 		return
 	for i in range(traffic_cars.size()):
 		var car := traffic_cars[i]
+		if _pedestrian_has_priority_near(car.global_position) or _vehicle_ahead(i):
+			continue
 		if controlled_waypoint_indices.has(waypoint_indices[i]) and signal_controller != null and not signal_controller.can_vehicles_proceed():
 			continue
 		var destination := route_points[waypoint_indices[i]]
@@ -56,6 +58,38 @@ func _process(delta: float) -> void:
 	if status_clock >= 18.0:
 		status_clock = 0.0
 		traffic_status_changed.emit("Four civilian vehicles are circulating on the town loop.")
+
+
+func _pedestrian_has_priority_near(position: Vector3) -> bool:
+	for pedestrian in get_tree().get_nodes_in_group("pedestrian_actor"):
+		if not is_instance_valid(pedestrian) or not bool(pedestrian.get("crossing_active")):
+			continue
+		if absf(pedestrian.global_position.y - position.y) > 1.4:
+			continue
+		if pedestrian.global_position.distance_to(position) <= 7.0:
+			return true
+	return false
+
+
+func _vehicle_ahead(vehicle_index: int) -> bool:
+	var car := traffic_cars[vehicle_index]
+	var next_index := waypoint_indices[vehicle_index]
+	var target := route_points[next_index]
+	var forward := target - car.global_position
+	forward.y = 0.0
+	if forward.length_squared() < 0.01:
+		return false
+	forward = forward.normalized()
+	for other_index in range(traffic_cars.size()):
+		if other_index == vehicle_index:
+			continue
+		var offset := traffic_cars[other_index].global_position - car.global_position
+		offset.y = 0.0
+		var ahead := offset.dot(forward)
+		var lateral := (offset - forward * ahead).length()
+		if ahead > 0.0 and ahead < 4.8 and lateral < 1.75:
+			return true
+	return false
 
 
 func _build_car(root: Node3D, paint_color: Color) -> void:
