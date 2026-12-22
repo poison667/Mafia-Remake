@@ -1047,3 +1047,13 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 
 ## M113 — Persistent community and ambient consequences
 **Implemented:** every narrative branch now has a concrete town-world effect. The selected outcome gives a named resident or civic participant a unique Chronicle memory and a persistent familiarity/relationship increase. Returning to that character produces a branch-aware response instead of a generic greeting. Each outcome also contributes a location-appropriate ambient community event, inserted into the existing low-cost world-activity cycle. Effects are rebuilt from saved story decisions on load, while a saved event ledger prevents relationship rewards from being applied twice. The Field Journal's relationship section now lists affected acquaintances and their Chronicle memories. Added regression coverage for all six branch mappings, idempotent influence, save/load persistence, branch-aware greetings and ambient event scheduling.
+
+
+## M114 — Decision-shaped campaign routes
+- Connected the three established Chronicle decisions to later campaign research routes in Chapters IV–VI.
+- Volunteer versus civic archive credit changes the order and wording of the postal-history research stops.
+- Local-grower versus shared-access market priorities changes the order and wording of the countryside-almanac research stops.
+- Photograph preservation versus neighborhood sharing changes the order and wording of the goods-ledger research stops.
+- The Field Journal and active objective now reflect the selected route; all branches retain the same objective count, chapter rewards and completion path.
+- Legacy saves and campaigns without a recorded decision retain a valid default route; story choices remain persisted by the existing consequence save section.
+- Added six-branch route, HUD, journal, save reconstruction and fallback regression coverage to Godot CI.
