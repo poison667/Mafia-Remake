@@ -1118,3 +1118,11 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 - Encounter reporting feeds the existing ambient activity queue and neighborhood HUD.
 - Added a Field Journal summary API and regression coverage for proximity, timed pauses, social poses, cooldowns, floor separation and reporting.
 - M120 also fixes strict GDScript type-inference errors in the story-consequence and main-world scripts exposed by the M119 validation run.
+
+
+## M121 — Signal-aware pedestrian crossings and traffic flow
+- Added two named pedestrian routes that traverse the marked Bell Street crossings.
+- Pedestrians wait through vehicle green and amber phases and cross only during the red phase.
+- Crossing occupancy is exposed to civilian traffic and the town bus so vehicles yield while a pedestrian is on the crossing.
+- Added low-cost vehicle following-gap checks to reduce visual bumper overlap on the traffic loop.
+- Added signal phase accessors and automated regression coverage for phase rules, crossing permission, pedestrian right-of-way and vehicle spacing.
