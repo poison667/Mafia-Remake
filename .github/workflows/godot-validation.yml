@@ -52,6 +52,9 @@ jobs:
       - name: Run community calendar regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_calendar_test.gd
 
+      - name: Run resident-life regression tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_life_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
