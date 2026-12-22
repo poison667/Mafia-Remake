@@ -30,6 +30,8 @@ func _process(delta: float) -> void:
 			waypoint_index = (waypoint_index + 1) % route_points.size()
 		return
 
+	if _pedestrian_crossing_occupied():
+		return
 	var destination := route_points[waypoint_index]
 	var offset := destination - global_position
 	offset.y = 0.0
@@ -45,6 +47,17 @@ func _process(delta: float) -> void:
 	var direction := offset.normalized()
 	global_position += direction * minf(travel_speed * delta, offset.length())
 	look_at(global_position + direction, Vector3.UP)
+
+
+func _pedestrian_crossing_occupied() -> bool:
+	for pedestrian in get_tree().get_nodes_in_group("pedestrian_actor"):
+		if not is_instance_valid(pedestrian) or not bool(pedestrian.get("crossing_active")):
+			continue
+		if absf(pedestrian.global_position.y - global_position.y) > 1.4:
+			continue
+		if pedestrian.global_position.distance_to(global_position) <= 8.0:
+			return true
+	return false
 
 
 func _build_bus() -> void:
