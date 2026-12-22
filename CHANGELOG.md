@@ -929,3 +929,7 @@
 
 ## M118 — Active community gatherings
 Converted the town calendar into timed live events with authored coordinates, resident attendance, event lifecycle, deterministic gathering positions, countdown and journal reporting. Residents return to their regular routes when an event ends. Added priority ambient notices and automated regression coverage.
+
+
+## M119 — Resident activity routines
+Added activity-specific resident idles, focus-facing movement, contextual routine dialogue, calendar gathering pose overrides and Field Journal routine summaries. Corrected a duplicate resident-arrival signal connection and added automated activity regression tests.
