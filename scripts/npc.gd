@@ -12,6 +12,7 @@ var routine_activity := ""
 var routine_focus_position := Vector3.ZERO
 var has_routine_focus := false
 var _look_scan_remaining := 0.0
+var social_encounter_remaining := 0.0
 
 func _ready() -> void:
 	add_to_group("talkable")
@@ -42,6 +43,7 @@ func _ready() -> void:
 	add_child(tag)
 
 func _process(delta: float) -> void:
+	social_encounter_remaining = maxf(0.0, social_encounter_remaining - delta)
 	_look_scan_remaining -= delta
 	if _look_scan_remaining > 0.0:
 		return
@@ -66,12 +68,23 @@ func _process(delta: float) -> void:
 			rotation.y = lerp_angle(rotation.y, atan2(routine_direction.x, routine_direction.z), delta * 2.2)
 
 func set_routine_activity(activity: String, focus_position: Vector3) -> void:
+	if social_encounter_remaining > 0.0 and activity != "socializing":
+		return
 	routine_activity = activity
 	routine_focus_position = focus_position
 	has_routine_focus = true
 	var appearance := get_node_or_null("CharacterAppearance")
 	if appearance != null and appearance.has_method("set_activity_pose"):
 		appearance.call("set_activity_pose", activity)
+
+func begin_social_encounter(focus_position: Vector3, duration: float) -> void:
+	social_encounter_remaining = maxf(social_encounter_remaining, duration)
+	routine_activity = "socializing"
+	routine_focus_position = focus_position
+	has_routine_focus = true
+	var appearance := get_node_or_null("CharacterAppearance")
+	if appearance != null and appearance.has_method("set_activity_pose"):
+		appearance.call("set_activity_pose", "socializing")
 
 func _routine_dialogue_line() -> String:
 	match routine_activity:
