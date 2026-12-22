@@ -3176,6 +3176,8 @@ func _refresh_story_world_state() -> void:
 	if story_consequence_manager == null:
 		return
 	var effects: Array[Dictionary] = story_consequence_manager.get_world_effects()
+	if chapter_manager != null:
+		chapter_manager.set_story_decisions(story_consequence_manager.decisions)
 	for effect in effects:
 		if social_manager != null:
 			social_manager.apply_story_influence(
