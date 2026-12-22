@@ -3313,6 +3313,12 @@ func _refresh_journal() -> void:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + social_manager.get_journal_summary())
 	if community_calendar_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + community_calendar_manager.get_journal_summary())
+	var resident_routine_notes: Array[String] = []
+	for routine_manager in get_tree().get_nodes_in_group("resident_schedules"):
+		if is_instance_valid(routine_manager) and routine_manager.has_method("get_journal_summary"):
+			resident_routine_notes.append(routine_manager.get_journal_summary())
+	if not resident_routine_notes.is_empty():
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + "\n\n".join(resident_routine_notes))
 	if freight_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + freight_manager.get_journal_summary())
 	if retail_logistics_manager != null:
@@ -4212,7 +4218,6 @@ func _build_farmland(player_ref: CharacterBody3D) -> void:
 	var graham := _add_npc("Graham Pike", "northline_farmer_graham", "I help coordinate the fields and orchard. The packing shed keeps the harvest organized before the produce goes into town.", Vector3(112, 0, 96))
 	var iris := _add_npc("Iris Bell", "northline_orchard_iris", "The orchard takes patience. We keep the rows tidy and leave the best fruit for the market deliveries.", Vector3(84, 0, 96))
 	var rural_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
-	rural_schedule.resident_arrived.connect(_on_resident_arrived)
 	rural_schedule.resident_arrived.connect(_on_resident_arrived)
 	rural_schedule.setup([
 		{"actor": graham, "home": Vector3(112, 0, 96), "garden": Vector3(109, 0, 108), "lane": Vector3(96, 0, 96)},
