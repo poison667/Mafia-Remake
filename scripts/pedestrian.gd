@@ -14,9 +14,12 @@ var conversations := 0
 var waypoint_index := 0
 var pause_remaining := 0.0
 var body_color := Color(0.32, 0.36, 0.39)
+var social_encounter_remaining := 0.0
+var social_focus_position := Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("talkable")
+	add_to_group("pedestrian_actor")
 	var appearance := CHARACTER_VISUAL_SCRIPT.new()
 	appearance.name = "CharacterAppearance"
 	appearance.set("clothing_color", body_color)
@@ -45,6 +48,15 @@ func _ready() -> void:
 		waypoint_index = 1
 
 func _physics_process(delta: float) -> void:
+	if social_encounter_remaining > 0.0:
+		social_encounter_remaining = maxf(0.0, social_encounter_remaining - delta)
+		var focus := social_focus_position
+		focus.y = global_position.y
+		var toward := focus - global_position
+		if toward.length_squared() > 0.05:
+			rotation.y = lerp_angle(rotation.y, atan2(toward.x, toward.z), minf(1.0, delta * 4.0))
+		velocity = Vector3.ZERO
+		return
 	if route.size() < 2:
 		velocity = Vector3.ZERO
 		return
@@ -68,6 +80,11 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * walk_speed
 	move_and_slide()
 	look_at(global_position + direction, Vector3.UP)
+
+func begin_social_encounter(focus_position: Vector3, duration: float) -> void:
+	social_encounter_remaining = maxf(social_encounter_remaining, duration)
+	social_focus_position = focus_position
+	pause_remaining = maxf(pause_remaining, duration)
 
 func interact() -> String:
 	conversations += 1
