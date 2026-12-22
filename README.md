@@ -656,3 +656,7 @@ Residents follow home, garden, lane and community-place phases. Their conversati
 
 ### M118 — Active community gatherings
 The town calendar now runs timed gatherings at authored Empire Bay locations. Nearby residents converge during their public-place schedule phase, attendance is counted once per resident, the Field Journal reports active-event status and residents resume regular routes when gatherings end. Calendar notices are integrated into the existing low-cost ambient activity system.
+
+
+### M119 — Resident activity routines
+Residents now perform phase-specific idle activities, face their destinations and activity focus points, and reference their current routine in conversation. Live community gatherings temporarily switch nearby residents into socializing poses before their normal routine resumes. The Field Journal includes active resident schedule summaries.
