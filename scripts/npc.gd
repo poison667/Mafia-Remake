@@ -55,15 +55,15 @@ func _process(delta: float) -> void:
 	var target := player_actor.global_position
 	target.y = global_position.y
 	if global_position.distance_squared_to(target) < 49.0 and global_position.distance_squared_to(target) > 0.04:
-		var direction := target - global_position
-		var target_yaw := atan2(direction.x, direction.z)
+		var player_direction := target - global_position
+		var target_yaw := atan2(player_direction.x, player_direction.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 5.5)
 	elif has_routine_focus:
 		var focus := routine_focus_position
 		focus.y = global_position.y
-		var direction := focus - global_position
-		if direction.length_squared() > 0.05:
-			rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), delta * 2.2)
+		var routine_direction := focus - global_position
+		if routine_direction.length_squared() > 0.05:
+			rotation.y = lerp_angle(rotation.y, atan2(routine_direction.x, routine_direction.z), delta * 2.2)
 
 func set_routine_activity(activity: String, focus_position: Vector3) -> void:
 	routine_activity = activity
