@@ -46,6 +46,9 @@ jobs:
       - name: Run branching campaign route regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/chapter_branch_route_test.gd
 
+      - name: Run persistent public Chronicle record tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/public_chronicle_record_test.gd
+
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
 
