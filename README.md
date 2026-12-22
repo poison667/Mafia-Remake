@@ -647,3 +647,8 @@ The rear service side now meets the square through a small stone court with modu
 ## Community calendar
 
 The living-town calendar rotates through eight low-cost neighborhood gatherings across Bell Square, Northline, Westfield, Willow Lake and the countryside. Events are announced in the neighborhood HUD and tracked in the Field Journal; they do not spawn costly crowd simulations.
+
+
+## Resident routines
+
+Residents follow home, garden, lane and community-place phases. Their conversations can acknowledge nearby named locations, while public gathering arrivals are surfaced through the neighborhood HUD.
