@@ -47,6 +47,21 @@ func can_vehicles_proceed() -> bool:
 	return phase == Phase.GREEN
 
 
+func pedestrians_may_cross() -> bool:
+	return phase == Phase.RED
+
+
+func get_phase_name() -> String:
+	match phase:
+		Phase.GREEN:
+			return "GREEN"
+		Phase.AMBER:
+			return "AMBER"
+		Phase.RED:
+			return "RED"
+	return "UNKNOWN"
+
+
 func _build_signal(at: Vector3) -> Array:
 	var pole_material := StandardMaterial3D.new()
 	pole_material.albedo_color = Color(0.10, 0.11, 0.12)
