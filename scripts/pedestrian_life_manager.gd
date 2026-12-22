@@ -35,7 +35,7 @@ func _scan_encounters() -> void:
 				continue
 			if absf(pedestrian.global_position.y - resident.global_position.y) > 1.4:
 				continue
-			var distance := pedestrian.global_position.distance_to(resident.global_position)
+			var distance: float = pedestrian.global_position.distance_to(resident.global_position)
 			if distance > ENCOUNTER_RADIUS:
 				continue
 			var first_id := String(pedestrian.get("character_id"))
@@ -46,7 +46,6 @@ func _scan_encounters() -> void:
 			if float(encounter_pairs.get(pair_key, -1.0)) > world_elapsed:
 				continue
 			encounter_pairs[pair_key] = world_elapsed + PAIR_COOLDOWN
-			var midpoint := (pedestrian.global_position + resident.global_position) * 0.5
 			if pedestrian.has_method("begin_social_encounter"):
 				pedestrian.call("begin_social_encounter", resident.global_position, ENCOUNTER_DURATION)
 			if resident.has_method("begin_social_encounter"):
