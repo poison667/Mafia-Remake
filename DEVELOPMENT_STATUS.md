@@ -1108,3 +1108,13 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 - Removed a duplicate rural resident-arrival signal connection discovered during integration.
 - Added automated tests for phase-to-activity mapping, pose propagation, movement facing, contextual dialogue and gathering override restoration.
 - The M118 CI run had not completed its story-consequence test at the last check; a 90-second guard now makes a future stall fail visibly instead of consuming the entire workflow timeout.
+
+
+## M120 — Pedestrian social life and neighborhood encounters
+
+- Added a low-frequency pedestrian-life manager that detects nearby passing residents without navigation meshes or crowd spawning.
+- Pedestrians and named residents pause briefly, turn toward one another and adopt a temporary socializing pose for friendly street greetings.
+- Pair-based cooldowns prevent repeated encounter spam; encounters are separated by vertical floor level so indoor residents do not greet street pedestrians through building floors.
+- Encounter reporting feeds the existing ambient activity queue and neighborhood HUD.
+- Added a Field Journal summary API and regression coverage for proximity, timed pauses, social poses, cooldowns, floor separation and reporting.
+- M120 also fixes strict GDScript type-inference errors in the story-consequence and main-world scripts exposed by the M119 validation run.
