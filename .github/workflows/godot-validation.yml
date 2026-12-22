@@ -38,7 +38,7 @@ jobs:
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_profile_test.gd
 
       - name: Run story-consequence regression tests
-        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/story_consequence_test.gd
+        run: timeout 90s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/story_consequence_test.gd
 
       - name: Run story-world impact regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/story_world_impact_test.gd
@@ -54,6 +54,9 @@ jobs:
 
       - name: Run resident-life regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_life_test.gd
+
+      - name: Run resident-activity regression tests
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/resident_activity_test.gd
 
       - name: Run community gathering regression tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_gathering_test.gd
