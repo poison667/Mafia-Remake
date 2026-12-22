@@ -925,3 +925,7 @@
 - NPC conversations now receive the actor's world position and can reference nearby authored locations: Bell Square, The Corner Cup, Westfield Green, Willow Lake, Northline Fields, Pine Hollow, Ridgeview and the Woodland Trail.
 - Kept old three-argument social dialogue calls compatible and avoided adding crowd entities or persistent save state.
 - Added regression tests for the fourth schedule phase, resident arrival deduplication and location-aware dialogue.
+
+
+## M118 — Active community gatherings
+Converted the town calendar into timed live events with authored coordinates, resident attendance, event lifecycle, deterministic gathering positions, countdown and journal reporting. Residents return to their regular routes when an event ends. Added priority ambient notices and automated regression coverage.
