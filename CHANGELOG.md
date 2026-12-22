@@ -940,3 +940,11 @@ Added activity-specific resident idles, focus-facing movement, contextual routin
 - Passing pedestrians now exchange brief friendly greetings with nearby named residents, with facing, timed pauses, temporary social poses and pair cooldowns.
 - Added low-cost neighborhood encounter reporting and automated regression coverage.
 - Corrected strict GDScript type annotations that blocked story-consequence and main-scene compilation.
+
+
+## M121 — Signal-aware pedestrian crossings and traffic flow
+- Added two named pedestrian routes that traverse the marked Bell Street crossings.
+- Pedestrians wait through vehicle green and amber phases and cross only during the red phase.
+- Crossing occupancy is exposed to civilian traffic and the town bus so vehicles yield while a pedestrian is on the crossing.
+- Added low-cost vehicle following-gap checks to reduce visual bumper overlap on the traffic loop.
+- Added signal phase accessors and automated regression coverage for phase rules, crossing permission, pedestrian right-of-way and vehicle spacing.
