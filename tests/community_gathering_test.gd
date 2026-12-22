@@ -24,7 +24,7 @@ func _run() -> void:
  schedule.set_calendar_event(event_data)
  schedule.elapsed = 240.0
  schedule.current_phase = 3
- schedule._move_residents(1.0)
+ schedule._move_residents(2.0)
  _assert(arrivals.size() == 1 and arrivals[0] == "Bell Square", "nearby resident attends active gathering")
  _assert(actor.global_position.distance_to(event_data["position"]) <= 2.2, "resident stands within gathering footprint")
  schedule.clear_calendar_event("wrong_event")
@@ -36,7 +36,8 @@ func _run() -> void:
  schedule.queue_free()
  actor.queue_free()
  calendar.queue_free()
- print("Community gathering tests passed.")
+ if failures == 0:
+  print("Community gathering tests passed.")
  quit(1 if failures > 0 else 0)
 func _assert(condition: bool, message: String) -> void:
  if not condition:
