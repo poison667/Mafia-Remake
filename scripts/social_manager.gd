@@ -120,7 +120,7 @@ func apply_story_influence(event_id: String, character_id: String, points: int, 
 	relationships_changed.emit()
 	return true
 
-func get_character_response(character_id: String, default_greeting: String, conversations: int) -> String:
+func get_character_response(character_id: String, default_greeting: String, conversations: int, world_position: Vector3 = Vector3.ZERO) -> String:
 	if not RESIDENTS.has(character_id):
 		if not CHARACTER_DIRECTORY.has(character_id):
 			return ""
@@ -131,11 +131,17 @@ func get_character_response(character_id: String, default_greeting: String, conv
 			var remembered_text := String(remembered[memory_index])
 			if remembered_text.begins_with("Chronicle:"):
 				return "%s: I heard about the town-history work. %s" % [CHARACTER_DIRECTORY[character_id], remembered_text.trim_prefix("Chronicle: ")]
+		var location_name := _get_location_context(world_position)
+		if not location_name.is_empty() and count > 0:
+			return "%s: This is a good place to catch up. %s has become one of the town's familiar meeting points." % [CHARACTER_DIRECTORY[character_id], location_name]
 		if score >= 12:
 			return "%s: Good to see you. You're becoming a familiar face around here." % CHARACTER_DIRECTORY[character_id]
 		if count > 1:
 			return "%s: Hello again. I remember our earlier conversation." % CHARACTER_DIRECTORY[character_id]
 		return "%s: %s" % [CHARACTER_DIRECTORY[character_id], default_greeting]
+	var location_name := _get_location_context(world_position)
+	if not location_name.is_empty() and conversations > 1:
+		return "%s: Good to see you here at %s. There is always someone to exchange a bit of news with." % [RESIDENTS[character_id], location_name]
 	var state := int(favor_states.get(character_id, FavorState.NOT_OFFERED))
 	if state == FavorState.TASK_DONE:
 		return "%s: Thanks for checking that for me. I would be glad to hear what you found." % RESIDENTS[character_id]
@@ -149,6 +155,29 @@ func get_character_response(character_id: String, default_greeting: String, conv
 	if conversations > 1:
 		return "%s: Thanks for stopping by again." % RESIDENTS[character_id]
 	return "%s: %s" % [RESIDENTS[character_id], default_greeting]
+
+func _get_location_context(world_position: Vector3) -> String:
+	if world_position == Vector3.ZERO:
+		return ""
+	var locations := [
+		{"name":"Bell Square","position":Vector3(48, 0, -22),"radius":19.0},
+		{"name":"The Corner Cup","position":Vector3(82, 0, -22),"radius":16.0},
+		{"name":"Westfield Green","position":Vector3(38, 0, -39),"radius":20.0},
+		{"name":"Willow Lake","position":Vector3(-111, 0, 113),"radius":23.0},
+		{"name":"Northline Fields","position":Vector3(60, 0, 97),"radius":25.0},
+		{"name":"Pine Hollow","position":Vector3(-58, 0, -116),"radius":22.0},
+		{"name":"Ridgeview","position":Vector3(-128, 0, -76),"radius":22.0},
+		{"name":"the Woodland Trail","position":Vector3(-128, 0, 59),"radius":21.0}
+	]
+	var nearest_name := ""
+	var nearest_distance := INF
+	for location in locations:
+		var center: Vector3 = location["position"]
+		var distance := Vector2(world_position.x, world_position.z).distance_to(Vector2(center.x, center.z))
+		if distance <= float(location["radius"]) and distance < nearest_distance:
+			nearest_distance = distance
+			nearest_name = String(location["name"])
+	return nearest_name
 
 func _add_memory(character_id: String, memory: String) -> void:
 	var entries: Array = memories.get(character_id, [])
