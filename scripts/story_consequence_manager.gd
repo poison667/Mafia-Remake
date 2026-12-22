@@ -103,7 +103,7 @@ func choose(decision_id: String, choice_id: String) -> bool:
 func consume_callback(target_id: String) -> String:
 	for decision_id in DECISIONS:
 		var definition: Dictionary = DECISIONS[decision_id]
-		var callback_key := decision_id + ":" + target_id
+		var callback_key: String = String(decision_id) + ":" + target_id
 		if String(definition["callback_target"]) != target_id or delivered_callbacks.has(callback_key):
 			continue
 		var choice_id := String(decisions.get(decision_id, ""))
@@ -154,7 +154,7 @@ func get_journal_summary() -> String:
 		var status := "Awaiting decision"
 		if not choice_id.is_empty():
 			status = get_choice_label(decision_id)
-			var callback_key := decision_id + ":" + String(definition["callback_target"])
+			var callback_key: String = String(decision_id) + ":" + String(definition["callback_target"])
 			status += "  |  " + ("Callback delivered" if delivered_callbacks.has(callback_key) else "Later chapter callback pending")
 		lines.append("%s\n  %s" % [String(definition["title"]), status])
 	var public_updates := get_public_updates()
@@ -186,7 +186,7 @@ func load_save_data(data: Dictionary) -> void:
 		for callback_key in saved_callbacks:
 			if callback_key is String:
 				for decision_id in DECISIONS:
-					var expected := decision_id + ":" + String(DECISIONS[decision_id]["callback_target"])
+					var expected: String = String(decision_id) + ":" + String(DECISIONS[decision_id]["callback_target"])
 					if String(callback_key) == expected and decisions.has(decision_id) and not delivered_callbacks.has(expected):
 						delivered_callbacks.append(expected)
 						break
