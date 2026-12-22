@@ -123,6 +123,29 @@ func get_choice_label(decision_id: String) -> String:
 			return String(option["label"])
 	return "Not decided"
 
+func get_public_record(target_id: String) -> String:
+	for decision_id in DECISIONS:
+		var definition: Dictionary = DECISIONS[decision_id]
+		if String(definition["callback_target"]) != target_id:
+			continue
+		var choice_id := String(decisions.get(decision_id, ""))
+		if choice_id.is_empty():
+			return ""
+		return String(definition["callbacks"].get(choice_id, ""))
+	return ""
+
+func get_public_updates() -> Array[String]:
+	var updates: Array[String] = []
+	for decision_id in DECISIONS:
+		var definition: Dictionary = DECISIONS[decision_id]
+		var choice_id := String(decisions.get(decision_id, ""))
+		if choice_id.is_empty():
+			continue
+		var record := String(definition["callbacks"].get(choice_id, ""))
+		if not record.is_empty():
+			updates.append("%s\n  %s" % [String(definition["title"]), record])
+	return updates
+
 func get_journal_summary() -> String:
 	var lines: Array[String] = ["DECISIONS & CONSEQUENCES"]
 	for decision_id in DECISIONS:
@@ -134,6 +157,10 @@ func get_journal_summary() -> String:
 			var callback_key := decision_id + ":" + String(definition["callback_target"])
 			status += "  |  " + ("Callback delivered" if delivered_callbacks.has(callback_key) else "Later chapter callback pending")
 		lines.append("%s\n  %s" % [String(definition["title"]), status])
+	var public_updates := get_public_updates()
+	if not public_updates.is_empty():
+		lines.append("PUBLIC RECORD UPDATES")
+		lines.append_array(public_updates)
 	return "\n".join(lines)
 
 func get_save_data() -> Dictionary:
