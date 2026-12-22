@@ -62,7 +62,7 @@ jobs:
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/community_gathering_test.gd
 
       - name: Run pedestrian-life regression tests
-        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/pedestrian_life_test.gd
+        run: timeout 30s /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/pedestrian_life_test.gd
 
       - name: Launch main scene headlessly
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 8
