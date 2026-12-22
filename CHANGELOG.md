@@ -880,3 +880,11 @@
 - Added delayed branch-specific callbacks in later Town Chronicle locations.
 - Persisted decisions and callback delivery history; the Field Journal tracks pending consequences.
 - Added regression coverage and a dedicated Godot CI test gate.
+
+
+## M113 — Persistent community and ambient consequences
+- Connected all six narrative outcomes to named residents and persistent relationship memories.
+- Added branch-aware return greetings and unique influence-event tracking.
+- Added story-specific ambient town events to the existing activity cycle.
+- Reconstructs world consequences after load without repeating relationship awards.
+- Added dedicated regression tests and CI validation.
