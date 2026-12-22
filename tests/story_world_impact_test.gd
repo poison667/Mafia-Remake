@@ -38,6 +38,7 @@ func _run_tests() -> void:
 	social.register_interaction("ida_mercer")
 	var later_greeting := social.get_character_response("ida_mercer", "Welcome back.", 3)
 	_check(later_greeting.contains("preserve the original"), "First-meeting memories must not erase a prior branch-specific Chronicle memory.")
+	_check(social.get_journal_summary().contains("preserve the original"), "The Field Journal should retain Chronicle memories after later conversations.")
 	_check(social.get_journal_summary().contains("Ida Mercer"), "The journal should include the affected acquaintance.")
 
 	var social_save: Dictionary = social.get_save_data()
