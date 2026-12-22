@@ -11,6 +11,7 @@ var event_index := 0
 var phase_event_index := -1
 var story_events: Array[String] = []
 var story_event_index := 0
+var priority_events: Array[String] = []
 
 const PHASE_OPENERS := {
 	"At home": [
@@ -68,9 +69,15 @@ func set_story_events(effects: Array[Dictionary]) -> void:
 			story_events.append(message)
 	story_event_index = 0
 
+func queue_priority_event(message: String) -> void:
+	if not message.is_empty() and not priority_events.has(message):
+		priority_events.append(message)
+
 func _emit_next_event() -> void:
 	var message: String
-	if not story_events.is_empty() and (event_index + 1) % 3 == 0:
+	if not priority_events.is_empty():
+		message = priority_events.pop_front()
+	elif not story_events.is_empty() and (event_index + 1) % 3 == 0:
 		message = story_events[story_event_index % story_events.size()]
 		story_event_index += 1
 	else:
