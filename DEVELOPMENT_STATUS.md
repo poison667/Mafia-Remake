@@ -1057,3 +1057,11 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 - The Field Journal and active objective now reflect the selected route; all branches retain the same objective count, chapter rewards and completion path.
 - Legacy saves and campaigns without a recorded decision retain a valid default route; story choices remain persisted by the existing consequence save section.
 - Added six-branch route, HUD, journal, save reconstruction and fallback regression coverage to Godot CI.
+
+
+## M115 — Persistent public Chronicle records
+- Narrative choices now publish permanent, branch-specific updates at their actual follow-up locations: the Bell Street market noticeboard, public reading-room catalogue and Westfield rural post counter.
+- The world-interactable registry updates both first-visit and repeat-visit descriptions, so the chosen public record remains visible even if the player had already inspected the location before making the decision.
+- Public records are reconstructed from the existing saved decision data after loading; no duplicate save ledger or migration is required.
+- The Field Journal now lists every published public record alongside decision and callback status.
+- Added regression coverage for all six outcomes, correct location targeting, unselected/unknown locations, journal visibility and save/load reconstruction.
