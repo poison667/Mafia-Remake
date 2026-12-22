@@ -1977,14 +1977,21 @@ func _build_pedestrians() -> void:
 	_add_pedestrian("Elsie Ward", "pedestrian_elsie", Color(0.43, 0.34, 0.38), PackedVector3Array([
 		Vector3(32, 0, 8.6), Vector3(12, 0, 8.6), Vector3(-8, 0, 8.6), Vector3(-28, 0, 8.6)
 	]))
+	_add_pedestrian("Arthur Bell", "pedestrian_crossing_arthur", Color(0.38, 0.31, 0.25), PackedVector3Array([
+		Vector3(42, 0, 10.5), Vector3(42, 0, 13.5), Vector3(42, 0, 21.5), Vector3(42, 0, 25.0)
+	]), PackedInt32Array([2]))
+	_add_pedestrian("Nora Finch", "pedestrian_crossing_nora", Color(0.34, 0.37, 0.42), PackedVector3Array([
+		Vector3(-40, 0, 25.0), Vector3(-40, 0, 21.5), Vector3(-40, 0, 13.5), Vector3(-40, 0, 10.5)
+	]), PackedInt32Array([2]))
 
-func _add_pedestrian(person_name: String, person_id: String, clothing_color: Color, route: PackedVector3Array) -> void:
+func _add_pedestrian(person_name: String, person_id: String, clothing_color: Color, route: PackedVector3Array, crossing_indices: PackedInt32Array = PackedInt32Array()) -> void:
 	var pedestrian := CharacterBody3D.new()
 	pedestrian.set_script(PEDESTRIAN_SCRIPT)
 	pedestrian.set("character_name", person_name)
 	pedestrian.set("character_id", person_id)
 	pedestrian.set("body_color", clothing_color)
 	pedestrian.set("route", route)
+	pedestrian.set("crossing_waypoint_indices", crossing_indices)
 	add_child(pedestrian)
 	pedestrian.interacted.connect(_on_world_interaction)
 
@@ -3883,6 +3890,8 @@ func _build_traffic_controls() -> void:
 	]))
 	add_child(traffic_signal_controller)
 	traffic_signal_controller.signal_state_changed.connect(_on_signal_state_changed)
+	for pedestrian in get_tree().get_nodes_in_group("pedestrian_actor"):
+		pedestrian.set("crossing_signal_controller", traffic_signal_controller)
 	_add_crosswalk_horizontal(42.0, 1.0)
 	_add_crosswalk_horizontal(-40.0, 1.0)
 	_add_crosswalk_horizontal(42.0, 34.0)
