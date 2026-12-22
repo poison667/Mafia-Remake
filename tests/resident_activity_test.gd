@@ -37,7 +37,7 @@ func _run() -> void:
 	_assert(appearance.get("activity_pose") == "tending", "character visual receives the correct garden pose")
 	_assert(actor.global_position.x > 0.0, "resident moves toward the garden destination")
 	_assert(actor.rotation.y > 0.0, "resident turns toward the destination while moving")
-	var dialogue := actor.interact()
+	var dialogue: String = actor.interact()
 	_assert(dialogue.contains("looking after the garden beds"), "resident dialogue reflects the current routine activity")
 	schedule.elapsed = 160.0
 	schedule._update_schedule(true)
