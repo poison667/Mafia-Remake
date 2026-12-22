@@ -1084,3 +1084,14 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 - NPC conversations now receive the actor's world position and can reference nearby authored locations: Bell Square, The Corner Cup, Westfield Green, Willow Lake, Northline Fields, Pine Hollow, Ridgeview and the Woodland Trail.
 - Kept old three-argument social dialogue calls compatible and avoided adding crowd entities or persistent save state.
 - Added regression tests for the fourth schedule phase, resident arrival deduplication and location-aware dialogue.
+
+
+## M118 — Active community gatherings and resident attendance
+
+- Converted the rotating calendar from announcement-only entries into timed 75-second gatherings with authored world coordinates and local attendance radii.
+- Resident schedule managers register centrally and route nearby residents toward the active event during their community-place phase, using deterministic spread positions to prevent actor stacking.
+- Residents outside an event's catchment retain their regular public destinations; event completion restores normal schedule routing.
+- Added per-cycle attendance records, active-event countdown, start/end signals, attendee totals and Field Journal reporting.
+- Calendar notices enter the ambient activity queue as priority messages without displacing story-event rotation.
+- Added regression coverage for event lifecycle, attendance validation, schedule routing and safe event clearing.
+- The previous M117 GitHub Actions run was cancelled; no full validation pass is claimed for that revision.
