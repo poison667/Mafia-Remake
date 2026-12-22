@@ -18,12 +18,16 @@ var torso: Node3D
 var head_pivot: Node3D
 var animation_blend := 0.0
 var stride_strength := 0.0
+var activity_pose := "socializing"
 var left_coat_tail: Node3D
 var right_coat_tail: Node3D
 
 func _ready() -> void:
 	torso = self
 	_build()
+
+func set_activity_pose(activity: String) -> void:
+	activity_pose = activity
 
 func _process(delta: float) -> void:
 	var actor := get_parent() as CharacterBody3D
@@ -51,8 +55,25 @@ func _process(delta: float) -> void:
 	else:
 		idle_clock += delta
 		var idle_sway := sin(idle_clock * 1.1) * 0.018
-		left_arm.rotation.x = move_toward(left_arm.rotation.x, idle_sway, delta * 3.2)
-		right_arm.rotation.x = move_toward(right_arm.rotation.x, -idle_sway, delta * 3.2)
+		var left_idle_target := idle_sway
+		var right_idle_target := -idle_sway
+		match activity_pose:
+			"reading":
+				left_idle_target = -0.30 + idle_sway
+				right_idle_target = -0.30 - idle_sway
+			"tending":
+				left_idle_target = -0.22 + idle_sway
+				right_idle_target = -0.42 - idle_sway
+			"working":
+				left_idle_target = -0.12 + idle_sway
+				right_idle_target = -0.34 - idle_sway
+			"observing":
+				right_idle_target = -0.24 - idle_sway
+			"resting":
+				left_idle_target = 0.035 + idle_sway
+				right_idle_target = -0.035 - idle_sway
+		left_arm.rotation.x = lerpf(left_arm.rotation.x, left_idle_target, delta * 3.2)
+		right_arm.rotation.x = lerpf(right_arm.rotation.x, right_idle_target, delta * 3.2)
 		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 4.0)
 		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 4.0)
 		torso.rotation.z = move_toward(torso.rotation.z, 0.0, delta * 2.5)
