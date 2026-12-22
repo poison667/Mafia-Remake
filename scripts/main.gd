@@ -3317,6 +3317,8 @@ func _refresh_journal() -> void:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + social_manager.get_journal_summary())
 	if community_calendar_manager != null:
 		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + community_calendar_manager.get_journal_summary())
+	if pedestrian_life_manager != null:
+		sections.append("\n━━━━━━━━━━━━━━━━━━━━\n" + pedestrian_life_manager.get_journal_summary())
 	var resident_routine_notes: Array[String] = []
 	for routine_manager in get_tree().get_nodes_in_group("resident_schedules"):
 		if is_instance_valid(routine_manager) and routine_manager.has_method("get_journal_summary"):
@@ -3347,6 +3349,7 @@ func _on_pedestrian_encounter_reported(message: String, _first_id: String, _seco
 		activity_manager.queue_priority_event(message)
 	if activity_label != null:
 		activity_label.text = "NEIGHBORHOOD  |  " + message
+	_refresh_journal()
 
 func _on_resident_arrived(character_id: String, location_name: String) -> void:
 	if community_calendar_manager != null:
