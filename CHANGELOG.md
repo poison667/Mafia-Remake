@@ -915,3 +915,13 @@
 - Added current/next event queries, deterministic event order, catch-up handling for long frames and a Field Journal calendar section.
 - Kept calendar state session-scoped; no save migration or duplicate reward path was introduced.
 - Added regression coverage for event timing, ordering, location metadata, multi-interval catch-up and journal output.
+
+
+## M117 — Resident routines and contextual conversations
+
+- Extended the resident day cycle with a fourth community-place phase while retaining home, garden and lane phases.
+- Added public gathering destinations for key residential, lakeside, reserve and visitor-centre residents; other schedules safely fall back to their existing lane destination.
+- Added one-shot arrival signals so the neighborhood HUD can report residents reaching a shared place without per-frame message spam.
+- NPC conversations now receive the actor's world position and can reference nearby authored locations: Bell Square, The Corner Cup, Westfield Green, Willow Lake, Northline Fields, Pine Hollow, Ridgeview and the Woodland Trail.
+- Kept old three-argument social dialogue calls compatible and avoided adding crowd entities or persistent save state.
+- Added regression tests for the fourth schedule phase, resident arrival deduplication and location-aware dialogue.
