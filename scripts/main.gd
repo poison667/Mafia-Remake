@@ -2618,13 +2618,14 @@ func _build_residential_residents() -> void:
 	_add_world_interactable("social_june_board", "Parker Apartments noticeboard", "The notice announces a shared building meeting and reminds residents to keep the entrance clear.", "The updated notice is still on display.", Vector3(3, 0, 72), "E  READ NOTICE")
 	_add_world_interactable("social_helen_seedlings", "Holloway Flats seedling tray", "Several new seedlings are settling into the garden bed. The soil looks freshly watered.", "The seedlings look healthy and the soil is still damp.", Vector3(28, 0, 72), "E  INSPECT")
 	var routines := RESIDENT_SCHEDULE_SCRIPT.new()
+	routines.resident_arrived.connect(_on_resident_arrived)
 	routines.phase_changed.connect(_on_resident_phase_changed)
 	add_child(routines)
 	routines.setup([
-		{"actor": arthur, "home": Vector3(85.5, -18, 80.5), "garden": Vector3(37, 0, 70), "lane": Vector3(-3, 0, 68)},
-		{"actor": june, "home": Vector3(109.5, -18, 80.5), "garden": Vector3(40, 0, 70), "lane": Vector3(2, 0, 68)},
-		{"actor": helen, "home": Vector3(133.5, -18, 80.5), "garden": Vector3(43, 0, 70), "lane": Vector3(5, 0, 68)},
-		{"actor": walter, "home": Vector3(8, 0, 68.5), "garden": Vector3(40, 0, 75.5), "lane": Vector3(-7, 0, 68.5)}
+		{"actor": arthur, "home": Vector3(85.5, -18, 80.5), "garden": Vector3(37, 0, 70), "lane": Vector3(-3, 0, 68), "public": Vector3(48, 0, -22), "public_name": "Bell Square"},
+		{"actor": june, "home": Vector3(109.5, -18, 80.5), "garden": Vector3(40, 0, 70), "lane": Vector3(2, 0, 68), "public": Vector3(48, 0, -22), "public_name": "Bell Square"},
+		{"actor": helen, "home": Vector3(133.5, -18, 80.5), "garden": Vector3(43, 0, 70), "lane": Vector3(5, 0, 68), "public": Vector3(48, 0, -22), "public_name": "Bell Square"},
+		{"actor": walter, "home": Vector3(8, 0, 68.5), "garden": Vector3(40, 0, 75.5), "lane": Vector3(-7, 0, 68.5), "public": Vector3(48, 0, -22), "public_name": "Bell Square"}
 	])
 
 func _build_residential_house(building_name: String, house_id: String, exterior: Vector3, interior: Vector3, player_ref: CharacterBody3D, wall_color: Color) -> void:
@@ -3329,6 +3330,11 @@ func _on_cash_changed(amount: int) -> void:
 	if wallet_label != null:
 		wallet_label.text = "WALLET   $%d" % amount
 
+func _on_resident_arrived(character_id: String, location_name: String) -> void:
+	if activity_label != null:
+		var display_name := character_id.replace("_", " ").capitalize()
+		activity_label.text = "COMMUNITY  |  %s has arrived at %s" % [display_name, location_name]
+
 func _on_resident_phase_changed(phase_name: String) -> void:
 	if schedule_label != null:
 		schedule_label.text = "RESIDENTS  |  " + phase_name.to_upper()
@@ -3339,6 +3345,8 @@ func _on_resident_phase_changed(phase_name: String) -> void:
 		storefront_text = "NEIGHBORHOOD HOURS  |  OPEN"
 	elif phase_name == "Around the residential lane":
 		storefront_text = "LATE SHOPPING  |  OPEN"
+	elif phase_name == "At a community place":
+		storefront_text = "COMMUNITY HOURS  |  OPEN"
 	for status_sign in storefront_status_labels:
 		if is_instance_valid(status_sign):
 			status_sign.text = storefront_text
@@ -3489,6 +3497,7 @@ func _build_town_services(player_ref: CharacterBody3D) -> void:
 	var thomas := _add_npc("Thomas Gray", "civic_courier", "I carry letters and notices between the shops, the civic office, and the homes along Bell Street. You learn a lot about a town from its mail.", Vector3(69, 0, -31))
 	var ada := _add_npc("Ada Finch", "town_news_vendor", "The morning paper has the council notes, market announcements, and a short piece about the new reading room.", Vector3(62, 0, -24))
 	var civic_routine := RESIDENT_SCHEDULE_SCRIPT.new()
+	civic_routine.resident_arrived.connect(_on_resident_arrived)
 	add_child(civic_routine)
 	civic_routine.setup([
 		{"actor": thomas, "home": Vector3(69, 0, -31), "garden": Vector3(72, 0, -43), "lane": Vector3(78, 0, -29)},
@@ -4183,6 +4192,8 @@ func _build_farmland(player_ref: CharacterBody3D) -> void:
 	var graham := _add_npc("Graham Pike", "northline_farmer_graham", "I help coordinate the fields and orchard. The packing shed keeps the harvest organized before the produce goes into town.", Vector3(112, 0, 96))
 	var iris := _add_npc("Iris Bell", "northline_orchard_iris", "The orchard takes patience. We keep the rows tidy and leave the best fruit for the market deliveries.", Vector3(84, 0, 96))
 	var rural_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	rural_schedule.resident_arrived.connect(_on_resident_arrived)
+	rural_schedule.resident_arrived.connect(_on_resident_arrived)
 	rural_schedule.setup([
 		{"actor": graham, "home": Vector3(112, 0, 96), "garden": Vector3(109, 0, 108), "lane": Vector3(96, 0, 96)},
 		{"actor": iris, "home": Vector3(84, 0, 96), "garden": Vector3(92, 0, 113), "lane": Vector3(84, 0, 103)}
@@ -4282,9 +4293,10 @@ func _build_lakeside_settlement(player_ref: CharacterBody3D) -> void:
 	var fisherman := _add_npc("Caleb Turner", "willow_lake_caleb", "I keep the dock in order and look after the little rowboat. The lake is best enjoyed slowly; the shore path has a fine view of the hills.", Vector3(-101, 0, 109))
 	var caretaker := _add_npc("Nora Whitaker", "willow_lake_nora", "I maintain the cabin and the route board. Visitors are welcome as long as they leave the dock clear and respect the quiet shore.", Vector3(-94, 0, 103))
 	var lakeside_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	lakeside_schedule.resident_arrived.connect(_on_resident_arrived)
 	lakeside_schedule.setup([
-		{"actor": fisherman, "home": Vector3(-101, 0, 109), "garden": Vector3(-111, 0, 102), "lane": Vector3(-96, 0, 117)},
-		{"actor": caretaker, "home": Vector3(-94, 0, 103), "garden": Vector3(-96, 0, 121), "lane": Vector3(-103, 0, 94)}
+		{"actor": fisherman, "home": Vector3(-101, 0, 109), "garden": Vector3(-111, 0, 102), "lane": Vector3(-96, 0, 117), "public": Vector3(-111, 0, 134), "public_name": "Willow Lake"},
+		{"actor": caretaker, "home": Vector3(-94, 0, 103), "garden": Vector3(-96, 0, 121), "lane": Vector3(-103, 0, 94), "public": Vector3(-111, 0, 134), "public_name": "Willow Lake"}
 	])
 	add_child(lakeside_schedule)
 
@@ -4329,6 +4341,7 @@ func _build_willow_lake_recreation(player_ref: CharacterBody3D) -> void:
 	var caretaker := _add_npc("Olivia Marsh", "willow_lake_recreation_olivia", "I help keep the lakeside paths and picnic green tidy. The west-bank loop is an easy walk, and the birdwatching shelter is a good place to pause.", Vector3(-130, 0, 113))
 	var visitor := _add_npc("George Ellis", "willow_lake_walker_george", "I come out here for the lake loop. The benches and viewing shelter make it a pleasant route, and the nature guide explains what lives along the shore.", Vector3(-111, 0, 134))
 	var recreation_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	recreation_schedule.resident_arrived.connect(_on_resident_arrived)
 	recreation_schedule.setup([
 		{"actor": caretaker, "home": Vector3(-130, 0, 113), "garden": Vector3(-111, 0, 134), "lane": Vector3(-136, 0, 117)},
 		{"actor": visitor, "home": Vector3(-111, 0, 134), "garden": Vector3(-130, 0, 124), "lane": Vector3(-130, 0, 108)}
@@ -4366,6 +4379,7 @@ func _build_woodland_trail(player_ref: CharacterBody3D) -> void:
 	var ranger := _add_npc("Martin Hale", "northline_ranger_martin", "I look after the woodland paths and keep the route markers in order. The clearing is a good place to pause before heading back to the hamlet.", Vector3(-119, 0, 53))
 	var guide := _add_npc("Sylvia Reed", "northline_woodland_sylvia", "I walk the forest loop most mornings. The trees make a welcome break from the open fields and busy market road.", Vector3(-116, 0, 75))
 	var woodland_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	woodland_schedule.resident_arrived.connect(_on_resident_arrived)
 	woodland_schedule.setup([
 		{"actor": ranger, "home": Vector3(-119, 0, 53), "garden": Vector3(-117, 0, 76), "lane": Vector3(-128, 0, 61)},
 		{"actor": guide, "home": Vector3(-116, 0, 75), "garden": Vector3(-128, 0, 84), "lane": Vector3(-119, 0, 53)}
@@ -4412,6 +4426,7 @@ func _build_mountain_lodge(player_ref: CharacterBody3D) -> void:
 	var host := _add_npc("Eleanor Finch", "ridgeview_host_eleanor", "Welcome to Ridgeview Lodge. The road is a little winding, but the lookout makes the climb worthwhile. There is a route board by the veranda.", Vector3(-122, 0, -89))
 	var walker := _add_npc("Daniel Cross", "ridgeview_walker_daniel", "I come up here for the view whenever the weather is clear. The woodland trail below is a pleasant way back to Northline.", Vector3(-136, 0, -74))
 	var ridge_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	ridge_schedule.resident_arrived.connect(_on_resident_arrived)
 	ridge_schedule.setup([
 		{"actor": host, "home": Vector3(-122, 0, -89), "garden": Vector3(-128, 0, -76), "lane": Vector3(-119, 0, -91)},
 		{"actor": walker, "home": Vector3(-136, 0, -74), "garden": Vector3(-128, 0, -70), "lane": Vector3(-128, 0, -86)}
@@ -4474,9 +4489,10 @@ func _build_ridgeview_wildlife_reserve(player_ref: CharacterBody3D) -> void:
 	var volunteer := _add_npc("Elise Porter", "ridgeview_reserve_volunteer", "I help with the weekly wildlife survey and keep the observation points tidy. The pond hide is best visited quietly, especially in the morning.", Vector3(-91, 0, -71))
 	var naturalist := _add_npc("Ben Carter", "ridgeview_reserve_naturalist", "I lead occasional nature walks here. We look for birdlife, identify meadow plants, and record what we see without disturbing the habitat.", Vector3(-80, 0, -74))
 	var reserve_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	reserve_schedule.resident_arrived.connect(_on_resident_arrived)
 	reserve_schedule.setup([
-		{"actor": volunteer, "home": Vector3(-91, 0, -71), "garden": Vector3(-101, 0, -75), "lane": Vector3(-91, 0, -59)},
-		{"actor": naturalist, "home": Vector3(-80, 0, -74), "garden": Vector3(-91, 0, -86), "lane": Vector3(-80, 0, -70)}
+		{"actor": volunteer, "home": Vector3(-91, 0, -71), "garden": Vector3(-101, 0, -75), "lane": Vector3(-91, 0, -59), "public": Vector3(-91, 0, -73), "public_name": "Ridgeview Reserve"},
+		{"actor": naturalist, "home": Vector3(-80, 0, -74), "garden": Vector3(-91, 0, -86), "lane": Vector3(-80, 0, -70), "public": Vector3(-91, 0, -73), "public_name": "Ridgeview Reserve"}
 	])
 	add_child(reserve_schedule)
 
@@ -4597,6 +4613,7 @@ func _build_pine_hollow_campground(player_ref: CharacterBody3D) -> void:
 	var caretaker := _add_npc("Mara Ellis", "pine_hollow_caretaker", "Welcome to Pine Hollow. I look after the cabins, tent pitches, and shared shelter. The site map is posted at reception.", Vector3(-58, 0, -124))
 	var visitor := _add_npc("Simon Reed", "pine_hollow_camper", "I am staying in one of the cabins for a few days. The walking route back toward Ridgeview is a good way to spend the afternoon.", Vector3(-51, 0, -111))
 	var camp_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	camp_schedule.resident_arrived.connect(_on_resident_arrived)
 	camp_schedule.setup([
 		{"actor": caretaker, "home": Vector3(-58, 0, -124), "garden": Vector3(-58, 0, -107), "lane": Vector3(-77, 0, -101.8)},
 		{"actor": visitor, "home": Vector3(-51, 0, -111), "garden": Vector3(-64, 0, -124), "lane": Vector3(-58, 0, -116)}
@@ -4755,6 +4772,7 @@ func _build_northline_town_expansion(player_ref: CharacterBody3D) -> void:
 	var hardware_clerk := _add_npc("Jonah Price", "northline_hardware_clerk", "The hardware counter carries ordinary household supplies and small repair kits for local residents.", Vector3(-40, 0, 122))
 	var square_regular := _add_npc("Evelyn Shaw", "northline_square_resident", "The new square gives people from the hamlet and farms a place to meet without travelling all the way to Bell Street.", Vector3(-53, 0, 103))
 	var town_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	town_schedule.resident_arrived.connect(_on_resident_arrived)
 	town_schedule.setup([
 		{"actor":town_clerk,"home":Vector3(-80,0,94),"garden":Vector3(-60,0,103),"lane":Vector3(-60,0,116)},
 		{"actor":baker,"home":Vector3(-80,0,122),"garden":Vector3(-60,0,103),"lane":Vector3(-80,0,127)},
@@ -4921,6 +4939,7 @@ func _build_northline_residential_quarter(player_ref: CharacterBody3D) -> void:
 		var resident := _add_npc(String(home["resident"]), String(home["id"]) + "_resident", String(home["greeting"]), Vector3(x, 0, 80))
 		schedule_entries.append({"actor":resident,"home":Vector3(x,0,80),"garden":Vector3(x,0,96),"lane":Vector3(x,0,72)})
 	var residential_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	residential_schedule.resident_arrived.connect(_on_resident_arrived)
 	residential_schedule.setup(schedule_entries)
 	add_child(residential_schedule)
 
@@ -5040,6 +5059,7 @@ func _build_northline_commercial_industrial_district(player_ref: CharacterBody3D
 	var warehouse_manager := _add_npc("Victor Hayes", "northline_warehouse_manager", "I coordinate shop replenishment from the trade warehouse. Orders are sorted by retailer before the delivery run.", Vector3(96, 0, 158))
 	var yard_coordinator := _add_npc("Patrick Cole", "northline_yard_coordinator", "The service yard keeps the warehouse equipment and delivery supplies organised.", Vector3(130, 0, 158))
 	var commercial_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	commercial_schedule.resident_arrived.connect(_on_resident_arrived)
 	commercial_schedule.setup([
 		{"actor":supermarket_manager,"home":Vector3(6,0,153),"garden":Vector3(76,0,159),"lane":Vector3(6,0,157)},
 		{"actor":pharmacy_clerk,"home":Vector3(30,0,153),"garden":Vector3(76,0,159),"lane":Vector3(30,0,157)},
@@ -5223,6 +5243,7 @@ func _build_railway(player_ref: CharacterBody3D) -> void:
 	var attendant := _add_npc("Harold Bennett", "bell_street_station_harold", "I look after Bell Street East station. The passenger train follows a steady circuit and pauses at this platform for visitors.", Vector3(91, 0.5, -72.2))
 	var commuter := _add_npc("Lily Morgan", "bell_street_commuter_lily", "I take the Northline train when I need a quiet trip beyond the town. The timetable board has the service information.", Vector3(100, 0.5, -72.2))
 	var station_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	station_schedule.resident_arrived.connect(_on_resident_arrived)
 	station_schedule.setup([
 		{"actor": attendant, "home": Vector3(91, 0.5, -72.2), "garden": Vector3(95, 0, -64), "lane": Vector3(108, 0.5, -69.5)},
 		{"actor": commuter, "home": Vector3(100, 0.5, -72.2), "garden": Vector3(88, 0.5, -72.7), "lane": Vector3(95, 0.5, -70.8)}
@@ -5455,6 +5476,7 @@ func _build_goods_depot(player_ref: CharacterBody3D) -> void:
 	var depot_clerk := _add_npc("Martha Cole", "northline_depot_clerk", "I coordinate the goods depot. Produce comes in from the farms, household supplies arrive from the town, and we sort everything before the next collection.", Vector3(80, 0, 74))
 	var delivery_driver := _add_npc("Henry Vale", "northline_depot_henry", "I run the local delivery route between the depot, the farm track, and the station. The marked bays keep every consignment in the right place.", Vector3(94, 0, 87))
 	var depot_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	depot_schedule.resident_arrived.connect(_on_resident_arrived)
 	depot_schedule.setup([
 		{"actor": depot_clerk, "home": Vector3(80, 0, 74), "garden": Vector3(87, 0, 82), "lane": Vector3(80, 0, 76)},
 		{"actor": delivery_driver, "home": Vector3(94, 0, 87), "garden": Vector3(96, 0, 78), "lane": Vector3(86, 0, 94)}
@@ -5489,6 +5511,7 @@ func _build_delivery_network(player_ref: CharacterBody3D) -> void:
 	var farm_collector := _add_npc("Beatrice Lane", "northline_produce_beatrice", "I coordinate the farm collection point. The crates are sorted by field and orchard before the depot truck takes them onward.", Vector3(108, 0, 105))
 	var hamlet_shopkeeper := _add_npc("Arthur Webb", "northline_hamlet_arthur", "The delivery stop is useful for the general store. It keeps our everyday supplies moving without sending every cart into the town centre.", Vector3(-52, 0, 85))
 	var route_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	route_schedule.resident_arrived.connect(_on_resident_arrived)
 	route_schedule.setup([
 		{"actor": farm_collector, "home": Vector3(108, 0, 105), "garden": Vector3(109, 0, 112), "lane": Vector3(107, 0, 108)},
 		{"actor": hamlet_shopkeeper, "home": Vector3(-52, 0, 85), "garden": Vector3(-60, 0, 91), "lane": Vector3(-52, 0, 89)}
@@ -5589,9 +5612,10 @@ func _build_countryside_visitor_centre(player_ref: CharacterBody3D) -> void:
 	var coordinator := _add_npc("Grace Holloway", "northline_visitor_coordinator", "Welcome to Northline. I can point out the public paths, lakeside rest stop, woodland loop, and railway connections. The regional map outside is the best place to begin.", Vector3(-21, y, z + 1.2))
 	var traveller := _add_npc("Peter Lang", "northline_visitor_traveller", "I came in on the train and picked up a countryside guide. I am planning to visit Willow Lake before walking the woodland trail.", Vector3(-14, 0, 119))
 	var visitor_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	visitor_schedule.resident_arrived.connect(_on_resident_arrived)
 	visitor_schedule.setup([
-		{"actor": coordinator, "home": Vector3(-21, y, z + 1.2), "garden": Vector3(-18, 0, 120), "lane": Vector3(-18, 0, 114)},
-		{"actor": traveller, "home": Vector3(-14, 0, 119), "garden": Vector3(-38, 0, 120), "lane": Vector3(-18, 0, 117)}
+		{"actor": coordinator, "home": Vector3(-21, y, z + 1.2), "garden": Vector3(-18, 0, 120), "lane": Vector3(-18, 0, 114), "public": Vector3(-18, 0, 132), "public_name": "Northline Visitor Centre"},
+		{"actor": traveller, "home": Vector3(-14, 0, 119), "garden": Vector3(-38, 0, 120), "lane": Vector3(-18, 0, 117), "public": Vector3(-18, 0, 132), "public_name": "Northline Visitor Centre"}
 	])
 	add_child(visitor_schedule)
 
@@ -5664,6 +5688,7 @@ func _build_westfield_homesteads(player_ref: CharacterBody3D) -> void:
 		var resident := _add_npc(String(property["family"]), property_id + "_resident", String(property["greeting"]), Vector3(-22, 0, z + 6.5))
 		schedule_entries.append({"actor":resident,"home":Vector3(-22,0,z+6.5),"garden":Vector3(-12.5,0,z+8.0),"lane":Vector3(-43,0,z+1.0)})
 	var homestead_schedule := RESIDENT_SCHEDULE_SCRIPT.new()
+	homestead_schedule.resident_arrived.connect(_on_resident_arrived)
 	homestead_schedule.setup(schedule_entries)
 	add_child(homestead_schedule)
 	_add_world_interactable("westfield_lane_board", "Westfield homesteads route board", "Westfield Lane serves Ashcroft Farm, Meadowgate House, and Brookside Farm. Each property has a mailbox, kitchen garden, and separate storage outbuilding. The lane reconnects to the lower Northline mountain road.", "The route board still points north to the lower mountain road and south toward the countryside walking network.", Vector3(-43, 0, -17.5), "E  READ")
@@ -5775,6 +5800,7 @@ func _build_westfield_community(player_ref: CharacterBody3D) -> void:
 	cottage_schedule.append({"actor":hallkeeper,"home":Vector3(39,0,-52),"garden":Vector3(38,0,-39),"lane":Vector3(10,0,-53)})
 	cottage_schedule.append({"actor":post_clerk,"home":Vector3(20,0,-30),"garden":Vector3(38,0,-39),"lane":Vector3(10,0,-28)})
 	var community_routines := RESIDENT_SCHEDULE_SCRIPT.new()
+	community_routines.resident_arrived.connect(_on_resident_arrived)
 	community_routines.setup(cottage_schedule)
 	add_child(community_routines)
 	_add_country_route_marker(Vector3(10, 0, -22), "WESTFIELD LANE  |  SCHOOL  |  HALL")
