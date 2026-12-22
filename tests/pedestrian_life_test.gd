@@ -1,6 +1,7 @@
 extends SceneTree
 
 const LIFE_SCRIPT := preload("res://scripts/pedestrian_life_manager.gd")
+var failures := 0
 
 class TestActor:
 	extends Node3D
@@ -51,9 +52,9 @@ func _run() -> void:
 	pedestrian.queue_free()
 	resident.queue_free()
 	print("PEDESTRIAN_LIFE_TESTS: PASS — proximity greetings, timed pauses, social poses, pair cooldown, floor separation and journal summary.")
-	quit(0)
+	quit(1 if failures > 0 else 0)
 
 func _assert(condition: bool, message: String) -> void:
 	if not condition:
+		failures += 1
 		push_error("PEDESTRIAN_LIFE_TESTS: " + message)
-		quit(1)
