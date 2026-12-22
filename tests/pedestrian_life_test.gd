@@ -22,6 +22,7 @@ func _run() -> void:
 	root.add_child(resident)
 	var manager = LIFE_SCRIPT.new()
 	root.add_child(manager)
+	manager.set_process(false)
 	var reports: Array[String] = []
 	manager.encounter_reported.connect(func(message: String, _a: String, _b: String) -> void: reports.append(message))
 	manager._scan_encounters()
