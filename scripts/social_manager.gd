@@ -58,7 +58,9 @@ func register_interaction(target_id: String) -> void:
 		acquaintance_counts[target_id] = count
 		acquaintance_scores[target_id] = mini(30, int(acquaintance_scores.get(target_id, 0)) + (3 if count == 1 else 1))
 		if count == 1:
-			acquaintance_memories[target_id] = ["You met %s around the neighborhood." % CHARACTER_DIRECTORY[target_id]]
+			var first_meeting_notes: Array = acquaintance_memories.get(target_id, [])
+			first_meeting_notes.append("You met %s around the neighborhood." % CHARACTER_DIRECTORY[target_id])
+			acquaintance_memories[target_id] = first_meeting_notes
 			social_message.emit("You have met %s. They will recognize you next time." % CHARACTER_DIRECTORY[target_id])
 		elif count == 3:
 			var notes: Array = acquaintance_memories.get(target_id, [])
@@ -125,8 +127,10 @@ func get_character_response(character_id: String, default_greeting: String, conv
 		var count := int(acquaintance_counts.get(character_id, 0))
 		var score := int(acquaintance_scores.get(character_id, 0))
 		var remembered: Array = acquaintance_memories.get(character_id, [])
-		if not remembered.is_empty() and String(remembered[remembered.size() - 1]).begins_with("Chronicle:"):
-			return "%s: I heard about the town-history work. %s" % [CHARACTER_DIRECTORY[character_id], String(remembered[remembered.size() - 1]).trim_prefix("Chronicle: ")]
+		for memory_index in range(remembered.size() - 1, -1, -1):
+			var remembered_text := String(remembered[memory_index])
+			if remembered_text.begins_with("Chronicle:"):
+				return "%s: I heard about the town-history work. %s" % [CHARACTER_DIRECTORY[character_id], remembered_text.trim_prefix("Chronicle: ")]
 		if score >= 12:
 			return "%s: Good to see you. You're becoming a familiar face around here." % CHARACTER_DIRECTORY[character_id]
 		if count > 1:
