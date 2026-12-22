@@ -888,3 +888,13 @@
 - Added story-specific ambient town events to the existing activity cycle.
 - Reconstructs world consequences after load without repeating relationship awards.
 - Added dedicated regression tests and CI validation.
+
+
+## M114 — Decision-shaped campaign routes
+- Connected the three established Chronicle decisions to later campaign research routes in Chapters IV–VI.
+- Volunteer versus civic archive credit changes the order and wording of the postal-history research stops.
+- Local-grower versus shared-access market priorities changes the order and wording of the countryside-almanac research stops.
+- Photograph preservation versus neighborhood sharing changes the order and wording of the goods-ledger research stops.
+- The Field Journal and active objective now reflect the selected route; all branches retain the same objective count, chapter rewards and completion path.
+- Legacy saves and campaigns without a recorded decision retain a valid default route; story choices remain persisted by the existing consequence save section.
+- Added six-branch route, HUD, journal, save reconstruction and fallback regression coverage to Godot CI.
