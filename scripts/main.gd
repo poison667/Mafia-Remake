@@ -144,6 +144,8 @@ func _ready() -> void:
 	add_child(activity_manager)
 	community_calendar_manager = preload("res://scripts/community_calendar_manager.gd").new()
 	community_calendar_manager.event_announced.connect(_on_community_event_announced)
+	community_calendar_manager.event_started.connect(_on_community_event_started)
+	community_calendar_manager.event_ended.connect(_on_community_event_ended)
 	add_child(community_calendar_manager)
 	save_manager = SAVE_MANAGER_SCRIPT.new()
 	save_manager.save_message.connect(_show_dialogue)
@@ -3331,6 +3333,8 @@ func _on_cash_changed(amount: int) -> void:
 		wallet_label.text = "WALLET   $%d" % amount
 
 func _on_resident_arrived(character_id: String, location_name: String) -> void:
+	if community_calendar_manager != null:
+		community_calendar_manager.register_attendee(character_id, location_name)
 	if activity_label != null:
 		var display_name := character_id.replace("_", " ").capitalize()
 		activity_label.text = "COMMUNITY  |  %s has arrived at %s" % [display_name, location_name]
@@ -3358,8 +3362,24 @@ func _on_world_activity_changed(message: String) -> void:
 func _on_community_event_announced(title: String, location: String, description: String) -> void:
 	if activity_label != null:
 		activity_label.text = "TOWN CALENDAR  |  %s — %s" % [title, location]
+	if activity_manager != null:
+		activity_manager.queue_priority_event("%s is active at %s. %s" % [title, location, description])
 	if dialogue_label != null and dialogue_panel != null and dialogue_panel.visible:
 		return
+	_refresh_journal()
+
+func _on_community_event_started(event_data: Dictionary) -> void:
+	for schedule_manager in get_tree().get_nodes_in_group("resident_schedules"):
+		if is_instance_valid(schedule_manager):
+			schedule_manager.set_calendar_event(event_data)
+	_refresh_journal()
+
+func _on_community_event_ended(event_id: String) -> void:
+	for schedule_manager in get_tree().get_nodes_in_group("resident_schedules"):
+		if is_instance_valid(schedule_manager):
+			schedule_manager.clear_calendar_event(event_id)
+	if activity_label != null:
+		activity_label.text = "TOWN CALENDAR  |  The current gathering has concluded."
 	_refresh_journal()
 
 func _on_inventory_changed(summary: String) -> void:
