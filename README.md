@@ -665,3 +665,7 @@ Residents now perform phase-specific idle activities, face their destinations an
 ### M120 — Living pedestrian encounters
 
 Passing pedestrians can now pause for short friendly greetings with nearby named residents. Both characters face one another, use temporary socializing activity poses, and resume their routines after the encounter. Pair cooldowns prevent repetitive greetings, and the lightweight encounter manager avoids crowd spawning and navigation-mesh costs.
+
+
+### M121 — Signal-aware crossings and traffic yielding
+Bell Street now includes two scheduled pedestrian crossing routes. Walkers wait for the vehicle red phase, cross the marked road in a controlled segment, and clear the crossing before traffic resumes. Civilian cars yield to active crossings and maintain a lightweight following gap; the town bus also yields. The crossing logic uses the existing traffic-light cycle and lightweight group checks rather than navigation meshes or physics-heavy traffic simulation.
