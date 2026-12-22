@@ -28,6 +28,7 @@ var favor_states: Dictionary = {}
 var acquaintance_scores: Dictionary = {}
 var acquaintance_counts: Dictionary = {}
 var acquaintance_memories: Dictionary = {}
+var story_influence_events: Array[String] = []
 
 func _ready() -> void:
 	add_to_group("social_manager")
@@ -98,12 +99,34 @@ func _favor_request(character_id: String) -> String:
 		_:
 			return "Could you read the garden care notice and let me know what it asks?"
 
+func apply_story_influence(event_id: String, character_id: String, points: int, memory: String) -> bool:
+	if event_id.is_empty() or story_influence_events.has(event_id):
+		return false
+	if not CHARACTER_DIRECTORY.has(character_id) or points <= 0 or memory.is_empty():
+		return false
+	story_influence_events.append(event_id)
+	if RESIDENTS.has(character_id):
+		relationship_scores[character_id] = mini(100, int(relationship_scores.get(character_id, 0)) + points)
+		_add_memory(character_id, memory)
+	else:
+		acquaintance_counts[character_id] = maxi(1, int(acquaintance_counts.get(character_id, 0)))
+		acquaintance_scores[character_id] = mini(30, int(acquaintance_scores.get(character_id, 0)) + points)
+		var notes: Array = acquaintance_memories.get(character_id, [])
+		if not notes.has(memory):
+			notes.append(memory)
+		acquaintance_memories[character_id] = notes
+	relationships_changed.emit()
+	return true
+
 func get_character_response(character_id: String, default_greeting: String, conversations: int) -> String:
 	if not RESIDENTS.has(character_id):
 		if not CHARACTER_DIRECTORY.has(character_id):
 			return ""
 		var count := int(acquaintance_counts.get(character_id, 0))
 		var score := int(acquaintance_scores.get(character_id, 0))
+		var remembered: Array = acquaintance_memories.get(character_id, [])
+		if not remembered.is_empty() and String(remembered[remembered.size() - 1]).begins_with("Chronicle:"):
+			return "%s: I heard about the town-history work. %s" % [CHARACTER_DIRECTORY[character_id], String(remembered[remembered.size() - 1]).trim_prefix("Chronicle: ")]
 		if score >= 12:
 			return "%s: Good to see you. You're becoming a familiar face around here." % CHARACTER_DIRECTORY[character_id]
 		if count > 1:
@@ -176,7 +199,8 @@ func get_save_data() -> Dictionary:
 		"favor_states": favor_states.duplicate(true),
 		"acquaintance_scores": acquaintance_scores.duplicate(true),
 		"acquaintance_counts": acquaintance_counts.duplicate(true),
-		"acquaintance_memories": acquaintance_memories.duplicate(true)
+		"acquaintance_memories": acquaintance_memories.duplicate(true),
+		"story_influence_events": story_influence_events.duplicate()
 	}
 
 func load_save_data(data: Dictionary) -> void:
@@ -190,6 +214,12 @@ func load_save_data(data: Dictionary) -> void:
 		for character_id in met:
 			if character_id is String and RESIDENTS.has(character_id) and not met_residents.has(character_id):
 				met_residents.append(character_id)
+	story_influence_events.clear()
+	var saved_story_events: Variant = data.get("story_influence_events", [])
+	if saved_story_events is Array:
+		for event_id in saved_story_events:
+			if event_id is String and not story_influence_events.has(event_id):
+				story_influence_events.append(event_id)
 	var saved_memories: Variant = data.get("memories", {})
 	if saved_memories is Dictionary:
 		for character_id in RESIDENTS:
