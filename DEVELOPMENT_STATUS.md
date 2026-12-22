@@ -1095,3 +1095,16 @@ Campaign HUD now reports completed chapters and objectives. Save schema version 
 - Calendar notices enter the ambient activity queue as priority messages without displacing story-event rotation.
 - Added regression coverage for event lifecycle, attendance validation, schedule routing and safe event clearing.
 - The previous M117 GitHub Actions run was cancelled; no full validation pass is claimed for that revision.
+
+
+## M119 — Resident activity, facing and conversation routines
+
+- Residents now use phase-specific authored activities: resting, reading, tending, working, observing and socializing.
+- Schedule movement turns residents toward their destination; once arrived, they orient toward their focus point.
+- Character visuals apply subtle activity-specific idle arm poses while preserving the existing walk/run animation blend.
+- Nearby conversations acknowledge the resident's current activity, and calendar attendance temporarily changes the resident to a social gathering pose.
+- Ending a gathering restores the phase's normal activity and focus; routine state is reconstructed from the current schedule rather than duplicated in save data.
+- The Field Journal now includes concise summaries from active resident schedule groups.
+- Removed a duplicate rural resident-arrival signal connection discovered during integration.
+- Added automated tests for phase-to-activity mapping, pose propagation, movement facing, contextual dialogue and gathering override restoration.
+- The M118 CI run had not completed its story-consequence test at the last check; a 90-second guard now makes a future stall fail visibly instead of consuming the entire workflow timeout.
