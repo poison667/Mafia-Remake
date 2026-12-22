@@ -933,3 +933,10 @@ Converted the town calendar into timed live events with authored coordinates, re
 
 ## M119 — Resident activity routines
 Added activity-specific resident idles, focus-facing movement, contextual routine dialogue, calendar gathering pose overrides and Field Journal routine summaries. Corrected a duplicate resident-arrival signal connection and added automated activity regression tests.
+
+
+## M120 — Pedestrian social life
+
+- Passing pedestrians now exchange brief friendly greetings with nearby named residents, with facing, timed pauses, temporary social poses and pair cooldowns.
+- Added low-cost neighborhood encounter reporting and automated regression coverage.
+- Corrected strict GDScript type annotations that blocked story-consequence and main-scene compilation.
