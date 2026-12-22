@@ -636,3 +636,9 @@ The rear service side now meets the square through a small stone court with modu
 
 ## M113 — Persistent community and ambient consequences
 **Implemented:** every narrative branch now has a concrete town-world effect. The selected outcome gives a named resident or civic participant a unique Chronicle memory and a persistent familiarity/relationship increase. Returning to that character produces a branch-aware response instead of a generic greeting. Each outcome also contributes a location-appropriate ambient community event, inserted into the existing low-cost world-activity cycle. Effects are rebuilt from saved story decisions on load, while a saved event ledger prevents relationship rewards from being applied twice. The Field Journal's relationship section now lists affected acquaintances and their Chronicle memories. Added regression coverage for all six branch mappings, idempotent influence, save/load persistence, branch-aware greetings and ambient event scheduling.
+
+
+### Persistent public Chronicle records (M115)
+- The three major story decisions now alter the text permanently displayed at the market noticeboard, reading-room catalogue and Westfield rural post counter.
+- Updates appear on both first and repeat visits, survive save/load reconstruction and are listed in the Field Journal.
+- All six outcomes are covered by a dedicated Godot regression test.
