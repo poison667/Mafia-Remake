@@ -8,6 +8,9 @@ const CHARACTER_VISUAL_SCRIPT := preload("res://scripts/character_visual.gd")
 @export var character_id := "resident"
 @export_multiline var greeting := "Good evening. The neighborhood has been changing lately."
 var conversations := 0
+var routine_activity := ""
+var routine_focus_position := Vector3.ZERO
+var has_routine_focus := false
 var _look_scan_remaining := 0.0
 
 func _ready() -> void:
@@ -55,6 +58,37 @@ func _process(delta: float) -> void:
 		var direction := target - global_position
 		var target_yaw := atan2(direction.x, direction.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 5.5)
+	elif has_routine_focus:
+		var focus := routine_focus_position
+		focus.y = global_position.y
+		var direction := focus - global_position
+		if direction.length_squared() > 0.05:
+			rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), delta * 2.2)
+
+func set_routine_activity(activity: String, focus_position: Vector3) -> void:
+	routine_activity = activity
+	routine_focus_position = focus_position
+	has_routine_focus = true
+	var appearance := get_node_or_null("CharacterAppearance")
+	if appearance != null and appearance.has_method("set_activity_pose"):
+		appearance.call("set_activity_pose", activity)
+
+func _routine_dialogue_line() -> String:
+	match routine_activity:
+		"resting":
+			return "I was taking a quiet moment at home."
+		"reading":
+			return "I was catching up on a little reading."
+		"tending":
+			return "I've been looking after the garden beds."
+		"working":
+			return "I've been busy with a few practical jobs."
+		"observing":
+			return "I was taking in the local surroundings."
+		"socializing":
+			return "It's a good time to catch up with the neighbors."
+		_:
+			return ""
 
 func interact() -> String:
 	conversations += 1
@@ -67,5 +101,8 @@ func interact() -> String:
 			response = "%s: %s" % [character_name, greeting]
 		else:
 			response = "%s: Good to see you again. Keep your eyes open around here." % character_name
+	var routine_line := _routine_dialogue_line()
+	if not routine_line.is_empty():
+		response += "\n" + routine_line
 	interacted.emit(character_id, response)
 	return response
